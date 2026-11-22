@@ -90,7 +90,7 @@ Local Python
   ─── Vercel Edge (serverless) ───
   api/chat.js               POST /api/chat — OpenRouter proxy
                             Runtime: Vercel Edge (ESM → CJS compiled)
-                            Model: google/gemini-2.0-flash-001 (default)
+                            Model: google/gemini-2.5-flash-lite (default)
                             Status: deployed, CLOUD_MODE=false (disabled)
 ```
 

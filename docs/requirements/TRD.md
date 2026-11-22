@@ -248,7 +248,7 @@ Rate: `+12%`, Pitch: `-3Hz`.
 |---|---|
 | Runtime | `export const config = { runtime: 'edge' }` |
 | Route | `POST /api/chat` |
-| Default model | `google/gemini-2.0-flash-001` |
+| Default model | `google/gemini-2.5-flash-lite` |
 | Upstream | `https://openrouter.ai/api/v1/chat/completions` |
 | Streaming | SSE (`text/event-stream`) supported |
 | Auth | `OPENROUTER_API_KEY` env var (Vercel dashboard only) |
@@ -388,7 +388,7 @@ Health       GET /health → {"status":"ok"}
 URL          https://openrouter.ai/api/v1/chat/completions
 Auth         Bearer OPENROUTER_API_KEY (Vercel env var)
 Proxy        api/chat.js (Vercel Edge Function)
-Default model google/gemini-2.0-flash-001
+Default model google/gemini-2.5-flash-lite
 Status       Deployed but disabled (CLOUD_MODE=false)
 ```
 

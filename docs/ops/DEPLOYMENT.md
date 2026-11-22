@@ -84,7 +84,7 @@ This is a cloud AI proxy for optional cloud mode. It:
 
 1. Receives a `POST` request with JSON body `{ messages: [...] }`.
 2. Forwards the request to OpenRouter using the `OPENROUTER_API_KEY` environment variable set in the Vercel project dashboard.
-3. Default model: `google/gemini-2.0-flash-001`
+3. Default model: `google/gemini-2.5-flash-lite`
 4. Supports streaming responses (`text/event-stream` / SSE format).
 5. Returns a `502` response with error details if the upstream OpenRouter fetch fails (wrapped in `try-catch`).
 
