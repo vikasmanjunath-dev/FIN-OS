@@ -5,7 +5,7 @@
  */
 export const config = { runtime: 'edge' };
 
-const DEFAULT_MODEL  = 'google/gemini-2.0-flash-001';
+const DEFAULT_MODEL  = 'google/gemini-2.5-flash-lite';
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 // This endpoint spends the OWNER'S OpenRouter credit, and anyone who can reach it can call it. So the caller does not get to choose

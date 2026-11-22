@@ -45,7 +45,7 @@ const response = await fetch('/api/chat', {
       { role: 'system', content: 'You are Arya, a FIN-OS AI advisor.' },
       { role: 'user', content: 'What is a good SIP amount for me?' }
     ],
-    model: 'google/gemini-2.0-flash-001',  // optional, this is the default
+    model: 'google/gemini-2.5-flash-lite',  // optional, this is the default
     stream: true,                           // optional, default true
     max_tokens: 2048                        // optional
   })
@@ -69,7 +69,7 @@ data: [DONE]
 
 ## Default Model
 
-`google/gemini-2.0-flash-001` — fast, cheap, strong reasoning. Can be overridden per-request via the `model` field using any model available on OpenRouter.
+`google/gemini-2.5-flash-lite` — fast, cheap, strong reasoning. Can be overridden per-request via the `model` field using any model available on OpenRouter.
 
 ---
 
@@ -110,7 +110,7 @@ Set this in: Vercel Dashboard → Project → Settings → Environment Variables
 
 ## CORS
 
-CORS is an allow-list (`https://finos1.vercel.app` and `localhost` / `127.0.0.1` on any port), not `*`. Other browser origins get 403. This is not authentication (curl ignores CORS): the function also fixes the model (`google/gemini-2.0-flash-001` only), caps `max_tokens` at 1024, limits the message count and size, forwards only `role`/`content`, and applies a best-effort per-address rate limit per Edge instance. Provider error text is never passed to the caller. A real spending quota needs Vercel WAF rate limiting or a shared store; see `docs/agent-notes/backend-security.md`.
+CORS is an allow-list (`https://finos1.vercel.app` and `localhost` / `127.0.0.1` on any port), not `*`. Other browser origins get 403. This is not authentication (curl ignores CORS): the function also fixes the model (`google/gemini-2.5-flash-lite` only), caps `max_tokens` at 1024, limits the message count and size, forwards only `role`/`content`, and applies a best-effort per-address rate limit per Edge instance. Provider error text is never passed to the caller. A real spending quota needs Vercel WAF rate limiting or a shared store; see `docs/agent-notes/backend-security.md`.
 
 ---
 

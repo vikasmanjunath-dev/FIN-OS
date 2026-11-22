@@ -74,7 +74,7 @@ def result():
 
 def test_valid_request_is_forwarded_with_the_server_side_key_only(result):
     assert result["basic"] == 200
-    assert result["upstream"]["body"]["model"] == "google/gemini-2.0-flash-001" and result["upstream"]["auth"] == "Bearer test-key-not-real"
+    assert result["upstream"]["body"]["model"] == "google/gemini-2.5-flash-lite" and result["upstream"]["auth"] == "Bearer test-key-not-real"
 
 
 def test_caller_cannot_pick_an_expensive_model_or_raise_the_token_cap(result):
