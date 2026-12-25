@@ -68,6 +68,7 @@ def static_server():
             pass
     handler = functools.partial(Quiet, directory=str(ROOT))
     socketserver.ThreadingTCPServer.allow_reuse_address = True
+    socketserver.ThreadingTCPServer.request_queue_size = 128  # the default of 5 drops requests on script-heavy pages
     with socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler) as srv:
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         yield f"http://127.0.0.1:{srv.server_address[1]}"
