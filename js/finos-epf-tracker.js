@@ -220,12 +220,12 @@
           </div>
           <div class="epf-field">
             <label>Date of Joining (DOJ)</label>
-            <input type="date" id="epf-doj" class="epf-inp" value="${esc(doj)}"
+            <input type="date" id="epf-doj" aria-label="Date of joining" class="epf-inp" value="${esc(doj)}"
               onchange="FinosEPFTracker._autoSave()">
           </div>
           <div class="epf-field">
             <label>Date of Birth</label>
-            <input type="date" id="epf-dob" class="epf-inp" value="${esc(dob)}" onchange="FinosEPFTracker._autoSave()" aria-describedby="epf-dob-help">
+            <input type="date" id="epf-dob" aria-label="Date of birth" class="epf-inp" value="${esc(dob)}" onchange="FinosEPFTracker._autoSave()" aria-describedby="epf-dob-help">
             <small id="epf-dob-help">Used to calculate your retirement date; no joining-age assumption is made.</small>
           </div>
           <div class="epf-field">
