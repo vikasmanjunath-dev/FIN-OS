@@ -148,3 +148,12 @@ test('encrypted backup: round-trips into a fresh store; wrong passphrase / tampe
   await assert.rejects(V.importEncrypted({ app: 'FIN-OS', data: {} }, PASS), /Not an encrypted/);
   delete globalThis.FinosStore;
 });
+
+test('the action counter is not locked away (a page load while locked would start an empty one), but erase removes it', async () => {
+  const counts = '{"born":"2026-01-01T00:00:00.000Z","weeks":{"2027-W01":4}}';
+  const { local } = fresh({ ...DATA, finos_actions: counts });
+  await V.enable(PASS); await V.lock();
+  assert.strictEqual(local._m.finos_actions, counts);
+  await V.eraseEverything();
+  assert.strictEqual(local._m.finos_actions, undefined);
+});
