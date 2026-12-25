@@ -14,6 +14,12 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
   <title>Sign In | FIN-OS</title>
+<meta name="description" content="Sign in or create your FIN-OS account.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIN-OS">
+<meta property="og:title" content="Sign In | FIN-OS">
+<meta property="og:description" content="Sign in or create your FIN-OS account.">
+<meta property="og:image" content="assets/og-image.png">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
   <style>
 
@@ -138,7 +144,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
       color: var(--text-primary, white);
       overflow-x: hidden;
       height: auto; /* Allow the page to grow with content */
-        min-height: 100vh;
+        min-height: 100vh; min-height: 100svh;
     }
 
     /* SIDEBAR */
@@ -207,7 +213,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
 
 .main-viewport {
   margin-left: 80px; /* Essential: Stay clear of the fixed sidebar */
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100svh;
   display: flex;
   align-items: center; /* Vertically center the grid */
   justify-content: center; /* Horizontally center the grid */
@@ -775,6 +781,22 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
   color: var(--text-primary) !important;
 }</style>
   <link rel="stylesheet" href="css/interactions.css">
+<style id="finos-forced-colors">@media (forced-colors: active) { button, [role="button"], input[type="submit"] { border: 1px solid ButtonText !important; } [aria-selected="true"], [aria-pressed="true"], button.active { border-width: 3px !important; } }</style>
+<style id="finos-focus-ring">:focus-visible { outline: 2px solid var(--accent, #4F7CFF) !important; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }</style>
+<style id="finos-login-mobile">
+/* Phones and tablets: headline, then sign-in, then the stories. */
+@media (max-width: 1024px) {
+  .portal-grid { display: flex; flex-direction: column; gap: 28px; align-items: stretch; }
+  .manifesto { display: contents; }
+  .portal-grid > *, .manifesto > * { min-width: 0; }
+  .auth-center { order: 1; }
+  .analogy-vault { order: 2; }
+}
+/* A later .floating-orb rule was overriding the phone position, leaving the orb over the headline. */
+@media (max-width: 900px) { .floating-orb { top: 8px; right: 12px; bottom: auto; width: 44px; height: 44px; font-size: 1.15rem; } }
+@media (max-width: 360px) { .text-reveal { font-size: 1.6rem; } .main-viewport { padding-inline: 14px; } .auth-glass { padding: 20px; } }
+</style>
 </head>
 <body>
 
