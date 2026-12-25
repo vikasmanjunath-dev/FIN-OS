@@ -1,7 +1,7 @@
 /**
  * FIN-OS AI — Vercel Edge Function
  * Proxies chat requests to OpenRouter, keeping the API key server-side.
- * POST /api/chat  { messages, model?, stream?, max_tokens? }
+ * POST /api/chat  { messages, model?, stream?, max_tokens? }   Authorization: Bearer <Supabase access token>
  */
 export const config = { runtime: 'edge' };
 
@@ -34,6 +34,23 @@ function rateLimited(ip, now = Date.now()) {
   if (!h || now - h.start > RATE_WINDOW_MS) { hits.set(ip, { start: now, n: 1 }); return false; }
   h.n += 1;
   return h.n > RATE_MAX;
+}
+
+// Only a signed-in FIN-OS user may spend credit. The URL and anon key are public by design (same as js/supabase-config.js).
+const SUPABASE_URL      = process.env.SUPABASE_URL || 'https://oeapcyucnduhwpgxfknb.supabase.co';
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9lYXBjeXVjbmR1aHdwZ3hma25iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgyNjE1NjgsImV4cCI6MjA4MzgzNzU2OH0.kyuz385hM4X3j8CMBFfI83ZerorvlXrUDOipAHKDC7Q';
+
+async function signedIn(req) {
+  const token = /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(req.headers.get('authorization') || '')?.[1];
+  if (!token || token.length > 4096) return false;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+      headers: { Authorization: `Bearer ${token}`, apikey: SUPABASE_ANON_KEY }, signal: AbortSignal.timeout(5000),
+    });
+    return res.ok && !!(await res.json()).id;
+  } catch {
+    return false;                                   // fail closed: no verified user, no spend
+  }
 }
 
 function validate(body) {
@@ -79,6 +96,8 @@ export default async function handler(req) {
   if (!apiKey) {
     return json({ error: 'The AI service is not configured on this deployment.' }, 503);
   }
+
+  if (!(await signedIn(req))) return json({ error: 'Sign in to use FIN-OS AI' }, 401);
 
   const declared = parseInt(req.headers.get('content-length') || '0', 10);
   if (declared > MAX_BODY_BYTES) return json({ error: 'Request too large' }, 413);
@@ -129,7 +148,7 @@ export default async function handler(req) {
 function corsHeaders(origin = '') {
   const h = {
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Vary': 'Origin',
   };
   if (origin && ALLOWED_ORIGINS.some(rx => rx.test(origin))) h['Access-Control-Allow-Origin'] = origin;
