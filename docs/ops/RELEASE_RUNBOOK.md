@@ -148,6 +148,7 @@ isolation, account deletion).
 | 2 | `supabase/core_tables.sql` | Idempotent; RLS + own-rows policy on `profiles`, `transactions`, `goals`, `budgets`. |
 | 3 | `supabase/holdings.sql` | Idempotent; its unique-index step fails if the live table already has duplicate `(user_id, asset_type, symbol)` rows: merge them and re-run. |
 | 4 | `supabase/tracker_snapshot.sql` | Idempotent; RLS on. |
+| 4b | `supabase/usage_weekly.sql` | Idempotent; RLS on, counts only go up. Needed before any money-action count can be stored (`scripts/wama.sql` reads it). |
 | 5 | `services/alerts/schema.sql` | Re-runnable since 15 Oct 2026 (every `CREATE POLICY` is now preceded by `DROP POLICY IF EXISTS`; it used to stop on a second run with "policy already exists"). All its tables get RLS. pgvector must be enabled (Extensions > vector) for `memory_embeddings`. |
 | 6 | `voiceagent/schema.sql` | Re-runnable and non-destructive since 15 Oct 2026 (it used to start with `DROP TABLE IF EXISTS agent_memories`, which deleted every user's voice memory on a second run; now `CREATE TABLE IF NOT EXISTS`, columns added in place). |
 | 7 | `supabase/delete_account.sql` | Run last. It already deletes the caller's rows from every table without a cascading key (see below); `mobile/scripts/release-sql/delete_account_complete.sql` is the earlier proposal and is equivalent apart from adding `pg_temp` to `search_path` (a hardening the shipped file lacks: an owner call). |
@@ -164,7 +165,7 @@ Nothing here was run against any project.
 After running, verify from outside the app with only the anon key (each must return `[]`, not rows):
 
 ```bash
-for t in profiles transactions goals budgets holdings tracker_snapshot alerts push_subscriptions; do
+for t in profiles transactions goals budgets holdings tracker_snapshot usage_weekly alerts push_subscriptions; do
   curl -s "$SUPABASE_URL/rest/v1/$t?select=*&limit=1" -H "apikey: $ANON" -H "Authorization: Bearer $ANON"; echo " <- $t"; done
 ```
 
@@ -179,6 +180,9 @@ Supabase dashboard settings (OWNER):
    reachable. Check `https://<ref>.supabase.co/auth/v1/health` returns 200 before pointing a build at it.
 5. Do **not** expose the `service_role` key to the app or website. The backends (`alerts`, `voiceagent`, `arya-ai`) read it
    from their own `.env`.
+
+Back up and restore: `scripts/backup_db.sh` (weekly; needs `PGHOST`, `PGUSER`, `PGPASSWORD`, `BACKUP_PASSPHRASE`; writes an encrypted
+file outside the repository). Restore only into a scratch database and compare row counts per table.
 
 ## 6. Backend restart (only if you run an Arya backend)
 
