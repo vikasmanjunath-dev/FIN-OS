@@ -5,7 +5,7 @@ Classification: internal
 Source of truth: owner instructions, `sml/TRACKER.md`, `ops/OPEN-ITEMS.md`, git history
 Current as of: f20f7c0, 2026-12-23
 
-Next free: D-07, A-03, OQ-01.
+Next free number: decision 7, assumption 3, open question 1.
 
 ## Decided
 | ID | Decision | Date | Decided by | Why | Reversible |
@@ -20,7 +20,7 @@ Next free: D-07, A-03, OQ-01.
 ## Pending (the owner decides)
 | ID | Decision needed | Recommendation | Evidence | Cost of waiting | Blocks |
 | --- | --- | --- | --- | --- | --- |
-| P1 | Stop publishing non-site files, rotate the voice TLS key, redeploy | Yes, now | [Threat model](security/THREAT_MODEL.md) TH-01, TH-02 | the files stay public | release |
+| P1 | Rotate the voice TLS key and redeploy (the allowlist is already written) | Yes, now | [Threat model](security/THREAT_MODEL.md) TH-01, TH-02 | the files stay public | release |
 | P2 | Apply the Supabase SQL or confirm the project is retired | Apply or retire | PENDING U1 | accounts stay unusable or exposed | sign-in |
 | P3 | Voice agent trusts a client `user_id` | Require and verify the session token | backend-security #13 | any local page could act as a user | multi-user use |
 | P4 | Operator name, grievance officer, legal review of privacy and terms | Before public launch | PENDING U2, U7 | launch blocked | stores |
