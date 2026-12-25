@@ -712,7 +712,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const initBuffett = (svg, width, height, data) => {
         diagramControls.innerHTML = `
             <label class="text-xs font-mono text-gray-400 flex justify-between uppercase"><span>Time Horizon</span><span id="bTimeVal" class="text-white font-bold">1 Year</span></label>
-            <input type="range" id="bTimeSlider" min="1" max="20" value="1" class="w-full range-styled mt-2">
+            <input type="range" id="bTimeSlider" aria-label="Holding period in years" min="1" max="20" value="1" class="w-full range-styled mt-2">
             <div class="flex items-center mt-3 text-[10px] space-x-4">
                 <span class="flex items-center"><span class="w-3 h-1 bg-[${data.priColor}] md:w-4 mr-2 rounded"></span> Intrinsic Value</span>
                 <span class="flex items-center"><span class="w-3 h-1 bg-gray-500 md:w-4 mr-2 rounded"></span> Market Price</span>
