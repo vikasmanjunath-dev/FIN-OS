@@ -1,0 +1,1050 @@
+{
+ "html/benchmarking.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1242980,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/chat.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1298899,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/credit-score.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1309072,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/debt-optimizer.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1254206,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/dna.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1270326,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/epf-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1328058,
+  "nofocus": [
+   "input#epf-doj.epf-inp"
+  ],
+  "trap": "input#epf-doj.epf-inp"
+ },
+ "html/fear-roadmap.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1273757,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/financial-calendar.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1238867,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/forexdetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1296934,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/hedgefund.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1337815,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/impact.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1361251,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insight-inflation.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1239863,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insurance-hub.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1011696,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/know-your-finances.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1409014,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-debt.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1339398,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-forex.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1345851,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-metrics.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1006807,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/life-cover.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 809183,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/market-visualizer.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1237409,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/mindset-sim-hub.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1036964,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/moneydetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 876211,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/nps-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1326011,
+  "nofocus": [
+   "input.nps-inp"
+  ],
+  "trap": "input.nps-inp"
+ },
+ "html/portfolio-rebalancer.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1314711,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/privacy.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1316939,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/reels.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 2082773,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/salary-optimizer.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1315833,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/simulator-landing.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1327259,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/stock-platform.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1373901,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/tax.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1630298,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/track-finances.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1560626,
+  "nofocus": [],
+  "trap": "a.suite-card"
+ },
+ "html/trading-coach.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1247372,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/windfall.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1223059,
+  "nofocus": [],
+  "trap": false
+ },
+ "404.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 41625,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/calculators.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 791706,
+  "nofocus": [],
+  "trap": "a.calc-card"
+ },
+ "html/couple-finance.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1266153,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/dashboard.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1652562,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/diagnostics.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1379382,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/emergency-fund.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1307834,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/fd-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1277542,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/financial-being.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1322699,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/fnodetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1313686,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/gold-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1329366,
+  "nofocus": [
+   "input#gt-physical-date.gt-inp"
+  ],
+  "trap": "input#gt-physical-date.gt-inp"
+ },
+ "html/impact-detail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1197064,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insight-emi.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1239176,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insurance-directory.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1256204,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/itr-summary.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1233369,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-crypto.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1083879,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-fno.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1333876,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-insurance.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1505785,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-technical.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1392476,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/market-intel.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1305949,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/mfdetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 302496,
+  "nofocus": [],
+  "trap": "a.toc-link"
+ },
+ "html/money-score.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1139184,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/not-money.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1559346,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/passive-income.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1317527,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/principles.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1394575,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/real-estate.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1394067,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/roadmaps.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1151333,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/simulator-guide.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1127315,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/start.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1279864,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/tax-harvest.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1229190,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/tools.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1333852,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/trading-brain.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1444621,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/train-mindset.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1362755,
+  "nofocus": [],
+  "trap": false
+ },
+ "login.html": {
+  "w": 326,
+  "w200": 506,
+  "errors": [],
+  "bytes": 302065,
+  "nofocus": [
+   "input#loginEmail.",
+   "input#loginPass."
+  ],
+  "trap": false
+ },
+ "html/ca-advisor.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1336410,
+  "nofocus": [
+   "button#finos-fab.",
+   "input#adv-email.ca-input",
+   "input#adv-name.ca-input",
+   "select#adv-expiry.ca-select",
+   "select#adv-role.ca-select"
+  ],
+  "trap": false
+ },
+ "html/commoditydetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 983706,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/cryptodetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1291953,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/decision.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1235597,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/download.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 195293,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/etfdetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 429000,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/finance101.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1403421,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/financial-report.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1260002,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/goal-optimizer.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1317892,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/home.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1290392,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insight-debt.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1235840,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insight-sip.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1215571,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/investor-profile.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1228841,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-commodity.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1344516,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-etf.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1267644,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-indicators.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1380717,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-money-market.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1284919,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/life-wealth.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1282560,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/mf-intelligence.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1274237,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/money-ai.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 721792,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/news.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1364265,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/options-intelligence.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1391861,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/ppf-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1322784,
+  "nofocus": [
+   "input#ppf-date.ppf-inp"
+  ],
+  "trap": "input#ppf-date.ppf-inp"
+ },
+ "html/quantedge.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 796286,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/roadmap.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1359995,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/settings.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1451264,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/sip-stepup.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1301612,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/system-leak.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1362265,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/timeline.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1244167,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/trader-roadmap.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1275514,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/traditional-roadmap.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1274334,
+  "nofocus": [],
+  "trap": false
+ },
+ "index.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 205983,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/budget-forecast.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 331700,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/clarity.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1226177,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/crypto-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1224094,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/debtdetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1268300,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/document-ai.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1167336,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/equitydetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1244835,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/feedback.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1338139,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/financial-hub.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1414985,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/foundations.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1341758,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/home-loan.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1314062,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/import-statement.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 352900,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insight-rbi.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1235332,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/investor-mindset.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1334504,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-analysis.html": {
+  "w": 373,
+  "w200": 504,
+  "errors": [],
+  "bytes": 977717,
+  "nofocus": [
+   "button#fs-toggle.",
+   "input#fs-input."
+  ],
+  "trap": false
+ },
+ "html/learn-equity.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1347274,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-fundamental.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1390604,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-mf.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1284277,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/life-goals-planner.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 833219,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/markets.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1439169,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/mindset-sim.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1089348,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/net-worth.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1384603,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/onboarding.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1181084,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/portfolio.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1755269,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/profile.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1418578,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/retirement-planner.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1279083,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/scenarios.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1407447,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/simulator.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [
+   "LightweightCharts is not defined"
+  ],
+  "bytes": 1495774,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/subscription-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1121858,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/terms.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1298772,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1266649,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/trading-simulator.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [
+   "LightweightCharts is not defined"
+  ],
+  "bytes": 1313606,
+  "nofocus": [],
+  "trap": false
+ }
+}
