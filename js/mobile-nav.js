@@ -120,6 +120,7 @@
 
   /* ── Find sidebar ───────────────────────────────────────────── */
   const sidebar = document.querySelector('.sidebar');
+  if (!sidebar) hamBtn.style.display = 'none'; // no sidebar to open (login): do not show a dead button
   if (sidebar && !sidebar.id) {
     sidebar.id = 'sidebar';
   }
