@@ -57,7 +57,7 @@ export default function PrivacyScreen() {
   };
 
   const wipeCloud = async () => {
-    if (!(await confirmAction('Delete your cloud copy?', 'This removes the holdings and tracker data this app synced to the server. The copy on this phone and in the website\'s browser is not touched. Anything else the website saved for your account (profile, transactions, goals, alerts) stays: Delete my account removes all of it. Your sign-in stays.', 'Delete cloud copy'))) return;
+    if (!(await confirmAction('Delete your cloud copy?', 'This removes the holdings, tracker data and weekly action counts this app synced to the server (counts are sent again if “Count my money actions” stays on). The copy on this phone and in the website\'s browser is not touched. Anything else the website saved for your account (profile, transactions, goals, alerts) stays: Delete my account removes all of it. Your sign-in stays.', 'Delete cloud copy'))) return;
     setBusy(true);
     try { const r = await deleteCloudData(); setStatus({ ok: r.ok, text: r.ok ? 'Your cloud copy was deleted.' : r.error ?? 'Could not delete.' }); }
     finally { setBusy(false); }
