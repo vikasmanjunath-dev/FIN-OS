@@ -10,10 +10,12 @@ Voice agent - pure security policy helpers (no heavy imports, so they can be uni
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
 import subprocess
+import urllib.request
 
 MAX_AUDIO_BYTES = 8 * 1024 * 1024          # ~4 minutes of 16 kHz mono WAV; browser recordings are far smaller
 MAX_WS_MESSAGE_BYTES = 16 * 1024 * 1024    # was 50 MB
@@ -87,3 +89,16 @@ def ensure_dev_cert(cert_path: str, key_path: str) -> bool:
         os.umask(old)
     os.chmod(key_path, 0o600)
     return True
+
+
+def verified_user_id(token, sb_url, api_key, opener=None):
+    """Return the Supabase user id that owns this access token, else None. The client's own `user_id` is never trusted."""
+    if not (isinstance(token, str) and 20 <= len(token) <= 4096 and token.isascii() and token.isprintable() and sb_url and api_key):
+        return None
+    req = urllib.request.Request(sb_url.rstrip("/") + "/auth/v1/user", headers={"Authorization": "Bearer " + token, "apikey": api_key})
+    try:
+        with (opener or urllib.request.urlopen)(req, timeout=5) as res:
+            uid = json.loads(res.read()).get("id")
+    except Exception:                                  # refused, expired, offline: all mean "not signed in"
+        return None
+    return uid if isinstance(uid, str) and uid else None
