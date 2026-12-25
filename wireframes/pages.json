@@ -1,0 +1,2213 @@
+{
+ "index.html": {
+  "title": "FIN-OS | Financial Operating System for India",
+  "h1": "",
+  "heads": [],
+  "actions": [],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "index.html"
+ },
+ "login.html": {
+  "title": "Sign In | FIN-OS",
+  "h1": "STOP SCROLLING. START COMPOUNDING.",
+  "heads": [
+   "Gully Cricket Protocol",
+   "The Spare Petrol Rule"
+  ],
+  "actions": [
+   "Sign In",
+   "Create Account",
+   "Show password",
+   "G Continue with Google"
+  ],
+  "inputs": 2,
+  "tables": 0,
+  "charts": 0,
+  "final": "login.html"
+ },
+ "html/benchmarking.html": {
+  "title": "Peer Benchmarking | FIN-OS",
+  "h1": "How Do I Compare?",
+  "heads": [],
+  "actions": [
+   "Refresh",
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 1,
+  "charts": 0,
+  "final": "html/benchmarking.html"
+ },
+ "html/budget-forecast.html": {
+  "fail": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0"
+ },
+ "html/ca-advisor.html": {
+  "title": "CA / Advisor Mode | FIN-OS",
+  "h1": "CA / Advisor Mode",
+  "heads": [],
+  "actions": [
+   "Invite Advisor",
+   "Access Control",
+   "Tax Dossier",
+   "Notes",
+   "WhatsApp"
+  ],
+  "inputs": 4,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/ca-advisor.html"
+ },
+ "html/calculators.html": {
+  "title": "Calculators | FIN-OS",
+  "h1": "Decisions  Outcomes",
+  "heads": [
+   "Core Thinking",
+   "Investment & Wealth",
+   "Banking & Fixed Income",
+   "Loans, Debt & EMI",
+   "Tax & Salary",
+   "Retirement & Life"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/calculators.html"
+ },
+ "html/chat.html": {
+  "title": "Money AI — Arya | FIN-OS",
+  "h1": "Arya — Your Money AI",
+  "heads": [
+   "Namaste! Main Arya hoon."
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 1,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/money-ai.html"
+ },
+ "html/clarity.html": {
+  "title": "Clarity HUD | FIN-OS",
+  "h1": "Clarity HUD",
+  "heads": [
+   "Income vs Outflow",
+   "Income",
+   "Expenses",
+   "What You Own vs What You Owe",
+   "The EMI Time Machine",
+   "Your Financial Order of Operations"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-OS AI"
+  ],
+  "inputs": 1,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/clarity.html"
+ },
+ "html/commoditydetail.html": {
+  "title": "Commodity Masterclass | FIN-OS",
+  "h1": "Commodities",
+  "heads": [
+   "1. What Are Commodities?",
+   "The Desi Reality",
+   "2. Why Markets Exist? (Shock Absorbers)",
+   "3. Commodities vs Equity",
+   "4. How the Indian Market Works",
+   "5. Major Categories (Indian Context)"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/commoditydetail.html"
+ },
+ "html/couple-finance.html": {
+  "title": "Couple Finance | FIN-OS",
+  "h1": "Couple & Family Finance",
+  "heads": [
+   "Link with your partner"
+  ],
+  "actions": [
+   "Generate Invite Code",
+   "Accept & Link",
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 1,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/couple-finance.html"
+ },
+ "html/credit-score.html": {
+  "title": "Credit Score Tracker | FIN-OS",
+  "h1": "Credit Score Tracker",
+  "heads": [],
+  "actions": [
+   "Score Dashboard",
+   "Improvement Tips",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 4,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/credit-score.html"
+ },
+ "html/crypto-tracker.html": {
+  "title": "Crypto Tracker | FIN•OS",
+  "h1": "Crypto Tracker",
+  "heads": [],
+  "actions": [
+   "Holdings",
+   "Tax Impact",
+   "+ Add Holding",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 4,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/crypto-tracker.html"
+ },
+ "html/cryptodetail.html": {
+  "title": "Crypto Protocol | FIN-OS",
+  "h1": "Crypto Protocol",
+  "heads": [
+   "1. What Is Crypto?",
+   "The Public Notebook Analogy",
+   "2. Why Was It Created?",
+   "\"Trust is Broken.\"",
+   "3. What Is Blockchain?",
+   "4. Types of Crypto Assets"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/cryptodetail.html"
+ },
+ "html/dashboard.html": {
+  "fail": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0"
+ },
+ "html/debt-optimizer.html": {
+  "fail": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0"
+ },
+ "html/debtdetail.html": {
+  "title": "Debt Market Protocol | FIN-OS",
+  "h1": "Debt Protocol",
+  "heads": [
+   "1. What Is the Debt Market?",
+   "The \"Cousin Loan\" Analogy",
+   "2. Debt vs Equity (Mindset Shift)",
+   "3. Why Does It Exist? (The Skeleton)",
+   "4. How the Indian Debt Market Works",
+   "5. Types of Instruments (Indian Context)"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/debtdetail.html"
+ },
+ "html/decision.html": {
+  "title": "Decision Core | FIN-OS",
+  "h1": "Decision Core",
+  "heads": [
+   "Most financial mistakes are not Math errors.",
+   "The Dual Processor",
+   "Fast Thinking",
+   "Slow Thinking",
+   "Detecting \"Bugs\" in Your Logic",
+   "Loss Aversion"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-OS AI"
+  ],
+  "inputs": 4,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/decision.html"
+ },
+ "html/diagnostics.html": {
+  "title": "Diagnostic Portal | FIN-OS",
+  "h1": "Choose Your Uplink",
+  "heads": [
+   "Financial X-Ray",
+   "Financial Being"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/diagnostics.html"
+ },
+ "html/dna.html": {
+  "title": "DNA Decoder | FIN-OS",
+  "h1": "INITIALIZE_DNA_SCAN",
+  "heads": [],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/dna.html"
+ },
+ "html/document-ai.html": {
+  "title": "Document AI | FIN-OS",
+  "h1": "Document Intelligence",
+  "heads": [
+   "Recently Processed"
+  ],
+  "actions": [
+   "Analyze Document",
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/document-ai.html"
+ },
+ "html/download.html": {
+  "title": "Download the Android App | FIN-OS",
+  "h1": "FIN-OS for Android",
+  "heads": [
+   "FIN-OS 1.4.1",
+   "Install in 5 steps",
+   "What’s new in 1.4.1",
+   "Earlier: 1.4.0",
+   "What works today",
+   "Check the file is genuine"
+  ],
+  "actions": [
+   "Download APK"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/download.html"
+ },
+ "html/emergency-fund.html": {
+  "title": "Emergency Fund | FIN•OS",
+  "h1": "Emergency Fund Tracker",
+  "heads": [],
+  "actions": [
+   "Overview",
+   "Build-Up Plan",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 3,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/emergency-fund.html"
+ },
+ "html/epf-tracker.html": {
+  "title": "EPF Tracker | FIN-OS",
+  "h1": "EPF & PF Tracker",
+  "heads": [],
+  "actions": [
+   "Overview",
+   "Retirement Projection",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 6,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/epf-tracker.html"
+ },
+ "html/equitydetail.html": {
+  "title": "Equity Masterclass | FIN-OS",
+  "h1": "Equity Masterclass",
+  "heads": [
+   "1. What Is Equity? (The Truth)",
+   "The Raju Momo Reality",
+   "2. How the Indian Market Works",
+   "3. Why Prices Move?",
+   "4. Types of Equity (The Fleet)",
+   "A. By Market Cap (Size)"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/equitydetail.html"
+ },
+ "html/etfdetail.html": {
+  "title": "ETF Masterclass | FIN-OS",
+  "h1": "ETF Masterclass",
+  "heads": [
+   "1. What Is an ETF? (The Thali Analogy)",
+   "2. ETF vs Stock vs Mutual Fund",
+   "3. How ETFs Work (The Fair Price Logic)",
+   "4. Types of ETFs (Know Your Options)",
+   "5. The Silent Wealth Killer: Costs",
+   "6. ETF Risks (Yes, They Exist)"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/etfdetail.html"
+ },
+ "html/fd-tracker.html": {
+  "title": "Fixed Income Tracker | FIN-OS",
+  "h1": "Fixed Income Tracker",
+  "heads": [],
+  "actions": [
+   "Portfolio",
+   "Maturity Calendar",
+   "Current Rates",
+   "+ Add Investment",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/fd-tracker.html"
+ },
+ "html/fear-roadmap.html": {
+  "title": "Mindset Repair | FIN-OS",
+  "h1": "",
+  "heads": [],
+  "actions": [
+   "GENERATE REPAIR PATH",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/fear-roadmap.html"
+ },
+ "html/feedback.html": {
+  "title": "Feedback | FIN-OS",
+  "h1": "Feedback",
+  "heads": [
+   "Tell us",
+   "Sharing",
+   "Your saved feedback",
+   "Usage counts (optional)"
+  ],
+  "actions": [
+   "Yes",
+   "Not really",
+   "Save feedback",
+   "Download my feedback as a file",
+   "Delete all my feedback"
+  ],
+  "inputs": 2,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/feedback.html"
+ },
+ "html/finance101.html": {
+  "title": "Personal Finance 101 | FIN-OS",
+  "h1": "Personal Finance 101",
+  "heads": [
+   "The Reality Check",
+   "What is Money?",
+   "The Lie",
+   "The FIN-OS Truth",
+   "Spending: The Silent Killer",
+   "The \"Log Kya Kahenge\" Tax"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 3,
+  "final": "html/finance101.html"
+ },
+ "html/financial-being.html": {
+  "title": "Financial Being | FIN-OS",
+  "h1": "CALIBRATE THE MIRROR",
+  "heads": [
+   "When you picture your ideal financial life, what does it look like?"
+  ],
+  "actions": [
+   "A Complete freedom — work is optional",
+   "B Comfortable stability — no money stress",
+   "C Abundance — luxury and experiences",
+   "D Legacy — wealth that outlives me",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/financial-being.html"
+ },
+ "html/financial-calendar.html": {
+  "title": "Financial Calendar | FIN-OS",
+  "h1": "Financial Calendar",
+  "heads": [
+   "December 2026"
+  ],
+  "actions": [
+   "Month View",
+   "Upcoming Events",
+   "‹",
+   "›",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/financial-calendar.html"
+ },
+ "html/financial-hub.html": {
+  "title": "Financial Command Hub | FIN-OS",
+  "h1": "Financial Command Hub",
+  "heads": [],
+  "actions": [
+   "FIN-OS Alerts",
+   "Budget Forecast",
+   "Life Goals",
+   "Peer Benchmark",
+   "Split Estimator"
+  ],
+  "inputs": 3,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/financial-hub.html"
+ },
+ "html/financial-report.html": {
+  "title": "Financial Report | FIN-OS",
+  "h1": "Financial Health Report",
+  "heads": [],
+  "actions": [
+   "Share",
+   "Print / PDF",
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/financial-report.html"
+ },
+ "html/fnodetail.html": {
+  "title": "Derivatives Masterclass | FIN-OS",
+  "h1": "Derivatives (F&O)",
+  "heads": [
+   "1. What Are Derivatives?",
+   "The Desi Analogy",
+   "2. Why Do They Exist?",
+   "3. Futures vs Options",
+   "4. Futures Contracts Explained",
+   "5. Options (The Right, Not Obligation)"
+  ],
+  "actions": [
+   "ANALYSE THIS F&O POSITION",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 8,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/fnodetail.html"
+ },
+ "html/forexdetail.html": {
+  "title": "Forex Masterclass | FIN-OS",
+  "h1": "Forex Protocol",
+  "heads": [
+   "1. What Is Forex? (The Exchange)",
+   "The Dubai Trip Analogy",
+   "2. Why Does It Exist?",
+   "3. The Scale of Giants",
+   "4. Currency Pairs Explained",
+   "6. Legality in India (Don't Go to Jail)"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/forexdetail.html"
+ },
+ "html/foundations.html": {
+  "title": "Foundation Matrix | FIN-OS",
+  "h1": "Foundation Matrix",
+  "heads": [
+   "Personal Finance 101",
+   "Principles n Laws",
+   "Shield Protocol",
+   "The Global Markets",
+   "Tax Architecture"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "ACCESS MARKETS PROTOCOL",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/foundations.html"
+ },
+ "html/goal-optimizer.html": {
+  "title": "Goal Optimizer | FIN-OS",
+  "h1": "Goal Optimizer",
+  "heads": [],
+  "actions": [
+   "Priority",
+   "SIP Plan",
+   "Timeline",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/goal-optimizer.html"
+ },
+ "html/gold-tracker.html": {
+  "title": "Gold Tracker | FIN•OS",
+  "h1": "Gold Tracker",
+  "heads": [],
+  "actions": [
+   "Physical",
+   "SGB",
+   "Gold ETF",
+   "Gold MF",
+   "+ Add Holding"
+  ],
+  "inputs": 4,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/gold-tracker.html"
+ },
+ "html/hedgefund.html": {
+  "title": "Decision Engine — Hedge Fund Metrics + Behavioral OS | FIN-OS",
+  "h1": "DECISION ENGINE",
+  "heads": [
+   "THE COMPLETE METRICS LIBRARY",
+   "EXPECTANCY — The Foundation of All Trading",
+   "MAX DRAWDOWN — The Survival Metric",
+   "THE BRAIN LAYER",
+   "TRADE PERMISSION SYSTEM",
+   "FUTURE CONSEQUENCE SIMULATOR"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "OVERRIDE ANYWAY",
+   "SIMULATE NEW SESSION STATE",
+   "SIMULATE NEW PORTFOLIO STATE"
+  ],
+  "inputs": 19,
+  "tables": 1,
+  "charts": 3,
+  "final": "html/hedgefund.html"
+ },
+ "html/home-loan.html": {
+  "title": "Home Loan EMI Planner | FIN-OS",
+  "h1": "Home Loan EMI Planner",
+  "heads": [],
+  "actions": [
+   "EMI Calculator",
+   "Prepayment Planner",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 5,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/home-loan.html"
+ },
+ "html/home.html": {
+  "title": "Home | FIN-OS",
+  "h1": "Good night, Investor",
+  "heads": [
+   "Learn financial foundations",
+   "Improve decision thinking",
+   "Understand your money clearly",
+   "System Upgrade",
+   "Problems in Modern Society"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "Skip",
+   "FIN-OS AI",
+   "Ask QFT"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/home.html"
+ },
+ "html/impact-detail.html": {
+  "fail": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0"
+ },
+ "html/impact.html": {
+  "title": "Small Changes, Big Impact | FIN-OS",
+  "h1": "Small Changes, Big Impact",
+  "heads": [],
+  "actions": [
+   "Show My Impact",
+   "FIN-OS AI"
+  ],
+  "inputs": 3,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/impact.html"
+ },
+ "html/import-statement.html": {
+  "fail": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0"
+ },
+ "html/insight-debt.html": {
+  "fail": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0"
+ },
+ "html/insight-emi.html": {
+  "title": "The EMI Trap | FIN-OS",
+  "h1": "The Front-Loading Trap",
+  "heads": [
+   "How EMI Changes Over Time"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 1,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/insight-emi.html"
+ },
+ "html/insight-inflation.html": {
+  "title": "Inflation Reality | FIN-OS",
+  "h1": "The Silent Assassin",
+  "heads": [
+   "Saving in Bank",
+   "Investing in Assets"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/insight-inflation.html"
+ },
+ "html/insight-rbi.html": {
+  "title": "RBI & You | FIN-OS",
+  "h1": "The Puppet Master",
+  "heads": [
+   "The Chain Reaction"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/insight-rbi.html"
+ },
+ "html/insight-sip.html": {
+  "title": "SIP Power | FIN-OS",
+  "h1": "The Cost of Waiting",
+  "heads": [],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/insight-sip.html"
+ },
+ "html/insurance-directory.html": {
+  "title": "Absolute Shield Sanctum | FIN-OS",
+  "h1": "SHIELD SANCTUM",
+  "heads": [
+   "Base Hardware: Health Insurance",
+   "Pure Code: Term Life Insurance",
+   "System Buffer: Critical Illness",
+   "I/O Protection: Personal Accident",
+   "External Shield: Home & Property",
+   "Legal Firewall: Liability Insurance"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 2,
+  "final": "html/insurance-directory.html"
+ },
+ "html/insurance-hub.html": {
+  "title": "Insurance Hub | FIN-OS",
+  "h1": "Insurance Intelligence Hub",
+  "heads": [
+   "Coverage Overview",
+   "Coverage Gap Analysis",
+   "Your Policies",
+   "Premium Calendar"
+  ],
+  "actions": [
+   "+ Add Policy",
+   "Analyze",
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/insurance-hub.html"
+ },
+ "html/investor-mindset.html": {
+  "title": "Investor Mindset Guide | FIN-OS",
+  "h1": "Think Like The Smartest Money",
+  "heads": [
+   "IDENTITY INIT",
+   "COGNITIVE OS",
+   "Architectures of Wealth",
+   "Warren Buffett",
+   "Jim Simons",
+   "George Soros"
+  ],
+  "actions": [
+   "SHORT 1yr",
+   "MID 1-5yr",
+   "LONG 5yr+",
+   "LOW Defensive",
+   "MED Balanced"
+  ],
+  "inputs": 6,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/investor-mindset.html"
+ },
+ "html/investor-profile.html": {
+  "title": "Apex Cognitive Architectures | Deep Dive | FIN-OS",
+  "h1": "Warren Buffett",
+  "heads": [
+   "THE BEGINNER'S ANALOGY",
+   "Buying the Castle, not the Moat.",
+   "The Indian Compounding Machine",
+   "CORE REALITY",
+   "PSYCHOLOGICAL KINK",
+   "DESI DECISION ENGINE"
+  ],
+  "actions": [
+   "BUFFETT",
+   "SIMONS",
+   "SOROS",
+   "BURRY",
+   "LYNCH"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/investor-profile.html"
+ },
+ "html/itr-summary.html": {
+  "title": "ITR Filing Prep | FIN-OS",
+  "h1": "ITR Filing Prep",
+  "heads": [],
+  "actions": [
+   "Summary",
+   "Deductions",
+   "Regime Comparison",
+   "Print / PDF",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/itr-summary.html"
+ },
+ "html/know-your-finances.html": {
+  "title": "Financial X-Ray (God Mode Scan) | FIN-OS",
+  "h1": "GOD MODE X-RAY",
+  "heads": [
+   "01/06: INCOME STREAMS"
+  ],
+  "actions": [
+   "PREVIOUS",
+   "NEXT SECTOR",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 3,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/know-your-finances.html"
+ },
+ "html/learn-analysis.html": {
+  "title": "Select Analysis Protocol | FIN-OS",
+  "h1": "Don't Learn the Market. Learn How to Look at It.",
+  "heads": [
+   "Fundamental Analysis",
+   "Technical Analysis",
+   "System Note: No Wrong Choice"
+  ],
+  "actions": [
+   "INITIALIZE FUNDAMENTAL",
+   "INITIALIZE TECHNICAL",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-analysis.html"
+ },
+ "html/learn-commodity.html": {
+  "title": "Commodity Deep Dive | FIN-OS",
+  "h1": "Commodity Protocol",
+  "heads": [
+   "Real Assets Arya se samjhao",
+   "What Moves a Commodity?",
+   "The \"Jewelry\" Trap Arya se samjhao",
+   "Investment vs Ornament",
+   "Ownership Is Not the Same",
+   "SGB (Sovereign Gold Bond) Arya se samjhao"
+  ],
+  "actions": [
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-commodity.html"
+ },
+ "html/learn-crypto.html": {
+  "title": "Crypto Deep Dive | FIN-OS",
+  "h1": "Crypto Protocol",
+  "heads": [
+   "The \"Shared Ledger\" Concept Arya se samjhao",
+   "Ledger Is Not the Whole Story",
+   "Bitcoin vs Ethereum (Gold vs Oil) Arya se samjhao",
+   "Bitcoin (BTC)  Digital Gold",
+   "Ethereum (ETH)  Digital Oil",
+   "Different Networks, Different Roles"
+  ],
+  "actions": [
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-crypto.html"
+ },
+ "html/learn-debt.html": {
+  "title": "Debt Deep Dive | FIN-OS",
+  "h1": "Debt Protocol",
+  "heads": [
+   "Lending vs Owning Arya se samjhao",
+   "The Indian Reality",
+   "Lender’s Trade-Off",
+   "What is a Bond? Arya se samjhao",
+   "Bond Checklist",
+   "The Yield Teeter-Totter Arya se samjhao"
+  ],
+  "actions": [
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-debt.html"
+ },
+ "html/learn-equity.html": {
+  "title": "Equity Deep Dive | FIN-OS",
+  "h1": "Equity Protocol",
+  "heads": [
+   "What is a Stock? (The Desi Analogy) Arya se samjhao",
+   "How the Engine Works Arya se samjhao",
+   "Critical Truth: The Secondary Market",
+   "Valuation (The Expensive Shirt Logic) Arya se samjhao",
+   "Market Cap (Size Matters)"
+  ],
+  "actions": [
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-equity.html"
+ },
+ "html/learn-etf.html": {
+  "title": "ETF Deep Dive | FIN-OS",
+  "h1": "ETF Protocol",
+  "heads": [
+   "The \"Indian Thali\" Analogy Arya se samjhao",
+   "How does it actually trade? Arya se samjhao",
+   "The Secret Keeper: Authorized Participants (APs)",
+   "Critical Metrics (Don't Ignore) Arya se samjhao"
+  ],
+  "actions": [
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-etf.html"
+ },
+ "html/learn-fno.html": {
+  "title": "F&O Deep Dive | FIN-OS",
+  "h1": "F&O Protocol",
+  "heads": [
+   "The Real Estate Analogy Arya se samjhao",
+   "Buying a Flat vs Buying an Option",
+   "Contract Before View",
+   "Call (CE) vs Put (PE) Arya se samjhao",
+   "Payoff at Expiry",
+   "The Ice Cream Logic (Theta) Arya se samjhao"
+  ],
+  "actions": [
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-fno.html"
+ },
+ "html/learn-forex.html": {
+  "title": "Forex Deep Dive | FIN-OS",
+  "h1": "Forex Protocol",
+  "heads": [
+   "It's Always a Pair Arya se samjhao",
+   "USD / INR example",
+   "Read the Pair",
+   "PIPs and Leverage Arya se samjhao",
+   "Leverage Magnifies Exposure",
+   "Exposure Example"
+  ],
+  "actions": [
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-forex.html"
+ },
+ "html/learn-fundamental.html": {
+  "title": "Fundamental Analysis: God Mode | FIN-OS",
+  "h1": "FUNDAMENTAL DECODING",
+  "heads": [
+   "The \"Dhanda\" Check",
+   "The \"Moat\" Radar",
+   "The \"Sabzi Mandi\" Simulator",
+   "Management Integrity",
+   "Red Flags",
+   "Green Flags"
+  ],
+  "actions": [
+   "Load: PIDILITE (Fevicol)",
+   "Load: GENERIC PAPER CO.",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 1,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/learn-fundamental.html"
+ },
+ "html/learn-indicators.html": {
+  "title": "Technical Toolkit (Full) | FIN-OS",
+  "h1": "MARKET SENSORS",
+  "heads": [
+   "Trend Indicators",
+   "Momentum",
+   "Volume",
+   "Support & Resistance",
+   "Patterns",
+   "Volatility"
+  ],
+  "actions": [
+   "Empty Hall",
+   "Stadium",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 1,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-indicators.html"
+ },
+ "html/learn-insurance.html": {
+  "title": "Shield Protocol (Insurance) | FIN-OS",
+  "h1": "SHIELD PROTOCOL",
+  "heads": [
+   "What is Insurance? (Risk Transfer) Arya se samjhao",
+   "Read the Contract",
+   "Health Insurance: The \"Anti-Wipeout\" Layer Arya se samjhao",
+   "No Room Rent Cap",
+   "No Co-Pay",
+   "Compare the Hospital Bill"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 1,
+  "charts": 1,
+  "final": "html/learn-insurance.html"
+ },
+ "html/learn-metrics.html": {
+  "title": "Metric Armory (Full) | FIN-OS",
+  "h1": "GOD MODE ARMORY",
+  "heads": [
+   "Revenue (Sales)",
+   "Operating Income (EBIT)",
+   "Net Profit (PAT)",
+   "EPS (Earning Per Share)",
+   "ROE (Return on Equity)",
+   "ROCE"
+  ],
+  "actions": [
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts",
+   "Samjha nahi?"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-metrics.html"
+ },
+ "html/learn-mf.html": {
+  "title": "Mutual Funds | FIN-OS",
+  "h1": "MF Protocol",
+  "heads": [
+   "The Bus Driver Analogy Arya se samjhao",
+   "What You Own",
+   "NAV & Units Arya se samjhao",
+   "Unit Example",
+   "Active vs Passive Arya se samjhao",
+   "The Harsh Truth (SPIVA Report)"
+  ],
+  "actions": [
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-mf.html"
+ },
+ "html/learn-money-market.html": {
+  "title": "Money Market | FIN-OS",
+  "h1": "Money Market Protocol",
+  "heads": [
+   "The \"Parking Lot\" Theory Arya se samjhao",
+   "Savings Account?",
+   "Money Market?",
+   "Match the Parking Period",
+   "The Toolbox (T-Bills & CPs) Arya se samjhao",
+   "Read the Borrower"
+  ],
+  "actions": [
+   "Arya se samjhao",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-money-market.html"
+ },
+ "html/learn-technical.html": {
+  "title": "Technical Analysis: The Pulse | FIN-OS",
+  "h1": "DECODE THE CROWD.",
+  "heads": [
+   "You are at a Railway Station",
+   "The \"Who\" (Ignored)",
+   "The Traffic Light Logic",
+   "Momentum",
+   "Indecision",
+   "Fear"
+  ],
+  "actions": [
+   "Fundamental View",
+   "Technical View",
+   "Submit Answers",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/learn-technical.html"
+ },
+ "html/life-cover.html": {
+  "title": "Life Insurance Need Calculator | FIN-OS",
+  "h1": "Life Insurance Need Calculator",
+  "heads": [],
+  "actions": [
+   "Calculator",
+   "Coverage Analysis",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 8,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/life-cover.html"
+ },
+ "html/life-goals-planner.html": {
+  "title": "AI Life Goals Planner | FIN-OS",
+  "h1": "Life Goals Planner",
+  "heads": [],
+  "actions": [
+   "Add Goal",
+   "Generate My Financial Roadmap",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 10,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/life-goals-planner.html"
+ },
+ "html/life-wealth.html": {
+  "title": "The Soul (Ultimate) | FIN-OS",
+  "h1": "Money is a Tool. Not a Master.",
+  "heads": [
+   "VIP Care",
+   "The Will to Live",
+   "True Wealth is 5-Dimensional",
+   "The \"I'll Live Later\" Trap",
+   "The Hustle Begins",
+   "The Golden Handcuffs"
+  ],
+  "actions": [
+   "Reveal the Imbalance",
+   "Run the Race",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/life-wealth.html"
+ },
+ "html/market-intel.html": {
+  "title": "MARKET INTEL | FIN-OS",
+  "h1": "MARKET INTELLIGENCE",
+  "heads": [],
+  "actions": [
+   "TECHNICAL ANALYSIS",
+   "FUNDAMENTAL ANALYSIS",
+   "INTRADAY INSIGHT",
+   "SWING ANALYSIS",
+   "LONG TERM INSIGHT"
+  ],
+  "inputs": 1,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/market-intel.html"
+ },
+ "html/market-visualizer.html": {
+  "title": "DEEP DIVE VISUALIZER | FIN-OS",
+  "h1": "",
+  "heads": [],
+  "actions": [
+   "RETURN TO INTEL",
+   "EXIT",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/market-visualizer.html"
+ },
+ "html/markets.html": {
+  "fail": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0"
+ },
+ "html/mf-intelligence.html": {
+  "title": "MF Intelligence | FIN-OS",
+  "h1": "Mutual Fund Intelligence",
+  "heads": [],
+  "actions": [
+   "My SIPs",
+   "Fund Search",
+   "Fund Overlap",
+   "Expense Ratio",
+   "SIP Calendar"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/mf-intelligence.html"
+ },
+ "html/mfdetail.html": {
+  "title": "Mutual Fund Masterclass | FIN-OS",
+  "h1": "Mutual Funds",
+  "heads": [
+   "1. What Is a Mutual Fund? (The Apartment Analogy)",
+   "2. Why Do They Exist?",
+   "3. How It Works (Safety Check)",
+   "4. NAV Explained (Stop Being Fooled)",
+   "5. Types of Mutual Funds (Indian Context)",
+   "A. Equity Funds (Stocks)"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/mfdetail.html"
+ },
+ "html/mindset-sim-hub.html": {
+  "title": "Simulator Hub | FIN-OS",
+  "h1": "",
+  "heads": [],
+  "actions": [
+   "FIN-OS AI",
+   "MIND ENGINE COACH Arya Voice coaching · Trading psychology",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/simulator-landing.html"
+ },
+ "html/mindset-sim.html": {
+  "title": "AI Mindset Simulator | FIN-OS",
+  "h1": "AI Mindset Simulator",
+  "heads": [],
+  "actions": [
+   "All",
+   "Market Crashes",
+   "FOMO Traps",
+   "Life Crises",
+   "Manipulation"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/mindset-sim.html"
+ },
+ "html/money-ai.html": {
+  "title": "Money AI — Arya | FIN-OS",
+  "h1": "Arya — Your Money AI",
+  "heads": [
+   "Namaste! Main Arya hoon."
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 1,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/money-ai.html"
+ },
+ "html/money-score.html": {
+  "title": "Money Score | FIN-OS",
+  "h1": "Your Money Score",
+  "heads": [],
+  "actions": [
+   "Get my Money Score",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 11,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/money-score.html"
+ },
+ "html/moneydetail.html": {
+  "title": "Money Market Protocol | FIN-OS",
+  "h1": "Money Market",
+  "heads": [
+   "1. What Is the Money Market?",
+   "The Desi Logic",
+   "2. Why Does It Exist? (The Lubrication)",
+   "3. Money Market vs Capital Market",
+   "4. How It Works (The Indian System)",
+   "5. Key Instruments (What are you buying?)"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/moneydetail.html"
+ },
+ "html/net-worth.html": {
+  "title": "Net Worth | FIN-OS",
+  "h1": "Net Worth",
+  "heads": [],
+  "actions": [
+   "Import holdings (CSV)",
+   "Overview",
+   "Asset Breakdown",
+   "FIRE Progress",
+   "Growth Timeline"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/net-worth.html"
+ },
+ "html/news.html": {
+  "title": "Neural Intel Stream | FIN-OS",
+  "h1": "GLOBAL INTEL MATRIX",
+  "heads": [],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "REFRESH",
+   "ALL SHARDS",
+   "CRYPTO"
+  ],
+  "inputs": 1,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/news.html"
+ },
+ "html/not-money.html": {
+  "title": "AI Mindset Simulator | FIN-OS",
+  "h1": "AI Mindset Simulator",
+  "heads": [],
+  "actions": [
+   "All",
+   "Market Crashes",
+   "FOMO Traps",
+   "Life Crises",
+   "Manipulation"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/mindset-sim.html"
+ },
+ "html/nps-tracker.html": {
+  "title": "NPS Tracker | FIN•OS",
+  "h1": "NPS Tracker",
+  "heads": [],
+  "actions": [
+   "Overview",
+   "Projection",
+   "Tax Savings",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 16,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/nps-tracker.html"
+ },
+ "html/onboarding.html": {
+  "title": "Financial Mind Mapping | FIN-OS",
+  "h1": "Planning your money solo, or with a partner?",
+  "heads": [],
+  "actions": [
+   "Continue",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/onboarding.html"
+ },
+ "html/options-intelligence.html": {
+  "title": "Options Intelligence | FIN-OS",
+  "h1": "Options Intelligence",
+  "heads": [],
+  "actions": [
+   "Next",
+   "Call Option",
+   "Put Option",
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 8,
+  "tables": 1,
+  "charts": 0,
+  "final": "html/options-intelligence.html"
+ },
+ "html/passive-income.html": {
+  "title": "Passive Income Tracker | FIN-OS",
+  "h1": "Passive Income Tracker",
+  "heads": [],
+  "actions": [
+   "Overview",
+   "Streams",
+   "Freedom Progress",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/passive-income.html"
+ },
+ "html/portfolio-rebalancer.html": {
+  "title": "Portfolio Rebalancer | FIN-OS",
+  "h1": "Portfolio Rebalancer",
+  "heads": [],
+  "actions": [
+   "Overview",
+   "Setup Targets",
+   "Action Plan",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/portfolio-rebalancer.html"
+ },
+ "html/portfolio.html": {
+  "title": "Portfolio Dissector | FIN-OS",
+  "h1": "Portfolio Dissector Pro",
+  "heads": [
+   "Drop Portfolio File",
+   "Portfolio snapshot analytics"
+  ],
+  "actions": [
+   "Analyse Portfolio (AI)",
+   "Quick Risk Check",
+   "Search",
+   "FIN-OS Alerts",
+   "Connect with Zerodha"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/portfolio.html"
+ },
+ "html/ppf-tracker.html": {
+  "title": "PPF & Small Savings | FIN•OS",
+  "h1": "PPF & Small Savings",
+  "heads": [],
+  "actions": [
+   "Accounts",
+   "Projections",
+   "80C & Tax",
+   "+ Add Account",
+   "FIN-OS AI"
+  ],
+  "inputs": 5,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/ppf-tracker.html"
+ },
+ "html/principles.html": {
+  "title": "The Constitution | FIN-OS",
+  "h1": "Principles n Laws",
+  "heads": [
+   "01 Core Foundation",
+   "Effort Conversion",
+   "Finite Income",
+   "Cash Flow Supremacy",
+   "02 Psychology of Money",
+   "Emotional Dominance"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-PRINCIPLES",
+   "FIN-RULES",
+   "FIN-OS AI"
+  ],
+  "inputs": 2,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/principles.html"
+ },
+ "html/privacy.html": {
+  "title": "Privacy & Your Data | FIN-OS",
+  "h1": "Privacy & your data",
+  "heads": [
+   "The short version",
+   "Where your data goes",
+   "Your FIN-OS data Stays on your device",
+   "On-device classifier file (from this site) Page files Optional",
+   "Fonts, charts and code libraries Page files",
+   "Decorative images Page files"
+  ],
+  "actions": [
+   "Switch all off",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 3,
+  "tables": 1,
+  "charts": 0,
+  "final": "html/privacy.html"
+ },
+ "html/profile.html": {
+  "title": "Profile Activation | FIN-OS",
+  "h1": "My Profile",
+  "heads": [
+   "How do you feel about money?"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 10,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/profile.html"
+ },
+ "html/quantedge.html": {
+  "title": "QuantEdge Terminal | FIN-OS",
+  "h1": "QUANTEDGE MATRIX",
+  "heads": [
+   "EDGE BIAS: NEUTRAL-BULL",
+   "MEAN REVERSION"
+  ],
+  "actions": [
+   "Alpha Intelligence",
+   "Risk Vulnerability",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/quantedge.html"
+ },
+ "html/real-estate.html": {
+  "title": "Real Estate Intelligence | FIN-OS",
+  "h1": "Real Estate Intelligence",
+  "heads": [],
+  "actions": [
+   "Buy vs Rent",
+   "True Cost",
+   "Rental Yield",
+   "Insights",
+   "Calculate 20-Year Comparison"
+  ],
+  "inputs": 14,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/real-estate.html"
+ },
+ "html/reels.html": {
+  "title": "Money Reels | FIN-OS",
+  "h1": "Money Reels",
+  "heads": [
+   "Choose: what Neha does with a raise",
+   "Is a “no-cost EMI” really free?",
+   "Drag it: ₹10 lakh left idle",
+   "That’s today’s 3."
+  ],
+  "actions": [
+   "English",
+   "हनद",
+   "My moves",
+   "Watch today’s again",
+   "Back to Learn"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/reels.html"
+ },
+ "html/retirement-planner.html": {
+  "title": "Retirement Planner | FIN-OS",
+  "h1": "Retirement Planner",
+  "heads": [],
+  "actions": [
+   "Overview",
+   "Corpus Builder",
+   "Income Model",
+   "Success Odds",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/retirement-planner.html"
+ },
+ "html/roadmap.html": {
+  "title": "My Roadmap | FIN-OS",
+  "h1": "Your Financial Roadmap",
+  "heads": [
+   "Investor's Financial Roadmap"
+  ],
+  "actions": [
+   "Refresh",
+   "Ask Arya",
+   "Roadmap",
+   "MindMap",
+   "Life Journey"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/roadmap.html"
+ },
+ "html/roadmaps.html": {
+  "title": "My Roadmap | FIN-OS",
+  "h1": "Your Financial Roadmap",
+  "heads": [
+   "Investor's Financial Roadmap"
+  ],
+  "actions": [
+   "Refresh",
+   "Ask Arya",
+   "Roadmap",
+   "MindMap",
+   "Life Journey"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/roadmap.html"
+ },
+ "html/salary-optimizer.html": {
+  "title": "Salary Optimizer | FIN•OS",
+  "h1": "Salary CTC Optimizer",
+  "heads": [],
+  "actions": [
+   "CTC Breakup",
+   "HRA Analysis",
+   "Optimize",
+   "FIN-OS AI",
+   "Search"
+  ],
+  "inputs": 9,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/salary-optimizer.html"
+ },
+ "html/scenarios.html": {
+  "title": "What-If Scenarios | FIN-OS",
+  "h1": "What-If Scenario Simulator",
+  "heads": [],
+  "actions": [
+   "Run Scenario",
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 27,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/scenarios.html"
+ },
+ "html/settings.html": {
+  "title": "Settings | FIN-OS",
+  "h1": "System Settings",
+  "heads": [
+   "ACCOUNT & SECURITY",
+   "APPEARANCE",
+   "COMPLEXITY MODE",
+   "AI SYSTEM",
+   "DISPLAY PREFERENCES",
+   "ACCESSIBILITY"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "Go to Home",
+   "Accent: Electric Blue",
+   "Accent: Acid Green"
+  ],
+  "inputs": 8,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/settings.html"
+ },
+ "html/simulator-guide.html": {
+  "title": "Simulator Guide | FIN-OS",
+  "h1": "Master The Cockpit",
+  "heads": [
+   "Top Control Bar",
+   "Your Command Center",
+   "Live Story",
+   "THE MARKET NARRATIVE",
+   "Learning Progression",
+   "LEVEL UP YOUR MINDSET"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/simulator-guide.html"
+ },
+ "html/simulator-landing.html": {
+  "title": "Simulator Hub | FIN-OS",
+  "h1": "",
+  "heads": [],
+  "actions": [
+   "FIN-OS AI",
+   "MIND ENGINE COACH Arya Voice coaching · Trading psychology",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/simulator-landing.html"
+ },
+ "html/simulator.html": {
+  "title": "Trading Simulator | India's First Thinking Trading OS | FIN-OS",
+  "h1": "FIN-OS Trading Simulator",
+  "heads": [],
+  "actions": [
+   "1",
+   "5",
+   "10",
+   "PLAY",
+   "Reset Capital"
+  ],
+  "inputs": 7,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/trading-simulator.html"
+ },
+ "html/sip-stepup.html": {
+  "title": "SIP Step-Up Planner | FIN-OS",
+  "h1": "SIP Step-Up Planner",
+  "heads": [],
+  "actions": [
+   "Calculator",
+   "Year-by-Year Growth",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 4,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/sip-stepup.html"
+ },
+ "html/start.html": {
+  "title": "Zero to Master | FIN-OS",
+  "h1": "The Origin",
+  "heads": [
+   "\"I Don't Know Where To Start\"",
+   "What Is Money?",
+   "How Money Flows",
+   "Saving & Safety",
+   "Inflation",
+   "Investing"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/start.html"
+ },
+ "html/stock-platform.html": {
+  "title": "Quantum Stock Engine — NSE/BSE Live Platform | FIN-OS",
+  "h1": "Quantum Stock Engine",
+  "heads": [
+   "The Architecture, animated",
+   "Live Trading Floor",
+   "Watchlist",
+   "AI Insights",
+   "Market Depth",
+   "Fundamentals"
+  ],
+  "actions": [
+   "RELIANCE",
+   "TCS",
+   "INFY",
+   "HDFCBANK",
+   "ICICIBANK"
+  ],
+  "inputs": 7,
+  "tables": 0,
+  "charts": 3,
+  "final": "html/stock-platform.html"
+ },
+ "html/subscription-tracker.html": {
+  "title": "Subscription Tracker | FIN-OS",
+  "h1": "Subscription Tracker",
+  "heads": [
+   "No subscriptions yet"
+  ],
+  "actions": [
+   "+ Netflix",
+   "+ Prime Video",
+   "+ JioHotstar",
+   "+ YouTube Premium",
+   "+ Spotify"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/subscription-tracker.html"
+ },
+ "html/system-leak.html": {
+  "title": "THE SYSTEM LEAK [FORENSIC AUDIT] | FIN-OS",
+  "h1": "THE SYSTEM LEAK",
+  "heads": [
+   "Inflation — Why Cupboard Savings Destroy Indian Wealth",
+   "CASE STUDY: Sharma Ji Tragedy",
+   "Lifestyle Inflation — Salary Badhi, Zindagi Mehengi",
+   "CASE STUDY: IT Employee (Bangalore)",
+   "LOG KYA KAHENGE",
+   "BEHAVIOURAL TRAP: The Father's Sacrifice"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "INITIALIZE DEEP SCAN",
+   "SYNC FUTURE LOSS",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 1,
+  "charts": 1,
+  "final": "html/system-leak.html"
+ },
+ "html/tax-harvest.html": {
+  "title": "Tax Loss / Gain Harvesting | FIN-OS",
+  "h1": "Tax Loss / Gain Harvesting",
+  "heads": [],
+  "actions": [
+   "Harvest Overview",
+   "My Positions",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 2,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/tax-harvest.html"
+ },
+ "html/tax.html": {
+  "title": "Tax Protocol | FIN-OS",
+  "h1": "TAX PROTOCOL",
+  "heads": [
+   "First Principles: What is Tax?",
+   "The Structure: Two Engines of Taxation",
+   "1. Direct Taxes",
+   "2. Indirect Taxes",
+   "Who Controls Your Money?",
+   "Income Tax: The 5 Heads"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "Calculate",
+   "Optimize My Tax — Get Full Savings Plan",
+   "Ask Arya"
+  ],
+  "inputs": 20,
+  "tables": 1,
+  "charts": 0,
+  "final": "html/tax.html"
+ },
+ "html/terms.html": {
+  "title": "Terms of Use | FIN-OS",
+  "h1": "Terms of use",
+  "heads": [
+   "Using FIN-OS",
+   "What FIN-OS is, and is not",
+   "Accuracy",
+   "Your data",
+   "Availability and changes",
+   "Liability, governing law and contact"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/terms.html"
+ },
+ "html/timeline.html": {
+  "title": "Financial Timeline | FIN-OS",
+  "h1": "Your Financial Journey",
+  "heads": [
+   "HEALTH SCORE — LAST 90 DAYS"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/timeline.html"
+ },
+ "html/tools.html": {
+  "title": "Tools | FIN-OS",
+  "h1": "Tools",
+  "heads": [
+   "PLANNING & SIMULATION",
+   "TAX & COMPLIANCE",
+   "INVESTMENT ANALYSIS",
+   "PROPERTY & PROTECTION",
+   "REPORTS & DOCUMENTS",
+   "LIFE & RELATIONSHIPS"
+  ],
+  "actions": [
+   "Search",
+   "FIN-OS Alerts",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/tools.html"
+ },
+ "html/track-finances.html": {
+  "title": "Track Finances | FIN-OS",
+  "h1": "Track Every Dimension of Your Money",
+  "heads": [
+   "Smart Document Parser"
+  ],
+  "actions": [
+   "Finvu: not available yet",
+   "OneMoney: not available yet",
+   "Perfios AA: not available yet",
+   "MF Central (CAMS): not available yet",
+   "FIN-OS AI"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 1,
+  "final": "html/track-finances.html"
+ },
+ "html/tracker.html": {
+  "fail": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0"
+ },
+ "html/trader-roadmap.html": {
+  "title": "Trader GPS (God Mode) | FIN-OS",
+  "h1": "",
+  "heads": [],
+  "actions": [
+   "INITIALIZE SYSTEM",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/trader-roadmap.html"
+ },
+ "html/trading-brain.html": {
+  "title": "Trady — AI Trading Brain | FIN-OS",
+  "h1": "",
+  "heads": [
+   "Signal Intelligence Center"
+  ],
+  "actions": [
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 1,
+  "tables": 2,
+  "charts": 0,
+  "final": "html/trading-brain.html"
+ },
+ "html/trading-coach.html": {
+  "title": "Emotion-Aware Trading Coach | FIN-OS",
+  "h1": "Emotion-Aware Trading Coach",
+  "heads": [],
+  "actions": [
+   "Profitable tha — plan pe execute kiya",
+   "Breakeven — koi bada gain/loss nahi",
+   "Loss hua — lekin stop hit kiya, process sahi tha",
+   "Bada loss — plan se bahar gaya",
+   "Calm & focused — market ko objectively dekh raha hoon"
+  ],
+  "inputs": 4,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/trading-coach.html"
+ },
+ "html/trading-simulator.html": {
+  "title": "Trading Simulator | India's First Thinking Trading OS | FIN-OS",
+  "h1": "FIN-OS Trading Simulator",
+  "heads": [],
+  "actions": [
+   "1",
+   "5",
+   "10",
+   "PLAY",
+   "Reset Capital"
+  ],
+  "inputs": 7,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/trading-simulator.html"
+ },
+ "html/traditional-roadmap.html": {
+  "title": "The Fortress | FIN-OS",
+  "h1": "",
+  "heads": [],
+  "actions": [
+   "CONSTRUCT ROADMAP",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/traditional-roadmap.html"
+ },
+ "html/train-mindset.html": {
+  "title": "Simulator Hub | FIN-OS",
+  "h1": "",
+  "heads": [],
+  "actions": [
+   "FIN-OS AI",
+   "MIND ENGINE COACH Arya Voice coaching · Trading psychology",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 0,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/simulator-landing.html"
+ },
+ "html/windfall.html": {
+  "title": "Bonus & Windfall Allocator | FIN-OS",
+  "h1": "Bonus & Windfall Allocator",
+  "heads": [],
+  "actions": [
+   "Allocation Plan",
+   "Tax on Windfall",
+   "FIN-OS AI",
+   "Search",
+   "FIN-OS Alerts"
+  ],
+  "inputs": 2,
+  "tables": 0,
+  "charts": 0,
+  "final": "html/windfall.html"
+ }
+}
