@@ -41,7 +41,7 @@ python -m http.server 3000
 # Open http://localhost:3000
 ```
 
-All 117 pages, 88 calculators, and education modules work with just this.
+The pages, calculators, and education modules work with just this.
 
 ---
 
@@ -197,6 +197,11 @@ const SUPABASE_ANON = 'eyJ...';  // public anon key
 ```
 
 ---
+
+## Database backup
+`scripts/backup_db.sh [out-dir]` writes an encrypted dump of the `public` schema (default `~/finos-backups`). Set the libpq variables
+from Supabase's Connect panel and a `BACKUP_PASSPHRASE` you keep somewhere safe: without it the file cannot be read. The restore
+command is at the foot of the script.
 
 ## Model Selection Guide
 
