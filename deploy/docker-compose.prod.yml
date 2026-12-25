@@ -1,0 +1,29 @@
+# Production override. Use together with the base file (needs Docker Compose >= 2.24 for !reset):
+#   API_DOMAIN=api.example.com docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+# Effect: only Caddy (80/443, automatic HTTPS) is public. The gateway, Ollama and voice agent stay on loopback/internal,
+# and the dev-only static frontend is not started.
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - API_DOMAIN=${API_DOMAIN:?set API_DOMAIN to the public host name, e.g. api.example.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api-gateway
+
+  api-gateway:
+    ports: !reset []        # reachable only through Caddy on the compose network
+
+  frontend:
+    profiles: ["dev"]       # the site is served by Vercel; do not start this in production
+
+volumes:
+  caddy_data:
+  caddy_config:
