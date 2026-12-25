@@ -35,7 +35,7 @@ PAGES = [
     "html/retirement-planner.html", "html/tax.html", "html/settings.html", "html/portfolio.html", "html/markets.html",
     "html/financial-calendar.html", "calculators/investment & wealth/sip.html", "calculators/loans, debt & emi/emi.html",
     "calculators/retirement & life planning/retirement.html", "index.html", "login.html",
-    "html/subscription-tracker.html", "html/money-score.html", "html/privacy.html", "html/terms.html", "html/feedback.html", "html/import-statement.html", "calculators/loans, debt & emi/prepayinvest.html", "calculators/tax & salary/offercompare.html",
+    "html/subscription-tracker.html", "html/money-score.html", "html/privacy.html", "html/onboarding.html", "html/terms.html", "html/feedback.html", "html/import-statement.html", "calculators/loans, debt & emi/prepayinvest.html", "calculators/tax & salary/offercompare.html",
 ]
 LEARNING_PAGES = [
     "html/finance101.html", "html/learn-analysis.html", "html/learn-commodity.html", "html/learn-debt.html",
