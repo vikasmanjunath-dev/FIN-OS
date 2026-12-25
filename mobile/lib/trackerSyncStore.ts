@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { META_KEY, isSyncKey } from '@/lib/trackerSync';
 import { runSync, readSyncMeta, type LocalStore, type Cloud, type SyncMeta } from '@/lib/trackerSyncEngine';
 import { makeSupabaseCloud } from '@/lib/trackerSyncCloud';
+import { noteVisit, syncActions } from '@/lib/actions';
 import { refreshSubscriptionTotals } from '@/lib/subscriptionsStorage';
 
 const INTERVAL_MS = 30_000;
@@ -79,6 +80,7 @@ export async function syncTrackersNow(opts: { force?: boolean } = {}): Promise<v
       conflicts: meta.conflicts ?? [],
       error: res.ok ? null : res.retry ? null : friendly(res.error ?? 'unknown error'),
     });
+    await syncActions(supabase, session.user.id);       // its own table: works even if tracker sync fails
     if (res.pulled > 0) {
       await refreshSubscriptionTotals().catch(() => {});   // derived totals follow the list that was just pulled
       changedListeners.forEach(l => l());
@@ -100,6 +102,7 @@ export function resetForErase() {
 let started = false;
 /** Call once at app start: keeps trackers in step while the app is open and when it goes to the background. */
 export function startTrackerSync() {
+  noteVisit();                                       // before the guard: signed-out people have a first visit too
   if (started || !supabase) return;
   started = true;
   readSyncMeta(localStore).then(m => set({ lastSyncAt: m.lastSyncAt ?? null, conflicts: m.conflicts ?? [] })).catch(() => {});
