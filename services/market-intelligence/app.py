@@ -1,4 +1,5 @@
 # filename: app.py
+import os
 from flask import Flask, jsonify, request, Response, abort
 from flask_cors import CORS
 import sys
@@ -15,7 +16,7 @@ from swing import swing_detailed_analytics
 from long import omni_max_analytics
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=[r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?$"] + [o.strip() for o in os.getenv("MARKET_CORS", "https://finos1.vercel.app").split(",") if o.strip() not in ("", "*")])
 
 # --- 1. CLEANING ENGINES ---
 def ansi_to_html(text):
@@ -527,4 +528,4 @@ Sentiment score: +100 = extremely bullish, -100 = extremely bearish, 0 = neutral
 
 if __name__ == '__main__':
     print("🚀 FIN-OS GOD MODE SERVER READY...")
-    app.run(port=5000, debug=True)
+    app.run(port=5000)  # never debug=True: its debugger runs code
