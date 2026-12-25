@@ -137,6 +137,14 @@ Monthly budget targets per category.
 
 ---
 
+### `usage_weekly` (`supabase/usage_weekly.sql`)
+One row per `(user_id, iso_week, platform)`: `actions` (count), `first_session` (boolean), `updated_at`. No amounts or text.
+Written only for signed-in people who switched the `actions` consent on. RLS: own rows only. Cascades on account deletion.
+A trigger lets an update raise the count but never lower it (two browsers share a row). Keep 13 months; the delete statement is at the
+foot of the SQL file. Metrics: `scripts/wama.sql`.
+
+---
+
 ## Alert Engine Tables (managed by `services/alerts/schema.sql`)
 
 ### `alerts`
