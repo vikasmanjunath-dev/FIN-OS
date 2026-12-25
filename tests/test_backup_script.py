@@ -25,6 +25,7 @@ def test_round_trip(tmp_path):
     d = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "600000", "-pass", "pass:test-pass", "-in", f],
                        capture_output=True, timeout=60)
     assert d.stdout == b"INSERT secret-row;\n"
+    assert subprocess.run(["shasum", "-a", "256", "-c", f + ".sha256"], cwd=os.path.dirname(f), capture_output=True, timeout=60).returncode == 0
 
 
 def test_failed_dump_leaves_no_file(tmp_path):
