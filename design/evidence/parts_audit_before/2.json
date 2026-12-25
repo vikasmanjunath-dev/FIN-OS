@@ -1,0 +1,1320 @@
+{
+ "html/budget-forecast.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "FinosForecast is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/clarity.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 2,
+     "ex": [
+      ".scanner-text",
+      "#financial-ladder > p"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/crypto-tracker.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/debtdetail.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/document-ai.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 5,
+     "ex": [
+      "div[data-type=\"salary_slip\"] > .dtc-ex[data-fc-orig=\"|\"]",
+      "div[data-type=\"cc_statement\"] > .dtc-ex[data-fc-orig=\"|\"]",
+      "div[data-type=\"itr\"] > .dtc-ex[data-fc-orig=\"|\"]",
+      "div[data-type=\"broker_note\"] > .dtc-ex[data-fc-orig=\"|\"]",
+      "div[data-type=\"bank_statement\"] > .dtc-ex[data-fc-orig=\"|\"]"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/equitydetail.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/feedback.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/financial-hub.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "select-name",
+     "impact": "critical",
+     "n": 1,
+     "ex": [
+      "#bf-risk"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/foundations.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/home-loan.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/import-statement.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/insight-rbi.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/investor-mindset.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".md\\:hidden > h1"
+     ]
+    },
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "n": 5,
+     "ex": [
+      ".nav-item.hover\\:text-white[href$=\"#hero\"]",
+      ".nav-item.hover\\:text-white[href$=\"#mindset\"]",
+      ".nav-item.hover\\:text-white[href$=\"#decision\"]",
+      ".nav-item.hover\\:text-white[href$=\"#risk\"]",
+      ".nav-item.hover\\:text-white[href$=\"#opportunity\"]"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "n": 5,
+     "ex": [
+      ".nav-item.hover\\:text-white[href$=\"#hero\"]",
+      ".nav-item.hover\\:text-white[href$=\"#mindset\"]",
+      ".nav-item.hover\\:text-white[href$=\"#decision\"]",
+      ".nav-item.hover\\:text-white[href$=\"#risk\"]",
+      ".nav-item.hover\\:text-white[href$=\"#opportunity\"]"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/learn-analysis.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/learn-equity.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/learn-fundamental.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/learn-mf.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/life-goals-planner.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#g-amt-1"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#g-amt-1"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/markets.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/mindset-sim.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/net-worth.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/onboarding.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/portfolio.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/profile.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 3,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 3,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 3,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 3,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/retirement-planner.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/scenarios.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 16,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 16,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 16,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 16,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/simulator.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 13,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "LightweightCharts is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 13,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "LightweightCharts is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 13,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "LightweightCharts is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 13,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "LightweightCharts is not defined"
+   ]
+  }
+ },
+ "html/subscription-tracker.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/terms.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/tracker.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/trading-simulator.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 13,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "LightweightCharts is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 13,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "LightweightCharts is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 13,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "LightweightCharts is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 13,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "LightweightCharts is not defined"
+   ]
+  }
+ },
+ "index.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ }
+}
