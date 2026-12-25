@@ -197,6 +197,7 @@
     const clean = {};
     Object.entries(limits || {}).forEach(([c, v]) => { const n = num(v); if (n > 0) clean[c] = Math.round(n); });
     write(STORE_KEY, { limits: clean, updatedAt: new Date().toISOString() });
+    if (typeof window !== 'undefined' && window.FinosActions) window.FinosActions.record('budget');
     return clean;
   }
   function setLimit(cat, amount) { const l = Object.assign({}, getLimits()); const n = num(amount); if (n > 0) l[cat] = Math.round(n); else delete l[cat]; return setLimits(l); }
