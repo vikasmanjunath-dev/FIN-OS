@@ -137,6 +137,7 @@ def _quote_from_nse(symbol: str) -> dict | None:
             "price_to_book": None,
             "week52_high": pd.get("weekHighLow", {}).get("max"),
             "week52_low":  pd.get("weekHighLow", {}).get("min"),
+            "price_time":  meta.get("lastUpdateTime"),   # when NSE last updated this price (as published, IST); not when we asked
             "source":      "nse_api",
         }
     except Exception:
@@ -180,6 +181,7 @@ def _quote_from_yfinance(symbol: str, exchange: str = "NSE") -> dict | None:
             "price_to_book": None,
             "week52_high": getattr(info, "year_high", None),
             "week52_low":  getattr(info, "year_low", None),
+            "price_time":  None,       # Yahoo fast_info carries no price timestamp; never guessed
             "source":      "yfinance",
         }
     except Exception:
@@ -304,6 +306,16 @@ def get_fundamentals(symbol: str, exchange: str = "NSE") -> dict:
         return out
     cache.set(key, out)
     return out
+
+
+def get_multiple_fundamentals(symbols: list[str], exchange: str = "NSE") -> list[dict]:
+    """Fundamentals for several symbols in one call (screener and peers need one request, not 50). Same bounded concurrency as
+    get_multiple_quotes; order is kept; a symbol that fails comes back as {"error", "symbol"} in its place."""
+    syms = list(symbols)[:MAX_BULK]
+    if len(syms) <= 1:
+        return [get_fundamentals(s, exchange) for s in syms]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        return list(pool.map(lambda s: get_fundamentals(s, exchange), syms))
 
 
 # ── Index data ─────────────────────────────────────────────────────────────────
@@ -492,6 +504,12 @@ def _load_amfi_navs():
             _mf_last_loaded = time.time()
     except Exception:
         pass
+
+
+def mf_list_loaded() -> bool:
+    """True once the AMFI NAV list has been read at least once (an empty search result is then a real "no match")."""
+    _load_amfi_navs()
+    return bool(_mf_nav_store)
 
 
 def get_mf_nav(scheme_code: str) -> dict:
@@ -837,6 +855,13 @@ _CHART_RANGES    = {"1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "y
 TTL_CHART        = 60
 
 
+def _px(v) -> float:
+    """Round a price for charts: 2 decimals from 10 up, 4 below 10 (JPYINR, XRP), 6 below 0.1 (DOGE-sized coins), so low-priced series are not stepped."""
+    v = float(v)
+    a = abs(v)
+    return round(v, 2 if a >= 10 else 4 if a >= 0.1 else 6)
+
+
 def get_chart(symbol: str, interval: str = "1d", range_: str = "3mo") -> dict:
     if not _CHART_SYMBOL.match(symbol or ""):
         return {"error": "Invalid symbol"}
@@ -852,13 +877,13 @@ def get_chart(symbol: str, interval: str = "1d", range_: str = "3mo") -> dict:
         if hist is None or hist.empty:
             return {"error": f"No data for {symbol}"}
         hist = hist.dropna(subset=["Close"])
-        col = lambda name: [round(float(v), 2) for v in hist[name].tolist()]   # noqa: E731
+        col = lambda name: [_px(v) for v in hist[name].tolist()]   # noqa: E731
         closes = col("Close")
         current = closes[-1]
         try:
             last = float(t.fast_info.last_price)
             if last > 0:
-                current = round(last, 2)
+                current = _px(last)
         except Exception:                                                     # noqa: BLE001  fast_info is optional
             pass
         daily = interval in ("1d", "5d", "1wk", "1mo")
