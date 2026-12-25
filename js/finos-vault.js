@@ -39,8 +39,9 @@
   const ITER = 600000;
   const OWNED = /^(finos[_-]|FINOS_|trady_|tradebook_|qs_watchlist$)/;
   const DB_COLLECTIONS = ['transactions', 'journal', 'documents', 'snapshots'];
-  // Never encrypted: the vault itself, and prefs that must be readable on the lock screen.
-  const NEVER = /^(finos_vault|finos_vault_meta|finos_unlocked|finos-theme|finos_lang|finos_schema_version)$/;
+  // Never encrypted: the vault itself, prefs that must be readable on the lock screen, and the action counter (counts only; it is
+  // written on every page load, so locking it away would replace the history with an empty one).
+  const NEVER = /^(finos_vault|finos_vault_meta|finos_unlocked|finos-theme|finos_lang|finos_schema_version|finos_actions)$/;
   const MIN_PASS = 6;
 
   /* ── injectable environment (tests) ─────────────────────────────────── */
