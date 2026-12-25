@@ -306,6 +306,7 @@
           if (g) g.current = (Number(g.current) || 0) + item.allocated;
         });
         localStorage.setItem('finos_goals', JSON.stringify(goals));
+        window.FinosActions?.record('plan');
       } catch (_) {}
 
       document.getElementById('finos-goal-fund-panel')?.remove();
