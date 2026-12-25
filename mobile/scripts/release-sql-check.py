@@ -20,7 +20,7 @@ import os, re, shutil, subprocess, sys, tempfile, time, glob
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 ORDER = ['supabase/profiles_rls.sql', 'supabase/core_tables.sql', 'supabase/holdings.sql', 'supabase/tracker_snapshot.sql',
-         'services/alerts/schema.sql', 'voiceagent/schema.sql', 'supabase/delete_account.sql']
+         'supabase/usage_weekly.sql', 'services/alerts/schema.sql', 'voiceagent/schema.sql', 'supabase/delete_account.sql']
 PROPOSED = 'mobile/scripts/release-sql/delete_account_complete.sql'
 hard, findings = [], []
 
@@ -172,7 +172,7 @@ def run_checks(db):
                 for cl in cols.splitlines():
                     n, ty = cl.split('|')
                     names.append(n)
-                    vals.append(f"'{u}'" if n == c else {'uuid': "gen_random_uuid()", 'jsonb': "'{}'", 'numeric': '0', 'integer': '0', 'boolean': 'false', 'date': 'now()', 'ARRAY': "'{}'"}.get(ty, f"'x{u[:2]}'"))
+                    vals.append(f"'{u}'" if n == c else "'2027-W01'" if n == 'iso_week' else "'web'" if n == 'platform' else {'uuid': "gen_random_uuid()", 'jsonb': "'{}'", 'numeric': '0', 'integer': '0', 'boolean': 'false', 'date': 'now()', 'ARRAY': "'{}'"}.get(ty, f"'x{u[:2]}'"))
                 if c not in names:
                     names.append(c); vals.append(f"'{u}'")
                 r = db.run(f"SET session_replication_role = replica; INSERT INTO public.{t} ({','.join(names)}) VALUES ({','.join(vals)});", check=False, fetch=True)
