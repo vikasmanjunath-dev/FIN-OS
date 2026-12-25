@@ -99,7 +99,7 @@
     { id: 'feedback', title: 'Share product feedback with the FIN-OS team',
       detail: 'When you choose to send feedback, your message and the page it was about leave this device. Never any amounts or personal financial data.' },
     { id: 'actions', title: 'Count my money actions',
-      detail: 'For signed-in users: how many times each week you logged, planned or fixed something, linked to your account, and whether you did one on your first visit. Never amounts, names or what you typed.' },
+      detail: 'For signed-in users: how many times each week you logged, planned or fixed something, linked to your account, and whether you did one on your first visit. Never amounts, names or what you typed. Switching it off stops new counts; ones already sent stay until you delete your account.' },
     { id: 'usage', title: 'Share anonymous usage counts',
       detail: 'Counts of which tools are used (never what you typed or any amounts) so the team can improve what matters.' },
   ];
