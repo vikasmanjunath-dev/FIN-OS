@@ -83,9 +83,12 @@ def test_failed_load_can_be_retried(env):
             break
         pg.wait_for_timeout(100)
     assert state["n"] >= 1, "the loader never asked for the panel"
-    pg.wait_for_timeout(400)                                              # let onerror run: it clears `loading` so a retry is possible
-    assert pg.evaluate("window._aryaLazy.isLoaded()") is False
-    pg.evaluate("window._aryaLazy.load()")                                # a later trigger retries
+    assert pg.evaluate("window._aryaLazy.isLoaded()") is False            # the first attempt was aborted, so nothing is loaded yet
+    for _ in range(40):                                                   # later triggers retry; load() is a no-op while an attempt is in flight,
+        pg.evaluate("window._aryaLazy.load()")                            # so repeat it instead of guessing how long onerror takes (was a fixed 400 ms)
+        if pg.evaluate("window._aryaLazy.isLoaded()"):
+            break
+        pg.wait_for_timeout(250)
     pg.wait_for_function("window._aryaLazy.isLoaded()", timeout=15000)
     assert state["n"] >= 2
     pg.close()
