@@ -64,6 +64,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     const incomeEl = document.getElementById('profIncome');
     if (incomeEl && income) incomeEl.value = income;
 
+    const ageEl = document.getElementById('profAge');
+    const savedAge = parseInt(localStorage.getItem('finos_age') || '', 10);
+    if (ageEl && savedAge >= 18 && savedAge <= 100) ageEl.value = savedAge;
+
     if (mindset) {
         const radio = [...document.querySelectorAll('input[name="mindset"]')].find(r => r.value === String(mindset));
         if (radio) {
@@ -152,6 +156,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             localStorage.setItem('finos_phone',          phoneVal);
             localStorage.setItem('finos_stage',          stageVal);
             localStorage.setItem('finos_income',         incomeVal);
+            // age is optional and kept only when it is a real adult age in years; clearing the field removes it
+            const ageNum = parseInt(document.getElementById('profAge')?.value || '', 10);
+            if (ageNum >= 18 && ageNum <= 100) localStorage.setItem('finos_age', String(ageNum)); else localStorage.removeItem('finos_age');
             localStorage.setItem('finos_query',          queryVal);
             localStorage.setItem('finos_mindset',        mindsetVal);
             localStorage.setItem('finos_interests',      JSON.stringify(selectedChips));
