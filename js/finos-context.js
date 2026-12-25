@@ -551,7 +551,13 @@
 
       window.FinosAccessToken = async () => (await client.auth.getSession()).data.session?.access_token || null;
       const { data: { session } } = await client.auth.getSession();
-      if (!session) return ctx;
+      if (!session) {
+        if (!ctx._user_id) return ctx;
+        // signed out since this tab cached the identity: forget it (a shared computer must not show the last person)
+        try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+        if (window.FINOS_USER_CONTEXT) delete window.FINOS_USER_CONTEXT._user_id;
+        return collectSync();
+      }
 
       const user = session.user;
 
