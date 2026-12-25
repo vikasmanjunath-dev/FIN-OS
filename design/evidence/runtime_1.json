@@ -1,0 +1,269 @@
+{
+ "login.html": {
+  "w": 326,
+  "w200": 506,
+  "errors": [],
+  "bytes": 302065,
+  "nofocus": [
+   "input#loginEmail.",
+   "input#loginPass."
+  ],
+  "trap": false
+ },
+ "html/ca-advisor.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1336410,
+  "nofocus": [
+   "button#finos-fab.",
+   "input#adv-email.ca-input",
+   "input#adv-name.ca-input",
+   "select#adv-expiry.ca-select",
+   "select#adv-role.ca-select"
+  ],
+  "trap": false
+ },
+ "html/commoditydetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 983706,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/cryptodetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1291953,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/decision.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1235597,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/download.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 195293,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/etfdetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 429000,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/finance101.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1403421,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/financial-report.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1260002,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/goal-optimizer.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1317892,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/home.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1290392,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insight-debt.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1235840,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insight-sip.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1215571,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/investor-profile.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1228841,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-commodity.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1344516,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-etf.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1267644,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-indicators.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1380717,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-money-market.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1284919,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/life-wealth.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1282560,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/mf-intelligence.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1274237,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/money-ai.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 721792,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/news.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1364265,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/options-intelligence.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1391861,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/ppf-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1322784,
+  "nofocus": [
+   "input#ppf-date.ppf-inp"
+  ],
+  "trap": "input#ppf-date.ppf-inp"
+ },
+ "html/quantedge.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 796286,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/roadmap.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1359995,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/settings.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1451264,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/sip-stepup.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1301612,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/system-leak.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1362265,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/timeline.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1244167,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/trader-roadmap.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1275514,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/traditional-roadmap.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1274334,
+  "nofocus": [],
+  "trap": false
+ }
+}
