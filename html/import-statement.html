@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Import your bank transactions from a statement file (CSV or Account Aggregator JSON). Read on your device and never uploaded.">
-  <title>Import a Bank Statement | FIN-OS</title>
+  <title>Import a Bank Statement | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Import a Bank Statement | FIN-OS"><meta property="og:description" content="Import your bank transactions from a statement file (CSV or Account Aggregator JSON). Read on your device and never uploaded."><meta property="og:image" content="../assets/og-image.png">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
   <script src="../js/finos-statement-import.js"></script>
 
   <style>
-    .pv-page { background: var(--bg-main); min-height: 100vh; }
+    .pv-page { background: var(--bg-main); min-height: 100vh; min-height: 100svh; }
     .pv-wrap { max-width: 820px; margin: 0 auto; padding: 40px 40px 120px; }
     .page-back-link:hover { color: #4F7CFF; }
     .pv-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; color: var(--text-primary); margin: 10px 0 6px; letter-spacing: -.01em; }
@@ -268,6 +268,7 @@
       var log = read(BKEY, []); if (!Array.isArray(log)) log = [];
       log.push({ id: pending.batch, at: new Date().toISOString(), count: merge.added, from: pending.res.dateRange.from, to: pending.res.dateRange.to, format: pending.res.format });
       if (!write(KEY, merge.merged) || !write(BKEY, log.slice(-20))) { setStatus('Could not save to this browser (storage is full or blocked). Nothing was imported.'); return; }
+      if (window.FinosActions) window.FinosActions.record('import');
       done = { added: merge.added, from: pending.res.dateRange.from, to: pending.res.dateRange.to }; view = null; note = null;
       pending = null; $('si-file').value = ''; paintPreview(); batches(); setStatus('Imported.');
     }
