@@ -1,0 +1,666 @@
+{
+ "html/credit-score.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/dashboard.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 3,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 3,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 3,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 3,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/diagnostics.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/equitydetail.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/etfdetail.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/feedback.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/finance101.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/foundations.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/impact-detail.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/markets.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/tracker.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/windfall.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/investor-mindset.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/simulator-guide.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/stock-platform.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/tax.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/simulator-landing.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  }
+ }
+}
