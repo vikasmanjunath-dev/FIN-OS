@@ -93,7 +93,7 @@
   border-radius: 10px; width: 30px; height: 30px;
   cursor: pointer; display: flex; align-items: center; justify-content: center;
   color: rgba(255,255,255,0.58); font-size: 14px; line-height: 1;
-  flex-shrink: 0; transition: all .18s;
+  flex-shrink: 0; transition: all .18s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter;
 }
 #arya-sp-close:hover { background: rgba(255,80,80,.12); border-color: rgba(255,80,80,.3); color: #ff6b6b; transform: scale(1.08); }
 
@@ -214,7 +214,7 @@
 .asp-rate-btn {
   background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
   border-radius: 8px; padding: 3px 8px; font-size: 12px; cursor: pointer;
-  color: rgba(255,255,255,0.58); transition: all .15s;
+  color: rgba(255,255,255,0.58); transition: all .15s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter;
 }
 .asp-rate-btn:hover { background: rgba(255,255,255,.1); color: #fff; transform: scale(1.1); }
 .asp-rate-text { font-size: 11px; color: rgba(255,255,255,0.58); }
@@ -230,7 +230,7 @@
 .asp-chip {
   padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: 600;
   background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
-  color: rgba(255,255,255,.68); transition: all .18s; white-space: nowrap;
+  color: rgba(255,255,255,.68); transition: all .18s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter; white-space: nowrap;
   letter-spacing: .01em;
 }
 .asp-chip:hover {
@@ -263,7 +263,7 @@
   width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
   cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center;
-  transition: all .18s;
+  transition: all .18s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter;
 }
 #arya-sp-mic:hover { background: rgba(0,212,255,.12); border-color: rgba(0,212,255,.3); transform: scale(1.05); }
 #arya-sp-mic.listening { background: rgba(255,60,60,.18); border-color: #ff4d6d; animation: aspPulse 1s infinite; }
@@ -271,7 +271,7 @@
   width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
   cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;
-  transition: all .18s;
+  transition: all .18s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter;
 }
 #arya-sp-voice-toggle:hover { background: rgba(0,212,255,.12); border-color: rgba(0,212,255,.3); transform: scale(1.05); }
 #arya-sp-send {
@@ -279,7 +279,7 @@
   background: linear-gradient(135deg,#00d4ff 0%,#7b2ff7 100%);
   border: none; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  transition: all .18s; box-shadow: 0 4px 18px rgba(0,212,255,.3);
+  transition: all .18s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter; box-shadow: 0 4px 18px rgba(0,212,255,.3);
 }
 #arya-sp-send:hover { transform: scale(1.07) translateY(-1px); box-shadow: 0 6px 24px rgba(0,212,255,.45); }
 #arya-sp-send:disabled { opacity: .35; cursor: not-allowed; transform: none; box-shadow: none; }
@@ -303,7 +303,7 @@
   padding: 10px 14px; background: linear-gradient(135deg,rgba(0,212,255,.12),rgba(123,47,247,.1));
   border: 1px solid rgba(0,212,255,.2); border-radius: 12px;
   color: #00d4ff; font-size: 13px; font-weight: 700; cursor: pointer;
-  text-align: left; font-family: inherit; transition: all .2s;
+  text-align: left; font-family: inherit; transition: all .2s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter;
 }
 #arya-toc-btn:hover { background: linear-gradient(135deg,rgba(0,212,255,.2),rgba(123,47,247,.15)); transform: translateY(-1px); }
 
@@ -392,7 +392,7 @@
   background: linear-gradient(135deg,rgba(0,212,255,.09),rgba(123,47,247,.08));
   border: 1px solid rgba(0,212,255,.2); border-radius: 14px;
   color: #00d4ff; font-size: 12.5px; font-weight: 700; cursor: pointer;
-  font-family: inherit; transition: all .2s; text-align: left;
+  font-family: inherit; transition: all .2s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter; text-align: left;
   display: flex; align-items: center; gap: 8px;
 }
 .asp-view-ask-btn:hover {
@@ -546,20 +546,20 @@
 .agt-mem-btn {
   background: rgba(185,125,255,.1); border: 1px solid rgba(185,125,255,.22);
   border-radius: 20px; color: #b97dff; font-size: 11px; font-weight: 700;
-  padding: 6px 14px; cursor: pointer; transition: all .18s;
+  padding: 6px 14px; cursor: pointer; transition: all .18s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter;
 }
 .agt-mem-btn:hover { background: rgba(185,125,255,.22); transform: translateY(-1px); }
 .agt-chat-btn {
   background: rgba(0,212,255,.09); border: 1px solid rgba(0,212,255,.2);
   border-radius: 20px; color: #00d4ff; font-size: 11px; font-weight: 700;
-  padding: 6px 14px; cursor: pointer; transition: all .18s;
+  padding: 6px 14px; cursor: pointer; transition: all .18s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter;
 }
 .agt-chat-btn:hover { background: rgba(0,212,255,.18); transform: translateY(-1px); }
 
 #agt-memory-section { border-top: 1px solid rgba(255,255,255,.07); padding-top: 14px; margin-top: 8px; }
 .agt-mem-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 800; color: rgba(255,255,255,.55); }
 .agt-mem-badge { display: inline-block; background: rgba(185,125,255,.2); color: #b97dff; border-radius: 10px; font-size: 10px; font-weight: 900; padding: 1px 7px; margin-left: 5px; }
-.agt-mem-add-btn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; color: rgba(255,255,255,.5); font-size: 10.5px; padding: 2px 10px; cursor: pointer; transition: all .2s; }
+.agt-mem-add-btn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; color: rgba(255,255,255,.5); font-size: 10.5px; padding: 2px 10px; cursor: pointer; transition: all .2s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter; }
 .agt-mem-add-btn:hover { border-color: rgba(185,125,255,.35); color: #b97dff; }
 #agt-mem-add-row { display: flex; gap: 6px; margin-bottom: 10px; }
 .agt-mem-input { flex: 1; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: rgba(255,255,255,.85); font-size: 11.5px; padding: 6px 10px; outline: none; font-family: inherit; }
