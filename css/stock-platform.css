@@ -305,7 +305,7 @@
   border: 1px solid var(--qs-stroke);
   color: var(--text-muted);
   font-family: var(--qs-mono); font-size: 12px; font-weight: 600;
-  cursor: pointer; transition: all 0.25s;
+  cursor: pointer; transition: all 0.25s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 .qs-chip:hover { color: #F5F7FA; border-color: var(--qs-stroke-strong); }
 .qs-chip.active {
@@ -348,12 +348,14 @@
   padding: 5px 10px; border-radius: 8px; background: rgba(199,240,0,0.12);
   border: 1px solid rgba(199,240,0,0.4); color: var(--accent-secondary);
   font-family: var(--qs-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
-  cursor: pointer; transition: all 0.25s;
+  cursor: pointer; transition: all 0.25s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 .qs-mini:hover { background: transparent; border-color: rgba(199,240,0,.4); color: var(--accent-secondary); transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(199,240,0,.15); }
 .qs-tiny { font-family: var(--qs-mono); font-size: 10.5px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
 .qs-tiny.pulse {
   color: var(--accent-secondary); position: relative; padding-left: 14px;
+  /* components.css also defines .pulse as a filled overlay circle; undo that here. */
+  inset: auto; background: none; border-radius: 0; animation: none;
 }
 .qs-tiny.pulse::before {
   content:''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
@@ -373,7 +375,7 @@
   border-radius: 12px;
   background: rgba(255,255,255,0.025);
   border: 1px solid var(--qs-stroke);
-  cursor: pointer; transition: all 0.25s;
+  cursor: pointer; transition: all 0.25s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 .qs-watch-item:hover { transform: translateX(3px); border-color: rgba(79,124,255,.2); background: transparent; box-shadow: inset 0 0 0 1px rgba(79,124,255,.08); }
 .qs-watch-item.active { border-color: #4F7CFF; background: rgba(79,124,255,0.10); }
@@ -427,7 +429,7 @@
 .qs-tf {
   padding: 6px 12px; border-radius: 7px; background: transparent; border: 0;
   color: var(--text-muted); font-family: var(--qs-mono); font-size: 12px; font-weight: 600;
-  cursor: pointer; transition: all 0.2s;
+  cursor: pointer; transition: all 0.2s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 .qs-tf:hover { color: #F5F7FA; }
 .qs-tf.active { background: linear-gradient(135deg, #4F7CFF, #6F8CFF); color: #fff; }
@@ -661,7 +663,7 @@
   padding: 18px; border-radius: 14px;
   background: rgba(20,24,40,0.5);
   border: 1px solid var(--qs-stroke-strong);
-  cursor: pointer; transition: all 0.3s;
+  cursor: pointer; transition: all 0.3s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   position: relative; overflow: hidden;
 }
 .qs-api::after {
@@ -694,7 +696,7 @@
   background: rgba(20,24,40,0.5);
   border: 1px solid var(--qs-stroke-strong);
   display: flex; flex-direction: column; gap: 4px;
-  transition: all 0.3s;
+  transition: all 0.3s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 .qs-stack-card:hover { transform: translateY(-4px); border-color: rgba(199,240,0,0.45); box-shadow: 0 12px 32px rgba(199,240,0,0.08); }
 .qs-stack-card span { font-size: 26px; margin-bottom: 8px; }
@@ -876,3 +878,6 @@
 [data-theme="light"] .qs-stack-card { background: #FFFFFF !important; border-color: rgba(0,0,0,0.1) !important; }
 [data-theme="light"] .qs-stack-card b { color: #0B0D12; }
 [data-theme="light"] .qs-stack-card i { color: var(--text-secondary); }
+
+/* a11y-contrast 2026-12 */
+.qs-tiny.pulse { animation: none; opacity: 1; }
