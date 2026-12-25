@@ -33,6 +33,17 @@
   window.FinosPersona = window.FinosPersona || {};
 
   /* ── Helpers ── */
+  const bound = new WeakMap();
+  function onContext(node, render) {
+    if (!node) return window.addEventListener('finos-context-ready', render);
+    if (bound.has(node)) window.removeEventListener('finos-context-ready', bound.get(node));
+    bound.set(node, render);
+    window.addEventListener('finos-context-ready', render);
+  }
+
+  // Server and stored lists can hold nulls or not be lists at all; keep only the object entries.
+  const listOf = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+
   // A stored value whose shape differs from the fallback's (an object where a list is expected, a string, a number) is
   // treated as missing: callers do .slice / .some / .count on the result and a corrupt value used to crash every page.
   function safeJson(key, fallback) {
@@ -91,9 +102,10 @@
     const ctx = window.FINOS_USER_CONTEXT;
     const id  = ctx?.identity || {};
     const prof = ctx?.profile || {};
-    const budget = ctx?.budget_tracker || null;
+    const budget = ctx?.budget_tracker
+      ? { ...ctx.budget_tracker, top_categories: listOf(ctx.budget_tracker.top_categories).filter(c => c.cat && Number.isFinite(Number(c.amt))) } : null;
     const journal = ctx?.trade_journal || null;
-    const goals = ctx?.financial?.goals || [];
+    const goals = listOf(ctx?.financial?.goals);
     const portfolio = ctx?.financial?.portfolio || null;
     const dna = ctx?.dna || safeJson('FINOS_CORE_DNA', null);
 
@@ -175,7 +187,7 @@
 
     // Render now with whatever we have, then re-render when DB data arrives
     _render();
-    window.addEventListener('finos-context-ready', _render);
+    onContext(nameEl || document.querySelector(selector), _render);
   }
 
   /* ════════════════════════════════════════════════════════════════════════
@@ -410,17 +422,17 @@
           onmouseout="this.style.borderColor='rgba(255,255,255,.07)';this.style.background='rgba(255,255,255,.03)'">
           <div style="font-size:22px;">${ins.icon}</div>
           <div>
-            <h4 style="margin:0 0 4px;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.9);">${ins.title}</h4>
-            <p style="margin:0;font-size:11.5px;color:rgba(255,255,255,0.58);line-height:1.5;">${ins.sub}</p>
+            <h4 style="margin:0 0 4px;font-size:13.5px;line-height:1.4;color:var(--text-primary,#fff);">${ins.title}</h4>
+            <p style="margin:0;font-size:11.5px;color:var(--text-muted,rgba(255,255,255,.58));line-height:1.5;">${ins.sub}</p>
           </div>
-          <span style="font-size:11px;font-weight:700;color:${done ? '#22c55e' : '#c7f000'};margin-top:auto;">${tag}</span>
+          <span style="font-size:11px;font-weight:700;color:color-mix(in srgb,${done ? '#22c55e' : '#c7f000'} 45%,var(--text-primary,#fff));margin-top:auto;">${tag}</span>
         </${ins.href ? 'a' : 'div'}>
         `;
       }).join('');
     }
 
     _render();
-    window.addEventListener('finos-context-ready', _render);
+    onContext(containerEl, _render);
   }
 
   /* ════════════════════════════════════════════════════════════════════════
@@ -714,7 +726,7 @@
 
       containerEl.innerHTML = `
         <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.58);
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted,rgba(255,255,255,.58));
                font-weight:700;margin-bottom:10px;">💡 Your Action Items</div>
           <div style="display:flex;flex-direction:column;gap:10px;">
             ${nudges.map(n => {
@@ -724,9 +736,9 @@
                    display:flex;align-items:flex-start;gap:12px;">
                 <span style="font-size:20px;flex-shrink:0;margin-top:1px;">${n.icon}</span>
                 <div style="flex:1;min-width:0;">
-                  <div style="font-size:13px;font-weight:700;color:${c.text};margin-bottom:3px;">${_esc(n.title)}</div>
-                  <div style="font-size:12px;color:rgba(255,255,255,.55);line-height:1.5;">${_esc(n.body)}</div>
-                  ${n.href ? `<a href="${n.href}" style="font-size:11px;font-weight:700;color:${c.text};text-decoration:none;margin-top:6px;display:inline-block;">${n.action} →</a>` : ''}
+                  <div style="font-size:13px;font-weight:700;color:color-mix(in srgb,${c.text} 45%,var(--text-primary,#fff));margin-bottom:3px;">${_esc(n.title)}</div>
+                  <div style="font-size:12px;color:var(--text-muted,rgba(255,255,255,.58));line-height:1.5;">${_esc(n.body)}</div>
+                  ${n.href ? `<a href="${n.href}" style="font-size:11px;font-weight:700;color:color-mix(in srgb,${c.text} 45%,var(--text-primary,#fff));text-decoration:none;margin-top:6px;display:inline-block;">${n.action} →</a>` : ''}
                 </div>
               </div>`;
             }).join('')}
@@ -735,7 +747,7 @@
     }
 
     _render();
-    window.addEventListener('finos-context-ready', _render);
+    onContext(containerEl, _render);
   }
 
   /* ════════════════════════════════════════════════════════════════════════
@@ -804,7 +816,7 @@
       const healthBar = r.healthScore > 0
         ? `<div style="margin-top:12px;">
              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-               <span style="font-size:11px;color:rgba(255,255,255,0.58);text-transform:uppercase;letter-spacing:.06em;">Financial Health</span>
+               <span style="font-size:11px;color:var(--text-muted,rgba(255,255,255,.58));text-transform:uppercase;letter-spacing:.06em;">Financial Health</span>
                <span style="font-size:12px;font-weight:700;color:${r.healthScore >= 70 ? '#22c55e' : r.healthScore >= 45 ? '#eab308' : '#ef4444'};">${Math.round(r.healthScore)}/100</span>
              </div>
              <div style="height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;">
@@ -813,9 +825,9 @@
            </div>` : '';
 
       const metaRow = [
-        r.stage && `<span style="padding:3px 10px;border-radius:10px;background:rgba(199,240,0,.08);border:1px solid rgba(199,240,0,.2);color:#c7f000;font-size:11px;font-weight:600;">${r.stage}</span>`,
-        r.city  && `<span style="padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.5);font-size:11px;">📍 ${r.city}</span>`,
-        streak.count > 1 && `<span style="padding:3px 10px;border-radius:10px;background:rgba(239,119,0,.08);border:1px solid rgba(239,119,0,.2);color:#fb923c;font-size:11px;font-weight:600;">🔥 ${streak.count}-day streak</span>`,
+        r.stage && `<span style="padding:3px 10px;border-radius:10px;background:rgba(199,240,0,.08);border:1px solid rgba(199,240,0,.2);color:color-mix(in srgb,var(--accent,#c7f000) 45%,var(--text-primary,#fff));font-size:11px;font-weight:600;">${_esc(r.stage)}</span>`,
+        r.city  && `<span style="padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.05);color:var(--text-muted,rgba(255,255,255,.58));font-size:11px;">📍 ${_esc(r.city)}</span>`,
+        streak.count > 1 && `<span style="padding:3px 10px;border-radius:10px;background:rgba(239,119,0,.08);border:1px solid rgba(239,119,0,.2);color:color-mix(in srgb,#fb923c 45%,var(--text-primary,#fff));font-size:11px;font-weight:600;">🔥 ${streak.count}-day streak</span>`,
       ].filter(Boolean).join('');
 
       containerEl.innerHTML = `
@@ -826,11 +838,11 @@
              margin-bottom:24px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div>
-              <div style="font-size:22px;font-weight:800;color:#fff;margin-bottom:6px;">
-                ${greetByTime()}, <span style="color:#c7f000;">${r.name}</span> 👋
+              <div style="font-size:22px;font-weight:800;color:var(--text-primary,#fff);margin-bottom:6px;">
+                ${greetByTime()}, <span style="color:color-mix(in srgb,var(--accent,#c7f000) 45%,var(--text-primary,#fff));">${_esc(r.name)}</span> 👋
               </div>
               ${r.dnaTag !== 'Explorer'
-                ? `<div style="font-size:13px;color:rgba(255,255,255,0.58);">DNA: <span style="color:rgba(255,255,255,.7);font-weight:600;">${r.dnaTag}</span></div>`
+                ? `<div style="font-size:13px;color:var(--text-muted,rgba(255,255,255,.58));">DNA: <span style="color:var(--text-muted,rgba(255,255,255,.58));font-weight:600;">${_esc(r.dnaTag)}</span></div>`
                 : ''}
             </div>
             ${metaRow ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">${metaRow}</div>` : ''}
@@ -841,7 +853,7 @@
     }
 
     _render();
-    window.addEventListener('finos-context-ready', _render);
+    onContext(containerEl, _render);
   }
 
   /* ════════════════════════════════════════════════════════════════════════
