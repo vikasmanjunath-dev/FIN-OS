@@ -1,0 +1,134 @@
+{
+ "login.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "404.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "index.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "div[aria-label=\"Choose a money mindset\"] > button[data-n=\"3\"]"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "div[aria-label=\"Choose a money mindset\"] > button[data-n=\"3\"]"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": true,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ }
+}
