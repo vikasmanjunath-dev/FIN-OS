@@ -7,7 +7,7 @@
   {
    "blocks": [
     {
-     "line": 348,
+     "line": 352,
      "t": "p",
      "text": "Analysis is simply making sense of uncertainty. There are two ways to do this. Choose the lens that fits your mind."
     }
@@ -17,13 +17,13 @@
   {
    "blocks": [
     {
-     "line": 358,
+     "line": 362,
      "t": "p",
      "text": "// THE BUSINESS VIEW"
     },
     {
      "kind": "note",
-     "line": 361,
+     "line": 365,
      "t": "callout",
      "text": "Desi Logic: Like checking the engine, mileage, and service history before buying a second-hand car. You care about the quality.",
      "title": ""
@@ -35,30 +35,30 @@
       "⏳ Speed: Slow, deep, and calm",
       "❓ Asks: \"Is this company worth trusting?\""
      ],
-     "line": 365,
+     "line": 369,
      "t": "ul"
     },
     {
      "kind": "note",
-     "line": 371,
+     "line": 375,
      "t": "callout",
      "text": "Use it well: Start with the company’s business, financial statements, competitive position, and valuation. Record what evidence would change your view.",
      "title": ""
     }
    ],
    "heading": "Fundamental Analysis",
-   "line": 357
+   "line": 361
   },
   {
    "blocks": [
     {
-     "line": 378,
+     "line": 382,
      "t": "p",
      "text": "// THE CROWD VIEW"
     },
     {
      "kind": "note",
-     "line": 381,
+     "line": 385,
      "t": "callout",
      "text": "Desi Logic: Like checking Google Maps traffic before driving. You don't care why the jam exists, you just want to know when to move.",
      "title": ""
@@ -70,30 +70,30 @@
       "🏎️ Speed: Fast, visual, and reactive",
       "❓ Asks: \"Is now the right time to buy?\""
      ],
-     "line": 385,
+     "line": 389,
      "t": "ul"
     },
     {
      "kind": "note",
-     "line": 391,
+     "line": 395,
      "t": "callout",
      "text": "Use it well: Define the chart, time frame, entry condition, invalidation point, and position risk before acting. A chart can support a plan but cannot guarantee an outcome.",
      "title": ""
     },
     {
      "level": 3,
-     "line": 398,
+     "line": 402,
      "t": "h",
      "text": "⚠️ System Note: No Wrong Choice"
     },
     {
-     "line": 400,
+     "line": 404,
      "t": "p",
      "text": "You do not have to choose forever. Most successful investors use Fundamental to choose what to buy, and Technical to decide when to buy. Start with the one that feels less scary. You can switch anytime."
     }
    ],
    "heading": "Technical Analysis",
-   "line": 377
+   "line": 381
   }
  ],
  "source": "html/learn-analysis.html",
