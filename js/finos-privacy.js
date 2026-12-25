@@ -35,7 +35,7 @@
 
     { id: 'account', kind: 'account', hosts: ['supabase.co'], title: 'Sign-in and account sync (Supabase)',
       purpose: 'Lets you sign in and keep a profile, transactions, holdings and goals on a server so they follow you across devices.',
-      sent: 'Your email and password (to sign in), and the profile, transaction, holding, goal and context records you choose to sync.', personal: true, optional: true,
+      sent: 'Your email and password (to sign in), and the profile, transaction, holding, goal and context records you choose to sync. If you switch on “Count my money actions”, also a weekly count of them.', personal: true, optional: true,
       control: 'Use FIN-OS without signing in and nothing is sent. You can delete your account from Settings.' },
 
     { id: 'ai', kind: 'local', hosts: ['localhost', '127.0.0.1', '[::1]'], title: 'AI features on your own computer',
@@ -98,6 +98,8 @@
       detail: 'The Trading Brain page normally gets prices from the Arya backend on your computer. If you switch this on and that backend is not running, the request goes through a free public relay (allorigins.win), which can see the symbol you look up and your IP address.' },
     { id: 'feedback', title: 'Share product feedback with the FIN-OS team',
       detail: 'When you choose to send feedback, your message and the page it was about leave this device. Never any amounts or personal financial data.' },
+    { id: 'actions', title: 'Count my money actions',
+      detail: 'For signed-in users: how many times each week you logged, planned or fixed something, linked to your account, and whether you did one on your first visit. Never amounts, names or what you typed.' },
     { id: 'usage', title: 'Share anonymous usage counts',
       detail: 'Counts of which tools are used (never what you typed or any amounts) so the team can improve what matters.' },
   ];
