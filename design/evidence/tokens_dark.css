@@ -1,0 +1,63 @@
+:root{
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg-main:      #0B0D12;
+  --bg-surface:   rgba(20, 24, 40, 0.92);
+  --bg-glass:     rgba(255, 255, 255, 0.06);
+  --bg-sidebar:   #0E1117;
+  --bg-overlay:   rgba(0, 0, 0, 0.70);
+
+  /* Text */
+  --text-primary:   #F0F2F8;
+  --text-secondary: #A1A8B8;
+  --text-muted:     #939BB0;   /* 7.0:1 on bg-main, 5.7:1 on raised cards — AA (was #7E879C: 4.4:1 on cards) */
+  --text-inverse:   #0B0D12;
+  --text-main:      #F0F2F8;
+
+  /* Brand Accent (unchanged in dark) */
+  --accent:           #4F7CFF;
+  --purple-ink:       #C9A6FF;  /* purple as TEXT colour on dark tinted surfaces (base #9B5DE5 is 4.0-4.4:1) */
+  --accent-ink:       #6B8FFF;  /* accent as TEXT colour: 5.5:1+ on raised dark surfaces (the base accent is 4.1–4.5:1 there) */
+  --accent-primary:   #4F7CFF;
+  --accent-secondary: #C7F000;
+  --accent-soft:      rgba(79, 124, 255, 0.18);
+  --accent-lime-soft: rgba(199, 240, 0, 0.10);
+  --neon-lime:        #C7F000;
+
+  /* Semantic */
+  --color-success:      #4ade80;
+  --color-success-soft: rgba(74, 222, 128, 0.10);
+  --color-error:        #f87171;
+  --color-error-soft:   rgba(248, 113, 113, 0.12);
+  --color-warning:      #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.10);
+  --color-info:         #38bdf8;
+  --color-info-soft:    rgba(56, 189, 248, 0.10);
+
+  /* Borders */
+  --border-soft:   rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.12);
+  --border-hard:   rgba(255, 255, 255, 0.22);
+
+  /* Glow */
+  --glow-primary:   rgba(79, 124, 255, 0.50);
+  --glow-secondary: rgba(199, 240, 0, 0.40);
+
+  /* Shadows (dark mode — deeper) */
+  --card-shadow: 0 4px 16px rgba(0,0,0,0.50), 0 1px 4px rgba(0,0,0,0.40);
+  --card-shadow-hover: 0 16px 48px rgba(0,0,0,0.70), 0 4px 12px rgba(0,0,0,0.50);
+
+  /* Theme token aliases */
+  --t-bg:      #0B0D12;
+  --t-bg2:     #10131C;
+  --t-bg3:     #14181F;
+  --t-surface: #15181F;
+  --t-text:    #F0F2F8;
+  --t-text2:   #A1A8B8;
+  --t-text3:   #78829A;   /* was #3E4558 (2.0:1) — now 5.05:1 */
+  --t-border:  rgba(255, 255, 255, 0.07);
+  --t-border2: rgba(255, 255, 255, 0.12);
+  --t-accent:  #4F7CFF;
+  --t-shadow:  rgba(0, 0, 0, 0.50);
+}
