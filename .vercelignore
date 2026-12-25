@@ -24,7 +24,10 @@
 !/downloads/*.apk
 /voiceagent/*
 !/voiceagent/index.html
-/News1/src/
+# News1: only the pages; its sources, server and manifests stay private
+/News1/*
+!/News1/index.html
+!/News1/dist/
 
 # Never publish these, wherever they are
 .*
