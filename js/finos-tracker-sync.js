@@ -45,7 +45,7 @@
   const NEVER_EXACT = new Set([
     META_KEY, 'finos_streak', 'finos_session_meta',
     'finos_vault', 'finos_vault_meta', 'finos_unlocked',
-    'finos_consents', 'finos_feedback_log', 'finos_usage', 'finos_usage_v1',
+    'finos_consents', 'finos_feedback_log', 'finos_usage', 'finos_usage_v1', 'finos_actions',   // counts leave only through usage_weekly, with consent
     'finos_lang', 'finos_schema_version', 'finos_auth_method', 'finos_logged_in',
     // totals each device recomputes from the synced inputs — syncing them would only make devices overwrite each other
     'finos_net_worth', 'finos_fire_percent', 'finos_emergency_months_covered',
