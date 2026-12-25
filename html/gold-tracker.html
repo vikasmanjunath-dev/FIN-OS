@@ -315,6 +315,11 @@
       .gt-price-input-wrap { flex: 1 1 100%; }
     }
   </style>
+<style>/* Scripts add to this page after it appears. Keep what they push around unseen until then; the animation
+   reveals it anyway if a script fails. */
+body:not([data-filled]) :is(#gt-price-mount, #gt-price-mount ~ *) { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
+@keyframes finos-reveal { to { visibility: visible; } }</style>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 </head>
 <body>
 <div class="app">
@@ -530,5 +535,6 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
 <script src="../js/interactions.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
 </body>
 </html>
