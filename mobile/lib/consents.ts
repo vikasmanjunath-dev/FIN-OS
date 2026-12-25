@@ -18,7 +18,7 @@ export const PURPOSES: Purpose[] = [
   {
     id: 'actions',
     title: 'Count my money actions',
-    detail: 'For signed-in users: how many times each week you logged, planned or fixed something, linked to your account, and whether you did one on your first visit. Never amounts, names or what you typed.',
+    detail: 'For signed-in users: how many times each week you logged, planned or fixed something, linked to your account, and whether you did one on your first visit. Never amounts, names or what you typed. Switching it off stops new counts; ones already sent stay until you delete your cloud copy or account.',
   },
   {
     id: 'usage',
