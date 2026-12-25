@@ -1,0 +1,265 @@
+{
+ "index.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 205983,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/budget-forecast.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 331700,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/clarity.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1226177,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/crypto-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1224094,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/debtdetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1268300,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/document-ai.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1167336,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/equitydetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1244835,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/feedback.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1338139,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/financial-hub.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1414985,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/foundations.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1341758,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/home-loan.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1314062,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/import-statement.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 352900,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insight-rbi.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1235332,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/investor-mindset.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1334504,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-analysis.html": {
+  "w": 373,
+  "w200": 504,
+  "errors": [],
+  "bytes": 977717,
+  "nofocus": [
+   "button#fs-toggle.",
+   "input#fs-input."
+  ],
+  "trap": false
+ },
+ "html/learn-equity.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1347274,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-fundamental.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1390604,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-mf.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1284277,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/life-goals-planner.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 833219,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/markets.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1439169,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/mindset-sim.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1089348,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/net-worth.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1384603,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/onboarding.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1181084,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/portfolio.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1755269,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/profile.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1418578,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/retirement-planner.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1279083,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/scenarios.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1407447,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/simulator.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [
+   "LightweightCharts is not defined"
+  ],
+  "bytes": 1495774,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/subscription-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1121858,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/terms.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1298772,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1266649,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/trading-simulator.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [
+   "LightweightCharts is not defined"
+  ],
+  "bytes": 1313606,
+  "nofocus": [],
+  "trap": false
+ }
+}
