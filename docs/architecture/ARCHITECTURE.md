@@ -6,14 +6,14 @@
 
 ## System Overview
 
-FIN-OS splits into a **static Vercel frontend** (119 pages / 111 JS modules / 88 calculators / Vercel Edge Function) and a **fully local Python backend**. All AI — STT, LLM, TTS, RAG — runs on the user's machine for privacy and zero inference cost.
+FIN-OS splits into a **static Vercel frontend** (127 pages / 163 JS modules / 90 calculators / Vercel Edge Function) and a **fully local Python backend**. All AI — STT, LLM, TTS, RAG — runs on the user's machine for privacy and zero inference cost.
 
 ```
 Browser  (finos1.vercel.app — HTTPS)
-  117 HTML pages + index.html + login.html + 88 calculators
+  125 html/ pages + index.html + login.html + 90 calculators
 
   CSS LAYER
-    design-tokens.css   137 CSS variables — single source of truth
+    design-tokens.css   100 CSS variables — single source of truth
     interactions.css    180+ hover effects (zero-fill vocabulary)
     theme.css           360 light-mode override rules
     base.css            Reset + typography + WCAG focus rings
@@ -25,14 +25,14 @@ Browser  (finos1.vercel.app — HTTPS)
     theme-init.js         Anti-FOUC: runs before first CSS paint
     interactions.js       Hover-override engine
     ui.js                 Theme toggle + card entrance + focus tracking
-    finos-widget.js?v=10   AI overlay (ALL 119 pages + ALL 88 calculators)
+    finos-widget.js?v=10   AI overlay (120 of 127 pages and 76 of 90 calculators)
       ├─ iframe preloads voiceagent/index.html (2 s after page load)
       ├─ postMessage bridge: finos_user_context, finos_request_context
       └─ navigation listener: finos_navigate → closeWidget() + window.location.href
     finos-context.js      User-state collector
     finos-alerts.js       Real-time alert bell
     finos-health-score.js Live 0-100 score badge
-    arya-sidebar-panel.js Arya AI panel — 7,945 lines — 8-tab sidebar (113 pages)
+    arya-sidebar-panel.js Arya AI panel — 7,777 lines — 8-tab sidebar
       ├─ 💬 Chat | 🗺️ Plan | 🧠 Map | 🌅 Life | 📊 Pulse | 📅 Calendar | 🇮🇳 India | 🤖 Agent
       ├─ selectModel(taskType) → qwen2.5:3b/qwen3:8b/qwen3:14b routing
       ├─ RAG integration: detectRagIntent() + POST /api/retrieve → rag-engine
@@ -102,7 +102,7 @@ Local Python
 
 | Component | Path | Tech | Notes |
 |---|---|---|---|
-| Main app pages | `html/` | HTML5 + CSS + JS | 117 pages |
+| Main app pages | `html/` | HTML5 + CSS + JS | 125 pages |
 | Public pages | `index.html`, `login.html` | HTML5 + CSS + JS | No auth guard |
 | Calculator suite | `calculators/` | Standalone HTML | 88 tools, 9 categories |
 | Budget app | `ExpenseTracker/finos-budget/` | React 19 + Vite 5 + Tailwind | **Not present in this repo snapshot** (verified Oct 1, 2026) — still referenced in `.vercelignore`; Expense Engine card links to `http://localhost:5173/` |
@@ -132,6 +132,11 @@ Local Python
 | RAG Engine **[Phase 15: Phases 1-6 LIVE]** | `services/rag-engine/server.py` + a separate `rq worker` process | FastAPI + Qdrant + SQLite FTS5 + Ollama + PyTorch MPS + RQ/Redis | http://127.0.0.1:7476 |
 
 ---
+
+### Money-action counter
+`js/finos-actions.js` (loaded by `pwa-init.js` and `finos-widget.js`) and `mobile/lib/actions.ts` count actions per ISO week on the
+device. With the `actions` consent and a session they upsert `usage_weekly`; without both, nothing is sent. The key `finos_actions`
+is excluded from tracker sync and backups on the phone.
 
 ## RAG System (Phase 1-6 Built — see RAG_PHASES.md for what's genuinely left)
 
@@ -221,7 +226,7 @@ navigateTo(page)
 closeWidget() → setTimeout(240ms) → window.location.href = url
 ```
 
-`FINOS_PAGES` covers all 117 HTML pages and all 88 calculators.
+`FINOS_PAGES` covers the site pages and calculators.
 Both `sendText()` (typed) and the `user_transcript` WebSocket message handler check `detectNavIntent()` and short-circuit if a match is found.
 
 ---
@@ -231,7 +236,7 @@ Both `sendText()` (typed) and the `user_transcript` WebSocket message handler ch
 ### Coverage
 
 `finos-widget.js?v=10` is included on **every page** of the platform:
-- All 117 HTML pages (via `../js/finos-widget.js?v=10`)
+- Site pages (via `../js/finos-widget.js?v=10`)
 - All 88 calculator pages (via `../../js/finos-widget.js?v=10`)
 
 Total: **184 pages** with the widget script.
@@ -267,7 +272,7 @@ Alert badge (localhost only)
 ### CSS Load Order
 
 ```
-1. design-tokens.css    137 CSS variables — all theme values defined once
+1. design-tokens.css    100 CSS variables — all theme values defined once
 2. base.css             imports design-tokens; reset + typography + focus rings
 3. layout.css           sidebar + mobile nav
 4. components.css       shared UI components
@@ -278,7 +283,7 @@ Alert badge (localhost only)
 
 ### Design Token System
 
-`css/design-tokens.css` is the single source of truth for all 137 CSS variables.
+`css/design-tokens.css` is the single source of truth for all 100 CSS variables.
 Dark mode values defined in `:root` and `:root[data-theme="dark"]`.
 Light mode values defined in `:root[data-theme="light"]`.
 
@@ -627,7 +632,7 @@ finos-widget.js polls http://127.0.0.1:8001/alerts/:userId
 | LLM first token (qwen2.5:3b) | <500ms |
 | LLM first token (qwen3:14b) | <1500ms |
 | Theme switch | 0ms (CSS variable update) |
-| FOUC | 0 (anti-FOUC on all 117 pages) |
+| FOUC | 0 (anti-FOUC (coverage NOT VERIFIED)) |
 | JS bundle per page | <50KB |
 | Widget iframe preload | 2 s after page load (background) |
 | Navigation latency | ~440ms total (200ms postMessage + 240ms close animation) |
