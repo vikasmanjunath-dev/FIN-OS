@@ -263,7 +263,7 @@ select:focus  { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: color-mix(in srgb, var(--accent) 85%, black);
   border: none;
   border-radius: var(--radius-sm);
   padding: 9px 20px;
@@ -569,9 +569,8 @@ select:focus  { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-
 input[type="range"] {
   flex: 1;
   -webkit-appearance: none;
-  height: 4px;
-  background: var(--border-soft);
-  border-radius: 4px;
+  height: 24px; /* touch target; the visible track stays 4px */
+  background: linear-gradient(var(--border-soft), var(--border-soft)) center / 100% 4px no-repeat;
   outline: none;
 }
 
@@ -730,7 +729,7 @@ input[type="range"]::-moz-range-thumb {
   color: var(--text-muted);
 }
 .settings-save-bar .btn-primary {
-  background: var(--accent);
+  background: color-mix(in srgb, var(--accent) 85%, black);
   color: #fff;
   border: none;
   padding: 10px 24px;
