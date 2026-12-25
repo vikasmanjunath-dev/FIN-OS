@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Money Score — a free 60-second financial health score for India: where you stand on savings, emergency fund, insurance, debt, investing and wealth, plus the 3 moves that would help most. Calculated on your device.">
-  <title>Money Score | FIN-OS</title>
+  <title>Money Score | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Money Score | FIN-OS"><meta property="og:description" content="Money Score — a free 60-second financial health score for India: where you stand on savings, emergency fund, insurance, debt, investing and wealth, plus the 3 moves that would help most. Calculated on your device."><meta property="og:image" content="../assets/og-image.png">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
   <script src="../js/finos-money-score.js" defer></script>
 
   <style>
-    .ms-page { background: var(--bg-main); min-height: 100vh; }
+    .ms-page { background: var(--bg-main); min-height: 100vh; min-height: 100svh; }
     .ms-main-wrap { max-width: 900px; margin: 0 auto; padding: 40px 40px 120px; }
     .page-back-link:hover { color: #4F7CFF; }
     .ms-page-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
@@ -61,7 +61,7 @@
     .ms-wi-lead { margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
     .ms-wi-out { padding: 12px 14px; border-radius: 12px; background: rgba(53,96,224,.12); border: 1px solid rgba(53,96,224,.35); font-size: 14px; line-height: 1.6; color: var(--text-primary); margin-bottom: 14px; }
     .ms-wi-out b.ms-wi-after { font-family: var(--font-mono, monospace); }
-    .ms-wi-up { color: var(--color-success); font-weight: 800; }
+    .ms-wi-up { color: var(--ok-ink, var(--color-success)); font-weight: 800; }
     .ms-wi-down { color: var(--color-error); font-weight: 800; }
     .ms-wi-row { margin-bottom: 14px; }
     .ms-wi-row label { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
@@ -73,7 +73,7 @@
     .ms-wi-pillars { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .ms-wi-pillars li { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-secondary); padding: 6px 10px; border-radius: 8px; background: rgba(127,127,127,.08); }
     .ms-wi-pillars b { font-family: var(--font-mono, monospace); color: var(--text-primary); }
-    .ms-src { color: var(--color-success); font-weight: 600; }
+    .ms-src { color: var(--ok-ink, var(--color-success)); font-weight: 600; }
     .ms-prefill { color: var(--text-primary); }
     .ms-feedback { margin-top: 28px; }
     .ms-fine { font-size: 12px; color: var(--text-muted); margin: 16px 0 0; line-height: 1.6; }
@@ -86,7 +86,7 @@
     .ms-hero-s { font-size: 15px; color: var(--text-secondary); margin: 6px 0 4px; outline: none; }
     .ms-hero-s b { color: var(--text-primary); }
     .ms-trend { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(127,127,127,.15); color: var(--text-secondary); }
-    .ms-trend.up { background: rgba(34,211,166,.15); color: var(--color-success); }
+    .ms-trend.up { background: rgba(34,211,166,.15); color: var(--ok-ink, var(--color-success)); }
     .ms-trend.down { background: rgba(239,68,68,.15); color: var(--color-error); }
     .ms-hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .ms-status { min-height: 18px; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
@@ -100,7 +100,7 @@
     .ms-action-b p { margin: 0 0 12px; font-size: 13px; line-height: 1.65; color: var(--text-secondary); }
     .ms-action-f { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .ms-action-f .ms-btn { padding: 8px 14px; font-size: 13px; }
-    .ms-gain { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(34,211,166,.14); color: var(--color-success); }
+    .ms-gain { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(34,211,166,.14); color: var(--ok-ink, var(--color-success)); }
 
     .ms-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
     .ms-pillar { padding: 14px 16px; border-radius: 16px; background: var(--bg-surface); border: 1px solid var(--border-soft); }
