@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-    <title>Investor Mindset Guide | FIN-OS</title>
+    <title>Investor Mindset Guide | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Investor Mindset Guide | FIN-OS"><meta property="og:description" content="Master the mental game of investing — biases, patience and conviction."><meta property="og:image" content="../assets/og-image.png">
     <!-- Google Fonts -->
     <!-- Tailwind CSS (CDN for rapid styling, can be replaced with Django Tailwind build) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -77,6 +77,10 @@
 <style>
 /* dark-only page: keep the shared float back button light-on-dark in light theme */
 html:root[data-theme="light"] #floatBackBtn { color: #f0f2f8 !important; background: #1e2230 !important; border-color: rgba(255,255,255,0.22) !important; }
+</style>
+<style>
+/* a11y-contrast 2026-12 */
+[data-theme="light"] .text-neonTeal { color: var(--ok-ink); }
 </style>
 </head>
 
@@ -186,37 +190,37 @@ html:root[data-theme="light"] #floatBackBtn { color: #f0f2f8 !important; backgro
     <aside
         class="w-20 md:w-64 h-screen fixed top-0 left-0 border-r border-[#222] bg-[#050505] z-50 flex flex-col items-center md:items-start pt-8 pb-4 transition-all duration-300">
         <div class="px-6 mb-12 hidden md:block">
-            <h1
+            <div
                 class="text-2xl font-display font-bold bg-clip-text text-transparent bg-gradient-to-r from-neonBlue to-neonTeal">
-                FIN-OS</h1>
+                FIN-OS</div>
             <p class="text-xs text-gray-400 mt-1 uppercase tracking-widest">Mindset Engine</p>
         </div>
         <div class="mb-12 md:hidden">
-            <h1 class="text-xl font-display font-bold text-neonTeal">FO</h1>
+            <div class="text-xl font-display font-bold text-neonTeal">FO</div>
         </div>
 
         <nav class="flex-1 w-full px-2 md:px-4 space-y-2">
-            <a href="#hero"
+            <a aria-label="Initialization" href="#hero"
                 class="nav-item flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group">
                 <i class="fa-solid fa-bolt text-lg md:mr-3 group-hover:text-neonTeal md:w-5 text-center"></i>
                 <span class="hidden md:inline font-medium font-display text-sm">Initialization</span>
             </a>
-            <a href="#mindset"
+            <a aria-label="Investor Mindset" href="#mindset"
                 class="nav-item flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group">
                 <i class="fa-solid fa-brain text-lg md:mr-3 group-hover:text-neonPurple md:w-5 text-center"></i>
                 <span class="hidden md:inline font-medium font-display text-sm">Investor Mindset</span>
             </a>
-            <a href="#decision"
+            <a aria-label="Decision Engine" href="#decision"
                 class="nav-item flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group">
                 <i class="fa-solid fa-network-wired text-lg md:mr-3 group-hover:text-neonBlue md:w-5 text-center"></i>
                 <span class="hidden md:inline font-medium font-display text-sm">Decision Engine</span>
             </a>
-            <a href="#risk"
+            <a aria-label="Risk Protection" href="#risk"
                 class="nav-item flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group">
                 <i class="fa-solid fa-shield-halved text-lg md:mr-3 group-hover:text-red-400 md:w-5 text-center"></i>
                 <span class="hidden md:inline font-medium font-display text-sm">Risk Protection</span>
             </a>
-            <a href="#opportunity"
+            <a aria-label="Opportunity Radar" href="#opportunity"
                 class="nav-item flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group">
                 <i class="fa-solid fa-crosshairs text-lg md:mr-3 group-hover:text-green-400 md:w-5 text-center"></i>
                 <span class="hidden md:inline font-medium font-display text-sm">Opportunity Radar</span>
@@ -966,12 +970,12 @@ html:root[data-theme="light"] #floatBackBtn { color: #f0f2f8 !important; backgro
                                 <div>
                                     <label class="text-[10px] text-gray-500 uppercase block mb-1">Entry Price
                                         (₹)</label>
-                                    <input id="entryPrice" type="number" value="500"
+                                    <input id="entryPrice" type="number" inputmode="decimal" value="500"
                                         class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-neonBlue/50">
                                 </div>
                                 <div>
                                     <label class="text-[10px] text-gray-500 uppercase block mb-1">Stop Loss (₹)</label>
-                                    <input id="stopLoss" type="number" value="470"
+                                    <input id="stopLoss" type="number" inputmode="decimal" value="470"
                                         class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-red-500/50">
                                 </div>
                             </div>
