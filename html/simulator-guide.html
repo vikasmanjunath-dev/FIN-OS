@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-    <title>Simulator Guide | FIN-OS</title>
+    <title>Simulator Guide | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Simulator Guide | FIN-OS"><meta property="og:description" content="New to the simulator? Every button, chart and module explained before you trade a single candle."><meta property="og:image" content="../assets/og-image.png">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -73,6 +73,13 @@
   <link rel="stylesheet" href="../css/interactions.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
   <script src="../js/supabase-config.js"></script>
+<style>
+/* a11y-contrast 2026-12 */
+[data-theme="light"] [class*="bg-[#141418]"], [data-theme="light"] [class*="bg-[#0a0a0c]"], [data-theme="light"] .bg-black\/50 { background: var(--bg-surface) !important; border-color: var(--border-soft) !important; }
+[data-theme="light"] h4.text-white { color: var(--text-primary) !important; }
+[data-theme="light"] .text-gray-300 { color: var(--text-secondary) !important; }
+[data-theme="light"] .text-gray-400 { color: var(--text-secondary) !important; }
+</style>
 </head>
 
 <body class="bg-kbg text-gray-300 font-sans h-screen overflow-hidden flex selection:bg-kblue/30" data-nav-parent="tools.html">
@@ -184,9 +191,9 @@
     <aside
         class="w-64 bg-[#050508]/80 backdrop-blur-xl border-r border-kborder h-full flex flex-col z-20 shrink-0 transform transition-transform duration-500">
         <div class="px-6 py-8 border-b border-kborder">
-            <h1 class="font-display font-black text-2xl text-white tracking-tight flex items-center gap-2">
+            <div class="font-display font-black text-2xl text-white tracking-tight flex items-center gap-2">
                 <i class="fa-solid fa-plane-departure text-kblue"></i> FIN-OS
-            </h1>
+            </div>
             <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1 font-bold">Simulator Flight Manual</p>
         </div>
 
