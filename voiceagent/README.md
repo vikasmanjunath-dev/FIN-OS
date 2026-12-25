@@ -242,3 +242,7 @@ Total latency: ~440ms. Covers all 96 HTML pages + all 88 calculators.
 | Widget iframe load | on click | **2s preload** | Zero wait time on open |
 | Context send delay | 800ms | **200ms** | Faster profile sync |
 | Navigation delay | 1000ms | **200ms** | 5× faster navigation |
+
+## Who the user is
+The page sends the Supabase access token with its context. The server asks Supabase who owns it and uses only that id; a `user_id`
+sent by the page is discarded, and without a valid token the session is a guest. Needs `SUPABASE_URL` and a key in `.env`.
