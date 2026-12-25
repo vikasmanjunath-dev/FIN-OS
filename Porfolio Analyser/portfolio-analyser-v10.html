@@ -5715,7 +5715,7 @@ function parseZerodha(wb){
   function safeStr(row, colIdx, fallback='') {
     if(colIdx < 0 || colIdx >= row.length) return fallback;
     const v = row[colIdx];
-    return v == null ? fallback : String(v).trim();
+    return v == null ? fallback : String(v).replace(/[<>"]/g, '').trim();   // text from the file is later put into HTML
   }
 
   // Find header row — search for 'Symbol' or 'ISIN' in any row up to row 50
