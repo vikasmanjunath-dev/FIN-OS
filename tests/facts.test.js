@@ -314,3 +314,32 @@ test('build with no storage option in node falls back to "nothing known" rather 
   assert.strictEqual(rec.income_monthly_inr.value, null);
   assert.ok(rec.gaps.includes('income_monthly'));
 });
+
+/* finos-context.js keeps its own copy of the income rule (finos-facts.js is not loaded on all 77 pages that load it): the two must agree. */
+test('finos-context income rule agrees with FinosFacts.resolveIncome', () => {
+  const vm = require('node:vm');
+  const fs = require('node:fs');
+  const src = fs.readFileSync(require.resolve('../js/finos-context.js'), 'utf8');
+  const cases = [
+    { finos_monthly_income: '85000', finos_income: '1L-2.5L' },   // exact beats the bucket
+    { finos_income: '1L-2.5L' },                                  // bucket midpoint
+    { finos_monthly_income: '999999999', finos_income: '25k-1L' },// typo above 10 crore: ignored, bucket used
+    { finos_income: 'not-a-bucket' },                             // unknown bucket: no income
+  ];
+  for (const seed of cases) {
+    const store = Object.assign({ finos_transactions: JSON.stringify([{ amount: 100, category: 'need', date: '2026-10-01' }]) }, seed);
+    const win = { location: { href: 'http://x/html/budget.html', pathname: '/html/budget.html' }, addEventListener() {}, dispatchEvent() {}, setTimeout, clearTimeout };
+    win.window = win;
+    const ctx = vm.createContext(Object.assign(win, {
+      localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem() {}, removeItem() {} },
+      document: { readyState: 'complete', addEventListener() {}, querySelector: () => null, querySelectorAll: () => [] },
+      console, URL, setInterval: () => 0, clearInterval() {}, setTimeout, clearTimeout, CustomEvent: function () {}, Event: function () {},
+    }));
+    vm.runInContext(src, ctx);
+    const bt = (ctx.FINOS_USER_CONTEXT || {}).budget_tracker;
+    const facts = F.resolveIncome(fakeStorage(seed));
+    assert.ok(bt, 'budget_tracker collected');
+    assert.strictEqual(bt.income_monthly, facts.value_inr || 0, JSON.stringify(seed));
+    assert.strictEqual(bt.income_precision, facts.precision, JSON.stringify(seed));
+  }
+});
