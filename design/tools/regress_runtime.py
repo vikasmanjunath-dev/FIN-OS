@@ -29,7 +29,7 @@ JS = r'''() => {
  let hidden = 0;
  for (const e of document.body.querySelectorAll('h1,h2,h3,p,li,button,a,label,td')) {
   if (!e.textContent.trim() || !e.getClientRects().length) continue;
-  for (let p = e; p; p = p.parentElement) if (getComputedStyle(p).opacity === '0') { hidden++; break; }
+  for (let p = e; p; p = p.parentElement) if (getComputedStyle(p).opacity === '0' || (p === e && getComputedStyle(p).visibility === 'hidden')) { hidden++; break; }
  }
  const vis = e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
  return { box, hidden, h: document.documentElement.scrollHeight,
