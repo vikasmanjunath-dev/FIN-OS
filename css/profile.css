@@ -280,7 +280,7 @@ label {
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
-  transition: all .2s ease;
+  transition: all .2s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   white-space: nowrap;
 }
 .chip:hover {
