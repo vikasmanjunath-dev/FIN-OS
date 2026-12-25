@@ -1,4 +1,5 @@
 import { loadDnaScores } from '@/lib/dnaStorage';
+import { recordAction } from '@/lib/actions';
 import { LEARNED_KEY, learnedCount } from '@/lib/learn';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { loadTransactions } from '@/lib/txnStorage';
@@ -178,6 +179,8 @@ export async function saveTracker(patch: Partial<TrackerData>): Promise<TrackerD
     for (const [k] of pairs) if (k === GOALS_KEY || k === PPF_KEY || k === POLICIES_KEY) await keepIfUnreadable(k, 'array');
     if (pairs.some(([k]) => k === BUDGETS_KEY)) await keepIfUnreadable(BUDGETS_KEY, 'object');
     if (pairs.length) await AsyncStorage.multiSet(pairs);
+    if ('goals' in patch) await recordAction('goal');
+    if ('budgetLimits' in patch) await recordAction('budget');
   } catch {
     setTrackerStorageStatus({ kind: 'save', message: 'Could not save that tracker change. Your last saved values are still in place; try again.' });
     throw new Error('Could not save tracker data.');
