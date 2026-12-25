@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-  <title>Profile Activation | FIN-OS</title>
+  <title>Profile Activation | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Profile Activation | FIN-OS"><meta property="og:description" content="Your investor profile — DNA, risk tolerance, personal data and history."><meta property="og:image" content="../assets/og-image.png">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
@@ -223,12 +223,18 @@
           <div class="stat-select">
             <label>Monthly Income</label>
             <select class="cyber-select" id="profIncome">
+              <option value="">Prefer not to say</option>
               <option value="0-25k">Under ₹25k</option>
               <option value="25k-1L">₹25k – ₹1L</option>
               <option value="1L-2.5L">₹1L – ₹2.5L</option>
               <option value="2.5L+">₹2.5L+</option>
             </select>
             <p class="micro-text">Used for personalised projections only.</p>
+          </div>
+          <div class="stat-select">
+            <label for="profAge">Age (optional)</label>
+            <input type="number" class="cyber-input" id="profAge" min="18" max="100" inputmode="numeric" placeholder="e.g. 32">
+            <p class="micro-text">Years. Used for retirement and insurance projections; stays on this device unless you sign in.</p>
           </div>
           <div class="stat-select">
             <label>Financial Knowledge</label>
