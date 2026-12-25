@@ -89,3 +89,14 @@ test('unchanged counts are not sent twice', async () => {
   assert.strictEqual((await A.sync(client({ user: { id: 'z' } }, calls), true)).sent, 0);
   assert.strictEqual(calls.length, 1);
 });
+
+test('a damaged entry or a clock set back does not break or mislabel counting', () => {
+  const store = { finos_actions: JSON.stringify({ born: Date.UTC(2027, 0, 10), weeks: { '2027-W01': null, '2027-W02': 7, junk: {} } }) };
+  const before = globalThis.localStorage;
+  globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+  try {
+    const A = require('../js/finos-actions.js');
+    assert.strictEqual(A.record('goal', new Date(Date.UTC(2027, 0, 5, 12))), true);      // earlier than "born"
+    assert.deepStrictEqual(A.rows('u'), [{ user_id: 'u', iso_week: '2027-W01', platform: 'web', actions: 1, first_session: false }]);
+  } finally { globalThis.localStorage = before; }
+});
