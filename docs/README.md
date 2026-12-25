@@ -26,6 +26,7 @@ FIN-OS is a personal finance platform for India: a static web app, an Expo phone
 | [PRD](requirements/PRD.md), [BRD](requirements/BRD.md), [MRD](requirements/MRD.md), [CRD](requirements/CRD.md) | Why and for whom | owner |
 | [FRD](requirements/FRD.md), [NFRD](requirements/NFRD.md), [TRD](requirements/TRD.md), [DRD](requirements/DRD.md), [ARD](requirements/ARD.md), [SOP](requirements/SOP.md) | What the system must do | builder, tester |
 | [ARCHITECTURE](architecture/ARCHITECTURE.md), [API reference](architecture/API_REFERENCE.md), [DATABASE](architecture/DATABASE.md) | How it is built | builder |
+| [Routes](architecture/ROUTES.md), [Tables](architecture/TABLES.md), [Environment switches](ops/ENV_SWITCHES.md) | What exists in code | builder |
 | [Test strategy](quality/TEST_STRATEGY.md), [Traceability and risks](quality/TRACEABILITY.md) | What is tested and what is not proven | tester |
 | [Claims register](quality/NOT_MEASURED.md) | What may be said publicly | owner |
 | [Ship readiness](quality/SHIP_READINESS.md), [Review checklist](quality/REVIEW_CHECKLIST.md) | What blocks a release | owner |
