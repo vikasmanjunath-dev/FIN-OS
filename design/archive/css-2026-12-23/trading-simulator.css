@@ -1,0 +1,1056 @@
+/* FIN-OS Trading Simulator — Dark Kite–Style + Gen-Z Aesthetic */
+/* Safety: hidden elements must never intercept pointer events */
+.hidden {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+:root {
+    --kgreen: #26a17b;
+    --kred: #e05260;
+    --kblue: #3b82f6;
+    --kgold: #f59e0b;
+    --kbg: #060608;
+    --kcard: rgba(18, 18, 24, 0.95);
+}
+
+[data-theme="light"] {
+    --kbg: #F5F7FB;
+    --kcard: rgba(255, 255, 255, 0.98);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ffffff15;
+    border-radius: 4px;
+}
+
+.watchlist-scroll::-webkit-scrollbar {
+    width: 2px;
+}
+
+/* Speed buttons */
+.speed-btn {
+    background: transparent;
+    border: none;
+    color: #8b94a3;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.speed-btn:hover {
+    color: white;
+}
+
+.speed-btn.active {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+}
+
+/* Timeframe buttons */
+.tf-btn {
+    background: transparent;
+    border: none;
+    color: #8b94a3;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 6px;
+}
+
+.tf-btn:hover {
+    color: white;
+    background: transparent;
+    border-color: rgba(255,255,255,.25);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.1);
+}
+
+.tf-btn.active {
+    background: rgba(38, 161, 123, 0.15);
+    color: var(--kgreen);
+}
+
+/* Bottom tab buttons */
+.btab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #8b94a3;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    transition: all 0.2s;
+    padding: 8px 0;
+    margin-right: 12px;
+}
+
+.btab-btn:hover {
+    color: #d1d5db;
+}
+
+.btab-btn.active {
+    color: white;
+    border-bottom-color: var(--kblue);
+}
+
+/* Order side buttons */
+.order-side-btn {
+    cursor: pointer;
+    border: none;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.2s;
+}
+
+/* Product type buttons */
+.ptype-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: #8b94a3;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    transition: all 0.15s;
+    border-radius: 8px;
+}
+
+.ptype-btn:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #d1d5db;
+}
+
+.ptype-btn.active {
+    background: rgba(38, 161, 123, 0.1);
+    border-color: rgba(38, 161, 123, 0.4);
+    color: var(--kgreen);
+}
+
+/* Field label */
+.field-label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8b94a3;
+    cursor: help;
+}
+
+.why-trigger:hover {
+    color: var(--kgold);
+}
+
+/* Qty controls */
+.qty-ctrl {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: white;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.qty-ctrl:hover {
+    background: transparent;
+    border-color: rgba(255,255,255,.3);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12);
+}
+
+/* Watchlist item */
+.wl-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background 0.15s;
+    gap: 8px;
+}
+
+.wl-item:hover {
+    background: transparent;
+    border-color: rgba(255,255,255,.12);
+    transform: translateX(2px);
+}
+
+.wl-item.active {
+    background: rgba(38, 161, 123, 0.06);
+    border-left: 2px solid var(--kgreen);
+}
+
+.wl-sym {
+    font-size: 11px;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+.wl-name {
+    font-size: 9px;
+    color: #8b94a3;   /* was #6b7280 (4.1:1 on the near-black panel) */
+}
+
+.wl-price {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    text-align: right;
+}
+
+.wl-chg {
+    font-size: 9px;
+    font-family: var(--font-mono);
+    text-align: right;
+}
+
+/* positions / orders table */
+.sim-table {
+    width: 100%;
+    font-size: 10px;
+    border-collapse: collapse;
+}
+
+.sim-table th {
+    color: #8b94a3;
+    font-weight: 600;
+    text-align: left;
+    padding: 2px 4px;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.sim-table td {
+    padding: 4px 4px;
+    color: #d1d5db;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.sim-table td.green {
+    color: var(--kgreen);
+    font-weight: 600;
+}
+
+.sim-table td.red {
+    color: var(--kred);
+    font-weight: 600;
+}
+
+.sim-table .action-exit {
+    font-size: 9px;
+    color: var(--kred);
+    border: 1px solid rgba(224, 82, 96, 0.3);
+    border-radius: 4px;
+    padding: 1px 6px;
+    cursor: pointer;
+    background: rgba(224, 82, 96, 0.08);
+}
+
+.sim-table .action-exit:hover {
+    background: transparent;
+    border-color: rgba(224,82,96,.5);
+    color: rgba(224,82,96,1);
+    box-shadow: 0 0 0 1px rgba(224,82,96,.25);
+}
+
+/* WHY tooltip */
+.why-tooltip {
+    min-width: 220px;
+    pointer-events: none;
+}
+
+.why-tooltip.visible {
+    pointer-events: auto;
+}
+
+/* AI Mentor card */
+.ai-mentor-card {
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mistake alert */
+#mistakeAlert>div {
+    animation: slideUp 0.3s ease-out;
+}
+
+/* Candle up/down colors for the chart */
+.tv-chart-container canvas {
+    border-radius: 0;
+}
+
+/* Onboard */
+#onboardOverlay {
+    z-index: 9999;
+}
+
+.onboard-step {
+    animation: slideUp 0.4s ease-out;
+}
+
+.onboard-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.onboard-dot.active {
+    background: var(--kblue);
+    transform: scale(1.2);
+}
+
+/* Glowing prices */
+@keyframes glow-green {
+
+    0%,
+    100% {
+        text-shadow: 0 0 4px rgba(38, 161, 123, 0)
+    }
+
+    50% {
+        text-shadow: 0 0 8px rgba(38, 161, 123, 0.6)
+    }
+}
+
+@keyframes glow-red {
+
+    0%,
+    100% {
+        text-shadow: 0 0 4px rgba(224, 82, 96, 0)
+    }
+
+    50% {
+        text-shadow: 0 0 8px rgba(224, 82, 96, 0.6)
+    }
+}
+
+.price-glow-green {
+    animation: glow-green 1s ease-in-out;
+}
+
+.price-glow-red {
+    animation: glow-red 1s ease-in-out;
+}
+
+/* Analytics mini card */
+.analytics-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+/* Scenario heatmap cell */
+.heat-cell {
+    border-radius: 4px;
+    padding: 4px 2px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* Order book row flash */
+@keyframes rowFlash {
+    0% {
+        background: rgba(38, 161, 123, 0.15)
+    }
+
+    100% {
+        background: transparent
+    }
+}
+
+.row-flash {
+    animation: rowFlash 0.7s ease-out;
+}
+
+/* WHY mode enabled global indicator */
+body.why-on .why-trigger {
+    color: var(--kgold);
+    border-bottom: 1px dashed rgba(245, 158, 11, 0.4);
+}
+
+body.why-on #whyToggle {
+    border-color: rgba(245, 158, 11, 0.4);
+}
+
+body.why-on #whyTrack {
+    background: var(--kgold);
+}
+
+body.why-on #whyThumb {
+    left: calc(100% - 14px);
+    background: white;
+}
+
+/* ── ALWAYS-VISIBLE MICRO-DESCRIPTION TEXT ── */
+.explain-text {
+    font-size: 8.5px;
+    color: #8b94a3;   /* was #374151 — 1.9:1 */
+    line-height: 1.3;
+    font-family: var(--font-sans);
+    font-style: italic;
+    letter-spacing: 0.01em;
+    display: block;
+    user-select: none;
+}
+
+body.why-on .explain-text {
+    color: #a1a8b8;
+}
+
+/* Tab subtitle badges */
+.tab-sub {
+    display: block;
+    font-size: 7.5px;
+    color: #8b94a3;   /* was #374151 — 1.9:1 */
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    margin-top: 1px;
+}
+
+.btab-btn.active .tab-sub {
+    color: #a1a8b8;
+}
+
+.btab-btn {
+    padding: 6px 0 4px 0;
+    line-height: 1.4;
+}
+
+/* Order panel scroll */
+.order-panel-scroll::-webkit-scrollbar {
+    width: 2px;
+}
+
+.order-panel-scroll::-webkit-scrollbar-thumb {
+    background: #ffffff10;
+}
+
+/* Watchlist sector label */
+.wl-sector {
+    font-size: 7px;
+    color: #374151;
+    font-style: italic;
+}
+
+/* ── WHY THIS TRADE buttons ── */
+.why-trade-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #9ca3af;
+    font-size: 10px;
+    border-radius: 8px;
+    padding: 6px 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--font-sans);
+}
+
+.why-trade-btn:hover {
+    border-color: rgba(59, 130, 246, 0.4);
+    color: white;
+}
+
+.why-trade-btn.active {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.5);
+    color: #3b82f6;
+}
+
+.why-trade-btn.danger {
+    border-color: rgba(224, 82, 96, 0.2);
+    color: #8b94a3;
+}
+
+.why-trade-btn.danger:hover {
+    border-color: rgba(224, 82, 96, 0.6);
+    color: #e05260;
+}
+
+.why-trade-btn.danger.active {
+    background: rgba(224, 82, 96, 0.1);
+    border-color: rgba(224, 82, 96, 0.5);
+    color: #e05260;
+}
+
+/* ── Setup grade colors ── */
+.grade-a {
+    color: #22c55e !important;
+}
+
+.grade-b {
+    color: #f59e0b !important;
+}
+
+.grade-c {
+    color: #f97316 !important;
+}
+
+.grade-d {
+    color: #e05260 !important;
+}
+
+/* ── Safety Mode active ── */
+body.safety-off #safetyToggle {
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+body.safety-off #safetyTrack {
+    background: #374151;
+}
+
+body.safety-off #safetyThumb {
+    right: auto;
+    left: 2px;
+}
+
+body.safety-off #safetyToggle span {
+    color: #8b94a3;
+}
+
+/* ── Chart Insight bar ── */
+#chartInsightBar {
+    font-size: 9px;
+}
+
+.insight-bearish {
+    color: #e05260 !important;
+}
+
+.insight-bullish {
+    color: #26a17b !important;
+}
+
+/* ── Momentum tag in watchlist ── */
+.momentum-tag {
+    font-size: 7px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 4px;
+    white-space: nowrap;
+}
+
+.tag-hot {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.tag-up {
+    background: rgba(38, 161, 123, 0.15);
+    color: #26a17b;
+    border: 1px solid rgba(38, 161, 123, 0.3);
+}
+
+.tag-low {
+    background: rgba(107, 114, 128, 0.15);
+    color: #8b94a3;
+    border: 1px solid rgba(107, 114, 128, 0.2);
+}
+
+/* ── Emotion modal ── */
+.emotion-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: #9ca3af;
+    font-size: 11px;
+    border-radius: 10px;
+    padding: 8px 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    width: 100%;
+}
+
+.emotion-btn:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    transform: scale(1.02);
+}
+
+/* ── Post-trade autopsy ── */
+.autopsy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 10px;
+}
+
+.autopsy-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.badge-good {
+    background: rgba(38, 161, 123, 0.15);
+    color: #26a17b;
+}
+
+.badge-warn {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.badge-bad {
+    background: rgba(224, 82, 96, 0.15);
+    color: #e05260;
+}
+
+/* ── Mistakes tab heat items ── */
+.mistake-item {
+    background: rgba(224, 82, 96, 0.05);
+    border: 1px solid rgba(224, 82, 96, 0.15);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+}
+
+.insight-item {
+    background: rgba(59, 130, 246, 0.05);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+}
+
+/* ─── GUIDE STRIP ────────────────────────────────────────────── */
+.guide-step {
+    font-size: 9px;
+    font-weight: 700;
+    color: #4b5563;
+    padding: 3px 8px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: all 0.4s ease;
+}
+
+.guide-step.active {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.3);
+    animation: pulse-blue 2s infinite;
+}
+
+.guide-step.done {
+    color: #26a17b;
+    background: rgba(38, 161, 123, 0.08);
+    border-color: rgba(38, 161, 123, 0.2);
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.guide-step-arrow {
+    font-size: 8px;
+    color: #374151;
+    padding: 0 2px;
+}
+
+@keyframes pulse-blue {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+}
+
+/* ─── GLOSSARY ───────────────────────────────────────────────── */
+.glossary-term {
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.3);
+    color: #fbbf24;
+}
+
+.glossary-term:hover {
+    background: transparent;
+    border-radius: 2px;
+    box-shadow: 0 1px 0 rgba(251,191,36,.5);
+    color: rgba(251,191,36,.9);
+}
+
+.glossary-entry {
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glossary-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.glossary-entry .term {
+    font-weight: 800;
+    color: #fbbf24;
+    font-size: 10px;
+}
+
+.glossary-entry .meaning {
+    color: #9ca3af;
+    font-size: 9px;
+    margin-top: 2px;
+    line-height: 1.5;
+}
+
+.glossary-entry .example {
+    color: #8b94a3;
+    font-size: 8px;
+    font-style: italic;
+    margin-top: 3px;
+}
+
+/* ─── XP / LEVEL ─────────────────────────────────────────────── */
+#levelBadge.lvl2 {
+    background: rgba(139, 92, 246, 0.2);
+    color: #a78bfa;
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+#levelBadge.lvl3 {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.3);
+}
+
+#levelBadge.lvl4 {
+    background: rgba(38, 161, 123, 0.2);
+    color: #26a17b;
+    border-color: rgba(38, 161, 123, 0.3);
+}
+
+#levelBadge.lvl5 {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* ─── XP TOAST ───────────────────────────────────────────────── */
+.xp-toast {
+    position: fixed;
+    top: 80px;
+    right: 280px;
+    z-index: 999;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(139, 92, 246, 0.9));
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+    animation: xp-fly 1.8s forwards;
+    pointer-events: none;
+}
+
+@keyframes xp-fly {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.8);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(0) scale(1.1);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.9);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TRADING SIMULATOR — LIGHT MODE OVERRIDES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Simulator body/background */
+[data-theme="light"] body {
+    background: var(--kbg, #F5F7FB);
+}
+
+/* Navigation/header bars (dark panels in HTML) — override via bg on simulator page */
+[data-theme="light"] .speed-btn { color: #4A5068; }
+[data-theme="light"] .speed-btn:hover { color: #0B0D12; }
+[data-theme="light"] .speed-btn.active {
+    background: rgba(59,130,246,0.1);
+    color: #3b82f6;
+}
+
+[data-theme="light"] .tf-btn { color: #4A5068; }
+[data-theme="light"] .tf-btn:hover {
+    color: #0B0D12;
+    border-color: rgba(0,0,0,0.2);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+}
+[data-theme="light"] .tf-btn.active {
+    background: rgba(38,161,123,0.12);
+    color: var(--kgreen);
+}
+
+[data-theme="light"] .btab-btn { color: #4A5068; }
+[data-theme="light"] .btab-btn:hover { color: #0B0D12; }
+[data-theme="light"] .btab-btn.active {
+    color: #0B0D12;
+    border-bottom-color: var(--kblue);
+}
+[data-theme="light"] .btab-btn .tab-sub { color: #5A6278; }
+[data-theme="light"] .btab-btn.active .tab-sub { color: #5A6278; }
+
+[data-theme="light"] .ptype-btn {
+    background: rgba(0,0,0,0.03);
+    border-color: rgba(0,0,0,0.08);
+    color: #4A5068;
+}
+[data-theme="light"] .ptype-btn:hover {
+    border-color: rgba(0,0,0,0.16);
+    color: #0B0D12;
+}
+[data-theme="light"] .ptype-btn.active {
+    background: rgba(38,161,123,0.08);
+    border-color: rgba(38,161,123,0.35);
+    color: var(--kgreen);
+}
+
+[data-theme="light"] .field-label { color: #8A92A8; }
+
+[data-theme="light"] .qty-ctrl {
+    background: rgba(0,0,0,0.04);
+    border-color: rgba(0,0,0,0.08);
+    color: #0B0D12;
+}
+[data-theme="light"] .qty-ctrl:hover {
+    border-color: rgba(0,0,0,0.2);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+}
+
+[data-theme="light"] .wl-item {
+    border-bottom-color: rgba(0,0,0,0.05);
+}
+[data-theme="light"] .wl-item:hover {
+    background: rgba(0,0,0,0.02);
+    border-color: rgba(0,0,0,0.1);
+}
+[data-theme="light"] .wl-item.active {
+    background: rgba(38,161,123,0.05);
+    border-left-color: var(--kgreen);
+}
+
+[data-theme="light"] .wl-sym { color: #0B0D12; }
+[data-theme="light"] .wl-name { color: #5A6278; }
+[data-theme="light"] .wl-sector { color: #A1A8B8; }
+
+[data-theme="light"] .sim-table th { color: #8A92A8; }
+[data-theme="light"] .sim-table td {
+    color: #4A5068;
+    border-top-color: rgba(0,0,0,0.05);
+}
+
+[data-theme="light"] .analytics-card {
+    background: rgba(0,0,0,0.02);
+    border-color: rgba(0,0,0,0.07);
+}
+
+[data-theme="light"] .why-trade-btn {
+    background: rgba(0,0,0,0.03);
+    border-color: rgba(0,0,0,0.07);
+    color: #5A6278;
+}
+[data-theme="light"] .why-trade-btn:hover { color: #0B0D12; }
+
+[data-theme="light"] .emotion-btn {
+    background: rgba(0,0,0,0.03);
+    border-color: rgba(0,0,0,0.07);
+    color: #5A6278;
+}
+[data-theme="light"] .emotion-btn:hover {
+    border-color: rgba(0,0,0,0.15);
+    color: #0B0D12;
+}
+
+[data-theme="light"] .autopsy-row {
+    border-bottom-color: rgba(0,0,0,0.05);
+}
+
+[data-theme="light"] .mistake-item {
+    background: rgba(255,71,87,0.04);
+    border-color: rgba(255,71,87,0.12);
+}
+[data-theme="light"] .insight-item {
+    background: rgba(59,130,246,0.04);
+    border-color: rgba(59,130,246,0.12);
+}
+
+[data-theme="light"] .guide-step { color: #8A92A8; }
+[data-theme="light"] .guide-step-arrow { color: #A1A8B8; }
+
+[data-theme="light"] .onboard-dot {
+    background: rgba(0,0,0,0.15);
+}
+
+[data-theme="light"] .explain-text { color: #5A6278; }
+[data-theme="light"] body.why-on .explain-text { color: #5A6278; }
+
+/* ═══════════════════════════════════════════════════════
+   TAILWIND ARBITRARY-COLOR OVERRIDES FOR LIGHT MODE
+   The simulator uses inline Tailwind classes with hardcoded
+   dark hex values. These rules beat them via specificity.
+   ═══════════════════════════════════════════════════════ */
+
+/* All hardcoded dark bg Tailwind classes → light surface */
+[data-theme="light"] .bg-\[#060608\],
+[data-theme="light"] .bg-\[#07070c\],
+[data-theme="light"] .bg-\[#08080e\],
+[data-theme="light"] .bg-\[#0a0a0f\],
+[data-theme="light"] .bg-\[#0d0d12\],
+[data-theme="light"] .bg-\[#0d1117\],
+[data-theme="light"] .bg-\[#141418\],
+[data-theme="light"] .bg-\[#1a0a0a\],
+[data-theme="light"] .bg-\[#0a0d08\] {
+  background-color: #FFFFFF !important;
+}
+
+/* Semi-transparent white borders → dark borders */
+[data-theme="light"] .border-\[#ffffff0a\],
+[data-theme="light"] .border-\[#ffffff07\],
+[data-theme="light"] .border-\[#ffffff06\],
+[data-theme="light"] .border-\[#ffffff08\],
+[data-theme="light"] .border-\[#ffffff12\] {
+  border-color: rgba(0,0,0,0.09) !important;
+}
+
+/* bg-[#ffffffXX] transparent overlays → light equivalents */
+[data-theme="light"] .bg-\[#ffffff08\],
+[data-theme="light"] .bg-\[#ffffff0d\],
+[data-theme="light"] .bg-\[#ffffff12\] {
+  background-color: rgba(0,0,0,0.04) !important;
+}
+
+/* White text → dark text in light mode */
+[data-theme="light"] .text-white {
+  color: #0B0D12 !important;
+}
+[data-theme="light"] .text-gray-400,
+[data-theme="light"] .text-gray-300 {
+  color: #5A6278 !important;
+}
+[data-theme="light"] .text-gray-500 {
+  color: #5A6278 !important;
+}
+/* Tailwind's greys 500–700 are 1.9–4.1:1 on this near-black UI; lift them to a readable grey in dark mode */
+:root:not([data-theme="light"]) :is(.text-gray-500, .text-gray-600, .text-gray-700) {
+  color: #8b94a3;
+}
+
+/* Input fields */
+[data-theme="light"] input.bg-\[#141418\],
+[data-theme="light"] input.bg-\[#0d0d12\],
+[data-theme="light"] select.bg-\[#141418\],
+[data-theme="light"] select.bg-\[#0d0d12\] {
+  background-color: #F5F7FB !important;
+  color: #0B0D12 !important;
+  border-color: rgba(0,0,0,0.12) !important;
+}
+
+/* Hover states in light mode */
+[data-theme="light"] .hover\:bg-\[#ffffff0d\]:hover { background-color: rgba(0,0,0,0.04) !important; }
+[data-theme="light"] .hover\:bg-\[#ffffff12\]:hover { background-color: rgba(0,0,0,0.06) !important; }
+
+/* Top-level structural regions */
+[data-theme="light"] body {
+  background-color: #F5F7FB !important;
+  color: #0B0D12 !important;
+}
+[data-theme="light"] header {
+  background-color: #FFFFFF !important;
+  border-bottom-color: rgba(0,0,0,0.09) !important;
+}
+[data-theme="light"] #storyBanner,
+[data-theme="light"] #xpBar {
+  background-color: #F5F7FB !important;
+  border-bottom-color: rgba(0,0,0,0.07) !important;
+  color: #0B0D12 !important;
+}
+[data-theme="light"] #whyToggle,
+[data-theme="light"] #safetyToggle {
+  background-color: rgba(0,0,0,0.04) !important;
+  border-color: rgba(0,0,0,0.09) !important;
+  color: #4A5068 !important;
+}
+
+/* Chart area — keep dark (trading charts always render better dark) */
+[data-theme="light"] #chart-wrapper,
+[data-theme="light"] #chart-container,
+[data-theme="light"] [id*="chart"] {
+  background-color: #0B0D12 !important;
+}
+
+/* Watchlist / order panel */
+[data-theme="light"] #watchlist-panel,
+[data-theme="light"] #order-panel,
+[data-theme="light"] #bottom-panel {
+  background-color: #FFFFFF !important;
+  border-color: rgba(0,0,0,0.09) !important;
+  color: #0B0D12 !important;
+}
+/* Dark theme: Tailwind accent text on tinted chips was 3.9-4.4:1 */
+[data-theme="dark"] .text-kblue\/70, [data-theme="dark"] .speed-btn.active, [data-theme="dark"] #levelBadge { color: #6ea8ff; }
+[data-theme="dark"] .text-kred\/70 { color: #ff8591; }
+[data-theme="dark"] .explain-text strong[style*="e05260"] { color: #ff8591 !important; }
+[data-theme="dark"] .explain-text[style*="e05260aa"] { color: #ff8591 !important; }
+
+/* This page keeps its dark canvas in light theme, so the shared float back button must stay light-on-dark here */
+html:root[data-theme="light"] #floatBackBtn { color: #f0f2f8 !important; background: #1e2230 !important; border-color: rgba(255,255,255,0.22) !important; }
