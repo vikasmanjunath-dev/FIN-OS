@@ -797,6 +797,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
 @media (max-width: 900px) { .floating-orb { top: 8px; right: 12px; bottom: auto; width: 44px; height: 44px; font-size: 1.15rem; } }
 @media (max-width: 360px) { .text-reveal { font-size: 1.6rem; } .main-viewport { padding-inline: 14px; } .auth-glass { padding: 20px; } }
 </style>
+<link rel="icon" type="image/svg+xml" href="assets/icons/icon-192.svg">
 </head>
 <body>
 
@@ -851,7 +852,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
           </div>
 
           <div class="forms-container">
-            <form id="identityForm" class="auth-form active"
+            <form method="post" id="identityForm" class="auth-form active"
                   role="tabpanel" aria-labelledby="tab-signin" novalidate>
               <div class="input-group">
                 <label for="loginEmail">Email address</label>
@@ -886,7 +887,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
               </button>
             </form>
 
-            <form id="genesisForm" class="auth-form"
+            <form method="post" id="genesisForm" class="auth-form"
                   role="tabpanel" aria-labelledby="tab-signup" novalidate>
               <div class="input-group">
                 <label for="regName">Full name</label>
