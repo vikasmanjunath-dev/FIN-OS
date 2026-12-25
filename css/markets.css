@@ -150,7 +150,7 @@
   white-space: nowrap;
   font-size: .88rem;
   font-weight: 600;
-  transition: all .22s ease;
+  transition: all .22s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   position: relative;
   overflow: hidden;
 }
@@ -905,7 +905,7 @@
   font-size: 1.1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all .28s cubic-bezier(.34,1.56,.64,1);
+  transition: all .28s cubic-bezier(.34,1.56,.64,1); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   position: relative;
   overflow: hidden;
 }
@@ -1015,7 +1015,7 @@
   text-transform: uppercase;
   overflow: hidden;
   box-shadow: 0 0 30px rgba(199,240,0,.28), 0 8px 24px rgba(0,0,0,.2);
-  transition: all .3s cubic-bezier(.2,.8,.2,1);
+  transition: all .3s cubic-bezier(.2,.8,.2,1); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 .deep-dive-btn::before {
   content: '';
@@ -1118,7 +1118,7 @@
   font-size: 1.2rem;
   border-radius: 14px;
   box-shadow: 0 0 30px rgba(0,243,255,.15), inset 0 0 20px rgba(0,243,255,.05);
-  transition: all .4s cubic-bezier(.175,.885,.32,1.275);
+  transition: all .4s cubic-bezier(.175,.885,.32,1.275); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   position: relative;
   overflow: hidden;
   text-transform: uppercase;
