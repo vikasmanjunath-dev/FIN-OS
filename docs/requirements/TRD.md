@@ -16,7 +16,7 @@ Defines technical stack, performance budgets, security, accessibility, and integ
 
 | Layer | Technology | Notes |
 |---|---|---|
-| HTML | HTML5 | 117 pages, no framework overhead |
+| HTML | HTML5 | 127 pages, no framework overhead |
 | CSS | CSS3 + custom properties | 137-token design system |
 | JavaScript | Vanilla ES6+ | No build step; 111 modules |
 | React app | React 19 + Vite 5 + Tailwind | Budget app (`ExpenseTracker/finos-budget/`) — **not present in this repo snapshot** (verified Oct 1, 2026); still referenced in `.vercelignore` and in rewrites below |
@@ -28,7 +28,7 @@ Defines technical stack, performance budgets, security, accessibility, and integ
 
 | File | Purpose |
 |---|---|
-| `css/design-tokens.css` | 137 CSS variables — single source of truth |
+| `css/design-tokens.css` | 100 CSS variables — single source of truth |
 | `css/interactions.css` | 180+ zero-fill hover effects |
 | `css/theme.css` | 360 light-mode rules |
 | `css/base.css` | Reset, typography, WCAG focus rings |
@@ -43,12 +43,12 @@ Defines technical stack, performance budgets, security, accessibility, and integ
 | `js/theme-init.js` | Anti-FOUC — inline IIFE, runs before first paint |
 | `js/interactions.js` | Hover override engine |
 | `js/ui.js` | Theme toggle + card animation + focus tracking |
-| `js/finos-widget.js?v=10` | AI overlay (ALL 119 pages + ALL 88 calculators) |
+| `js/finos-widget.js?v=10` | AI overlay (120 of 127 pages and 76 of 90 calculators) |
 | `js/finos-context.js` | User-state collector + postMessage bridge |
 | `js/finos-alerts.js` | Alert bell |
 | `js/finos-health-score.js` | Health score badge |
 | `js/guard.js` | Auth route guard |
-| `js/arya-sidebar-panel.js` | Arya AI sidebar panel — 8-tab (Chat/Plan/Map/Life/Pulse/Cal/India/Agent), 113 pages; 7,945 lines; IIFE; injects own CSS; `AryaSidebar` public API |
+| `js/arya-sidebar-panel.js` | Arya AI sidebar panel — 8-tab (Chat/Plan/Map/Life/Pulse/Cal/India/Agent); 7,777 lines; IIFE; injects own CSS; `AryaSidebar` public API |
 | `js/arya-roadmap.js` | Self-contained visual engine — 990 lines; `injectStyles()`, `renderRoadmap()`, `renderMindmap()` (pan/zoom SVG), `renderTimeline()` (drag-scroll); `AryaRoadmap` public API |
 | `js/[page].js` (101 files) | Per-page logic |
 
@@ -191,7 +191,7 @@ Rate: `+12%`, Pitch: `-3Hz`.
 | Parameter | Value |
 |---|---|
 | Version query string | `?v=10` (all 186 pages) |
-| Coverage | ALL 117 HTML pages + ALL 88 calculator pages |
+| Coverage | 120 of 127 pages and 76 of 90 calculators |
 | Iframe preload | 2 s after page load via `setTimeout(_loadIframe, 2000)` |
 | Context send delay | 200 ms after iframe `load` event (was 800 ms) |
 | Context refresh interval | Every 90 s (`setInterval(sendContextToIframe, 90_000)`) |
@@ -203,7 +203,7 @@ Rate: `+12%`, Pitch: `-3Hz`.
 
 | Spec | Value |
 |---|---|
-| `FINOS_PAGES` entries | 130+ (all 117 HTML pages + all 88 calculators) |
+| `FINOS_PAGES` entries | 130+ (the site pages and calculators) |
 | Trigger detection | `NAV_TRIGGER` regex: English + Hindi/Hinglish trigger words |
 | Match algorithm | Longest keyword match in `FINOS_PAGES[].keys` array |
 | Min keyword score | 5 characters (to avoid accidental matches) |
@@ -267,7 +267,7 @@ Rate: `+12%`, Pitch: `-3Hz`.
 | Calculator load | <1000 ms |
 | Calculator result render | <100 ms after input |
 | JS bundle per page | <50 KB |
-| FOUC on page load | 0 (anti-FOUC on all 117 pages) |
+| FOUC on page load | 0 (anti-FOUC (coverage NOT VERIFIED)) |
 | Theme switch | 0 ms (CSS variable update) |
 | Voice first audio | <2 s |
 | STT latency (Whisper tiny) | <150 ms |
@@ -309,7 +309,7 @@ Rate: `+12%`, Pitch: `-3Hz`.
 | Light-mode coverage | 360 rules in `theme.css` covering all component types |
 | Hover system | Zero-fill vocabulary — all effects via `interactions.css` |
 | Inline style blocks | Must not contain hardcoded dark hex or opacity surfaces |
-| Toggle coverage | Theme toggle on **all 117 pages** |
+| Toggle coverage | Theme toggle on all pages (NOT VERIFIED) |
 | WCAG compliance | `color-scheme` set per theme; native controls adapt automatically |
 
 ---
@@ -403,6 +403,6 @@ Status       Deployed but disabled (CLOUD_MODE=false)
 | Dependency isolation | Each Python service in its own `.venv` |
 | Backwards compatibility | Both `finos-theme` and `theme` localStorage keys checked |
 | Graceful degradation | Voice offline → widget shows OFFLINE; calculators work without any backend |
-| Offline first | All 88 calculators + all education pages fully offline |
+| Offline first | All calculators + all education pages fully offline |
 | No git requirement | Deploy directly via `vercel --prod --yes` (no git repo) |
-| Widget universality | `finos-widget.js?v=10` on every page — 117 HTML + 88 calculators = 205 pages |
+| Widget universality | `finos-widget.js?v=10` on 120 of 127 pages and 76 of 90 calculators |
