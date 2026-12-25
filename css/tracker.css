@@ -104,7 +104,7 @@
   padding: 30px;
   position: relative;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   backdrop-filter: blur(10px);
 }
 
@@ -216,7 +216,7 @@
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   box-shadow: 0 0 20px rgba(199, 240, 0, 0.2);
 }
 
