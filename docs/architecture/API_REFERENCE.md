@@ -443,3 +443,11 @@ Common status codes:
 - `404` — resource not found
 - `422` — validation error (FastAPI)
 - `500` — server error
+
+## Cloud chat: `POST /api/chat` (Vercel Edge, `api/chat.js`)
+
+`Authorization: Bearer <Supabase access token>` is required. Body: `{ messages, model?, stream?, max_tokens? }`.
+Limits: 64 KiB body, 30 messages, 8,000 characters each and 24,000 in total, 1,024 tokens, one allowed model, 20 requests a minute per
+address per instance, origin allow-list. Errors: 401 (no valid session), 403 (origin), 405, 413, 429, 400, 502, 503 (no model key).
+An unreachable sign-in service also gives 401. Env: `OPENROUTER_API_KEY`; optional `SUPABASE_URL`, `SUPABASE_ANON_KEY`.
+No page or app in this repository calls it today.
