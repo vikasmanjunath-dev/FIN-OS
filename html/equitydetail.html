@@ -34,6 +34,11 @@
   <link rel="stylesheet" href="../css/interactions.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
   <script src="../js/supabase-config.js"></script>
+<style>/* Scripts add to this page after it appears. Keep what they push around unseen until then; the animation
+   reveals it anyway if a script fails. */
+body:not([data-filled]) :is(#scrollContainer) { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
+@keyframes finos-reveal { to { visibility: visible; } }</style>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 </head>
 <body data-nav-parent="markets.html">
 
@@ -498,5 +503,6 @@
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
 <script src="../js/sidebar.js"></script>
+<script>window.addEventListener('load', function () { (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); }); });</script>
 </body>
 </html>
