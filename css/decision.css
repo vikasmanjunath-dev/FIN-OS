@@ -76,7 +76,7 @@
   padding: 24px;
   border-radius: 16px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   position: relative;
   overflow: hidden;
 }
@@ -90,7 +90,7 @@
   font-size: 0.7rem;
   margin-top: 15px;
   color: var(--text-muted);
-  transition: all 0.3s;
+  transition: all 0.3s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 /* SCENARIO BOX */
@@ -140,7 +140,7 @@
   border-radius: 100px;
   text-decoration: none;
   font-weight: 800;
-  transition: all 0.3s;
+  transition: all 0.3s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 .next-module-btn:hover { background: transparent; filter: brightness(1.1); box-shadow: 0 0 30px var(--accent), 0 8px 28px rgba(79,124,255,.3); transform: translateY(-2px); }
 
