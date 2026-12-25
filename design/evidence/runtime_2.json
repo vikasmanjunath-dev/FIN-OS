@@ -1,0 +1,260 @@
+{
+ "404.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 41625,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/calculators.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 791706,
+  "nofocus": [],
+  "trap": "a.calc-card"
+ },
+ "html/couple-finance.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1266153,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/dashboard.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1652562,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/diagnostics.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1379382,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/emergency-fund.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1307834,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/fd-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1277542,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/financial-being.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1322699,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/fnodetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1313686,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/gold-tracker.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1329366,
+  "nofocus": [
+   "input#gt-physical-date.gt-inp"
+  ],
+  "trap": "input#gt-physical-date.gt-inp"
+ },
+ "html/impact-detail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1197064,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insight-emi.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1239176,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/insurance-directory.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1256204,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/itr-summary.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1233369,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-crypto.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1083879,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-fno.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1333876,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-insurance.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1505785,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/learn-technical.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1392476,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/market-intel.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1305949,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/mfdetail.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 302496,
+  "nofocus": [],
+  "trap": "a.toc-link"
+ },
+ "html/money-score.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1139184,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/not-money.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1559346,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/passive-income.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1317527,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/principles.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1394575,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/real-estate.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1394067,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/roadmaps.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1151333,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/simulator-guide.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1127315,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/start.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1279864,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/tax-harvest.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1229190,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/tools.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1333852,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/trading-brain.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1444621,
+  "nofocus": [],
+  "trap": false
+ },
+ "html/train-mindset.html": {
+  "w": 320,
+  "w200": 320,
+  "errors": [],
+  "bytes": 1362755,
+  "nofocus": [],
+  "trap": false
+ }
+}
