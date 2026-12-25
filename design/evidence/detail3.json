@@ -1,0 +1,417 @@
+{
+ "html/simulator-guide.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".max-w-2xl > strong"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 13,
+     "ex": [
+      ".max-w-2xl > strong",
+      ".px-3.bg-\\[\\#ffffff05\\].gap-2",
+      ".space-y-4.text-sm.text-gray-400 > p",
+      ".space-y-4.text-sm.text-gray-400 > p > strong",
+      ".bg-blue-500\\/20.text-blue-400.text-\\[10px\\]",
+      ".bg-\\[\\#141418\\].hover\\:border-kblue\\/30.hover\\:-translate-y-1:nth-child(1) > .text-xs.mb-3",
+      ".bg-\\[\\#141418\\].hover\\:border-kblue\\/30.hover\\:-translate-y-1:nth-child(1) > .bg-black\\/50.font-mono.p-3",
+      ".bg-black\\/50.font-mono.p-3 > .text-kgold",
+      ".bg-red-500\\/20",
+      ".bg-\\[\\#141418\\].hover\\:border-kblue\\/30.hover\\:-translate-y-1:nth-child(2) > .text-xs.mb-3",
+      ".gap-2.flex > .bg-\\[\\#ffffff05\\].text-\\[10px\\].py-1:nth-child(1)",
+      ".bg-\\[\\#ffffff05\\].text-\\[10px\\].py-1:nth-child(2)",
+      ".bg-\\[\\#ffffff05\\].text-\\[10px\\].py-1:nth-child(3)"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/investor-profile.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/investor-mindset.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 6,
+     "ex": [
+      ".mt-1.tracking-widest.text-gray-400",
+      "a[aria-label=\"Initialization\"] > .md\\:inline.font-medium.hidden",
+      "a[aria-label=\"Investor Mindset\"] > .md\\:inline.font-medium.hidden",
+      "a[aria-label=\"Decision Engine\"] > .md\\:inline.font-medium.hidden",
+      "a[aria-label=\"Risk Protection\"] > .md\\:inline.font-medium.hidden",
+      "a[aria-label=\"Opportunity Radar\"] > .md\\:inline.font-medium.hidden"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/learn-metrics.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 5,
+     "ex": [
+      ".cat-val.metric-card[data-cat=\"val\"]:nth-child(17) > .m-tag",
+      ".cat-mgmt.metric-card[data-cat=\"mgmt\"]:nth-child(20) > .m-tag",
+      ".cat-mgmt.metric-card[data-cat=\"mgmt\"]:nth-child(21) > .m-tag",
+      ".cat-risk.metric-card[data-cat=\"risk\"]:nth-child(22) > .m-tag",
+      ".cat-risk.metric-card[data-cat=\"risk\"]:nth-child(23) > .m-tag"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/fd-tracker.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "a[href$=\"learn-equity.html\"]"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "a[href$=\"learn-equity.html\"]"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/life-goals-planner.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#g-amt-1"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#g-amt-1"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/settings.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/simulator-landing.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  }
+ }
+}
