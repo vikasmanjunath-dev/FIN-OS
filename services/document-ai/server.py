@@ -43,7 +43,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[o.strip() for o in os.getenv("DOCAI_CORS", "https://finos1.vercel.app").split(",") if o.strip() not in ("", "*")],
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
