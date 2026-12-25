@@ -66,7 +66,8 @@ DOC_SYSTEM = (
 
 # ── Flask app ─────────────────────────────────────────────────────────────────
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=[r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?$"] + [o.strip() for o in os.getenv("PARSER_CORS", "https://finos1.vercel.app").split(",") if o.strip() not in ("", "*")])
+app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024  # same 10 MB limit as server.py
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # 1. TEXT EXTRACTION
@@ -674,4 +675,4 @@ if __name__ == "__main__":
         print("   POST /parse        → parse document")
         print("   POST /detect-type  → detect doc type")
         print("   GET  /health       → service health")
-        app.run(host="0.0.0.0", port=5050, debug=True)
+        app.run(host=os.getenv("PARSER_HOST", "127.0.0.1"), port=5050)  # never debug=True: its debugger runs code
