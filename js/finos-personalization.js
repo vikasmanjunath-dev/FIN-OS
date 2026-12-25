@@ -724,8 +724,8 @@
                    display:flex;align-items:flex-start;gap:12px;">
                 <span style="font-size:20px;flex-shrink:0;margin-top:1px;">${n.icon}</span>
                 <div style="flex:1;min-width:0;">
-                  <div style="font-size:13px;font-weight:700;color:${c.text};margin-bottom:3px;">${n.title}</div>
-                  <div style="font-size:12px;color:rgba(255,255,255,.55);line-height:1.5;">${n.body}</div>
+                  <div style="font-size:13px;font-weight:700;color:${c.text};margin-bottom:3px;">${_esc(n.title)}</div>
+                  <div style="font-size:12px;color:rgba(255,255,255,.55);line-height:1.5;">${_esc(n.body)}</div>
                   ${n.href ? `<a href="${n.href}" style="font-size:11px;font-weight:700;color:${c.text};text-decoration:none;margin-top:6px;display:inline-block;">${n.action} →</a>` : ''}
                 </div>
               </div>`;
