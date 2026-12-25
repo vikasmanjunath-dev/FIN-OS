@@ -302,8 +302,12 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@finos_app">
   <link rel="stylesheet" href="../css/interactions.css">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+<link rel="manifest" href="../manifest.json">
 </head>
 <body>
+<div id="local-only-note" role="note" hidden style="padding:10px 16px;font-size:13px;text-align:center;border-bottom:1px solid var(--border-soft,#333);color:var(--text-primary,#eee);background:var(--bg-surface,#14182a)">This feature needs FIN-OS services running on your own computer. It will not connect from the public website.</div>
+<script>if(!['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname))document.getElementById('local-only-note').hidden=false;</script>
 <div class="app">
 
   <!-- SIDEBAR -->
