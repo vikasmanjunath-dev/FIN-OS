@@ -89,7 +89,7 @@ html, body {
   font-size: 0.95rem;
   padding: 10px 16px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  transition: all 0.2s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   border-left: 2px solid transparent;
   font-weight: 500;
 }
@@ -107,7 +107,7 @@ html, body {
   border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
   color: var(--text-primary, #fff);
   text-decoration: none; font-weight: 600;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 .back-btn:hover { background: transparent; border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 1px rgba(79,124,255,.18); }
 
@@ -306,7 +306,7 @@ html, body {
   font-size: 0.9rem;
   
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   box-shadow: 0 4px 15px rgba(0,0,0,0.2);
   position: relative;
   overflow: hidden;
