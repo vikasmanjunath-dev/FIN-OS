@@ -95,11 +95,13 @@ def test_the_release_numbers_for_a_seeded_cohort(sql):
     start, later = week(6), week(2)                                          # later = start + 4 weeks
     sql(upsert(uid(1), start, 3, True) + upsert(uid(1), later, 1, False)     # acted first, came back in week 4
         + upsert(uid(2), start, 1, True, "app")                              # acted first, gone
-        + upsert(uid(3), start, 0, False))                                   # visited, never acted
+        + upsert(uid(3), start, 0, False)                                    # visited, never acted
+        + upsert(uid(4), week(4), 1, False))                                 # week 4 has only just begun: not reported yet
     rows = sql(open(os.path.join(ROOT, "scripts", "wama.sql")).read())
     got = {tuple(r.split("|")[:2]): float(r.split("|")[2]) for r in rows}
     assert got[("wama", start)] == 2 and got[("wama", later)] == 1
-    assert got[("activation_pct", "all")] == 66.7
+    assert ("w4_retention_pct", week(4)) not in got
+    assert got[("activation_pct", "all")] == 50.0
     assert got[("w4_retention_pct", start)] == 33.3
     sql("DELETE FROM usage_weekly")
 
