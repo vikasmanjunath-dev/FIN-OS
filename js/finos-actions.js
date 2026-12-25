@@ -28,7 +28,11 @@
   function read() {
     try {
       const v = JSON.parse(root.localStorage.getItem(KEY));
-      if (v && typeof v.weeks === 'object' && v.weeks && !Array.isArray(v.weeks)) return v;
+      if (v && typeof v.weeks === 'object' && v.weeks && !Array.isArray(v.weeks)) {
+        // a damaged entry (or one from a hand-edited backup) must not make a later save throw
+        Object.keys(v.weeks).forEach((w) => { if (!/^\d{4}-W\d{2}$/.test(w) || !v.weeks[w] || typeof v.weeks[w] !== 'object') delete v.weeks[w]; });
+        return v;
+      }
     } catch (e) { /* missing or corrupt: start again */ }
     return { weeks: {} };
   }
@@ -61,7 +65,8 @@
     const row = data.weeks[week] || { n: 0, first: false };
     row.n += 1;
     data.weeks[week] = row;
-    if (now.getTime() - data.born <= FIRST_SESSION_MS) {
+    const since = now.getTime() - data.born;                  // negative when the clock was set back
+    if (since >= 0 && since <= FIRST_SESSION_MS) {
       const born = data.weeks[isoWeek(new Date(data.born))];
       if (born) born.first = true;
     }
