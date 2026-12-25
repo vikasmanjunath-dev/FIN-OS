@@ -29,6 +29,9 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (root) {
   'use strict';
 
+  /** Public gateway for deployed pages (null = no hosted backend). Set by deploy/set-api-domain.sh. */
+  const DEFAULT_GATEWAY = null;
+
   /** service → { gateway path segment, dev port, health path } */
   const SERVICES = {
     arya:   { seg: 'arya',   port: 7475, health: '/health' },
@@ -53,7 +56,8 @@
 
   function gatewayBase() {
     try { const v = root.localStorage && root.localStorage.getItem('finos_api_gateway'); if (v) return v.replace(/\/+$/, ''); } catch (_) {}
-    return root.FINOS_API_GATEWAY ? String(root.FINOS_API_GATEWAY).replace(/\/+$/, '') : null;
+    if (root.FINOS_API_GATEWAY) return String(root.FINOS_API_GATEWAY).replace(/\/+$/, '');
+    return isLocalPage() ? null : DEFAULT_GATEWAY;   // hosted default applies to deployed pages only, never to localhost dev
   }
   function isLocalPage() {
     const h = root.location && root.location.hostname;
