@@ -31,6 +31,11 @@
   <script src="../js/finos-format.js"></script>
   <script src="../js/finos-import.js"></script>
   <script src="../js/finos-net-worth.js?v=2" defer></script>
+<style>/* Scripts add to this page after it appears. Keep what they push around unseen until then; the animation
+   reveals it anyway if a script fails. */
+body:not([data-filled]) :is(#nw-tabs ~ *) { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
+@keyframes finos-reveal { to { visibility: visible; } }</style>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 </head>
 <body>
 <a class="finos-skip-link" href="#main">Skip to content</a>
@@ -264,5 +269,6 @@ document.addEventListener('finos-networth-updated', () => {
 <script src="../js/interactions.js" defer></script>
 <script src="../js/mobile-nav.js" defer></script>
 <script src="../js/pwa-init.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
 </body>
 </html>
