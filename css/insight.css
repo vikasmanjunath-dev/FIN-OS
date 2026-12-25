@@ -7,7 +7,7 @@
 .insight-wrapper {
   display: grid;
   grid-template-columns: 260px 1fr;
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100svh;
   background: var(--bg-main);
   
   /* 🚨 CRITICAL FIX: Forces Text Color to White in Dark Mode */
@@ -110,7 +110,7 @@
   font-weight: 600;
   font-size: 0.9rem;
   
-  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 .back-btn:hover {
