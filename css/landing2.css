@@ -237,7 +237,7 @@ section { position: relative; padding-block: clamp(72px, 10vw, 128px); overflow-
 .orbit__chip.out { border-color: rgba(var(--c3), .5); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: var(--s3); }
-.tab { padding: 10px 18px; border-radius: var(--r-pill); border: 1px solid var(--line2); background: var(--surface); font-weight: 700; font-size: .875rem; color: var(--text2); transition: all .25s; min-height: 44px; }
+.tab { padding: 10px 18px; border-radius: var(--r-pill); border: 1px solid var(--line2); background: var(--surface); font-weight: 700; font-size: .875rem; color: var(--text2); transition: all .25s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter; min-height: 44px; }
 .tab:hover { color: var(--text); border-color: var(--lime-ink); }
 .tab[aria-selected="true"] { background: rgb(var(--sel, var(--c1))); border-color: transparent; color: var(--on-lime); }
 [data-theme="light"] .tab[aria-selected="true"] { color: #fff; }
@@ -271,7 +271,7 @@ section { position: relative; padding-block: clamp(72px, 10vw, 128px); overflow-
 .col--good { border-color: rgba(var(--c1), .4); }
 .nodes { display: grid; gap: 0; }
 .nodes li { position: relative; padding: 10px 0 10px 32px; font-weight: 600; color: var(--text2); transition: color .4s; }
-.nodes li::before { content: ""; position: absolute; left: 6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; border: 2px solid var(--line2); background: var(--bg); transition: all .4s; z-index: 1; }
+.nodes li::before { content: ""; position: absolute; left: 6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; border: 2px solid var(--line2); background: var(--bg); transition: all .4s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter; z-index: 1; }
 .nodes li::after { content: ""; position: absolute; left: 11px; top: calc(50% + 8px); width: 2px; height: calc(100% - 4px); background: var(--line); }
 .nodes li:last-child::after { display: none; }
 .nodes li.on { color: var(--text); }
@@ -306,7 +306,7 @@ section { position: relative; padding-block: clamp(72px, 10vw, 128px); overflow-
 .bal b { font-family: var(--f-mono); font-size: 1.5rem; color: var(--lime-ink); }
 /* beliefs */
 .belief-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
-.belief-grid button { padding: var(--s3); border-radius: var(--r3); border: 1px solid var(--line2); background: var(--surface); text-align: left; font-weight: 700; line-height: 1.45; transition: all .3s var(--ease); min-height: 88px; }
+.belief-grid button { padding: var(--s3); border-radius: var(--r3); border: 1px solid var(--line2); background: var(--surface); text-align: left; font-weight: 700; line-height: 1.45; transition: all .3s var(--ease); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter; min-height: 88px; }
 .belief-grid button:hover { transform: translateY(-3px); border-color: var(--lime-ink); }
 .belief-grid button.active { background: rgba(var(--c1), .14); border-color: rgba(var(--c1), .7); }
 .belief-result { margin-top: var(--s3); padding: var(--s3); border-radius: var(--r2); background: var(--surface); border: 1px dashed var(--line2); color: var(--text2); min-height: 80px; transition: opacity .3s, transform .3s; }
@@ -333,7 +333,7 @@ section { position: relative; padding-block: clamp(72px, 10vw, 128px); overflow-
 .faq details[open] summary::after { transform: rotate(45deg); background-color: rgba(var(--c1), .25); }
 .faq summary:hover { color: var(--lime-ink); }
 .faq .ans { padding: 0 28px 24px; color: var(--text2); max-width: 70ch; }
-.faq .ans a { color: var(--lime-ink); text-decoration: underline; text-underline-offset: 3px; }
+.faq .ans a { padding-block: 3px; color: var(--lime-ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- final CTA ----------------------------------------------------------- */
 .final { padding-block: clamp(80px, 12vw, 160px); }
@@ -362,7 +362,7 @@ section { position: relative; padding-block: clamp(72px, 10vw, 128px); overflow-
 }
 @media (max-width: 860px) {
   .burger { display: grid; }
-  .nav__links { position: fixed; inset: var(--nav-h) 0 auto 0; flex-direction: column; gap: 4px; padding: var(--s2) var(--gut) var(--s3); background: var(--bg2); box-shadow: 0 24px 48px rgba(0, 0, 0, .35); border-bottom: 1px solid var(--line); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: all .3s var(--ease); }
+  .nav__links { position: fixed; inset: var(--nav-h) 0 auto 0; flex-direction: column; gap: 4px; padding: var(--s2) var(--gut) var(--s3); background: var(--bg2); box-shadow: 0 24px 48px rgba(0, 0, 0, .35); border-bottom: 1px solid var(--line); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: all .3s var(--ease); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter; }
   .nav__links.open { transform: none; opacity: 1; visibility: visible; }
   .nav__links a { padding: 14px 16px; font-size: 1.0625rem; }
   .nav__act .btn { display: none; }
@@ -426,7 +426,7 @@ section { position: relative; padding-block: clamp(72px, 10vw, 128px); overflow-
 .rail { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 60; display: none; flex-direction: column; gap: 14px; pointer-events: none; }
 @media (min-width: 1360px) { .rail { display: flex; } }
 .rail li { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font: 600 var(--t-micro)/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); opacity: .55; transition: opacity .3s, color .3s; }
-.rail li::after { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; transition: all .3s var(--ease); }
+.rail li::after { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; transition: all .3s var(--ease); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter; }
 .rail li.on { opacity: 1; color: var(--lime-ink); } .rail li.on::after { background: var(--lime-ink); box-shadow: 0 0 12px rgba(var(--c1), .9); transform: scale(1.4); }
 .rail li:not(.on) span { display: none; }
 
@@ -518,7 +518,8 @@ section { position: relative; padding-block: clamp(72px, 10vw, 128px); overflow-
 .hero h1 .grad { text-shadow: none; }   /* transparent gradient text would show its own shadow through the glyphs and look dull */
 .stage { background: linear-gradient(180deg, rgba(var(--ink), .08), rgba(var(--ink), .03)), color-mix(in srgb, var(--bg2) 55%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
 .stage__read { padding-top: var(--s1); }
-.intro { display: none; }
+/* The overlay only: <html> also carries the class "intro", and a bare .intro rule hid the whole page. */
+div.intro { display: none; }
 html.intro .intro { display: grid; position: fixed; inset: 0; z-index: 300; place-items: center; background: var(--bg); clip-path: circle(150% at 50% 50%); transition: clip-path .95s var(--ease); animation: introFail .01s 4s forwards; }
 html.intro.intro-out .intro { clip-path: circle(0% at 50% 50%); }
 @keyframes introFail { to { visibility: hidden; } }
