@@ -58,14 +58,14 @@ def test_the_page_lists_every_registry_flow_and_only_the_data_carrying_ones_are_
 def test_consent_is_off_by_default_can_be_given_and_withdrawn_and_is_remembered(env):
     ctx, pg, errors = open_page(env)
     boxes = pg.locator("#pv-consents input[type=checkbox]")
-    assert boxes.count() == 3                                        # relay, feedback, usage
-    assert not any(boxes.nth(i).is_checked() for i in range(3))
+    assert boxes.count() == 4                                        # relay, feedback, usage, money actions
+    assert not any(boxes.nth(i).is_checked() for i in range(4))
     assert "never turned this on" in pg.inner_text("#pv-consents")
     assert pg.evaluate("localStorage.getItem('finos_consents')") is None             # visiting the page records nothing
     pg.check("#pv-c-feedback")
     assert "Turned on" in pg.inner_text("#pv-status")
     rec = json.loads(pg.evaluate("localStorage.getItem('finos_consents')"))
-    assert rec["feedback"]["granted"] is True and "usage" not in rec                  # one yes never implies another
+    assert rec["feedback"]["granted"] is True and "usage" not in rec and "actions" not in rec                  # one yes never implies another
     pg.reload(wait_until="domcontentloaded")
     pg.wait_for_selector("#pv-consents input")
     assert pg.is_checked("#pv-c-feedback") and not pg.is_checked("#pv-c-usage")
