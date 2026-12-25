@@ -1,0 +1,256 @@
+{
+ "html/fd-tracker.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#finos-qc-fab"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#finos-qc-fab"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/life-goals-planner.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#g-amt-1"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#g-amt-1"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/simulator-landing.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  }
+ },
+ "html/learn-metrics.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 2,
+     "ex": [
+      ".cat-mgmt.metric-card[data-cat=\"mgmt\"]:nth-child(20) > .m-tag",
+      ".cat-mgmt.metric-card[data-cat=\"mgmt\"]:nth-child(21) > .m-tag"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/simulator-guide.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ }
+}
