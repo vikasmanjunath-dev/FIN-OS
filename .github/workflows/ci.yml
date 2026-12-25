@@ -20,6 +20,9 @@ concurrency:
 env:
   TZ: Asia/Kolkata               # the calendar/date tests assert IST-safe behaviour
 
+permissions:
+  contents: read
+
 jobs:
   fast:
     if: github.event_name != 'schedule'
