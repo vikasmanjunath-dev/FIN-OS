@@ -7,7 +7,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
-  <title>Options Intelligence | FIN-OS</title>
+  <title>Options Intelligence | FIN-OS</title><meta name="description" content="Work through a call or put options view step by step. Educational, not advice."><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Options Intelligence | FIN-OS"><meta property="og:description" content="Work through a call or put options view step by step. Educational, not advice."><meta property="og:image" content="../assets/og-image.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap">
@@ -505,19 +505,19 @@
           <div class="opt-input-row">
             <div>
               <label class="opt-label">Spot Price (₹)</label>
-              <input class="opt-input" id="g-spot" type="number" value="22000">
+              <input class="opt-input" id="g-spot" aria-label="Spot price in rupees" type="number" inputmode="decimal" value="22000">
             </div>
             <div>
               <label class="opt-label">Strike Price (₹)</label>
-              <input class="opt-input" id="g-strike" type="number" value="22000">
+              <input class="opt-input" id="g-strike" aria-label="Strike price in rupees" type="number" inputmode="decimal" value="22000">
             </div>
             <div>
               <label class="opt-label">Days to Expiry</label>
-              <input class="opt-input" id="g-dte" type="number" value="7" min="1" max="365">
+              <input class="opt-input" id="g-dte" aria-label="Days to expiry" type="number" inputmode="numeric" value="7" min="1" max="365">
             </div>
             <div>
               <label class="opt-label">Implied Volatility (%)</label>
-              <input class="opt-input" id="g-iv" type="number" value="15" min="1" max="200">
+              <input class="opt-input" id="g-iv" type="number" inputmode="decimal" value="15" min="1" max="200">
             </div>
           </div>
 
