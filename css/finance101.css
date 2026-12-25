@@ -202,7 +202,7 @@
   border-radius: 24px;
   padding: 32px;
   scroll-snap-align: start; /* Snaps to start of container */
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   position: relative;
 }
 
@@ -410,7 +410,7 @@ html, body {
 /* 4. The Content Area (The Scrollable Zone) */
 .main {
   width: calc(100% - 232px);
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100svh;
   height: 100vh;
   margin-left: 232px;
   overflow-y: auto; /* ONLY this part scrolls */
@@ -640,7 +640,7 @@ html, body {
   font-weight: 600;
   text-decoration: none;
   font-size: 1.1rem;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   box-shadow: 0 10px 30px rgba(79, 124, 255, 0.3);
   display: inline-flex;
   align-items: center;
