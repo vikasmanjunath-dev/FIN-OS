@@ -20,7 +20,7 @@
   font-family: var(--font-mono);
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   font-size: 0.9rem;
 }
 
@@ -66,7 +66,7 @@
   border-radius: 20px;
   padding: 30px;
   position: relative;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 .law-card:hover {
@@ -158,7 +158,7 @@ input, select {
   line-height: 30px;
 }
 .alloc-segment.equity { background: var(--accent); width: 70%; transition: width 0.3s; }
-.alloc-segment.debt { background: #4F7CFF; width: 30%; color: #fff; transition: width 0.3s; }
+.alloc-segment.debt { background: var(--accent-fill, #4F7CFF); width: 30%; color: #fff; transition: width 0.3s; }
 
 /* --- GRIDS --- */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
