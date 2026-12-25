@@ -93,3 +93,39 @@ def test_private_key_and_certificate_are_not_tracked_going_forward():
     for d in ("services/arya-ai", "services/alerts", "voiceagent"):
         di = open(os.path.join(ROOT, d, ".dockerignore")).read()
         assert ".env" in di and "*.pem" in di, d                 # `COPY . .` must not bake secrets into an image layer
+
+
+def test_user_id_comes_only_from_a_verified_token(sec):
+    class Res:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b'{"id": "real-user"}'
+
+    def ok(req, timeout):
+        assert req.full_url == "https://x.supabase.co/auth/v1/user"
+        return Res()
+
+    def refused(req, timeout):
+        raise OSError("401")
+
+    token = "t" * 40
+    assert sec.verified_user_id(token, "https://x.supabase.co", "anon", ok) == "real-user"
+    assert sec.verified_user_id(token, "https://x.supabase.co", "anon", refused) is None
+    for bad in (None, "", "short", 123, "t" * 5000, "t" * 30 + "\r\n"):
+        assert sec.verified_user_id(bad, "https://x.supabase.co", "anon", ok) is None
+    src = open(os.path.join(VA, "agent.py")).read()
+    assert src.index('msg["user_id"] = await') < src.index("accepted = self.user_ctx.ingest(msg)")
+
+
+def test_unverified_context_cannot_enter_a_bound_session():
+    src = open(os.path.join(VA, "agent.py")).read()
+    start = src.index("class UserContext:")
+    body = src[src.index("    def ingest(self, data: dict) -> bool:", start):src.index("    def clear(self):", start)]
+    ns = {"_normalize_context_payload": lambda d: d, "log": type("L", (), {"info": lambda *a: None, "warning": lambda *a: None})()}
+    exec("class U:\n    def __init__(self):\n        self.user_id, self._raw, self._phase = None, {}, 'none'\n" + body, ns)
+    u = ns["U"]()
+    assert u.ingest({"user_id": None, "n": 1}) is True                      # guest before anyone signs in
+    assert u.ingest({"user_id": "aaaaaaaaaaaa", "n": 2}) is True
+    for other in ({"user_id": None, "n": 3}, {"user_id": "bbbbbbbbbbbb", "n": 4}):
+        assert u.ingest(other) is False
+    assert u._raw["n"] == 2 and u.user_id == "aaaaaaaaaaaa"
