@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-  <title>Derivatives Masterclass | FIN-OS</title>
+  <title>Derivatives Masterclass | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Derivatives Masterclass | FIN-OS"><meta property="og:description" content="Derivatives (F&O) Masterclass — futures, options, hedging and speculation, explained from first principles."><meta property="og:image" content="../assets/og-image.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap">
@@ -497,42 +497,42 @@
 
           <div>
             <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">SPOT PRICE ₹</label>
-            <input id="fno-spot" type="number" placeholder="e.g. 22500"
+            <input id="fno-spot" type="number" inputmode="decimal" placeholder="e.g. 22500"
               style="width:100%;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);
                      border:1px solid rgba(255,255,255,.12);color:#fff;font-size:13px;outline:none;box-sizing:border-box;">
           </div>
 
           <div>
             <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">STRIKE PRICE ₹</label>
-            <input id="fno-strike" type="number" placeholder="e.g. 22000"
+            <input id="fno-strike" type="number" inputmode="decimal" placeholder="e.g. 22000"
               style="width:100%;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);
                      border:1px solid rgba(255,255,255,.12);color:#fff;font-size:13px;outline:none;box-sizing:border-box;">
           </div>
 
           <div>
             <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">PREMIUM PAID ₹</label>
-            <input id="fno-premium" type="number" placeholder="e.g. 120"
+            <input id="fno-premium" type="number" inputmode="decimal" placeholder="e.g. 120"
               style="width:100%;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);
                      border:1px solid rgba(255,255,255,.12);color:#fff;font-size:13px;outline:none;box-sizing:border-box;">
           </div>
 
           <div>
             <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">DAYS TO EXPIRY</label>
-            <input id="fno-dte" type="number" placeholder="e.g. 7"
+            <input id="fno-dte" type="number" inputmode="numeric" placeholder="e.g. 7"
               style="width:100%;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);
                      border:1px solid rgba(255,255,255,.12);color:#fff;font-size:13px;outline:none;box-sizing:border-box;">
           </div>
 
           <div>
             <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">VIX (India VIX)</label>
-            <input id="fno-vix" type="number" step="0.1" placeholder="e.g. 18.5"
+            <input id="fno-vix" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 18.5"
               style="width:100%;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);
                      border:1px solid rgba(255,255,255,.12);color:#fff;font-size:13px;outline:none;box-sizing:border-box;">
           </div>
 
           <div>
             <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">LOT SIZE</label>
-            <input id="fno-lots" type="number" value="1" placeholder="1"
+            <input id="fno-lots" type="number" inputmode="numeric" value="1" placeholder="1"
               style="width:100%;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);
                      border:1px solid rgba(255,255,255,.12);color:#fff;font-size:13px;outline:none;box-sizing:border-box;">
           </div>
