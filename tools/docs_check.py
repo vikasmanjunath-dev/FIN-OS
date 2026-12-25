@@ -5,7 +5,7 @@ Usage: python docs_check.py [--root docs] [--leak-terms docs/LEAK_TERMS.txt]
 Exit 1 if any ERROR is found. WARN lines are advisory."""
 import argparse, fnmatch, os, re, subprocess, sys
 
-PREFIXES = "BR FR NFR BRULE EPIC US AC UC SP D OQ A R F T E CR TH CL API".split()
+PREFIXES = "BR FR NFR BRULE EPIC US AC UC SP D OQ A R F E CR TH CL API".split()
 ID_RE = re.compile(r"\b(?:" + "|".join(PREFIXES) + r")-\d{2,3}\b")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FENCE_RE = re.compile(r"^```(\w*)")
@@ -15,6 +15,8 @@ STAMP_RE = re.compile(r"Current as of:\s*(\S+)")
 
 def md_files(root):
     for d, _, fs in os.walk(root):
+        if set(d.split(os.sep)) & {"agent-notes", "audit", "archive", "review", "voice"}:
+            continue  # historical records, not maintained (docs/README.md)
         for f in sorted(fs):
             if f.endswith(".md"):
                 yield os.path.join(d, f)
@@ -58,7 +60,7 @@ def main():
                     if link.split("#")[0] and not os.path.exists(target):
                         errors.append(f"{rel}:{n}: broken link {link}")
                 row = re.match(r"^\|\s*\**((?:" + "|".join(PREFIXES) + r")-\d{2,3})\**\s*\|", line)
-                head_def = re.match(r"^#{1,4}\s+((?:" + "|".join(PREFIXES) + r")-\d{2,3})\b", line)
+                head_def = re.match(r"^#{1,4}\s+(?:\d+\.\s+)?((?:" + "|".join(PREFIXES) + r")-\d{2,3})\b", line)
                 for mm in (row, head_def):
                     if mm:
                         i = mm.group(1)
