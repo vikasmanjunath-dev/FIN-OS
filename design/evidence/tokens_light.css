@@ -1,0 +1,68 @@
+:root{
+  color-scheme: light;
+
+  /* Backgrounds */
+  --bg-main:      #F5F7FB;
+  --bg-surface:   #FFFFFF;
+  --bg-glass:     rgba(255, 255, 255, 0.72);
+  --bg-sidebar:   #0E1117;
+  --bg-overlay:   rgba(0, 0, 0, 0.50);
+
+  /* Text */
+  --text-primary:   #0B0D12;
+  --text-secondary: #5A6278;
+  --text-muted:     #5B6578;   /* 5.9:1 on white, 5.2:1 on tinted cards — AA (was #667085: 4.4:1 on tinted cards) */
+  --text-inverse:   #FFFFFF;
+  --text-main:      #0B0D12;   /* backwards-compat alias */
+
+  /* Brand Accent
+     --accent is the FOREGROUND accent (text, links, borders, focus):
+     darkened in light mode to pass AA on white. --accent-primary
+     stays raw brand blue for fills/gradients. */
+  --accent:           #3D63E6;  /* 5.09:1 on white */
+  --ok-ink:           #15803D;  /* green / amber as TEXT colour on light surfaces */
+  --warn-ink:         #B45309;
+  --purple-ink:       #6D38C0;  /* purple as TEXT colour (base #9B5DE5 is 3.3:1 on white) */
+  --accent-ink:       #3556D0;  /* accent as TEXT colour: 5.3:1 on tinted accent surfaces, 6.2:1 on white */
+  --accent-primary:   #4F7CFF;
+  --accent-secondary: #5C7300;  /* lime-as-ink: olive in light (5.37:1) */
+  --accent-soft:      rgba(61, 99, 230, 0.12);
+  --accent-lime-soft: rgba(199, 240, 0, 0.12);
+  --neon-lime:        #5C7300;
+
+  /* Semantic */
+  --color-success:      #16a34a;
+  --color-success-soft: rgba(22, 163, 74, 0.10);
+  --color-error:        #dc2626;
+  --color-error-soft:   rgba(220, 38, 38, 0.10);
+  --color-warning:      #B45309;  /* 5.02:1 on white — AA */
+  --color-warning-soft: rgba(217, 119, 6, 0.10);
+  --color-info:         #0284c7;
+  --color-info-soft:    rgba(2, 132, 199, 0.10);
+
+  /* Borders */
+  --border-soft:   rgba(0, 0, 0, 0.08);
+  --border-medium: rgba(0, 0, 0, 0.14);
+  --border-hard:   rgba(0, 0, 0, 0.24);
+
+  /* Glow */
+  --glow-primary:   rgba(79, 124, 255, 0.30);
+  --glow-secondary: rgba(199, 240, 0, 0.30);
+
+  /* Shadows (light mode — softer) */
+  --card-shadow: var(--shadow-2);
+  --card-shadow-hover: var(--shadow-4);
+
+  /* Theme tokens (t- prefix aliases for backwards compat) */
+  --t-bg:      #F5F7FB;
+  --t-bg2:     #FFFFFF;
+  --t-bg3:     #EEF0F7;
+  --t-surface: #FFFFFF;
+  --t-text:    #0B0D12;
+  --t-text2:   #5A6278;
+  --t-text3:   #667085;
+  --t-border:  rgba(0, 0, 0, 0.08);
+  --t-border2: rgba(0, 0, 0, 0.14);
+  --t-accent:  #3D63E6;
+  --t-shadow:  rgba(0, 0, 0, 0.08);
+}
