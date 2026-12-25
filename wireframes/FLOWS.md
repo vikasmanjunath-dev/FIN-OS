@@ -1,0 +1,125 @@
+# Flows
+
+- **F-01 Sign up and take a first action**: index → login → onboarding → home. Unhappy: wrong password or account exists.
+- **F-02 Import a statement and see the position**: home → track-finances → import-statement → dashboard. Unhappy: unreadable or unsupported file.
+- **F-03 Score money health and act**: home → money-score → financial-hub → emergency-fund. Unhappy: required figures missing.
+- **F-04 Learn a topic in depth**: home → foundations → learn-equity → equitydetail. Unhappy: leaves before answering.
+- **F-05 File-ready tax figures**: financial-hub → tax → itr-summary → ca-advisor. Unhappy: income missing or out of range.
+- **F-06 Sign in or create an account**: index → login. Unhappy: page or data fails to load.
+- **F-07 Choose solo or partner planning**: login → onboarding. Unhappy: page or data fails to load.
+- **F-08 Pick today's next money action**: onboarding → home. Unhappy: page or data fails to load.
+- **F-09 Install the Android app**: index → download. Unhappy: returns without acting.
+- **F-10 Change account, look and complexity**: home → settings. Unhappy: page or data fails to load.
+- **F-11 Record who you are for personalisation**: home → profile. Unhappy: page or data fails to load.
+- **F-12 Tell the team what worked**: home → feedback. Unhappy: page or data fails to load.
+- **F-13 Find a planning tool**: home → tools. Unhappy: page or data fails to load.
+- **F-14 Find a calculator**: home → calculators. Unhappy: page or data fails to load.
+- **F-15 Choose a foundation topic**: home → foundations. Unhappy: page or data fails to load.
+- **F-16 Begin with no prior knowledge**: foundations → start. Unhappy: returns without acting.
+- **F-17 Learn the money basics**: foundations → finance101. Unhappy: returns without acting.
+- **F-18 Learn the rules behind decisions**: foundations → principles. Unhappy: returns without acting.
+- **F-19 Learn how to analyse a market**: foundations → learn-analysis. Unhappy: returns without acting.
+- **F-20 Practise fundamental analysis**: learn-analysis → learn-fundamental. Unhappy: returns without acting.
+- **F-21 Practise technical analysis**: learn-analysis → learn-technical. Unhappy: returns without acting.
+- **F-22 Learn market indicators**: learn-analysis → learn-indicators. Unhappy: returns without acting.
+- **F-23 Learn company metrics**: learn-analysis → learn-metrics. Unhappy: returns without acting.
+- **F-24 Learn what a share is**: foundations → learn-equity. Unhappy: returns without acting.
+- **F-25 Study equity in depth**: learn-equity → equitydetail. Unhappy: returns without acting.
+- **F-26 Learn what a mutual fund is**: foundations → learn-mf. Unhappy: returns without acting.
+- **F-27 Study mutual funds in depth**: learn-mf → mfdetail. Unhappy: returns without acting.
+- **F-28 Learn what an ETF is**: foundations → learn-etf. Unhappy: returns without acting.
+- **F-29 Study ETFs in depth**: learn-etf → etfdetail. Unhappy: returns without acting.
+- **F-30 Learn what debt investing is**: foundations → learn-debt. Unhappy: returns without acting.
+- **F-31 Study the debt market in depth**: learn-debt → debtdetail. Unhappy: returns without acting.
+- **F-32 Learn the money market**: foundations → learn-money-market. Unhappy: returns without acting.
+- **F-33 Study the money market in depth**: learn-money-market → moneydetail. Unhappy: returns without acting.
+- **F-34 Learn what moves a commodity**: foundations → learn-commodity. Unhappy: returns without acting.
+- **F-35 Study commodities in depth**: learn-commodity → commoditydetail. Unhappy: returns without acting.
+- **F-36 Learn currency pairs**: foundations → learn-forex. Unhappy: returns without acting.
+- **F-37 Study forex in depth**: learn-forex → forexdetail. Unhappy: returns without acting.
+- **F-38 Learn how crypto works**: foundations → learn-crypto. Unhappy: returns without acting.
+- **F-39 Study crypto in depth**: learn-crypto → cryptodetail. Unhappy: returns without acting.
+- **F-40 Learn futures and options**: foundations → learn-fno. Unhappy: returns without acting.
+- **F-41 Study derivatives in depth**: learn-fno → fnodetail. Unhappy: returns without acting.
+- **F-42 Learn how cover works**: foundations → learn-insurance. Unhappy: returns without acting.
+- **F-43 Find the kind of cover needed**: learn-insurance → insurance-directory. Unhappy: page or data fails to load.
+- **F-44 See how EMI interest is front loaded**: home → insight-emi. Unhappy: returns without acting.
+- **F-45 See the cost of waiting to invest**: home → insight-sip. Unhappy: returns without acting.
+- **F-46 See how inflation erodes savings**: home → insight-inflation. Unhappy: returns without acting.
+- **F-47 See what an RBI rate change moves**: home → insight-rbi. Unhappy: returns without acting.
+- **F-48 See how debt compounds**: home → insight-debt. Unhappy: returns without acting.
+- **F-49 See what a small change is worth**: home → impact. Unhappy: page or data fails to load.
+- **F-50 Read the detail behind an impact**: impact → impact-detail. Unhappy: page or data fails to load.
+- **F-51 Find where money leaks**: home → system-leak. Unhappy: returns without acting.
+- **F-52 Weigh money against the rest of life**: home → life-wealth. Unhappy: returns without acting.
+- **F-53 Turn a money fear into steps**: roadmap → fear-roadmap. Unhappy: page or data fails to load.
+- **F-54 Build a conservative plan**: roadmap → traditional-roadmap. Unhappy: page or data fails to load.
+- **F-55 Build a trader's plan**: roadmap → trader-roadmap. Unhappy: page or data fails to load.
+- **F-56 Read the personal investing roadmap**: home → roadmap. Unhappy: page or data fails to load.
+- **F-57 Test a money decision before acting**: home → decision. Unhappy: page or data fails to load.
+- **F-58 Pick a self assessment**: home → diagnostics. Unhappy: page or data fails to load.
+- **F-59 Capture attitudes to money**: diagnostics → financial-being. Unhappy: page or data fails to load.
+- **F-60 Walk through income, costs and debts**: diagnostics → know-your-finances. Unhappy: page or data fails to load.
+- **F-61 Find a money personality**: diagnostics → dna. Unhappy: page or data fails to load.
+- **F-62 Score money health and see next moves**: home → money-score. Unhappy: page or data fails to load.
+- **F-63 Learn how strong investors think**: home → investor-mindset. Unhappy: returns without acting.
+- **F-64 Study one investor's method**: investor-mindset → investor-profile. Unhappy: returns without acting.
+- **F-65 Choose how to bring in money data**: home → track-finances. Unhappy: page or data fails to load.
+- **F-66 Bring a bank statement in safely**: track-finances → import-statement. Unhappy: page or data fails to load.
+- **F-67 Read figures out of a document**: track-finances → document-ai. Unhappy: page or data fails to load.
+- **F-68 Record income and spending**: track-finances → tracker. Unhappy: page or data fails to load.
+- **F-69 See the whole position at once**: home → dashboard. Unhappy: page or data fails to load.
+- **F-70 Compare income with outflow**: dashboard → clarity. Unhappy: page or data fails to load.
+- **F-71 Reach every tracker and planner**: home → financial-hub. Unhappy: page or data fails to load.
+- **F-72 Read and share the health report**: dashboard → financial-report. Unhappy: page or data fails to load.
+- **F-73 See progress over time**: dashboard → timeline. Unhappy: page or data fails to load.
+- **F-74 Compare with similar people**: dashboard → benchmarking. Unhappy: page or data fails to load.
+- **F-75 See dates that need action**: financial-hub → financial-calendar. Unhappy: page or data fails to load.
+- **F-76 Total assets minus liabilities**: financial-hub → net-worth. Unhappy: page or data fails to load.
+- **F-77 Forecast spending for the month**: financial-hub → budget-forecast. Unhappy: page or data fails to load.
+- **F-78 Check months of safety money**: financial-hub → emergency-fund. Unhappy: page or data fails to load.
+- **F-79 Order debts to repay**: financial-hub → debt-optimizer. Unhappy: page or data fails to load.
+- **F-80 Plan a home loan and prepayment**: financial-hub → home-loan. Unhappy: page or data fails to load.
+- **F-81 Cost goals and the SIP they need**: financial-hub → life-goals-planner. Unhappy: page or data fails to load.
+- **F-82 Rank goals and split savings**: life-goals-planner → goal-optimizer. Unhappy: page or data fails to load.
+- **F-83 Size the retirement corpus**: financial-hub → retirement-planner. Unhappy: page or data fails to load.
+- **F-84 Project a rising SIP**: financial-hub → sip-stepup. Unhappy: page or data fails to load.
+- **F-85 Test what-if changes**: financial-hub → scenarios. Unhappy: page or data fails to load.
+- **F-86 Split a bonus sensibly**: financial-hub → windfall. Unhappy: page or data fails to load.
+- **F-87 Arrange salary for lower tax**: financial-hub → salary-optimizer. Unhappy: page or data fails to load.
+- **F-88 Compare tax under both regimes**: financial-hub → tax. Unhappy: page or data fails to load.
+- **F-89 Gather figures for filing**: tax → itr-summary. Unhappy: page or data fails to load.
+- **F-90 Find losses and gains to harvest**: tax → tax-harvest. Unhappy: page or data fails to load.
+- **F-91 Share a tax dossier with an advisor**: tax → ca-advisor. Unhappy: page or data fails to load.
+- **F-92 Track and improve credit score**: financial-hub → credit-score. Unhappy: page or data fails to load.
+- **F-93 List policies and find gaps**: financial-hub → insurance-hub. Unhappy: page or data fails to load.
+- **F-94 Size the life cover needed**: insurance-hub → life-cover. Unhappy: page or data fails to load.
+- **F-95 Project the EPF corpus**: financial-hub → epf-tracker. Unhappy: page or data fails to load.
+- **F-96 Track PPF and small savings**: financial-hub → ppf-tracker. Unhappy: page or data fails to load.
+- **F-97 Track NPS and tax saved**: financial-hub → nps-tracker. Unhappy: page or data fails to load.
+- **F-98 Track deposits and maturities**: financial-hub → fd-tracker. Unhappy: page or data fails to load.
+- **F-99 Track physical, SGB and ETF gold**: financial-hub → gold-tracker. Unhappy: page or data fails to load.
+- **F-100 Track crypto and its tax**: financial-hub → crypto-tracker. Unhappy: page or data fails to load.
+- **F-101 Review SIPs and fund overlap**: financial-hub → mf-intelligence. Unhappy: page or data fails to load.
+- **F-102 Track passive income**: financial-hub → passive-income. Unhappy: page or data fails to load.
+- **F-103 Find recurring charges**: financial-hub → subscription-tracker. Unhappy: page or data fails to load.
+- **F-104 Judge a property decision**: financial-hub → real-estate. Unhappy: page or data fails to load.
+- **F-105 Plan money with a partner**: financial-hub → couple-finance. Unhappy: page or data fails to load.
+- **F-106 Dissect an existing portfolio**: financial-hub → portfolio. Unhappy: page or data fails to load.
+- **F-107 Bring a portfolio back to target**: portfolio → portfolio-rebalancer. Unhappy: page or data fails to load.
+- **F-108 Scan today's markets**: home → markets. Unhappy: page or data fails to load.
+- **F-109 Pick an analysis view**: markets → market-intel. Unhappy: page or data fails to load.
+- **F-110 Explore one analysis visually**: market-intel → market-visualizer. Unhappy: page or data fails to load.
+- **F-111 Read market news**: markets → news. Unhappy: page or data fails to load.
+- **F-112 Watch a simulated trading floor**: markets → stock-platform. Unhappy: page or data fails to load.
+- **F-113 Read quant signals and risk**: markets → quantedge. Unhappy: page or data fails to load.
+- **F-114 Work through an options view**: markets → options-intelligence. Unhappy: page or data fails to load.
+- **F-115 Score a trade against metrics**: markets → hedgefund. Unhappy: page or data fails to load.
+- **F-116 Review trading signals**: markets → trading-brain. Unhappy: page or data fails to load.
+- **F-117 Reflect on a trade's emotion**: markets → trading-coach. Unhappy: page or data fails to load.
+- **F-118 Ask Arya a money question**: home → money-ai. Unhappy: page or data fails to load.
+- **F-119 Learn from short money reels**: home → reels. Unhappy: page or data fails to load.
+- **F-120 Choose a behaviour scenario**: simulator-landing → mindset-sim. Unhappy: page or data fails to load.
+- **F-121 Choose a simulator**: home → simulator-landing. Unhappy: page or data fails to load.
+- **F-122 Learn the simulator controls**: simulator-landing → simulator-guide. Unhappy: returns without acting.
+- **F-123 Practise trading without money**: simulator-landing → trading-simulator. Unhappy: page or data fails to load.
