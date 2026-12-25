@@ -79,9 +79,18 @@
     setTimeout(() => el.remove(), 3500);
   }
 
+  let _popup = null;
+  /** True only for the login popup this page opened, speaking from the arya-ai server (either loopback spelling). */
+  function _fromLoginPopup(event) {
+    if (!_popup || event.source !== _popup) return false;
+    const base = new URL(ARYA_BASE, window.location.href);
+    const twin = { localhost: '127.0.0.1', '127.0.0.1': 'localhost' }[base.hostname] || base.hostname;
+    return event.origin === base.origin || event.origin === `${base.protocol}//${twin}${base.port ? ':' + base.port : ''}`;
+  }
+
   /* ── OAuth popup ────────────────────────────────────────────────────── */
   function _handlePostMessage(event) {
-    if (!event.data || typeof event.data !== 'object') return;
+    if (!_fromLoginPopup(event) || !event.data || typeof event.data !== 'object') return;
 
     if (event.data.type === 'kite_auth_success') {
       const { access_token, user_name, login_time } = event.data;
@@ -140,6 +149,7 @@
         'kite_login',
         'width=500,height=700,scrollbars=yes,resizable=yes',
       );
+      _popup = popup;
       if (!popup) {
         _toast('⚠️ Please allow popups for this page to connect Zerodha.', 'error');
         window.removeEventListener('message', _handlePostMessage);
