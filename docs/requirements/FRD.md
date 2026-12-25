@@ -79,7 +79,7 @@ DNA types: `wealth_builder` · `cautious_saver` · `growth_seeker` · `security_
 
 ---
 
-## 5. FR-04 — Calculators (88 tools across 9 categories)
+## 5. FR-04 — Calculators (90 tools across 9 categories)
 
 ### Individual Calculator Requirements
 
