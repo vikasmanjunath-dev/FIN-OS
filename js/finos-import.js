@@ -214,6 +214,7 @@
     put('finos_holdings', res.rows);
     put('finos_holdings_meta', { importedAt: new Date().toISOString(), format: res.format, count: res.totals.count, invested: res.totals.invested, asOf: res.asOf || undefined });
     try { if (root.FinosContext && root.FinosContext.update) root.FinosContext.update({ portfolioValue: res.totals.equity }); } catch (_) { /* optional */ }
+    if (root.FinosActions) root.FinosActions.record('import');
     if (root.dispatchEvent && root.CustomEvent) root.dispatchEvent(new root.CustomEvent('finos:holdings-imported', { detail: res.totals }));
     return res.totals;
   }
