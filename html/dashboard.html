@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-  <title>Dashboard | FIN-OS</title>
+  <title>Dashboard | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Dashboard | FIN-OS"><meta property="og:description" content="Your FIN•OS financial command centre — DNA score, health metrics, goals and adaptive insights."><meta property="og:image" content="../assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap">
@@ -189,7 +189,7 @@
   align-items: center;
   gap: 3px;
 }
-.kpi-delta.up   { color: var(--color-success); }
+.kpi-delta.up   { color: var(--ok-ink, var(--color-success)); }
 .kpi-delta.down { color: var(--color-error); }
 .kpi-bg-icon {
   position: absolute;
@@ -380,6 +380,13 @@
 }
 </style>
   <link rel="stylesheet" href="../css/interactions.css">
+<style>/* Saved data is drawn after the scripts load. Keep what it pushes around unseen until then, so nothing jumps.
+   The animation reveals it anyway if a script fails. */
+body:not([data-filled]) .dash-header ~ * { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
+@keyframes finos-reveal { to { visibility: visible; } }
+/* the badges wrap while their text loads: keep room for two rows on a phone */
+@media (max-width: 640px) { .dash-meta { min-height: 53px; align-content: flex-start; } }</style>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 </head>
 
 <body>
@@ -874,5 +881,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <script src="../js/finos-format.js"></script>
 <script src="../js/finos-budget.js"></script>
 <script src="../js/finos-budget-ui.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
 </body>
 </html>
