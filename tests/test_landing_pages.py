@@ -71,7 +71,7 @@ def test_index_has_no_unlabelled_outcome_figures_and_the_timeline_numbers_are_th
         return m * ((1 + i) ** months - 1) / i
     ten, twenty, thirty_five = fv(500, .12, 120) / 1e5, fv(500, .12, 240) / 1e5, fv(500, .12, 420) / 1e5
     late = fv(5000, .12, 180) / 1e5
-    cards = page.locator(".timeline-card h4").all_inner_texts()
+    cards = page.locator(".tl__c h3").all_inner_texts()                    # the redesigned timeline (landing2): "about ₹1.2 Lakh" per age
     nums = [float(re.search(r"([\d.]+)", c).group(1)) for c in cards if "about" in c]
     assert [round(ten, 1), round(twenty), round(thirty_five)] == nums, (cards, ten, twenty, thirty_five)
     assert thirty_five > late and abs(late - 25) < 0.6                     # the "ends ahead" claim holds at the stated rate
@@ -82,14 +82,14 @@ def test_paycheck_example_adds_up_and_ignores_the_persons_own_income(env):
     ctx, page = open_page(env, "index.html",
                           init_script="localStorage.setItem('finos_monthly_income','180000');localStorage.setItem('finos_income','1L-2.5L');"
                                       "localStorage.setItem('finos_display_name','Asha Rao');")
-    cuts = page.locator(".expense").evaluate_all("els => els.map(e => Number(e.dataset.cut))")
+    page.click("#s-pay")                                                    # the paycheck example is one tab of the simulators panel
+    cuts = page.locator("#exp [data-cut]").evaluate_all("els => els.map(e => Number(e.dataset.cut))")
     assert sum(cuts) == 100, cuts                                          # shares add up, so "nothing left" is arithmetic, not a forced value
-    assert page.inner_text(".income-bar strong") == "₹50,000"               # a labelled example, never the person's income
+    assert page.inner_text(".pay__row strong") == "₹50,000"                 # a labelled example, never the person's income
     assert page.inner_text("#balanceAmount") == "₹50,000"
-    assert "Example monthly income" in page.inner_text(".income-bar")
+    assert "Example monthly income" in page.inner_text(".pay__row")
     page.click("#runPaycheck")
-    page.wait_for_timeout(5200)
-    assert page.inner_text("#balanceAmount") == "₹0"
+    page.wait_for_function("document.getElementById('balanceAmount').textContent.trim() === '₹0'", timeout=15000)
     assert "Continue, Asha" in page.inner_text("#loginBtn")                 # greeting still works (textContent, no markup)
     ctx.close()
 
