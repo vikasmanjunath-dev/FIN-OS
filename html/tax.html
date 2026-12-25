@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-  <title>Tax Protocol | FIN-OS</title>
+  <title>Tax Protocol | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Tax Protocol | FIN-OS"><meta property="og:description" content="Tax planning guide — 80C deductions, old vs new regime, capital gains for India."><meta property="og:image" content="../assets/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1949,7 +1949,7 @@ Be direct. Use exact ₹ from above. Desi Hinglish tone. End with: "Total yeh pl
     const lsMonthly = INCOME_MAP[localStorage.getItem('finos_income') || ''] || 0;
     const fromLS   = lsMonthly * 12;
     const fromCtx  = (ctx?.budget_tracker?.income_monthly || 0) * 12;
-    const income   = Number(incomeEl?.value) || fromLS || fromCtx;
+    const income   = Number(incomeEl?.value) || fromCtx || fromLS;   // the exact figure (context) beats the profile bucket's midpoint
     if (!income || income < 100000) {
       const aryaEl = document.getElementById('tst-arya');
       if (aryaEl) {
@@ -2068,7 +2068,7 @@ Be direct. Use exact ₹ from above. Desi Hinglish tone. End with: "Total yeh pl
     const lsMonthly  = INCOME_MAP[localStorage.getItem('finos_income') || ''] || 0;
     const fromLS = lsMonthly * 12;
     const fromCtx = (ctx?.budget_tracker?.income_monthly || 0) * 12;
-    const income  = fromLS || fromCtx;
+    const income  = fromCtx || fromLS;   // the exact figure (context) beats the profile bucket's midpoint
     const el      = document.getElementById('tst-income');
     if (income > 100000) {
       if (el && !el.value) el.value = income;
