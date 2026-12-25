@@ -40,12 +40,18 @@
     return v;
   }
 
-  function resolveIncome() {
+  /* Same rules as FinosFacts.resolveIncome (js/finos-facts.js): an exact monthly income beats the profile bucket's midpoint, and a value
+     above ₹10 crore a month is a typo, not a fact. This copy exists because finos-facts.js is not loaded on every page that loads
+     this file; tests/facts.test.js checks the two agree. precision says whether the number is exact or only a bucket midpoint. */
+  const MAX_MONTHLY_INCOME = 1e8;
+  function resolveIncomeDetail() {
     const exact = parseFloat(localStorage.getItem('finos_monthly_income') || '0');
-    if (exact > 0) return exact;
+    if (exact > 0 && exact <= MAX_MONTHLY_INCOME) return { value: exact, precision: 'exact' };
     const rangeKey = localStorage.getItem('finos_income') || '';
-    return INCOME_MAP[rangeKey] || 0;
+    if (Object.prototype.hasOwnProperty.call(INCOME_MAP, rangeKey)) return { value: INCOME_MAP[rangeKey], precision: 'bucket_midpoint' };
+    return { value: 0, precision: 'unknown' };
   }
+  function resolveIncome() { return resolveIncomeDetail().value; }
 
   function moduleFromUrl(href) {
     try {
@@ -150,6 +156,7 @@
 
       return {
         income_monthly:      income,
+        income_precision:    resolveIncomeDetail().precision,   // 'bucket_midpoint' means show "about"
         spent_total:         Math.round(total),
         needs:               Math.round(needs),
         wants:               Math.round(wants),
@@ -542,6 +549,7 @@
       }
       if (!client) return ctx;
 
+      window.FinosAccessToken = async () => (await client.auth.getSession()).data.session?.access_token || null;
       const { data: { session } } = await client.auth.getSession();
       if (!session) return ctx;
 
