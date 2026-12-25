@@ -32,9 +32,9 @@ from config import PORT, HOST, CORS_ORIGINS, CORS_LOCAL_REGEX, ADMIN_TOKEN, OLLA
 from db.store import init_db, delete_stale, get_recent_news
 from data.market import (
     get_quote, get_multiple_quotes, get_market_overview, get_sector_overview,
-    get_mf_nav, search_mf, get_commodities, get_crypto,
+    get_mf_nav, search_mf, mf_list_loaded, get_commodities, get_crypto,
     get_fx_rates, get_historical, get_market_status, get_chart,
-    get_fundamentals, get_mf_history, MAX_BULK, _SYMBOL_OK,
+    get_fundamentals, get_multiple_fundamentals, get_mf_history, MAX_BULK, _SYMBOL_OK,
 )
 import data.news as news_mod
 from data.news import fetch_news, web_search, read_url, get_announcements
@@ -179,6 +179,14 @@ def bulk_quotes(symbols: str = Query(..., max_length=2000, description="Comma-se
     return {"quotes": get_multiple_quotes(syms[:MAX_BULK], exchange.upper()), "truncated": len(syms) > MAX_BULK}
 
 
+@app.get("/api/fundamentals")
+def bulk_fundamentals(symbols: str = Query(..., max_length=2000, description="Comma-separated symbols"), exchange: str = Query("NSE")):
+    """Bulk fundamentals. e.g. /api/fundamentals?symbols=RELIANCE,INFY,TCS (at most MAX_BULK per call; a failed symbol comes back as
+    {"error", "symbol"} in its place)."""
+    syms = [x.strip().upper() for x in symbols.split(",") if x.strip()]
+    return {"fundamentals": get_multiple_fundamentals(syms[:MAX_BULK], exchange.upper()), "truncated": len(syms) > MAX_BULK}
+
+
 @app.get("/api/fundamentals/{symbol}")
 def fundamentals(symbol: str, exchange: str = Query("NSE")):
     """Trailing P/E, P/B, EPS, market cap and sector from Yahoo's company info (third-party figures, labelled as such).
@@ -296,7 +304,10 @@ def mf_nav(scheme_code: str):
 
 @app.get("/api/mf/search")
 def mf_search(q: str = Query(..., max_length=100, description="Fund name or house"), limit: int = Query(10, ge=1, le=100)):
-    return {"results": search_mf(q, limit)}
+    results = search_mf(q, limit)
+    if not results and not mf_list_loaded():
+        raise HTTPException(status_code=503, detail="The AMFI fund list is not loaded yet; try again in a minute")
+    return {"results": results}
 
 
 @app.get("/api/mf/history/{scheme_code}")
@@ -504,6 +515,13 @@ class ToolCall(BaseModel):
 # tools that cost more than a cached market lookup are counted against the stricter route groups as well
 _TOOL_GROUPS = {"read_url": "fetch", "search_web": "fetch", "generate_report": "report"}
 
+def _tool_search_mf(a: dict) -> dict:
+    results = search_mf(a.get("query", ""), a.get("limit", 10))
+    if not results and not mf_list_loaded():
+        return {"error": "The AMFI fund list is not loaded yet, so no search was possible; try again in a minute"}
+    return {"results": results}
+
+
 _TOOL_MAP = {
     "get_quote":        lambda a: get_quote(a.get("symbol","NIFTY"), a.get("exchange","NSE")),
     "get_quotes":       lambda a: {"quotes": get_multiple_quotes(
@@ -513,7 +531,7 @@ _TOOL_MAP = {
     "get_crypto":       lambda a: get_crypto(a.get("coins")),
     "get_fx":           lambda a: _fx_payload(),
     "get_mf_nav":       lambda a: get_mf_nav(a.get("scheme_code","")),
-    "search_mf":        lambda a: {"results": search_mf(a.get("query",""), a.get("limit",10))},
+    "search_mf":        lambda a: _tool_search_mf(a),
     "get_history":      lambda a: get_historical(
                                        a.get("symbol",""), a.get("period","1y"),
                                        a.get("interval","1d"), a.get("exchange","NSE")),
