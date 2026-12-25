@@ -55,7 +55,7 @@ html, body {
 }
 .toc-header { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 2px; color: var(--crypto-purple); margin-bottom: 25px; font-weight: 700; }
 .toc-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
-.toc-link { color: var(--text-secondary); text-decoration: none; padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; display: block; transition: all 0.2s; }
+.toc-link { color: var(--text-secondary); text-decoration: none; padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; display: block; transition: all 0.2s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter; }
 .toc-link.active { background: rgba(155, 89, 182, 0.15); color: var(--crypto-purple); font-weight: 700; border-left: 3px solid var(--crypto-purple); }
 .toc-link:hover { color: var(--text-primary); background: transparent; }
 .back-btn { margin-top: auto; padding: 12px; text-align: center; border: 1px solid var(--border-soft); border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
@@ -154,7 +154,7 @@ html, body {
 .god-mode .sub-text { color: rgba(255,255,255,0.7) !important; font-size: 1rem; }
 
 /* Fixed Theme Button */
-.fixed-theme-btn { position: fixed; top: 30px; right: 40px; z-index: 1000; width: 44px; height: 44px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 12px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.fixed-theme-btn { position: fixed; top: 30px; right: 40px; z-index: 1000; width: 44px; height: 44px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 12px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
 .fixed-theme-btn:hover { border-color: var(--crypto-purple); transform: scale(1.05); }
 
 
@@ -206,3 +206,6 @@ html, body {
 /* Purple accent as text: lighter on dark surfaces, darker on light (was 3.4-4.0:1) */
 .toc-header, .chapter-badge { color: #c08be0; }
 [data-theme="light"] .toc-header, [data-theme="light"] .chapter-badge { color: #7a3d99; }
+
+/* a11y-contrast 2026-12 */
+.toc-link.active { color: var(--purple-ink, var(--crypto-purple)); }
