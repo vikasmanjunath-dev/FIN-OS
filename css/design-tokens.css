@@ -343,7 +343,7 @@ code, pre, .mono, kbd {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 
-  transition: all 0.25s ease;
+  transition: all 0.25s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 .btn-secondary:hover,
@@ -370,7 +370,7 @@ code, pre, .mono, kbd {
   padding: var(--space-3) var(--space-6);
   font-weight: var(--fw-semi);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 .btn-danger:hover {
@@ -487,7 +487,7 @@ input.is-invalid:focus { box-shadow: 0 0 0 3px var(--color-error-soft); }
 
 .form-success {
   font-size: var(--fs-sm);
-  color: var(--color-success);
+  color: var(--ok-ink, var(--color-success));
 }
 
 /* ── CARD SYSTEM — ONE CANONICAL SET ────────────────────────── */
@@ -546,7 +546,7 @@ input.is-invalid:focus { box-shadow: 0 0 0 3px var(--color-error-soft); }
 .alert-success {
   background: var(--color-success-soft);
   border-color: rgba(22, 163, 74, 0.25);
-  color: var(--color-success);
+  color: var(--ok-ink, var(--color-success));
 }
 
 .alert-warning {
@@ -558,5 +558,5 @@ input.is-invalid:focus { box-shadow: 0 0 0 3px var(--color-error-soft); }
 .alert-info {
   background: var(--color-info-soft);
   border-color: rgba(2, 132, 199, 0.25);
-  color: var(--color-info);
+  color: var(--info-ink, var(--color-info));
 }
