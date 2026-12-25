@@ -474,14 +474,14 @@
     "notCarried": [
      {
       "file": "html/investor-mindset.html",
-      "line": 1124,
+      "line": 1128,
       "quote": "Simulated sector momentum scores",
       "what": "A \"Simulated sector momentum scores\" panel and a narrative tracker that marks sectors HOT or AVOID.",
       "why": "Example values written into the page; not market readings."
      },
      {
       "file": "html/investor-mindset.html",
-      "line": 1035,
+      "line": 1039,
       "quote": "revenge trading drops 73%",
       "what": "A claim that \"revenge trading drops 73%\" when users see capital decline.",
       "why": "No source is given."
@@ -647,7 +647,7 @@
     "entries": [
      {
       "href": "trading-simulator.html",
-      "line": 530,
+      "line": 533,
       "target": {
        "id": "trading-simulator",
        "match": "note",
@@ -659,7 +659,7 @@
      },
      {
       "href": "simulator-guide.html",
-      "line": 553,
+      "line": 556,
       "target": {
        "match": "none",
        "note": "Website only: the manual for the website's trading simulator.",
@@ -670,7 +670,7 @@
      },
      {
       "href": "trading-coach.html",
-      "line": 576,
+      "line": 579,
       "target": {
        "id": "trading-coach",
        "match": "note",
@@ -681,7 +681,7 @@
       "title": "EMOTION COACH"
      },
      {
-      "line": 599,
+      "line": 602,
       "target": {
        "match": "none",
        "note": "The \"behavioral fingerprint\" is built from sessions in the website's trading simulator. The phone has no simulator, so there is nothing to build it from.",
@@ -692,7 +692,7 @@
      },
      {
       "href": "trading-brain.html",
-      "line": 620,
+      "line": 623,
       "target": {
        "id": "trading-brain",
        "match": "note",
@@ -704,7 +704,7 @@
      },
      {
       "href": "investor-mindset.html",
-      "line": 635,
+      "line": 638,
       "target": {
        "id": "investor-mindset",
        "match": "note",
@@ -716,7 +716,7 @@
      },
      {
       "href": "mindset-sim.html",
-      "line": 650,
+      "line": 653,
       "target": {
        "id": "mindset-sim",
        "match": "same",
@@ -730,7 +730,7 @@
     "notCarried": [
      {
       "file": "html/simulator-landing.html",
-      "line": 476,
+      "line": 479,
       "quote": "NIFTY 50 <strong class=\"up\">▲ 24,213",
       "what": "A scrolling ticker with fixed prices (\"NIFTY 50 24,213\", \"RELIANCE 2,847\") and a default \"CALM WIN RATE\" of 74%.",
       "why": "They are typed into the page, not live data or anyone's record."
@@ -760,7 +760,7 @@
       "text": "FIN·OS — Your personalized financial roadmap, mindmap and life journey."
      },
      {
-      "line": 536,
+      "line": 537,
       "text": "Your Financial Roadmap"
      }
     ],
@@ -768,7 +768,7 @@
      {
       "extra": "For: Anyone with real goals and a number to hit. Exact rupees, not generic advice.",
       "href": "life-goals-planner.html",
-      "line": 603,
+      "line": 604,
       "target": {
        "label": "Life goals planner",
        "match": "same",
@@ -781,7 +781,7 @@
      },
      {
       "extra": "For: The person who wants to sleep peacefully while money grows.",
-      "line": 610,
+      "line": 611,
       "target": {
        "match": "none",
        "note": "The \"Investor GPS\" path is built inside the roadmap page by a website script from the profile stored there. The phone has no such screen.",
@@ -793,7 +793,7 @@
      {
       "extra": "For: The aspiring trader who needs discipline, not just tips.",
       "href": "trader-roadmap.html",
-      "line": 617,
+      "line": 618,
       "target": {
        "id": "trader-roadmap",
        "match": "note",
@@ -806,7 +806,7 @@
      {
       "extra": "For: \"My uncle lost money in the market, so I stay away.\"",
       "href": "fear-roadmap.html",
-      "line": 629,
+      "line": 630,
       "target": {
        "id": "fear-roadmap",
        "match": "note",
@@ -819,7 +819,7 @@
      {
       "extra": "For: Parents who say \"Property is real, Stocks are paper.\"",
       "href": "traditional-roadmap.html",
-      "line": 636,
+      "line": 637,
       "target": {
        "id": "traditional-roadmap",
        "match": "note",
@@ -832,7 +832,7 @@
      {
       "extra": "For: The high earner who feels empty. \"I earn, but I don't live.\"",
       "href": "life-wealth.html",
-      "line": 648,
+      "line": 649,
       "target": {
        "id": "life-wealth",
        "match": "same",
@@ -845,7 +845,7 @@
      {
       "extra": "For: When you want to trade to fix a bad mood.",
       "href": "mindset-sim.html",
-      "line": 660,
+      "line": 661,
       "target": {
        "id": "mindset-sim",
        "match": "same",
@@ -1111,7 +1111,7 @@
     "status": "hub",
     "why": "On the website nine what-if simulations run on the numbers stored there, and Arya (the website's AI) narrates the result. The simulations and the narration are not on the phone. For each scenario the phone has a tool that does a similar job with its own inputs; these are close, not the same."
    },
-   "summary": "Run real financial simulations on your actual data. See exactly what happens to your wealth, goals, and FIRE date — before you make any decision.",
+   "summary": "Run what-if money scenarios and see the effect on your plan.",
    "title": "What-If Scenarios",
    "tool": null,
    "words": 0
@@ -1271,14 +1271,14 @@
       "text": "Your financial life on one chronological line — past milestones and the ones still ahead."
      },
      {
-      "line": 299,
+      "line": 300,
       "text": "Health score trajectory over time — milestones, dips & comebacks"
      }
     ],
     "notCarried": [
      {
       "file": "html/timeline.html",
-      "line": 362,
+      "line": 363,
       "quote": "function generateDemoData",
       "what": "Generated sample scores for the last 90 days (about 52 rising to 71) and milestones built from them.",
       "why": "The page invents them whenever it cannot get real history."
@@ -1519,7 +1519,7 @@
     "notCarried": [
      {
       "file": "html/trading-brain.html",
-      "line": 1529,
+      "line": 1530,
       "quote": "NSE PATTERN WIN RATES (5Y BACKTEST)",
       "what": "A table headed \"NSE PATTERN WIN RATES (5Y BACKTEST)\" and tags such as \"% WIN RATE NSE\".",
       "why": "No method, data source or date is given for these rates."
