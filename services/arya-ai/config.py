@@ -91,6 +91,6 @@ INDEX_TICKERS = {
     "SENSEX":       "^BSESN",
     "NIFTY BANK":   "^NSEBANK",
     "NIFTY IT":     "^CNXIT",
-    "NIFTY MIDCAP": "^NSEMDCP50",
+    "NIFTY MIDCAP 50": "^NSEMDCP50",   # one name for this index: "NIFTY MIDCAP" duplicated it beside the NSE row
     "INDIA VIX":    "^INDIAVIX",
 }
