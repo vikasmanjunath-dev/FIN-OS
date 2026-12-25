@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta name="theme-color" content="#02020c">
-  <title>Simulator Hub | FIN-OS</title>
+  <title>Simulator Hub | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Simulator Hub | FIN-OS"><meta property="og:description" content="Train your investor mindset — simulators for psychology, bias and decision making."><meta property="og:image" content="../assets/og-image.png">
 
   <style>
     :root {
@@ -29,7 +29,7 @@
 
     body {
       background: var(--ink); color: var(--txt);
-       min-height: 100vh; overflow-x: hidden;
+       min-height: 100vh; min-height: 100svh; overflow-x: hidden;
     }
 
     /* ── CURSOR ── */
@@ -71,7 +71,7 @@
     .tb-back:hover { color: var(--txt); border-color: var(--border-soft); }
 
     /* ── PAGE WRAPPER ── */
-    .page { padding-top: var(--nav-h); min-height: 100vh; display: flex; flex-direction: column; }
+    .page { padding-top: var(--nav-h); min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 
     /* ── HERO AREA ── */
     .hero {
@@ -358,8 +358,11 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@finos_app">
   <link rel="stylesheet" href="../css/interactions.css">
+<style>/* keep the back link clear of the floating controls */ .topbar { padding-right: 72px; } @media (min-width: 769px) { .topbar { padding-right: 172px; } }</style>
 </head>
 <body data-nav-parent="tools.html">
+<h1 class="finos-sr-only">Simulator hub</h1>
+<a class="finos-skip-link" href="#main">Skip to content</a>
 
 <aside class="sidebar" role="complementary" aria-label="Navigation">
 
@@ -499,7 +502,7 @@
 </header>
 
 <!-- PAGE -->
-<div class="page">
+<div class="page" role="main" id="main">
   <section class="hero">
     <div class="orb o1"></div>
     <div class="orb o2"></div>
@@ -2359,5 +2362,9 @@ document.addEventListener('keydown',e=>{if((e.altKey||e.metaKey)&&e.key==='m'){e
 <script src="../js/arya-lazy.js"></script>
 <script src="../js/pwa-init.js"></script>
 <script src="../js/sidebar.js"></script>
+<script src="../js/finos-dialog-keys.js"></script>
+<script>
+FinosDialogKeys(document.getElementById('readinessModal'), function (m) { return m.classList.contains('open'); }, closeReadinessGate);
+</script>
 </body>
 </html>
