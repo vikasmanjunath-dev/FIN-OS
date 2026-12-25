@@ -501,7 +501,7 @@
             <li>Data flows directly from your bank to FIN-OS (AA doesn't store it)</li>
             <li>RBI-regulated framework — all AA providers are licensed by RBI</li>
             <li>End-to-end encrypted with your digital signature</li>
-            <li>FIN-OS runs locally — your data never leaves your device</li>
+            <li>Imported data is read and kept in this browser; signing in syncs it to your account</li>
           </ul>
         </div>
       </div>
