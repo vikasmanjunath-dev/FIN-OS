@@ -1,0 +1,1180 @@
+{
+ "html/ca-advisor.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/commoditydetail.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/cryptodetail.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/decision.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/download.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/etfdetail.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/finance101.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/financial-report.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/goal-optimizer.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/home.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/insight-debt.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/insight-sip.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/investor-profile.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/learn-commodity.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/learn-etf.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/learn-indicators.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/learn-money-market.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/life-wealth.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/mf-intelligence.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/money-ai.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/news.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/options-intelligence.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 5,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 6,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 5,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 6,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/ppf-tracker.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/quantedge.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/roadmap.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/settings.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/sip-stepup.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/system-leak.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/timeline.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/trader-roadmap.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/traditional-roadmap.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ }
+}
