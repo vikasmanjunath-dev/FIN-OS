@@ -28,12 +28,12 @@ flowchart LR
   b -- local HTTP and WebSocket --> py --> o
   b -- session token --> db
 ```
-The reading: every file in the repository that `.vercelignore` does not list is reachable by anyone.
+The reading: the live site was built before the allowlist, so non-site files are still reachable until the next deploy.
 
 | ID | Asset | Threat | Mitigation | Evidence | Residual risk, owner |
 | --- | --- | --- | --- | --- | --- |
-| TH-01 | Voice TLS private key | Disclosure: `/voiceagent/.finos_key.pem` returned HTTP 200 on 2026-12-23; also tracked in git | None. Code makes a new key per machine only when the file is absent | header check | **Open.** Local impersonation of 127.0.0.1. Owner |
-| TH-02 | Source, SQL, internal docs | Disclosure: `services/arya-ai/server.py`, `supabase/core_tables.sql`, `sml/TRACKER.md`, `docs/ops/PENDING.md`, `docs/agent-notes/backend-security.md` returned HTTP 200 on 2026-12-23 | `.vercelignore` covers only some folders | header check | **Open.** Publishes known weaknesses. Owner |
+| TH-01 | Voice TLS private key | Disclosure: `/voiceagent/.finos_key.pem` returned HTTP 200 on 2026-12-23; also tracked in git | Deploy allowlist and untracking are in the repository; **not deployed** | header check, 200 again 2026-12-25 | **Open** until redeploy and a new key (planning task 3). Owner |
+| TH-02 | Source, SQL, internal docs | Disclosure: `services/arya-ai/server.py`, `supabase/core_tables.sql`, `sml/TRACKER.md`, `docs/ops/PENDING.md`, `docs/agent-notes/backend-security.md` returned HTTP 200 on 2026-12-23 | `.vercelignore` is now an allowlist, guarded by `tests/test_deploy_surface.py`; **not deployed** | header check, 200 again 2026-12-25 | **Open** until redeploy; verify with `scripts/probe_exposure.sh`. Owner |
 | TH-03 | User rows | Elevation: RLS off on `profiles` | SQL files written, not run | PENDING U1 | **Open** (project reported unreachable; NOT VERIFIED today). Owner |
 | TH-04 | Model credit | Denial: public chat proxy | signed-in token required, model allow-list, 1024 token cap, per-instance rate limit | `api/chat.js`, `tests/test_security_api_chat.py` | no shared quota; not deployed |
 | TH-05 | Alert data | Spoofing: unauthenticated service-role API | token must match `user_id` | `tests/test_security_alerts.py` | real Supabase path never exercised |
@@ -49,3 +49,4 @@ No Python dependency advisory scan was run. nginx and Docker builds were not run
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-23 | documentation engineer | First model; TH-01 and TH-02 found |
+| 1.1 | 2026-12-25 | documentation engineer | Allowlist in repository, live site still exposed |
