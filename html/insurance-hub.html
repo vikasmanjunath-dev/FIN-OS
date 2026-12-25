@@ -53,6 +53,12 @@
 [data-theme="light"] .ins-metric-label { color: var(--text-muted); }
 </style>
   <link rel="stylesheet" href="../css/interactions.css">
+<style>/* Scripts add to this page after it appears. Keep what they push around unseen until then; the animation
+   reveals it anyway if a script fails. */
+body:not([data-filled]) :is(main section) { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
+@keyframes finos-reveal { to { visibility: visible; } }</style>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+<link rel="manifest" href="../manifest.json">
 </head>
 <body>
 <div class="app">
@@ -619,5 +625,6 @@ window.addEventListener('finos-context-ready', () => {
 </script>
 <script src="../js/ui.js?v=5" defer></script>
 <script src="../js/pwa-init.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
 </body>
 </html>
