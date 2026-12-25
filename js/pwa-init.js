@@ -168,6 +168,14 @@ if (_finosJsBase && !window.FinosContrast) {
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }
 
+/* Money-action counter (on this device only; sent nowhere without the 'actions' consent). */
+if (_finosJsBase && !window.FinosActions && !window.__finosActionsLoading) {
+  window.__finosActionsLoading = true;
+  var _act = document.createElement('script');
+  _act.src = _finosJsBase + 'finos-actions.js';
+  document.head.appendChild(_act);
+}
+
 if (_finosJsBase && !window.FinosA11y) {
   var _a11y = document.createElement('script');
   _a11y.src = _finosJsBase + 'finos-a11y.js';
