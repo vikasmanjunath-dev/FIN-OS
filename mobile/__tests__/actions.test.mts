@@ -31,3 +31,10 @@ test('with consent: sends once, skips unchanged, and a second account gets nothi
   assert.strictEqual(sent.length, 1);
   assert.deepStrictEqual(await actionRows('b'), []);
 });
+
+test('a damaged entry or a clock set back does not break or mislabel counting', async () => {
+  const AsyncStorage = (await import('@react-native-async-storage/async-storage')).default;
+  await AsyncStorage.setItem(KEY, JSON.stringify({ born: Date.UTC(2027, 0, 10), weeks: { '2027-W01': null, junk: {} } }));
+  await recordAction('goal', new Date(Date.UTC(2027, 0, 5, 12)));
+  assert.deepStrictEqual(await actionRows('u'), [{ user_id: 'u', iso_week: '2027-W01', platform: 'app', actions: 1, first_session: false }]);
+});
