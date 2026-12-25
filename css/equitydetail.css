@@ -170,7 +170,7 @@ html, body {
 .action-btn:hover { filter: brightness(1.08); box-shadow: 0 0 30px var(--accent), 0 12px 36px rgba(79,124,255,.35); transform: translateY(-5px); }
 
 /* Fixed Theme Button */
-.fixed-theme-btn { position: fixed; top: 30px; right: 40px; z-index: 1000; width: 44px; height: 44px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 12px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.fixed-theme-btn { position: fixed; top: 30px; right: 40px; z-index: 1000; width: 44px; height: 44px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 12px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
 .fixed-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
 
 
