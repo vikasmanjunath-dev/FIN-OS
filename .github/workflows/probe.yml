@@ -1,0 +1,18 @@
+# Live-site probe: home up, private files 404, chat API closed to anonymous callers. A failure emails the repo owner.
+name: probe
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/probe_exposure.sh https://finos1.vercel.app
+      - name: Chat API refuses anonymous callers
+        run: |
+          code=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' -X POST https://finos1.vercel.app/api/chat \
+            -H 'content-type: application/json' -d '{"messages":[{"role":"user","content":"probe"}],"max_tokens":1}')
+          [ "$code" = 401 ] || { echo "expected 401, got $code"; exit 1; }
