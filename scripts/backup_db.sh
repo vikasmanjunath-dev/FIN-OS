@@ -12,7 +12,9 @@ out="$out_dir/finos-$(date +%Y%m%d-%H%M%S).sql.enc"
 trap 'rm -f "$out.part"' EXIT
 pg_dump --schema=public --no-owner | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:BACKUP_PASSPHRASE -out "$out.part"
 mv "$out.part" "$out"
+(cd "$out_dir" && shasum -a 256 "$(basename "$out")" > "$(basename "$out").sha256")        # catches a damaged copy before a restore
 echo "$out"
 # Restore drill (into a scratch database, never production):
+#   (cd ~/finos-backups && shasum -a 256 -c FILE.sha256)                      # must print OK
 #   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BACKUP_PASSPHRASE -in FILE | psql "$SCRATCH_DB_URL"
 #   then compare: select count(*) from <table>;  for each public table
