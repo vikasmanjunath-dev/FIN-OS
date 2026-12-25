@@ -1568,7 +1568,7 @@ export const HI: Table = {
   'Nothing leaves this phone.': 'कुछ भी इस फ़ोन से बाहर नहीं जाता।',
   'Nothing is being counted.': 'कुछ भी गिना नहीं जा रहा।',
   'Count my money actions': 'मेरे पैसों से जुड़े काम गिनें',
-  'For signed-in users: how many times each week you logged, planned or fixed something, linked to your account, and whether you did one on your first visit. Never amounts, names or what you typed.': 'साइन इन करने वालों के लिए: हर हफ़्ते आपने कितनी बार कुछ दर्ज किया, योजना बनाई या सुधारा, और पहली बार आने पर ऐसा कोई काम किया या नहीं। यह आपके खाते से जुड़ा रहता है। रकम, नाम या आपका लिखा हुआ कभी नहीं।',
+  'For signed-in users: how many times each week you logged, planned or fixed something, linked to your account, and whether you did one on your first visit. Never amounts, names or what you typed. Switching it off stops new counts; ones already sent stay until you delete your cloud copy or account.': 'साइन इन करने वालों के लिए: हर हफ़्ते आपने कितनी बार कुछ दर्ज किया, योजना बनाई या सुधारा, और पहली बार आने पर ऐसा कोई काम किया या नहीं। यह आपके खाते से जुड़ा रहता है। रकम, नाम या आपका लिखा हुआ कभी नहीं। इसे बंद करने पर नई गिनती रुकती है; भेजी जा चुकी गिनती तब तक रहती है जब तक आप क्लाउड कॉपी या खाता न हटाएँ।',
   'Weekly count of money actions': 'पैसों से जुड़े कामों की साप्ताहिक गिनती',
   'Count which screens I open (kept on this phone)': 'मैं कौन-सी स्क्रीन खोलता हूँ, यह गिनें (इसी फ़ोन पर रहता है)',
   'Delete everything on this phone': 'इस फ़ोन का सब कुछ हटाएँ',
