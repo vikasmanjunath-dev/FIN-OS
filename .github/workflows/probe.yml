@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+permissions:
+  contents: read
+
 jobs:
   probe:
     runs-on: ubuntu-latest
