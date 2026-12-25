@@ -1,0 +1,11 @@
+# source globs -> documents that describe them (used by tools/docs_check.py --map docs/DOC_MAP.yml)
+api/*: [architecture/API_REFERENCE.md, security/THREAT_MODEL.md, ops/DEPLOYMENT.md]
+services/*: [architecture/API_REFERENCE.md, architecture/ARCHITECTURE.md, security/THREAT_MODEL.md]
+supabase/*: [architecture/DATABASE.md, security/DATA_PRIVACY_SECURITY.md]
+js/finos-privacy.js: [security/DATA_PRIVACY_SECURITY.md]
+js/*: [requirements/FRD.md, quality/TRACEABILITY.md]
+mobile/*: [mobile/MOBILE_APP.md, STATE.md]
+tests/*: [STATE.md, quality/TEST_STRATEGY.md]
+sml/*: [quality/NOT_MEASURED.md, DECISIONS.md]
+.vercelignore: [security/THREAT_MODEL.md, ops/DEPLOYMENT.md]
+package.json: [LICENCES.md, quality/TEST_STRATEGY.md]
