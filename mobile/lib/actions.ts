@@ -21,7 +21,11 @@ export function isoWeek(date: Date): string {
 async function read(): Promise<Data> {
   try {
     const v = JSON.parse((await AsyncStorage.getItem(KEY)) ?? 'null');
-    if (v && typeof v.weeks === 'object' && v.weeks && !Array.isArray(v.weeks)) return v;
+    if (v && typeof v.weeks === 'object' && v.weeks && !Array.isArray(v.weeks)) {
+      // a damaged entry (or one from a hand-edited backup) must not break counting
+      for (const w of Object.keys(v.weeks)) if (!/^\d{4}-W\d{2}$/.test(w) || !v.weeks[w] || typeof v.weeks[w] !== 'object') delete v.weeks[w];
+      return v;
+    }
   } catch { /* missing or corrupt: start again */ }
   return { weeks: {} };
 }
@@ -39,7 +43,8 @@ function update(type: ActionType | null, now: Date): Promise<void> {
       const row = (data.weeks[isoWeek(now)] ??= { n: 0, first: false });
       row.n += 1;
       const born = data.weeks[isoWeek(new Date(data.born!))];
-      if (born && now.getTime() - data.born! <= FIRST_SESSION_MS) born.first = true;
+      const since = now.getTime() - data.born!;                  // negative when the clock was set back
+      if (born && since >= 0 && since <= FIRST_SESSION_MS) born.first = true;
     }
     for (const w of Object.keys(data.weeks).sort().slice(0, -KEEP_WEEKS)) delete data.weeks[w];
     await AsyncStorage.setItem(KEY, JSON.stringify(data));
@@ -63,13 +68,17 @@ let lastSent = '';
 export async function syncActions(client: { from(t: string): any }, userId: string): Promise<number> {
   try {
     if (!hasConsent(parseConsents(await AsyncStorage.getItem(CONSENT_KEY)), 'actions')) return 0;
-    const stored = await read();
-    if (stored.owner !== userId) {
+    let otherAccount = false;
+    const claim = queue.then(async () => {                         // in the queue: an action saved meanwhile is not overwritten
+      const stored = await read();
+      if (stored.owner === userId) return;
       // another account on this phone starts empty; the first account to sync owns what was counted so far
-      const next: Data = { born: stored.born, owner: userId, weeks: stored.owner ? {} : stored.weeks };
-      await AsyncStorage.setItem(KEY, JSON.stringify(next));
-      if (stored.owner) return 0;
-    }
+      otherAccount = !!stored.owner;
+      await AsyncStorage.setItem(KEY, JSON.stringify({ born: stored.born, owner: userId, weeks: stored.owner ? {} : stored.weeks }));
+    });
+    queue = claim.catch(() => {});
+    await claim;
+    if (otherAccount) return 0;
     const rows = await actionRows(userId);
     const sig = JSON.stringify(rows);
     if (!rows.length || sig === lastSent) return 0;
