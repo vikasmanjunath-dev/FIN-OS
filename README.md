@@ -1,9 +1,11 @@
 # FIN•OS — Financial Operating System
 
-> India's most complete personal finance platform.  
+> A personal finance platform for India.  
 > Education · Intelligence · Voice AI · Calculators · Markets · Tracking — all in one place.
 
-**Last updated:** November 19, 2026 — app 1.4.1 (`html/download.html`): recorded voice for every live reel in English and Hindi (also on the web feed, off by default), a learning loop (spaced review, Quick review, weekly money review), a phone design system v2 with press feedback, large-text and reduced-motion support, Hindi on Android, 179 live reels and 90 drafts held behind the review gate; `rag-engine` scores the relevant window of each chunk, guarantees a person's own chunk on first-person questions and has `POST /api/route` (SML router, shadow mode, off by default); `sml/` holds router 0.4.1 (the other branches carry 0.5.1), sealed test sets and the verifier study. Tests on this date: mobile 1,655 pass, site 592 pass, `tsc` clean. Page and calculator counts below were last measured on October 22. **Previous update, October 22, 2026 —** Money Reels (short animated money lessons in English and Hindi: in the app as the Reels tab with read-aloud voice, share as image and a personal ranker, and on the web at `html/reels.html`); the Android app is on Expo SDK 57 with release APKs offered at `html/download.html`; tracker and security hardening across web, phone and backends; `sml/` holds the first intent-router dataset and training scripts. The page, stylesheet, script and documentation counts below were re-measured on this date; the other figures and the older feature notes are as of October 1. **Previous update, October 1, 2026 —** Sitewide JS runtime-error sweep across all 117 `html/` pages + all 88 calculators (10 real bugs found and fixed, including a systemic voice-widget path bug affecting all calculator pages); sidebar nav simplified (Goals/Household removed); `track-finances.html` reorganized from a flat 33-card grid into 9 labeled categories. Previous: Arya AI Sidebar Panel v4.0 (`js/arya-sidebar-panel.js`, 7,945 lines) — 8-tab system (💬 Chat · 🗺️ Plan · 🧠 Map · 🌅 Life · 📊 Pulse · 📅 Cal · 🇮🇳 India · 🤖 Agent) embedded on 113 pages; `arya-roadmap.js` self-contained visual engine (990 lines, `injectStyles()`, pan/zoom SVG mindmap, life-journey timeline with Unsplash cards); `roadmap.html` rebuilt as interactive 3-view page. Portfolio.AI v10 (22,570 lines). Voice agent: ws://127.0.0.1:8765.
+**Current counts and test results:** [docs/STATE.md](docs/STATE.md). **Index:** [docs/README.md](docs/README.md).
+
+**Last updated:** November 19, 2026 — app 1.4.1 (`html/download.html`): recorded voice for every live reel in English and Hindi (also on the web feed, off by default), a learning loop (spaced review, Quick review, weekly money review), a phone design system v2 with press feedback, large-text and reduced-motion support, Hindi on Android, 179 live reels and 90 drafts held behind the review gate; `rag-engine` scores the relevant window of each chunk, guarantees a person's own chunk on first-person questions and has `POST /api/route` (SML router, shadow mode, off by default); `sml/` holds router 0.5.1 (default), sealed test sets and the verifier study. Tests on this date: mobile 1,655 pass, site 592 pass, `tsc` clean. Page and calculator counts below were last measured on October 22. **Previous update, October 22, 2026 —** Money Reels (short animated money lessons in English and Hindi: in the app as the Reels tab with read-aloud voice, share as image and a personal ranker, and on the web at `html/reels.html`); the Android app is on Expo SDK 57 with release APKs offered at `html/download.html`; tracker and security hardening across web, phone and backends; `sml/` holds the first intent-router dataset and training scripts. The page, stylesheet, script and documentation counts below were re-measured on this date; the other figures and the older feature notes are as of October 1. **Previous update, October 1, 2026 —** Sitewide JS runtime-error sweep across all 117 `html/` pages + all 88 calculators (10 real bugs found and fixed, including a systemic voice-widget path bug affecting all calculator pages); sidebar nav simplified (Goals/Household removed); `track-finances.html` reorganized from a flat 33-card grid into 9 labeled categories. Previous: Arya AI Sidebar Panel v4.0 (`js/arya-sidebar-panel.js`, 7,945 lines) — 8-tab system (💬 Chat · 🗺️ Plan · 🧠 Map · 🌅 Life · 📊 Pulse · 📅 Cal · 🇮🇳 India · 🤖 Agent) embedded on 113 pages; `arya-roadmap.js` self-contained visual engine (990 lines, `injectStyles()`, pan/zoom SVG mindmap, life-journey timeline with Unsplash cards); `roadmap.html` rebuilt as interactive 3-view page. Portfolio.AI v10 (22,570 lines). Voice agent: ws://127.0.0.1:8765.
 
 ---
 
@@ -81,15 +83,15 @@ Component READMEs: [mobile/](mobile/README.md) · [services/gateway/](services/g
 
 FIN•OS is a full-stack personal finance operating system built for Indian users. It is not a single app — it is an entire ecosystem of interconnected tools, education modules, market dashboards, AI assistants, and financial calculators running under one roof.
 
-**Platform metrics (October 1, 2026):**
+**Platform metrics** (file counts measured December 23, 2026; other rows as of October 1):
 
 | Dimension | Count / Value |
 |---|---|
 | HTML pages | **127** (125 in `html/` + `index.html` + `login.html`) |
-| Financial calculators | **88** across 9 categories |
-| CSS stylesheets | **46** (incl. design tokens + interaction system) |
-| JavaScript modules | **147** (incl. arya-sidebar-panel.js, arya-roadmap.js) |
-| Design tokens (CSS vars) | **137** |
+| Financial calculators | **90** across 9 categories |
+| CSS stylesheets | **48** (incl. design tokens + interaction system) |
+| JavaScript modules | **163** (incl. arya-sidebar-panel.js, arya-roadmap.js) |
+| Design tokens (CSS vars) | **100** |
 | Light-mode CSS rules | **360** |
 | Standalone sub-apps | `voiceagent/` (Python), `News1/` (Vite+Express), `TradeJournal/`, `Porfolio Analyser/` — each with its own dev server, not served statically from this root |
 | Python backend services | 9 |
@@ -98,7 +100,7 @@ FIN•OS is a full-stack personal finance operating system built for Indian user
 | Voice AI model | qwen2.5:3b preferred / auto-selected via `_pick_ollama_model()` (Ollama, local) |
 | STT | faster-whisper tiny int8 (local, 8 threads) |
 | TTS | Edge Neural — en-IN-PrabhatNeural / hi-IN-MadhurNeural |
-| Widget coverage | ALL 119 pages + ALL 88 calculators (`finos-widget.js?v=10`) |
+| Widget coverage | 120 of 127 pages and 76 of 90 calculators (`finos-widget.js?v=10`) |
 | Navigation engine | 130+ routes, voice + text navigation |
 | Vercel Edge Function | `api/chat.js` — OpenRouter proxy (deployed, `CLOUD_MODE=false`) |
 | Portfolio.AI version | **v10** — **22,570 lines**, 10 pages, Arya AI on all pages, QGLP + rich macro context + smart chips, server.py :8766 |
@@ -109,9 +111,9 @@ FIN•OS is a full-stack personal finance operating system built for Indian user
 
 ```
 Browser (finos1.vercel.app — HTTPS)
-├── 119 HTML pages + 88 calculators
+├── 125 `html/` pages + 90 calculators
 │
-├── css/design-tokens.css    → 137 CSS variables — single source of truth
+├── css/design-tokens.css    → 100 CSS variables — single source of truth
 ├── css/interactions.css     → 180+ premium hover effects (zero-fill)
 ├── css/theme.css            → 360 light-mode override rules
 ├── css/base.css             → Reset, typography, focus rings
@@ -121,7 +123,7 @@ Browser (finos1.vercel.app — HTTPS)
 ├── js/theme-init.js         → Anti-FOUC: runs before first CSS paint
 ├── js/interactions.js       → Inline hover override engine
 ├── js/ui.js                 → Theme toggle, card entrance, focus tracking
-├── js/finos-widget.js?v=10  → AI overlay (ALL 119 pages + 88 calculators)
+├── js/finos-widget.js?v=10  → AI overlay (120 of 127 pages and 76 of 90 calculators)
 │     ├─ preloads iframe 2s after page load (zero-wait on open)
 │     ├─ postMessage bridge (finos_user_context / finos_request_context)
 │     └─ navigation listener (finos_navigate → window.location.href)
@@ -179,7 +181,7 @@ python -m http.server 3000
 # Open http://localhost:3000
 ```
 
-All 119 pages, 88 calculators, and education modules work with just this.
+The pages, calculators and education modules work with just this.
 
 ### Voice AI (local Ollama)
 
@@ -239,7 +241,7 @@ The site uses a **zero-fill hover vocabulary** — no flat background fills on h
 | Anti-FOUC | Inline `<script>` IIFE in `<head>` before any `<link>` |
 | Persistence | `localStorage['finos-theme']`, `localStorage['theme']`, `FINOS_SYS_SETTINGS.theme` |
 | Light-mode coverage | 360 rules in `theme.css` |
-| Page coverage | 100% — all 119 pages have anti-FOUC + theme toggle |
+| Page coverage | anti-FOUC and theme toggle coverage NOT VERIFIED |
 
 ---
 
@@ -352,9 +354,11 @@ AryaRoadmap.init(roadmapEl, mindmapEl, timelineEl);
 
 ## Testing & Quality Gates
 
-Everything runs without a backend. From this folder:
+Tests run without a backend (the two probes in `go_no_go.sh` need the network). From this folder:
 
 ```bash
+scripts/verify.sh        # the one gate: check, all JS tests, all pytest files; exit 0 = pass
+scripts/go_no_go.sh      # release decision: verify.sh plus the live-site and database probes
 npm run check            # static audits (tokens, links, search coverage, JS syntax, ids, routes, secrets) + search-index freshness   (~15 s)
 npm test                 # all JS unit tests + all pytest files (browser suites need Playwright + Chromium)
 npm run index            # regenerate the auto part of js/finos-search-index.js after adding a page
@@ -382,10 +386,10 @@ Initial Deployment/
 ├── api/
 │   └── chat.js                 Vercel Edge Function — OpenRouter proxy
 ├── html/                       125 main app pages
-├── css/                        46 stylesheets
-├── js/                         147 JavaScript modules
+├── css/                        48 stylesheets
+├── js/                         163 JavaScript modules
 ├── assets/                     Images, icons, fonts
-├── calculators/                88 standalone HTML calculators
+├── calculators/                90 standalone HTML calculators
 │   ├── investment & wealth/    sip.html, sip-optimizer.html, swp.html ...
 │   ├── loans, debt & emi/      emi.html, home.html, car.html ...
 │   ├── banking & fixed income/ fd.html, ppf.html, epf.html, nps.html ...
@@ -420,7 +424,7 @@ Initial Deployment/
 │   ├── portfolio-analyser-v10.html   Full institutional quant suite + Arya AI on all 10 pages
 │   └── server.py                    Arya AI backend — HTTP :8766 (llama3.1:latest + llama3.2:3b)
 ├── docs/                       56 documentation files (plus agent-notes/, audit/, review/, voice/)
-└── .vercelignore               Excludes Python backends, node_modules, SSL certs
+└── .vercelignore               Excludes some backends and node_modules (not the voice TLS key: see docs/security/THREAT_MODEL.md)
 ```
 
 Note: the Expense Engine card on `track-finances.html` links to `http://localhost:5173/`, a standalone Vite dev server that is not currently present in this repo snapshot — run it separately if you have that project checked out elsewhere, or the card shows its own "local app offline" message.
