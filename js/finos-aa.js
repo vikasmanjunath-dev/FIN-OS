@@ -451,7 +451,7 @@
         .aa-info-list li { font-size:12px;color:#a0aec0;padding:4px 0;line-height:1.5; }
         .aa-info-list li::before { content:"✓ ";color:#7b2ff7;font-weight:700; }
         .aa-notice { background:rgba(79,124,255,.10);border:1px solid rgba(79,124,255,.35);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:13px;line-height:1.6;color:#d5dbe8; }
-        .aa-notice a { color:#9db8ff;font-weight:700;text-decoration:underline; }
+        .aa-notice a { padding-block:4px;color:#9db8ff;font-weight:700;text-decoration:underline; }
         .aa-notice.warn { background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45); }
         .aa-notice button { margin-top:8px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#F5F7FA;font-weight:700;cursor:pointer;font-family:inherit; }
       </style>
