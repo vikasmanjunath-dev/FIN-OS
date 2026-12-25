@@ -1,12 +1,12 @@
 // Consent records on this phone: the same shape and rules as FinosPrivacy.consent in js/finos-privacy.js (key finos_consents).
 // DPDP-style: default is "no"; a record holds when it changed and which wording version it applied to, so a changed purpose
-// never inherits an old yes. Only purposes that could send something are listed: nothing on the phone sends anything today.
+// never inherits an old yes. Only purposes that could send something are listed; 'actions' is the one that sends today (signed in only).
 // Pure: no storage, no React Native.
 
 export const CONSENT_KEY = 'finos_consents';
 export const CONSENT_VERSION = 1;
 
-export interface Purpose { id: 'feedback' | 'usage'; title: string; detail: string }
+export interface Purpose { id: 'feedback' | 'usage' | 'actions'; title: string; detail: string }
 
 /** Wording shown next to each switch. Change the text -> bump CONSENT_VERSION so old yes answers stop counting. */
 export const PURPOSES: Purpose[] = [
@@ -14,6 +14,11 @@ export const PURPOSES: Purpose[] = [
     id: 'feedback',
     title: 'Allow my saved feedback to be sent to the FIN·OS team',
     detail: 'Feedback is always saved on this phone first. There is no team inbox yet, so nothing is sent whatever this says. If one is added in a later version, feedback you save is sent only if this is on. Amounts, numbers, e-mails and links are removed before anything is saved.',
+  },
+  {
+    id: 'actions',
+    title: 'Count my money actions',
+    detail: 'For signed-in users: how many times each week you logged, planned or fixed something, linked to your account, and whether you did one on your first visit. Never amounts, names or what you typed.',
   },
   {
     id: 'usage',
