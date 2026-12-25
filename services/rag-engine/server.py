@@ -7,6 +7,7 @@ Phase 2 (this revision): hybrid retrieval (dense+BM25 via RRF) + reranking +
   streaming generation + citations + query cache — /api/query
 """
 from __future__ import annotations
+import os
 import json
 import tempfile
 import time
@@ -75,7 +76,8 @@ app = FastAPI(title="FIN-OS RAG Engine", version="0.3.0-phase4")
 # dev-open, not a new security posture for this project.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[o.strip() for o in os.getenv("RAG_CORS", "https://finos1.vercel.app").split(",") if o.strip() not in ("", "*")],
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?$",
     allow_methods=["*"],
     allow_headers=["*"],
 )
