@@ -397,7 +397,7 @@
         </div>
         <div class="tc-field">
           <label class="tc-label">City</label>
-          <select id="tc-city" class="tc-input">
+          <select id="tc-city" class="tc-input" aria-label="City">
             <option value="metro">Metro (Delhi, Mumbai, Kolkata, Chennai)</option>
             <option value="non_metro">Non-Metro</option>
           </select>
