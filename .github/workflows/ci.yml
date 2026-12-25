@@ -60,6 +60,58 @@ jobs:
           tests/test_i18n_dom.py tests/test_arya_lazy.py tests/test_arya_tools_eval.py
           tests/test_budget_ui.py tests/test_voice_journal.py tests/test_import_cas_ui.py tests/test_csp.py tests/test_mobile_layout.py tests/test_perf_budget.py
 
+  full-python:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install pytest playwright pdfplumber casparser python-multipart -r services/alerts/requirements.txt -r services/arya-ai/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: npm i --no-save axe-core
+      - run: python -m pytest tests -q
+
+  mobile:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run: { working-directory: mobile }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run lint
+
+  advisories:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true          # report only until the known torch advisories are fixed or listed as exceptions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pip-audit
+      - name: pip-audit
+        run: |
+          rc=0
+          for f in services/*/requirements.txt voiceagent/requirements.txt; do echo "== $f"; pip-audit -r "$f" || rc=1; done
+          exit $rc
+      - name: npm audit (mobile)
+        if: always()
+        run: npm audit --audit-level=high
+        working-directory: mobile
+
   nightly:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
