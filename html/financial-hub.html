@@ -7,7 +7,7 @@
   <meta name="description" content="FIN•OS Command Hub — your intelligent gateway to every financial tool.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B0D12">
-<title>Financial Command Hub | FIN-OS</title>
+<title>Financial Command Hub | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Financial Command Hub | FIN-OS"><meta property="og:description" content="FIN•OS Command Hub — your intelligent gateway to every financial tool."><meta property="og:image" content="../assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap">
@@ -1561,7 +1561,7 @@ const AI={
     const typing=this.showTyping();
     const ctx=window.FINOS_USER_CONTEXT?.budget_tracker;
     let sys=`You are Arya, a sharp Indian financial advisor. Give concise (under 150 words), actionable advice. India-specific: NSE/BSE/SEBI/RBI/MF/FD/PPF/ELSS/NPS. Occasionally use a Hindi word (yaar, bilkul, etc.) for warmth. No preamble.`;
-    if(ctx?.income_monthly) sys+=` User income: ${inr(ctx.income_monthly)}/mo.`;
+    if(ctx?.income_monthly) sys+=ctx.income_precision==='bucket_midpoint' ? ` User income: about ${inr(ctx.income_monthly)}/mo (only the midpoint of the income range they chose in their profile, not an exact figure).` : ` User income: ${inr(ctx.income_monthly)}/mo.`;
     const el=this.append('arya','');
     typing.remove();
     const msgText=el.querySelector('.msg-text');
