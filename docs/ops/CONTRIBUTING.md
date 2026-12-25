@@ -390,15 +390,15 @@ Initial Deployment/
 ├── sw.js                    Service worker
 ├── app.py                   News Intel API (Flask :5000)
 ├── html/                    117 app pages + index.html + login.html = 119
-├── css/                     44 stylesheets
-│   ├── design-tokens.css    137 CSS variables (single source of truth)
+├── css/                     48 stylesheets
+│   ├── design-tokens.css    100 CSS variables (single source of truth)
 │   ├── interactions.css     Hover system (zero-fill vocabulary)
 │   ├── theme.css            Light/dark overrides (360 rules)
 │   ├── base.css             Reset + typography + focus rings
 │   ├── layout.css           Sidebar + mobile nav
 │   ├── components.css       Shared UI components
 │   └── [page].css           38 per-page stylesheets
-├── js/                      111 JS modules
+├── js/                      163 JavaScript modules
 │   ├── theme-init.js        Anti-FOUC theme applier
 │   ├── interactions.js      Hover override engine
 │   ├── ui.js                Theme toggle + animation
