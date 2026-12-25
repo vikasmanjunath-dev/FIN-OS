@@ -27,11 +27,14 @@ export default function DiagnosticsScreen() {
   const [preview, setPreview] = useState<{ title: string; text: string } | null>(null);
   const info = appInfo();
   const purpose = PURPOSES.find(p => p.id === 'usage')!;
+  const actions = PURPOSES.find(p => p.id === 'actions')!;
+  const [countActions, setCountActions] = useState(false);
 
   const load = useCallback(async () => {
     setCrashes(await loadCrashes());
     setUsage(await loadUsage());
     setOn(await consentGranted('usage'));
+    setCountActions(await consentGranted('actions'));
   }, []);
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
@@ -79,6 +82,8 @@ export default function DiagnosticsScreen() {
 
       <SectionLabel>SCREEN COUNTS (OFF BY DEFAULT)</SectionLabel>
       <Card>
+        <CheckRow label={translate(actions.title)} value={countActions} onChange={async v => { await setConsentFor('actions', v); setCountActions(v); }} />
+        <Text style={[Typography.caption, { lineHeight: 17, marginTop: 6, marginBottom: 12 }]}>{actions.detail}</Text>
         <CheckRow label={translate(purpose.title)} value={on} onChange={async v => { await setConsentFor('usage', v); setOn(v); }} />
         <Text style={[Typography.caption, { lineHeight: 17, marginTop: 6 }]}>{purpose.detail}</Text>
         {rows.length === 0 ? (
