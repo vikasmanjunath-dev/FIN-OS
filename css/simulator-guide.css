@@ -107,7 +107,7 @@ body {
 
 /* Animated Cards */
 .anim-card {
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 .anim-card:hover {
