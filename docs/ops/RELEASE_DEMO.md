@@ -10,7 +10,7 @@ Current as of: f20f7c0, 2026-12-23. Demo script NOT VERIFIED (not run).
 - [ ] `npm run predeploy` and `npm test` pass; mobile tests and typecheck pass
 - [ ] Sensitive rows in the [review checklist](../quality/REVIEW_CHECKLIST.md) ticked
 - [ ] [CHANGELOG](../../CHANGELOG.md) and [STATE](../STATE.md) updated
-- [ ] After deploy, `curl -I https://<site>/voiceagent/.finos_key.pem` returns 404
+- [ ] After deploy, `scripts/probe_exposure.sh <url>` exits 0
 - [ ] Owner sign-off
 
 ## Demo script
