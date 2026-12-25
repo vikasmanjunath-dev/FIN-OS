@@ -553,6 +553,11 @@ class UserContext:
         """
         incoming_uid = data.get("user_id")
 
+        # once bound, data without a verified identity (signed out, expired token) must not mix into that user's session
+        if self.user_id and not incoming_uid:
+            log.warning("UserContext: rejected context without a verified user while bound")
+            return False
+
         # Security check: once a user is bound, only accept matching UID
         if self.user_id and incoming_uid and incoming_uid != self.user_id:
             log.warning("UserContext: rejected context — user_id mismatch "
@@ -2781,6 +2786,8 @@ class Server:
 
         elif t == "user_context":
             # Structured user profile from finos-context.js (via postMessage → iframe → WS)
+            # identity comes from the verified session token only; a `user_id` sent by the page is discarded
+            msg["user_id"] = await asyncio.to_thread(_sec.verified_user_id, msg.pop("access_token", None), _SB_URL, _SB_KEY)
             accepted = self.user_ctx.ingest(msg)
             if accepted:
                 name  = self.user_ctx.name()
