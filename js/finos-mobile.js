@@ -145,6 +145,7 @@
         const txns = ((v)=>Array.isArray(v)?v:[])(JSON.parse(localStorage.getItem('finos_transactions')||'[]'));
         txns.push(txn);
         localStorage.setItem('finos_transactions', JSON.stringify(txns));
+        window.FinosActions?.record('transaction');
         window._finosRequestContext?.();
       } catch (_) {}
       haptic([10,5,10]);
