@@ -8,7 +8,8 @@
 <meta charset="UTF-8">
   <meta name="description" content="Joint finances for couples — income split, shared expense rules, combined goals, and a joint FIRE number.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Couple Finance | FIN-OS</title>
+<title>Couple Finance | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Couple Finance | FIN-OS"><meta property="og:description" content="Joint finances for couples — income split, shared expense rules, combined goals, and a joint FIRE number."><meta property="og:image" content="../assets/og-image.png">
+<meta name="theme-color" content="#0B0D12">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap">
@@ -479,7 +480,7 @@
     </div>
     <div class="modal-row">
       <label>Target Amount (₹)</label>
-      <input id="gTarget" type="number" placeholder="50,00,000" />
+      <input id="gTarget" type="number" inputmode="decimal" placeholder="50,00,000" />
     </div>
     <div class="modal-row">
       <label>Target Date</label>
@@ -487,11 +488,11 @@
     </div>
     <div class="modal-row">
       <label>Your Monthly Contribution (₹)</label>
-      <input id="gContribA" type="number" placeholder="20,000" />
+      <input id="gContribA" type="number" inputmode="decimal" placeholder="20,000" />
     </div>
     <div class="modal-row">
       <label>Partner's Monthly Contribution (₹)</label>
-      <input id="gContribB" type="number" placeholder="15,000" />
+      <input id="gContribB" type="number" inputmode="decimal" placeholder="15,000" />
     </div>
     <div class="modal-row">
       <label>Category</label>
@@ -530,11 +531,11 @@
     </div>
     <div class="modal-row">
       <label>Amount (₹) — optional</label>
-      <input id="rAmount" type="number" placeholder="35,000" />
+      <input id="rAmount" type="number" inputmode="decimal" placeholder="35,000" />
     </div>
     <div class="modal-row">
       <label>Reminder Day of Month</label>
-      <input id="rDay" type="number" min="1" max="28" placeholder="1 – 28" />
+      <input id="rDay" type="number" inputmode="numeric" min="1" max="28" placeholder="1 – 28" />
     </div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal('respModal')">Cancel</button>
@@ -1035,5 +1036,15 @@ init();
 </script>
 <script src="../js/finos-widget.js?v=11"></script>
 <script src="../js/pwa-init.js"></script>
+<script src="../js/finos-dialog-keys.js"></script>
+<script>
+['goalModal', 'respModal'].forEach(function (id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  var h = el.querySelector('h3'); if (h) el.setAttribute('aria-label', h.textContent.trim());
+  FinosDialogKeys(el, function (m) { return m.classList.contains('open'); }, function () { closeModal(id); });
+});
+</script>
 </body>
 </html>
