@@ -180,10 +180,10 @@ const SECTIONS = [
                                 <div class="h-20 candle-demo candle-green"><div class="body top-4 bottom-2 h-10 w-full"></div></div>
                                 <p class="text-[10px] font-bold text-kgreen mt-2 uppercase">Price Rose</p>
                             </div>
-                            <div class="text-[10px] text-gray-400 w-32 list-disc ml-4 space-y-1">
+                            <ul class="text-[10px] text-gray-400 w-32 list-disc ml-4 space-y-1">
                                 <li><strong>Body:</strong> Open to Close</li>
                                 <li><strong>Wick:</strong> High / Low</li>
-                            </div>
+                            </ul>
                             <div class="text-center">
                                 <div class="h-20 candle-demo candle-red"><div class="body top-6 bottom-4 h-8 w-full"></div></div>
                                 <p class="text-[10px] font-bold text-kred mt-2 uppercase">Price Fell</p>
