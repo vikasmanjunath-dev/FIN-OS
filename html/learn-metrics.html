@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-  <title>Metric Armory (Full) | FIN-OS</title>
+  <title>Metric Armory (Full) | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Metric Armory (Full) | FIN-OS"><meta property="og:description" content="Metric Armory — the full reference of financial ratios and what each one actually tells you."><meta property="og:image" content="../assets/og-image.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +56,7 @@
 
     /* Sidebar Override */
     .sidebar { background: rgba(0,0,0,0.9); border-right: 1px solid #222; backdrop-filter: blur(10px); position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 200; }
-    .main { width: calc(100% - 232px); min-height: 100vh; margin-left: 232px; }
+    .main { width: calc(100% - 232px); min-height: 100vh; min-height: 100svh; margin-left: 232px; }
 
     /* =========================
        UI COMPONENTS
@@ -191,7 +191,7 @@
     .m-tag {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      opacity: 0.7;
+      opacity: 1;
       text-transform: uppercase;
       margin-bottom: 20px;
       display: block;
@@ -596,7 +596,7 @@
         <div class="metric-card cat-mgmt" data-cat="mgmt">
           <span class="m-icon">🤝</span>
           <h3 class="m-title" aria-level="2">Promoter Holding</h3>
-          <span class="m-tag" style="color:var(--neon-purple);">// Skin in Game</span>
+          <span class="m-tag" style="color:var(--purple-ink, var(--neon-purple));">// Skin in Game</span>
           <p class="m-desc">Promoter ownership and changes in it need context. Consider pledges, dilution, governance, public float, and the company’s disclosures; high or rising ownership is not automatically good.</p>
           <div class="desi-box">
             <span class="desi-label">Desi Logic</span>
@@ -607,7 +607,7 @@
         <div class="metric-card cat-mgmt" data-cat="mgmt">
           <span class="m-icon">🚩</span>
           <h3 class="m-title" aria-level="2">Pledged Shares</h3>
-          <span class="m-tag" style="color:var(--neon-purple);">// Danger Signal</span>
+          <span class="m-tag" style="color:var(--purple-ink, var(--neon-purple));">// Danger Signal</span>
           <p class="m-desc">% of promoter shares mortgaged to take loans. High pledging is a ticking time bomb.</p>
           <div class="desi-box">
             <span class="desi-label">Desi Logic</span>
@@ -618,7 +618,7 @@
         <div class="metric-card cat-mgmt" data-cat="mgmt">
           <span class="m-icon">🕵️</span>
           <h3 class="m-title" aria-level="2">Contingent Liability</h3>
-          <span class="m-tag" style="color:var(--neon-purple);">// Hidden Bombs</span>
+          <span class="m-tag" style="color:var(--purple-ink, var(--neon-purple));">// Hidden Bombs</span>
           <p class="m-desc">Potential debt not on balance sheet (e.g., pending court cases). If they lose, they pay.</p>
           <div class="desi-box">
             <span class="desi-label">Desi Logic</span>
@@ -630,7 +630,7 @@
         <div class="metric-card cat-risk" data-cat="risk">
           <span class="m-icon">⚠️</span>
           <h3 class="m-title" aria-level="2">Client Concentration</h3>
-          <span class="m-tag" style="color:var(--neon-red);">// Fragility</span>
+          <span class="m-tag" style="color:var(--color-error);">// Fragility</span>
           <p class="m-desc">Does 80% revenue come from 1 client? If yes, high risk.</p>
           <div class="desi-box">
             <span class="desi-label">Desi Logic</span>
@@ -641,7 +641,7 @@
         <div class="metric-card cat-risk" data-cat="risk">
           <span class="m-icon">🏛️</span>
           <h3 class="m-title" aria-level="2">Regulatory Risk</h3>
-          <span class="m-tag" style="color:var(--neon-red);">// Govt Mood</span>
+          <span class="m-tag" style="color:var(--color-error);">// Govt Mood</span>
           <p class="m-desc">Can one law kill the business? (Alcohol, Mining, Gaming).</p>
           <div class="desi-box">
             <span class="desi-label">Desi Logic</span>
@@ -652,7 +652,7 @@
         <div class="metric-card cat-risk" data-cat="risk">
           <span class="m-icon">💸</span>
           <h3 class="m-title" aria-level="2">Forex Risk</h3>
-          <span class="m-tag" style="color:var(--neon-red);">// Currency Swing</span>
+          <span class="m-tag" style="color:var(--color-error);">// Currency Swing</span>
           <p class="m-desc">For a business with foreign-currency exposure, exchange-rate changes can materially affect revenue, costs, or reported earnings. The effect depends on the exposure, currency, timing, and any hedges.</p>
           <div class="desi-box">
             <span class="desi-label">Desi Logic</span>
