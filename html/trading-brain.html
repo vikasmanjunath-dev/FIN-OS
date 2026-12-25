@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Trady — Your AI Trading Brain & Companion. Pattern recognition, live signals, chart analysis, and Trady AI for NSE/BSE.">
-<title>Trady — AI Trading Brain | FIN-OS</title>
+<title>Trady — AI Trading Brain | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Trady — AI Trading Brain | FIN-OS"><meta property="og:description" content="Trady — Your AI Trading Brain & Companion. Pattern recognition, live signals, chart analysis, and Trady AI for NSE/BSE."><meta property="og:image" content="../assets/og-image.png">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1281,6 +1281,7 @@ hr.trady { border: none; border-top: 1px solid var(--trady-border); margin: 16px
 </style>
 </head>
 <body data-nav-section="markets.html">
+<h1 class="finos-sr-only">Trading brain</h1>
 <div class="app">
   <aside class="sidebar" role="complementary" aria-label="Navigation">
     <div class="sb-brand">
@@ -1664,10 +1665,10 @@ hr.trady { border: none; border-top: 1px solid var(--trady-border); margin: 16px
       <div class="step-title">Define risk — Entry, SL & Position Size</div>
     </div>
     <div class="setup-grid">
-      <input class="setup-input" type="number" id="entryPrice" placeholder="Entry price (₹)">
-      <input class="setup-input" type="number" id="slPrice" placeholder="Stop loss (₹)">
-      <input class="setup-input" type="number" id="target1" placeholder="Target 1 (₹)">
-      <input class="setup-input" type="number" id="capitalAmt" placeholder="Capital (₹)" value="100000">
+      <input class="setup-input" type="number" inputmode="decimal" id="entryPrice" placeholder="Entry price (₹)">
+      <input class="setup-input" type="number" inputmode="decimal" id="slPrice" placeholder="Stop loss (₹)">
+      <input class="setup-input" type="number" inputmode="decimal" id="target1" placeholder="Target 1 (₹)">
+      <input class="setup-input" type="number" inputmode="decimal" id="capitalAmt" placeholder="Capital (₹)" value="100000">
     </div>
     <div class="risk-output" id="riskOutput" style="display:none;">
       <div><div class="ro-val" id="rrVal">—</div><div class="ro-label">R:R Ratio</div></div>
