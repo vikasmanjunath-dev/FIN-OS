@@ -552,8 +552,8 @@
       return `
         <div class="fad-card${isRead ? ' read' : ''}"
              style="background:${p.bg};border-color:${p.color}22;"
-             data-id="${a.id}"
-             onclick="window._finosAlerts.openAlert('${a.id}','${a.action_url || ''}')">
+             data-id="${escHtml(a.id)}" data-url="${escHtml(safeLink(a.action_url))}"
+             onclick="window._finosAlerts.openAlert(this.dataset.id, this.dataset.url)">
           ${!isRead ? '<div class="fad-unread-dot"></div>' : ''}
           <div class="fad-card-top">
             <span class="fad-card-icon">${p.icon}</span>
@@ -562,8 +562,8 @@
           </div>
           <div class="fad-card-msg">${escHtml(a.message)}</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-            ${a.action_url
-              ? `<a class="fad-card-action" href="${a.action_url}"
+            ${safeLink(a.action_url)
+              ? `<a class="fad-card-action" href="${escHtml(safeLink(a.action_url))}"
                     style="border-color:${p.color}55;color:${p.color};background:${p.bg}"
                     onclick="event.stopPropagation()">
                   ${escHtml(a.action_label || 'Details →')}
@@ -599,7 +599,16 @@
   }
 
   function escHtml(s) {
-    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  /** An alert's link if it stays on this site, else ''. The value comes from the database. */
+  function safeLink(url) {
+    if (!url || url === 'undefined') return '';
+    try {
+      const u = new URL(String(url), window.location.href);
+      return u.origin === window.location.origin && /^(https?|file):$/.test(u.protocol) ? u.href : '';
+    } catch (e) { return ''; }
   }
 
   /** Extract milestone key (e.g. '1L', '1CR') from alert data payload. */
@@ -701,10 +710,11 @@
 
   function openAlert(alertId, actionUrl) {
     markRead(alertId);
-    if (actionUrl && actionUrl !== 'undefined') {
+    const link = safeLink(actionUrl);
+    if (link) {
       setTimeout(() => {
         closeDrawer();
-        window.location.href = actionUrl;
+        window.location.href = link;
       }, 200);
     }
   }
