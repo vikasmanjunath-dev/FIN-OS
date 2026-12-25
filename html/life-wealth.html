@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-  <title>The Soul (Ultimate) | FIN-OS</title>
+  <title>The Soul (Ultimate) | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="The Soul (Ultimate) | FIN-OS"><meta property="og:description" content="Life milestones and wealth map — marriage, home, children and retirement planning."><meta property="og:image" content="../assets/og-image.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +54,7 @@
 
     /* Sidebar Override */
     .sidebar { background: rgba(3, 0, 5, 0.95); border-right: 1px solid var(--border-soft); backdrop-filter: blur(20px); position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 200; }
-    .main { width: calc(100% - 232px); min-height: 100vh; margin-left: 232px; }
+    .main { width: calc(100% - 232px); min-height: 100vh; min-height: 100svh; margin-left: 232px; }
 
     .content-wrapper {
       max-width: 1100px;
@@ -489,7 +489,7 @@
 
       <section class="duality-wrapper">
         
-        <div class="scenario-menu">
+        <div class="scenario-menu" tabindex="0" aria-label="Scenarios">
           <div class="menu-title">SELECT SCENARIO</div>
           <div class="scenario-btn active" onclick="loadScenario('hospital', this)"><span>🏥</span> The Hospital</div>
           <div class="scenario-btn" onclick="loadScenario('wedding', this)"><span>💍</span> The Wedding</div>
