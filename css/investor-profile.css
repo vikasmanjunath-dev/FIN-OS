@@ -110,7 +110,7 @@ body[data-hero="burry"] {
 .node-dot {
     fill: var(--neon-pri);
     filter: drop-shadow(0 0 5px var(--neon-pri));
-    transition: all 0.3s ease;
+    transition: all 0.3s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 /* Sliders */
