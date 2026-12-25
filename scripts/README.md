@@ -72,3 +72,10 @@ for everything). Vercel does not run it; it exists to measure and as a ready out
 `index` → `stamp` (SW cache version) → `check`. Note: the service worker now serves JS/CSS stale-while-revalidate, so a
 forgotten stamp no longer strands returning visitors on old code.
 
+## Release checks and backup (added 2026-12-24)
+| Script | Does |
+|---|---|
+| `probe_exposure.sh [url]` | exit 0 only if the site is up and no private file downloads |
+| `probe_rls.py` | exit 0 only if the public key sees no row in any table (counts only) |
+| `backup_db.sh [out-dir]` | encrypted database dump, outside the repository |
+| `wama.sql` | weekly active money-action users, activation, week-4 retention |
