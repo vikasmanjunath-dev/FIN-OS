@@ -100,7 +100,7 @@
   /* Keyboard users shouldn't have to tab through the whole sidebar on every page. */
   function addSkipLink() {
     const d = root.document;
-    if (!d.body || d.getElementById('finos-skip-link')) return false;
+    if (!d.body || d.querySelector('#finos-skip-link, .finos-skip-link, .skip-link')) return false; // pages may ship their own
     const main = d.querySelector('main, .main, [role="main"]');
     if (!main) return false;
     if (!main.id) main.id = 'finos-main';
