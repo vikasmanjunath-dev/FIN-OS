@@ -16,7 +16,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-  <title>Home | FIN-OS</title>
+  <title>Home | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Home | FIN-OS"><meta property="og:description" content="FIN-OS — Your personalized AI-powered financial operating system for Indian investors."><meta property="og:image" content="../assets/og-image.png">
   <!-- Google Fonts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
   <!-- Design tokens must be first -->
@@ -38,6 +38,11 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@finos_app">
   <link rel="stylesheet" href="../css/interactions.css">
+<style>/* Saved data is drawn after the scripts load. Keep what it pushes around unseen until then, so nothing jumps.
+   The animation reveals it anyway if a script fails. */
+body:not([data-filled]) #home-nudges ~ * { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
+@keyframes finos-reveal { to { visibility: visible; } }</style>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 </head>
 <body>
 
@@ -1202,5 +1207,6 @@ Give direct, data-driven financial advice for Indian professionals. Use ₹ for 
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
   <script src="../js/interactions.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
 </body>
 </html>
