@@ -383,6 +383,7 @@ window.doSignOut = async function () {
     const { error } = await supaClient.auth.signOut();
     if (error) throw error;
     currentUser = null;
+    try { sessionStorage.removeItem('FINOS_USER_CONTEXT'); } catch (_) {}      // cached name, e-mail and profile
     toast('Signed out. Your FIN•OS data remains on this device.', 'info', 2500);
     setTimeout(() => { window.location.href = 'home.html'; }, 1000);
   } catch (e) {
