@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-    <title>Apex Cognitive Architectures | Deep Dive | FIN-OS</title>
+    <title>Apex Cognitive Architectures | Deep Dive | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Apex Cognitive Architectures | Deep Dive | FIN-OS"><meta property="og:description" content="Apex Cognitive Architectures — a deep dive into investor personality types and the decision framework that fits each one."><meta property="og:image" content="../assets/og-image.png">
     <!-- Google Fonts -->
     <!-- Tailwind CSS (CDN for Django ease) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -198,78 +198,78 @@
                 class="flex items-center text-gray-500 mb-2 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors">
                 <i class="fa-solid fa-arrow-left mr-2"></i> Guide Matrix
             </div>
-            <h1 class="text-2xl font-display font-bold text-neonPri drop-shadow-[0_0_10px_var(--neon-pri)]">Deep Frame
-            </h1>
+            <div class="text-2xl font-display font-bold text-neonPri drop-shadow-[0_0_10px_var(--neon-pri)]">Deep Frame
+            </div>
         </a>
         <div class="mb-12 md:hidden">
-            <h1 class="text-xl font-display font-bold text-neonPri">DF</h1>
+            <div class="text-xl font-display font-bold text-neonPri">DF</div>
         </div>
 
         <nav class="flex-1 w-full px-2 md:px-4 space-y-2 pointer-events-auto" id="sidebarNav">
             <!-- Dynamically populated to switch between investors -->
-            <button
+            <button aria-label="Warren Buffett"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-white group bg-white/10 border border-white/10"
                 data-target="buffett">
                 <i class="fa-solid fa-tree text-lg md:mr-3 text-green-400 md:w-5 text-center transition-all"></i>
                 <span class="hidden md:inline font-medium font-display text-sm tracking-wide">Warren Buffett</span>
             </button>
-            <button
+            <button aria-label="Jim Simons"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group"
                 data-target="simons">
                 <i
                     class="fa-solid fa-square-root-variable text-lg md:mr-3 group-hover:text-blue-400 md:w-5 text-center transition-all"></i>
                 <span class="hidden md:inline font-medium font-display text-sm tracking-wide">Jim Simons</span>
             </button>
-            <button
+            <button aria-label="George Soros"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group"
                 data-target="soros">
                 <i
                     class="fa-solid fa-globe text-lg md:mr-3 group-hover:text-red-500 md:w-5 text-center transition-all"></i>
                 <span class="hidden md:inline font-medium font-display text-sm tracking-wide">George Soros</span>
             </button>
-            <button
+            <button aria-label="Michael Burry"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group"
                 data-target="burry">
                 <i
                     class="fa-solid fa-microscope text-lg md:mr-3 group-hover:text-orange-400 md:w-5 text-center transition-all"></i>
                 <span class="hidden md:inline font-medium font-display text-sm tracking-wide">Michael Burry</span>
             </button>
-            <button
+            <button aria-label="Peter Lynch"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group"
                 data-target="lynch">
                 <i
                     class="fa-solid fa-binoculars text-lg md:mr-3 group-hover:text-yellow-400 md:w-5 text-center transition-all"></i>
                 <span class="hidden md:inline font-medium font-display text-sm tracking-wide">Peter Lynch</span>
             </button>
-            <button
+            <button aria-label="Ray Dalio"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group"
                 data-target="dalio">
                 <i
                     class="fa-solid fa-gears text-lg md:mr-3 group-hover:text-purple-400 md:w-5 text-center transition-all"></i>
                 <span class="hidden md:inline font-medium font-display text-sm tracking-wide">Ray Dalio</span>
             </button>
-            <button
+            <button aria-label="Jesse Livermore"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group"
                 data-target="livermore">
                 <i
                     class="fa-solid fa-water text-lg md:mr-3 group-hover:text-cyan-400 md:w-5 text-center transition-all"></i>
                 <span class="hidden md:inline font-medium font-display text-sm tracking-wide">Jesse Livermore</span>
             </button>
-            <button
+            <button aria-label="Charlie Munger"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group"
                 data-target="munger">
                 <i
                     class="fa-solid fa-brain text-lg md:mr-3 group-hover:text-amber-400 md:w-5 text-center transition-all"></i>
                 <span class="hidden md:inline font-medium font-display text-sm tracking-wide">Charlie Munger</span>
             </button>
-            <button
+            <button aria-label="Naval Ravikant"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group"
                 data-target="naval">
                 <i
                     class="fa-solid fa-infinity text-lg md:mr-3 group-hover:text-amber-600 md:w-5 text-center transition-all"></i>
                 <span class="hidden md:inline font-medium font-display text-sm tracking-wide">Naval Ravikant</span>
             </button>
-            <button
+            <button aria-label="Benjamin Graham"
                 class="nav-item w-full flex items-center p-3 rounded-xl hover:bg-white/5 transition-all text-gray-400 hover:text-white group"
                 data-target="graham">
                 <i
@@ -558,7 +558,7 @@
             <div id="investor-apply-panel" style="margin-top:24px;padding:24px;border-radius:20px;background:linear-gradient(135deg,rgba(79,124,255,.06),rgba(199,240,0,.03));border:1px solid rgba(79,124,255,.15);">
               <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#4F7CFF;margin-bottom:12px;">🧠 Apply This Mental Model to My Portfolio</div>
               <p style="font-size:13px;color:rgba(255,255,255,.6);margin:0 0 14px;line-height:1.6;">Arya will analyze your actual holdings through <span id="iap-investor-name">this investor</span>'s lens and give you 3 specific actions.</p>
-              <button id="iap-btn" onclick="window._applyInvestorModel()" style="padding:10px 24px;border-radius:12px;background:#4F7CFF;color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;transition:all .2s;">
+              <button id="iap-btn" onclick="window._applyInvestorModel()" style="padding:10px 24px;border-radius:12px;background:var(--accent-fill,#4F7CFF);color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;transition:all .2s;">
                 Get Personalized Analysis →
               </button>
               <div id="iap-result" style="margin-top:16px;font-size:13px;color:rgba(255,255,255,.8);line-height:1.75;"></div>
