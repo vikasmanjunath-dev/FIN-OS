@@ -1,0 +1,7720 @@
+{
+ "project": "FIN-OS",
+ "domain": [
+  "fintech"
+ ],
+ "surfaces": [
+  "web"
+ ],
+ "screens": [
+  {
+   "id": "P-01",
+   "platform": "web",
+   "archetype": "landing",
+   "title": "index",
+   "job": "Explain FIN-OS and start an account",
+   "h1": "FIN-OS | Financial Operating System for India",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "hero",
+     "rank": 1,
+     "content": "h1 claim, 1 line support, [[ Create account ]]"
+    },
+    {
+     "id": "Z3",
+     "name": "proof",
+     "rank": 2,
+     "content": "What the product does, in sections"
+    },
+    {
+     "id": "Z4",
+     "name": "footer",
+     "rank": 3,
+     "content": "Privacy, Terms, Download"
+    }
+   ],
+   "terminal": true,
+   "primary": "Create account",
+   "primary_zone": "Z2",
+   "html": "P-01.html"
+  },
+  {
+   "id": "P-02",
+   "platform": "web",
+   "archetype": "auth",
+   "title": "login",
+   "job": "Sign in or create an account",
+   "h1": "STOP SCROLLING. START COMPOUNDING.",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "form",
+     "rank": 1,
+     "content": "h1 STOP SCROLLING. START COMPOUNDING., [Email: ____], [Password: ____], [[ Sign In ]], [ Create Account ]"
+    },
+    {
+     "id": "Z3",
+     "name": "brand",
+     "rank": 2,
+     "content": "Gully Cricket Protocol, The Spare Petrol Rule"
+    }
+   ],
+   "terminal": true,
+   "primary": "Sign In",
+   "primary_zone": "Z2",
+   "html": "P-02.html"
+  },
+  {
+   "id": "P-03",
+   "platform": "web",
+   "archetype": "onboarding",
+   "title": "onboarding",
+   "job": "Choose solo or partner planning",
+   "h1": "Planning your money solo, or with a partner?",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Planning your money solo, or with a partner?. Choice cards"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Continue"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Continue setup ]], secondary: Continue"
+    }
+   ],
+   "terminal": true,
+   "primary": "Continue setup",
+   "primary_zone": "Z4",
+   "html": "P-03.html"
+  },
+  {
+   "id": "P-04",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "home",
+   "job": "Pick today's next money action",
+   "h1": "Good night, Investor",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Good night, Investor. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Learn financial foundations, Improve decision thinking, Understand your money clearly, System Upgrade, Problems in Modern Society"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Open learning path ]], secondary: Skip, Ask QFT"
+    }
+   ],
+   "terminal": true,
+   "primary": "Open learning path",
+   "primary_zone": "Z4",
+   "html": "P-04.html"
+  },
+  {
+   "id": "P-05",
+   "platform": "web",
+   "archetype": "product",
+   "title": "download",
+   "job": "Install the Android app",
+   "h1": "FIN-OS for Android",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 FIN-OS for Android. What you get"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: FIN-OS 1.4.1, Install in 5 steps, What’s new in 1.4.1, Earlier: 1.4.0, What works today, Check the file is genuine"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Download APK ]], secondary: Download APK"
+    }
+   ],
+   "terminal": true,
+   "primary": "Download APK",
+   "primary_zone": "Z4",
+   "html": "P-05.html"
+  },
+  {
+   "id": "P-06",
+   "platform": "web",
+   "archetype": "legal",
+   "title": "privacy",
+   "job": "Understand where data goes",
+   "h1": "Privacy & your data",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 2,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "text",
+     "rank": 1,
+     "content": "h1 Privacy & your data. The short version, Where your data goes, Your FIN-OS data Stays on your device, On-device classifier file (from this site) Page files Optional, Fonts, charts and code libraries Page files, Decorative images Page files"
+    }
+   ],
+   "terminal": true,
+   "html": "P-06.html"
+  },
+  {
+   "id": "P-07",
+   "platform": "web",
+   "archetype": "legal",
+   "title": "terms",
+   "job": "Read the rules of use",
+   "h1": "Terms of use",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 2,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "text",
+     "rank": 1,
+     "content": "h1 Terms of use. Using FIN-OS, What FIN-OS is, and is not, Accuracy, Your data, Availability and changes, Liability, governing law and contact"
+    }
+   ],
+   "terminal": true,
+   "html": "P-07.html"
+  },
+  {
+   "id": "P-08",
+   "platform": "web",
+   "archetype": "settings",
+   "title": "settings",
+   "job": "Change account, look and complexity",
+   "h1": "System Settings",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "success",
+    "error",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 System Settings. Grouped controls"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: ACCOUNT & SECURITY, APPEARANCE, COMPLEXITY MODE, AI SYSTEM, DISPLAY PREFERENCES, ACCESSIBILITY"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Save appearance choice ]], secondary: Go to Home, Accent: Electric Blue"
+    }
+   ],
+   "terminal": true,
+   "primary": "Save appearance choice",
+   "primary_zone": "Z4",
+   "html": "P-08.html"
+  },
+  {
+   "id": "P-09",
+   "platform": "web",
+   "archetype": "record",
+   "title": "profile",
+   "job": "Record who you are for personalisation",
+   "h1": "My Profile",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 My Profile. 10 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: How do you feel about money?"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Save my profile ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Save my profile",
+   "primary_zone": "Z4",
+   "html": "P-09.html"
+  },
+  {
+   "id": "P-10",
+   "platform": "web",
+   "archetype": "record",
+   "title": "feedback",
+   "job": "Tell the team what worked",
+   "h1": "Feedback",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Feedback. 2 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Tell us, Sharing, Your saved feedback, Usage counts (optional)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Save feedback ]], secondary: Yes, Not really"
+    }
+   ],
+   "terminal": true,
+   "primary": "Save feedback",
+   "primary_zone": "Z4",
+   "html": "P-10.html"
+  },
+  {
+   "id": "P-11",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "tools",
+   "job": "Find a planning tool",
+   "h1": "Tools",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 Tools"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: PLANNING & SIMULATION, TAX & COMPLIANCE, INVESTMENT ANALYSIS, PROPERTY & PROTECTION, REPORTS & DOCUMENTS, LIFE & RELATIONSHIPS, [[ Open a tool ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Open a tool",
+   "primary_zone": "Z3",
+   "html": "P-11.html"
+  },
+  {
+   "id": "P-12",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "calculators",
+   "job": "Find a calculator",
+   "h1": "Decisions Outcomes",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 Decisions Outcomes"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: Core Thinking, Investment & Wealth, Banking & Fixed Income, Loans, Debt & EMI, Tax & Salary, Retirement & Life, [[ Open a calculator ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Open a calculator",
+   "primary_zone": "Z3",
+   "html": "P-12.html"
+  },
+  {
+   "id": "P-13",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "foundations",
+   "job": "Choose a foundation topic",
+   "h1": "Foundation Matrix",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 Foundation Matrix"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: Personal Finance 101, Principles n Laws, Shield Protocol, The Global Markets, Tax Architecture, [[ Open Finance 101 ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Open Finance 101",
+   "primary_zone": "Z3",
+   "html": "P-13.html"
+  },
+  {
+   "id": "P-14",
+   "platform": "web",
+   "archetype": "article",
+   "title": "start",
+   "job": "Begin with no prior knowledge",
+   "h1": "The Origin",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 The Origin, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: \"I Don't Know Where To Start\", What Is Money?, How Money Flows, Saving & Safety, Inflation, Investing"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Start Money Basics ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Start Money Basics",
+   "primary_zone": "Z4",
+   "html": "P-14.html"
+  },
+  {
+   "id": "P-15",
+   "platform": "web",
+   "archetype": "article",
+   "title": "finance101",
+   "job": "Learn the money basics",
+   "h1": "Personal Finance 101",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Personal Finance 101, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: The Reality Check, What is Money?, The Lie, The FIN-OS Truth, Spending: The Silent Killer, The \"Log Kya Kahenge\" Tax"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Read next lesson ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Read next lesson",
+   "primary_zone": "Z4",
+   "html": "P-15.html"
+  },
+  {
+   "id": "P-16",
+   "platform": "web",
+   "archetype": "article",
+   "title": "principles",
+   "job": "Learn the rules behind decisions",
+   "h1": "Principles n Laws",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Principles n Laws, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 01 Core Foundation, Effort Conversion, Finite Income, Cash Flow Supremacy, 02 Psychology of Money, Emotional Dominance"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Browse principles ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Browse principles",
+   "primary_zone": "Z4",
+   "html": "P-16.html"
+  },
+  {
+   "id": "P-17",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-analysis",
+   "job": "Learn how to analyse a market",
+   "h1": "Don't Learn the Market. Learn How to Look at It.",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Don't Learn the Market. Learn How to Look at It., short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: Fundamental Analysis, Technical Analysis, System Note: No Wrong Choice"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Initialize Fundamental View ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Initialize Fundamental View",
+   "primary_zone": "Z4",
+   "html": "P-17.html"
+  },
+  {
+   "id": "P-18",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-fundamental",
+   "job": "Practise fundamental analysis",
+   "h1": "FUNDAMENTAL DECODING",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 FUNDAMENTAL DECODING, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: The \"Dhanda\" Check, The \"Moat\" Radar, The \"Sabzi Mandi\" Simulator, Management Integrity, Red Flags, Green Flags"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-18.html"
+  },
+  {
+   "id": "P-19",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-technical",
+   "job": "Practise technical analysis",
+   "h1": "DECODE THE CROWD.",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 DECODE THE CROWD., short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: You are at a Railway Station, The \"Who\" (Ignored), The Traffic Light Logic, Momentum, Indecision, Fear"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-19.html"
+  },
+  {
+   "id": "P-20",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-indicators",
+   "job": "Learn market indicators",
+   "h1": "MARKET SENSORS",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 MARKET SENSORS, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: Trend Indicators, Momentum, Volume, Support & Resistance, Patterns, Volatility"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-20.html"
+  },
+  {
+   "id": "P-21",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-metrics",
+   "job": "Learn company metrics",
+   "h1": "GOD MODE ARMORY",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 GOD MODE ARMORY, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: Revenue (Sales), Operating Income (EBIT), Net Profit (PAT), EPS (Earning Per Share), ROE (Return on Equity), ROCE"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-21.html"
+  },
+  {
+   "id": "P-22",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-equity",
+   "job": "Learn what a share is",
+   "h1": "Equity Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Equity Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: What is a Stock? (The Desi Analogy) Arya se samjhao, How the Engine Works Arya se samjhao, Critical Truth: The Secondary Market, Valuation (The Expensive Shirt Logic) Arya se samjhao, Market Cap (Size Matters)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-22.html"
+  },
+  {
+   "id": "P-23",
+   "platform": "web",
+   "archetype": "article",
+   "title": "equitydetail",
+   "job": "Study equity in depth",
+   "h1": "Equity Masterclass",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Equity Masterclass, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 1. What Is Equity? (The Truth), The Raju Momo Reality, 2. How the Indian Market Works, 3. Why Prices Move?, 4. Types of Equity (The Fleet), A. By Market Cap (Size)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-23.html"
+  },
+  {
+   "id": "P-24",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-mf",
+   "job": "Learn what a mutual fund is",
+   "h1": "MF Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 MF Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: The Bus Driver Analogy Arya se samjhao, What You Own, NAV & Units Arya se samjhao, Unit Example, Active vs Passive Arya se samjhao, The Harsh Truth (SPIVA Report)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-24.html"
+  },
+  {
+   "id": "P-25",
+   "platform": "web",
+   "archetype": "article",
+   "title": "mfdetail",
+   "job": "Study mutual funds in depth",
+   "h1": "Mutual Funds",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Mutual Funds, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 1. What Is a Mutual Fund? (The Apartment Analogy), 2. Why Do They Exist?, 3. How It Works (Safety Check), 4. NAV Explained (Stop Being Fooled), 5. Types of Mutual Funds (Indian Context), A. Equity Funds (Stocks)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-25.html"
+  },
+  {
+   "id": "P-26",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-etf",
+   "job": "Learn what an ETF is",
+   "h1": "ETF Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 ETF Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: The \"Indian Thali\" Analogy Arya se samjhao, How does it actually trade? Arya se samjhao, The Secret Keeper: Authorized Participants (APs), Critical Metrics (Don't Ignore) Arya se samjhao"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-26.html"
+  },
+  {
+   "id": "P-27",
+   "platform": "web",
+   "archetype": "article",
+   "title": "etfdetail",
+   "job": "Study ETFs in depth",
+   "h1": "ETF Masterclass",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 ETF Masterclass, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 1. What Is an ETF? (The Thali Analogy), 2. ETF vs Stock vs Mutual Fund, 3. How ETFs Work (The Fair Price Logic), 4. Types of ETFs (Know Your Options), 5. The Silent Wealth Killer: Costs, 6. ETF Risks (Yes, They Exist)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-27.html"
+  },
+  {
+   "id": "P-28",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-debt",
+   "job": "Learn what debt investing is",
+   "h1": "Debt Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Debt Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: Lending vs Owning Arya se samjhao, The Indian Reality, Lender’s Trade-Off, What is a Bond? Arya se samjhao, Bond Checklist, The Yield Teeter-Totter Arya se samjhao"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-28.html"
+  },
+  {
+   "id": "P-29",
+   "platform": "web",
+   "archetype": "article",
+   "title": "debtdetail",
+   "job": "Study the debt market in depth",
+   "h1": "Debt Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Debt Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 1. What Is the Debt Market?, The \"Cousin Loan\" Analogy, 2. Debt vs Equity (Mindset Shift), 3. Why Does It Exist? (The Skeleton), 4. How the Indian Debt Market Works, 5. Types of Instruments (Indian Context)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-29.html"
+  },
+  {
+   "id": "P-30",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-money-market",
+   "job": "Learn the money market",
+   "h1": "Money Market Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Money Market Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: The \"Parking Lot\" Theory Arya se samjhao, Savings Account?, Money Market?, Match the Parking Period, The Toolbox (T-Bills & CPs) Arya se samjhao, Read the Borrower"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-30.html"
+  },
+  {
+   "id": "P-31",
+   "platform": "web",
+   "archetype": "article",
+   "title": "moneydetail",
+   "job": "Study the money market in depth",
+   "h1": "Money Market",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Money Market, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 1. What Is the Money Market?, The Desi Logic, 2. Why Does It Exist? (The Lubrication), 3. Money Market vs Capital Market, 4. How It Works (The Indian System), 5. Key Instruments (What are you buying?)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-31.html"
+  },
+  {
+   "id": "P-32",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-commodity",
+   "job": "Learn what moves a commodity",
+   "h1": "Commodity Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Commodity Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: Real Assets Arya se samjhao, What Moves a Commodity?, The \"Jewelry\" Trap Arya se samjhao, Investment vs Ornament, Ownership Is Not the Same, SGB (Sovereign Gold Bond) Arya se samjhao"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-32.html"
+  },
+  {
+   "id": "P-33",
+   "platform": "web",
+   "archetype": "article",
+   "title": "commoditydetail",
+   "job": "Study commodities in depth",
+   "h1": "Commodities",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Commodities, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 1. What Are Commodities?, The Desi Reality, 2. Why Markets Exist? (Shock Absorbers), 3. Commodities vs Equity, 4. How the Indian Market Works, 5. Major Categories (Indian Context)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-33.html"
+  },
+  {
+   "id": "P-34",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-forex",
+   "job": "Learn currency pairs",
+   "h1": "Forex Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Forex Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: It's Always a Pair Arya se samjhao, USD / INR example, Read the Pair, PIPs and Leverage Arya se samjhao, Leverage Magnifies Exposure, Exposure Example"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-34.html"
+  },
+  {
+   "id": "P-35",
+   "platform": "web",
+   "archetype": "article",
+   "title": "forexdetail",
+   "job": "Study forex in depth",
+   "h1": "Forex Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Forex Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 1. What Is Forex? (The Exchange), The Dubai Trip Analogy, 2. Why Does It Exist?, 3. The Scale of Giants, 4. Currency Pairs Explained, 6. Legality in India (Don't Go to Jail)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-35.html"
+  },
+  {
+   "id": "P-36",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-crypto",
+   "job": "Learn how crypto works",
+   "h1": "Crypto Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Crypto Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: The \"Shared Ledger\" Concept Arya se samjhao, Ledger Is Not the Whole Story, Bitcoin vs Ethereum (Gold vs Oil) Arya se samjhao, Bitcoin (BTC) Digital Gold, Ethereum (ETH) Digital Oil, Different Networks, Different Roles"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-36.html"
+  },
+  {
+   "id": "P-37",
+   "platform": "web",
+   "archetype": "article",
+   "title": "cryptodetail",
+   "job": "Study crypto in depth",
+   "h1": "Crypto Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Crypto Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 1. What Is Crypto?, The Public Notebook Analogy, 2. Why Was It Created?, \"Trust is Broken.\", 3. What Is Blockchain?, 4. Types of Crypto Assets"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-37.html"
+  },
+  {
+   "id": "P-38",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-fno",
+   "job": "Learn futures and options",
+   "h1": "F&O Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 F&O Protocol, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: The Real Estate Analogy Arya se samjhao, Buying a Flat vs Buying an Option, Contract Before View, Call (CE) vs Put (PE) Arya se samjhao, Payoff at Expiry, The Ice Cream Logic (Theta) Arya se samjhao"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-38.html"
+  },
+  {
+   "id": "P-39",
+   "platform": "web",
+   "archetype": "article",
+   "title": "fnodetail",
+   "job": "Study derivatives in depth",
+   "h1": "Derivatives (F&O)",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Derivatives (F&O), short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: 1. What Are Derivatives?, The Desi Analogy, 2. Why Do They Exist?, 3. Futures vs Options, 4. Futures Contracts Explained, 5. Options (The Right, Not Obligation)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Analyse this trade ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Analyse this trade",
+   "primary_zone": "Z4",
+   "html": "P-39.html"
+  },
+  {
+   "id": "P-40",
+   "platform": "web",
+   "archetype": "article",
+   "title": "learn-insurance",
+   "job": "Learn how cover works",
+   "h1": "SHIELD PROTOCOL",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 SHIELD PROTOCOL, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: What is Insurance? (Risk Transfer) Arya se samjhao, Read the Contract, Health Insurance: The \"Anti-Wipeout\" Layer Arya se samjhao, No Room Rent Cap, No Co-Pay, Compare the Hospital Bill"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Submit Answers ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Submit Answers",
+   "primary_zone": "Z4",
+   "html": "P-40.html"
+  },
+  {
+   "id": "P-41",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "insurance-directory",
+   "job": "Find the kind of cover needed",
+   "h1": "SHIELD SANCTUM",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 SHIELD SANCTUM"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: Base Hardware: Health Insurance, Pure Code: Term Life Insurance, System Buffer: Critical Illness, I/O Protection: Personal Accident, External Shield: Home & Property, Legal Firewall: Liability Insurance, [[ Compare cover types ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Compare cover types",
+   "primary_zone": "Z3",
+   "html": "P-41.html"
+  },
+  {
+   "id": "P-42",
+   "platform": "web",
+   "archetype": "article",
+   "title": "insight-emi",
+   "job": "See how EMI interest is front loaded",
+   "h1": "The Front-Loading Trap",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 The Front-Loading Trap, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: How EMI Changes Over Time"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Move the EMI slider ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Move the EMI slider",
+   "primary_zone": "Z4",
+   "html": "P-42.html"
+  },
+  {
+   "id": "P-43",
+   "platform": "web",
+   "archetype": "article",
+   "title": "insight-sip",
+   "job": "See the cost of waiting to invest",
+   "h1": "The Cost of Waiting",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 The Cost of Waiting, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: text blocks"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-43.html"
+  },
+  {
+   "id": "P-44",
+   "platform": "web",
+   "archetype": "article",
+   "title": "insight-inflation",
+   "job": "See how inflation erodes savings",
+   "h1": "The Silent Assassin",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 The Silent Assassin, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: Saving in Bank, Investing in Assets"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-44.html"
+  },
+  {
+   "id": "P-45",
+   "platform": "web",
+   "archetype": "article",
+   "title": "insight-rbi",
+   "job": "See what an RBI rate change moves",
+   "h1": "The Puppet Master",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 The Puppet Master, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: The Chain Reaction"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-45.html"
+  },
+  {
+   "id": "P-46",
+   "platform": "web",
+   "archetype": "article",
+   "title": "insight-debt",
+   "job": "See how debt compounds",
+   "h1": "Chains vs Leverage",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Chains vs Leverage, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: ✅ Good Debt (Leverage), ❌ Bad Debt (Chains)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-46-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Read from page source; the page did not finish loading in the browser."
+    }
+   ],
+   "html": "P-46.html"
+  },
+  {
+   "id": "P-47",
+   "platform": "web",
+   "archetype": "record",
+   "title": "impact",
+   "job": "See what a small change is worth",
+   "h1": "Small Changes, Big Impact",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Small Changes, Big Impact. 3 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Show My Impact"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Show My Impact ]], secondary: Show My Impact"
+    }
+   ],
+   "terminal": true,
+   "primary": "Show My Impact",
+   "primary_zone": "Z4",
+   "html": "P-47.html"
+  },
+  {
+   "id": "P-48",
+   "platform": "web",
+   "archetype": "report",
+   "title": "impact-detail",
+   "job": "Read the detail behind an impact",
+   "h1": "Impact detail",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Impact detail. Summary figures"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: A very Indian beginning, Time vs Money, Pressure Cooker Analogy, Reality Check, The real insight"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]], secondary: 🌙"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-48-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Read from page source; the page did not finish loading in the browser."
+    }
+   ],
+   "html": "P-48.html"
+  },
+  {
+   "id": "P-49",
+   "platform": "web",
+   "archetype": "article",
+   "title": "system-leak",
+   "job": "Find where money leaks",
+   "h1": "THE SYSTEM LEAK",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 THE SYSTEM LEAK, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: Inflation - Why Cupboard Savings Destroy Indian Wealth, CASE STUDY: Sharma Ji Tragedy, Lifestyle Inflation - Salary Badhi, Zindagi Mehengi, CASE STUDY: IT Employee (Bangalore), LOG KYA KAHENGE, BEHAVIOURAL TRAP: The Father's Sacrifice"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Initialize deep scan ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Initialize deep scan",
+   "primary_zone": "Z4",
+   "html": "P-49.html"
+  },
+  {
+   "id": "P-50",
+   "platform": "web",
+   "archetype": "article",
+   "title": "life-wealth",
+   "job": "Weigh money against the rest of life",
+   "h1": "Money is a Tool. Not a Master.",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Money is a Tool. Not a Master., short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: VIP Care, The Will to Live, True Wealth is 5-Dimensional, The \"I'll Live Later\" Trap, The Hustle Begins, The Golden Handcuffs"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Reveal the imbalance ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Reveal the imbalance",
+   "primary_zone": "Z4",
+   "html": "P-50.html"
+  },
+  {
+   "id": "P-51",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "fear-roadmap",
+   "job": "Turn a money fear into steps",
+   "h1": "Mindset Repair | FIN-OS",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 fear-roadmap. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: GENERATE REPAIR PATH"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Generate repair path ]], secondary: GENERATE REPAIR PATH"
+    }
+   ],
+   "terminal": true,
+   "primary": "Generate repair path",
+   "primary_zone": "Z4",
+   "html": "P-51.html"
+  },
+  {
+   "id": "P-52",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "traditional-roadmap",
+   "job": "Build a conservative plan",
+   "h1": "The Fortress | FIN-OS",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 traditional-roadmap. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: CONSTRUCT ROADMAP"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Construct roadmap ]], secondary: CONSTRUCT ROADMAP"
+    }
+   ],
+   "terminal": true,
+   "primary": "Construct roadmap",
+   "primary_zone": "Z4",
+   "html": "P-52.html"
+  },
+  {
+   "id": "P-53",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "trader-roadmap",
+   "job": "Build a trader's plan",
+   "h1": "Trader GPS (God Mode) | FIN-OS",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 trader-roadmap. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: INITIALIZE SYSTEM"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Initialize system ]], secondary: INITIALIZE SYSTEM"
+    }
+   ],
+   "terminal": true,
+   "primary": "Initialize system",
+   "primary_zone": "Z4",
+   "html": "P-53.html"
+  },
+  {
+   "id": "P-54",
+   "platform": "web",
+   "archetype": "report",
+   "title": "roadmap",
+   "job": "Read the personal investing roadmap",
+   "h1": "Your Financial Roadmap",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Your Financial Roadmap. Summary figures"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Investor's Financial Roadmap"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Ask Arya ]], secondary: Refresh, Ask Arya"
+    }
+   ],
+   "terminal": true,
+   "primary": "Ask Arya",
+   "primary_zone": "Z4",
+   "html": "P-54.html"
+  },
+  {
+   "id": "P-55",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "decision",
+   "job": "Test a money decision before acting",
+   "h1": "Decision Core",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Decision Core. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Most financial mistakes are not Math errors., The Dual Processor, Fast Thinking, Slow Thinking, Detecting \"Bugs\" in Your Logic, Loss Aversion"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Run the decision check ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Run the decision check",
+   "primary_zone": "Z4",
+   "html": "P-55.html"
+  },
+  {
+   "id": "P-56",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "diagnostics",
+   "job": "Pick a self assessment",
+   "h1": "Choose Your Uplink",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 Choose Your Uplink"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: Financial X-Ray, Financial Being, [[ Choose a diagnostic ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Choose a diagnostic",
+   "primary_zone": "Z3",
+   "html": "P-56.html"
+  },
+  {
+   "id": "P-57",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "financial-being",
+   "job": "Capture attitudes to money",
+   "h1": "CALIBRATE THE MIRROR",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 CALIBRATE THE MIRROR. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: When you picture your ideal financial life, what does it look like?"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Answer and continue ]], secondary: A Complete freedom - work is optional, B Comfortable stability - no money stress"
+    }
+   ],
+   "terminal": true,
+   "primary": "Answer and continue",
+   "primary_zone": "Z4",
+   "html": "P-57.html"
+  },
+  {
+   "id": "P-58",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "know-your-finances",
+   "job": "Walk through income, costs and debts",
+   "h1": "GOD MODE X-RAY",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 GOD MODE X-RAY. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: 01/06: INCOME STREAMS"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Next Sector ]], secondary: PREVIOUS, NEXT SECTOR"
+    }
+   ],
+   "terminal": true,
+   "primary": "Next Sector",
+   "primary_zone": "Z4",
+   "html": "P-58.html"
+  },
+  {
+   "id": "P-59",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "dna",
+   "job": "Find a money personality",
+   "h1": "INITIALIZE_DNA_SCAN",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 INITIALIZE_DNA_SCAN. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: content"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Start the scan ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Start the scan",
+   "primary_zone": "Z4",
+   "html": "P-59.html"
+  },
+  {
+   "id": "P-60",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "money-score",
+   "job": "Score money health and see next moves",
+   "h1": "Your Money Score",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Your Money Score. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Get my Money Score"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Get my Money Score ]], secondary: Get my Money Score"
+    }
+   ],
+   "terminal": true,
+   "primary": "Get my Money Score",
+   "primary_zone": "Z4",
+   "html": "P-60.html"
+  },
+  {
+   "id": "P-61",
+   "platform": "web",
+   "archetype": "article",
+   "title": "investor-mindset",
+   "job": "Learn how strong investors think",
+   "h1": "Think Like The Smartest Money",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Think Like The Smartest Money, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: IDENTITY INIT, COGNITIVE OS, Architectures of Wealth, Warren Buffett, Jim Simons, George Soros"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Enter Investor Mode ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Enter Investor Mode",
+   "primary_zone": "Z4",
+   "html": "P-61.html"
+  },
+  {
+   "id": "P-62",
+   "platform": "web",
+   "archetype": "article",
+   "title": "investor-profile",
+   "job": "Study one investor's method",
+   "h1": "Warren Buffett",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "lede",
+     "rank": 2,
+     "content": "h1 Warren Buffett, short intro"
+    },
+    {
+     "id": "Z3",
+     "name": "body",
+     "rank": 3,
+     "content": "Sections: THE BEGINNER'S ANALOGY, Buying the Castle, not the Moat., The Indian Compounding Machine, CORE REALITY, PSYCHOLOGICAL KINK, DESI DECISION ENGINE"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Switch investor profile ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Switch investor profile",
+   "primary_zone": "Z4",
+   "html": "P-62.html"
+  },
+  {
+   "id": "P-63",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "track-finances",
+   "job": "Choose how to bring in money data",
+   "h1": "Track Every Dimension of Your Money",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 Track Every Dimension of Your Money"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: Smart Document Parser, [[ Import a statement ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Import a statement",
+   "primary_zone": "Z3",
+   "html": "P-63.html"
+  },
+  {
+   "id": "P-64",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "import-statement",
+   "job": "Bring a bank statement in safely",
+   "h1": "Import a bank statement",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Import a bank statement. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: 1. Get the file, 2. Choose it, Your imports"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Import transactions ]], secondary: 🌙"
+    }
+   ],
+   "terminal": true,
+   "primary": "Import transactions",
+   "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-64-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Read from page source; the page did not finish loading in the browser."
+    }
+   ],
+   "html": "P-64.html"
+  },
+  {
+   "id": "P-65",
+   "platform": "web",
+   "archetype": "record",
+   "title": "document-ai",
+   "job": "Read figures out of a document",
+   "h1": "Document Intelligence",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Document Intelligence. Several inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Recently Processed"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Analyze Document ]], secondary: Analyze Document"
+    }
+   ],
+   "terminal": true,
+   "primary": "Analyze Document",
+   "primary_zone": "Z4",
+   "html": "P-65.html"
+  },
+  {
+   "id": "P-66",
+   "platform": "web",
+   "archetype": "table",
+   "title": "tracker",
+   "job": "Record income and spending",
+   "h1": "MARKET PULSE",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 MARKET PULSE. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: NIFTY 50, 24,850.55, SENSEX, 81,400.20, GOD MODE: ANALYTICS, Volatility (VIX)"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add a transaction ]], secondary: 🌙"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add a transaction",
+   "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-66-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Read from page source; the page did not finish loading in the browser."
+    }
+   ],
+   "html": "P-66.html"
+  },
+  {
+   "id": "P-67",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "dashboard",
+   "job": "See the whole position at once",
+   "h1": "Good morning , Investor",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Good morning , Investor. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Financial Snapshot, Today's Insights, Quick Actions"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add an entry ]], secondary: 🌙"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add an entry",
+   "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-67-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Read from page source; the page did not finish loading in the browser."
+    }
+   ],
+   "html": "P-67.html"
+  },
+  {
+   "id": "P-68",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "clarity",
+   "job": "Compare income with outflow",
+   "h1": "Clarity HUD",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Clarity HUD. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Income vs Outflow, Income, Expenses, What You Own vs What You Owe, The EMI Time Machine, Your Financial Order of Operations"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add an entry ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add an entry",
+   "primary_zone": "Z4",
+   "html": "P-68.html"
+  },
+  {
+   "id": "P-69",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "financial-hub",
+   "job": "Reach every tracker and planner",
+   "h1": "Financial Command Hub",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Financial Command Hub. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Budget Forecast, Life Goals, Peer Benchmark, Split Estimator"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Open a tracker ]], secondary: Budget Forecast, Life Goals"
+    }
+   ],
+   "terminal": true,
+   "primary": "Open a tracker",
+   "primary_zone": "Z4",
+   "html": "P-69.html"
+  },
+  {
+   "id": "P-70",
+   "platform": "web",
+   "archetype": "report",
+   "title": "financial-report",
+   "job": "Read and share the health report",
+   "h1": "Financial Health Report",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Financial Health Report. Summary figures"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Share, Print / PDF"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Print the report ]], secondary: Share, Print / PDF"
+    }
+   ],
+   "terminal": true,
+   "primary": "Print the report",
+   "primary_zone": "Z4",
+   "html": "P-70.html"
+  },
+  {
+   "id": "P-71",
+   "platform": "web",
+   "archetype": "report",
+   "title": "timeline",
+   "job": "See progress over time",
+   "h1": "Your Financial Journey",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Your Financial Journey. Summary figures"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: HEALTH SCORE - LAST 90 DAYS"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Review score history ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Review score history",
+   "primary_zone": "Z4",
+   "html": "P-71.html"
+  },
+  {
+   "id": "P-72",
+   "platform": "web",
+   "archetype": "report",
+   "title": "benchmarking",
+   "job": "Compare with similar people",
+   "h1": "How Do I Compare?",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 How Do I Compare?. Summary figures"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Refresh"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Refresh comparison ]], secondary: Refresh"
+    }
+   ],
+   "terminal": true,
+   "primary": "Refresh comparison",
+   "primary_zone": "Z4",
+   "html": "P-72.html"
+  },
+  {
+   "id": "P-73",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "financial-calendar",
+   "job": "See dates that need action",
+   "h1": "Financial Calendar",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Financial Calendar. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: December 2026"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Show upcoming events ]], secondary: Month View, Upcoming Events"
+    }
+   ],
+   "terminal": true,
+   "primary": "Show upcoming events",
+   "primary_zone": "Z4",
+   "html": "P-73.html"
+  },
+  {
+   "id": "P-74",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "net-worth",
+   "job": "Total assets minus liabilities",
+   "h1": "Net Worth",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Net Worth. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Import holdings (CSV), Overview, Asset Breakdown, FIRE Progress, Growth Timeline"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Import holdings ]], secondary: Import holdings (CSV), Overview"
+    }
+   ],
+   "terminal": true,
+   "primary": "Import holdings",
+   "primary_zone": "Z4",
+   "html": "P-74.html"
+  },
+  {
+   "id": "P-75",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "budget-forecast",
+   "job": "Forecast spending for the month",
+   "h1": "AI Budget Forecaster",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 AI Budget Forecaster. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: 🔮 Generate Forecast, 🌙"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Set a budget ]], secondary: 🔮 Generate Forecast, 🌙"
+    }
+   ],
+   "terminal": true,
+   "primary": "Set a budget",
+   "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-75-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Read from page source; the page did not finish loading in the browser."
+    }
+   ],
+   "html": "P-75.html"
+  },
+  {
+   "id": "P-76",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "emergency-fund",
+   "job": "Check months of safety money",
+   "h1": "Emergency Fund Tracker",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Emergency Fund Tracker. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Overview, Build-Up Plan"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Plan the build-up ]], secondary: Overview, Build-Up Plan"
+    }
+   ],
+   "terminal": true,
+   "primary": "Plan the build-up",
+   "primary_zone": "Z4",
+   "html": "P-76.html"
+  },
+  {
+   "id": "P-77",
+   "platform": "web",
+   "archetype": "record",
+   "title": "debt-optimizer",
+   "job": "Order debts to repay",
+   "h1": "Debt Optimizer",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Debt Optimizer. Several inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: 🌙"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add a loan ]], secondary: 🌙"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add a loan",
+   "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-77-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Read from page source; the page did not finish loading in the browser."
+    }
+   ],
+   "html": "P-77.html"
+  },
+  {
+   "id": "P-78",
+   "platform": "web",
+   "archetype": "record",
+   "title": "home-loan",
+   "job": "Plan a home loan and prepayment",
+   "h1": "Home Loan EMI Planner",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Home Loan EMI Planner. 5 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: EMI Calculator, Prepayment Planner"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Calculate EMI ]], secondary: EMI Calculator, Prepayment Planner"
+    }
+   ],
+   "terminal": true,
+   "primary": "Calculate EMI",
+   "primary_zone": "Z4",
+   "html": "P-78.html"
+  },
+  {
+   "id": "P-79",
+   "platform": "web",
+   "archetype": "record",
+   "title": "life-goals-planner",
+   "job": "Cost goals and the SIP they need",
+   "h1": "Life Goals Planner",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Life Goals Planner. 10 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Add Goal, Generate My Financial Roadmap"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Generate My Financial Plan ]], secondary: Add Goal, Generate My Financial Roadmap"
+    }
+   ],
+   "terminal": true,
+   "primary": "Generate My Financial Plan",
+   "primary_zone": "Z4",
+   "html": "P-79.html"
+  },
+  {
+   "id": "P-80",
+   "platform": "web",
+   "archetype": "report",
+   "title": "goal-optimizer",
+   "job": "Rank goals and split savings",
+   "h1": "Goal Optimizer",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Goal Optimizer. Summary figures"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Priority, SIP Plan, Timeline"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ View SIP plan ]], secondary: Priority, SIP Plan"
+    }
+   ],
+   "terminal": true,
+   "primary": "View SIP plan",
+   "primary_zone": "Z4",
+   "html": "P-80.html"
+  },
+  {
+   "id": "P-81",
+   "platform": "web",
+   "archetype": "record",
+   "title": "retirement-planner",
+   "job": "Size the retirement corpus",
+   "h1": "Retirement Planner",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Retirement Planner. Several inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Overview, Corpus Builder, Income Model, Success Odds"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Model my corpus ]], secondary: Overview, Corpus Builder"
+    }
+   ],
+   "terminal": true,
+   "primary": "Model my corpus",
+   "primary_zone": "Z4",
+   "html": "P-81.html"
+  },
+  {
+   "id": "P-82",
+   "platform": "web",
+   "archetype": "record",
+   "title": "sip-stepup",
+   "job": "Project a rising SIP",
+   "h1": "SIP Step-Up Planner",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 SIP Step-Up Planner. 4 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Calculator, Year-by-Year Growth"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Calculate step-up ]], secondary: Calculator, Year-by-Year Growth"
+    }
+   ],
+   "terminal": true,
+   "primary": "Calculate step-up",
+   "primary_zone": "Z4",
+   "html": "P-82.html"
+  },
+  {
+   "id": "P-83",
+   "platform": "web",
+   "archetype": "record",
+   "title": "scenarios",
+   "job": "Test what-if changes",
+   "h1": "What-If Scenario Simulator",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 What-If Scenario Simulator. 27 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Run Scenario"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Run Scenario ]], secondary: Run Scenario"
+    }
+   ],
+   "terminal": true,
+   "primary": "Run Scenario",
+   "primary_zone": "Z4",
+   "html": "P-83.html"
+  },
+  {
+   "id": "P-84",
+   "platform": "web",
+   "archetype": "record",
+   "title": "windfall",
+   "job": "Split a bonus sensibly",
+   "h1": "Bonus & Windfall Allocator",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Bonus & Windfall Allocator. 2 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Allocation Plan, Tax on Windfall"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Allocate windfall ]], secondary: Allocation Plan, Tax on Windfall"
+    }
+   ],
+   "terminal": true,
+   "primary": "Allocate windfall",
+   "primary_zone": "Z4",
+   "html": "P-84.html"
+  },
+  {
+   "id": "P-85",
+   "platform": "web",
+   "archetype": "record",
+   "title": "salary-optimizer",
+   "job": "Arrange salary for lower tax",
+   "h1": "Salary CTC Optimizer",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Salary CTC Optimizer. 9 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: CTC Breakup, HRA Analysis, Optimize"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Optimize CTC ]], secondary: CTC Breakup, HRA Analysis"
+    }
+   ],
+   "terminal": true,
+   "primary": "Optimize CTC",
+   "primary_zone": "Z4",
+   "html": "P-85.html"
+  },
+  {
+   "id": "P-86",
+   "platform": "web",
+   "archetype": "record",
+   "title": "tax",
+   "job": "Compare tax under both regimes",
+   "h1": "TAX PROTOCOL",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 TAX PROTOCOL. 20 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: First Principles: What is Tax?, The Structure: Two Engines of Taxation, 1. Direct Taxes, 2. Indirect Taxes, Who Controls Your Money?, Income Tax: The 5 Heads"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Calculate tax ]], secondary: Calculate, Optimize My Tax - Get Full Savings Plan"
+    }
+   ],
+   "terminal": true,
+   "primary": "Calculate tax",
+   "primary_zone": "Z4",
+   "html": "P-86.html"
+  },
+  {
+   "id": "P-87",
+   "platform": "web",
+   "archetype": "report",
+   "title": "itr-summary",
+   "job": "Gather figures for filing",
+   "h1": "ITR Filing Prep",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 ITR Filing Prep. Summary figures"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Summary, Deductions, Regime Comparison, Print / PDF"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Compare regimes ]], secondary: Summary, Deductions"
+    }
+   ],
+   "terminal": true,
+   "primary": "Compare regimes",
+   "primary_zone": "Z4",
+   "html": "P-87.html"
+  },
+  {
+   "id": "P-88",
+   "platform": "web",
+   "archetype": "table",
+   "title": "tax-harvest",
+   "job": "Find losses and gains to harvest",
+   "h1": "Tax Loss / Gain Harvesting",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Tax Loss / Gain Harvesting. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Harvest Overview, My Positions"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add a position ]], secondary: Harvest Overview, My Positions"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add a position",
+   "primary_zone": "Z4",
+   "html": "P-88.html"
+  },
+  {
+   "id": "P-89",
+   "platform": "web",
+   "archetype": "record",
+   "title": "ca-advisor",
+   "job": "Share a tax dossier with an advisor",
+   "h1": "CA / Advisor Mode",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 CA / Advisor Mode. 4 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Invite Advisor, Access Control, Tax Dossier, Notes, WhatsApp"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Invite Advisor ]], secondary: Invite Advisor, Access Control"
+    }
+   ],
+   "terminal": true,
+   "primary": "Invite Advisor",
+   "primary_zone": "Z4",
+   "html": "P-89.html"
+  },
+  {
+   "id": "P-90",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "credit-score",
+   "job": "Track and improve credit score",
+   "h1": "Credit Score Tracker",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Credit Score Tracker. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Score Dashboard, Improvement Tips"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Log my score ]], secondary: Score Dashboard, Improvement Tips"
+    }
+   ],
+   "terminal": true,
+   "primary": "Log my score",
+   "primary_zone": "Z4",
+   "html": "P-90.html"
+  },
+  {
+   "id": "P-91",
+   "platform": "web",
+   "archetype": "table",
+   "title": "insurance-hub",
+   "job": "List policies and find gaps",
+   "h1": "Insurance Intelligence Hub",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Insurance Intelligence Hub. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Coverage Overview, Coverage Gap Analysis, Your Policies, Premium Calendar"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add Policy ]], secondary: + Add Policy, Analyze"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add Policy",
+   "primary_zone": "Z4",
+   "html": "P-91.html"
+  },
+  {
+   "id": "P-92",
+   "platform": "web",
+   "archetype": "record",
+   "title": "life-cover",
+   "job": "Size the life cover needed",
+   "h1": "Life Insurance Need Calculator",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Life Insurance Need Calculator. 8 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Calculator, Coverage Analysis"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Calculate cover ]], secondary: Calculator, Coverage Analysis"
+    }
+   ],
+   "terminal": true,
+   "primary": "Calculate cover",
+   "primary_zone": "Z4",
+   "html": "P-92.html"
+  },
+  {
+   "id": "P-93",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "epf-tracker",
+   "job": "Project the EPF corpus",
+   "h1": "EPF & PF Tracker",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 EPF & PF Tracker. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Overview, Retirement Projection"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Update EPF balance ]], secondary: Overview, Retirement Projection"
+    }
+   ],
+   "terminal": true,
+   "primary": "Update EPF balance",
+   "primary_zone": "Z4",
+   "html": "P-93.html"
+  },
+  {
+   "id": "P-94",
+   "platform": "web",
+   "archetype": "table",
+   "title": "ppf-tracker",
+   "job": "Track PPF and small savings",
+   "h1": "PPF & Small Savings",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 PPF & Small Savings. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Accounts, Projections, 80C & Tax, + Add Account"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add an account ]], secondary: Accounts, Projections"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add an account",
+   "primary_zone": "Z4",
+   "html": "P-94.html"
+  },
+  {
+   "id": "P-95",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "nps-tracker",
+   "job": "Track NPS and tax saved",
+   "h1": "NPS Tracker",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 NPS Tracker. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Overview, Projection, Tax Savings"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Project pension ]], secondary: Overview, Projection"
+    }
+   ],
+   "terminal": true,
+   "primary": "Project pension",
+   "primary_zone": "Z4",
+   "html": "P-95.html"
+  },
+  {
+   "id": "P-96",
+   "platform": "web",
+   "archetype": "table",
+   "title": "fd-tracker",
+   "job": "Track deposits and maturities",
+   "h1": "Fixed Income Tracker",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Fixed Income Tracker. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Portfolio, Maturity Calendar, Current Rates, + Add Investment"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add a deposit ]], secondary: Portfolio, Maturity Calendar"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add a deposit",
+   "primary_zone": "Z4",
+   "html": "P-96.html"
+  },
+  {
+   "id": "P-97",
+   "platform": "web",
+   "archetype": "table",
+   "title": "gold-tracker",
+   "job": "Track physical, SGB and ETF gold",
+   "h1": "Gold Tracker",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Gold Tracker. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Physical, SGB, Gold ETF, Gold MF, + Add Holding"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add gold holding ]], secondary: Physical, SGB"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add gold holding",
+   "primary_zone": "Z4",
+   "html": "P-97.html"
+  },
+  {
+   "id": "P-98",
+   "platform": "web",
+   "archetype": "table",
+   "title": "crypto-tracker",
+   "job": "Track crypto and its tax",
+   "h1": "Crypto Tracker",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Crypto Tracker. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Holdings, Tax Impact, + Add Holding"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add Holding ]], secondary: Holdings, Tax Impact"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add Holding",
+   "primary_zone": "Z4",
+   "html": "P-98.html"
+  },
+  {
+   "id": "P-99",
+   "platform": "web",
+   "archetype": "table",
+   "title": "mf-intelligence",
+   "job": "Review SIPs and fund overlap",
+   "h1": "Mutual Fund Intelligence",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Mutual Fund Intelligence. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: My SIPs, Fund Search, Fund Overlap, Expense Ratio, SIP Calendar"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Search funds ]], secondary: My SIPs, Fund Search"
+    }
+   ],
+   "terminal": true,
+   "primary": "Search funds",
+   "primary_zone": "Z4",
+   "html": "P-99.html"
+  },
+  {
+   "id": "P-100",
+   "platform": "web",
+   "archetype": "table",
+   "title": "passive-income",
+   "job": "Track passive income",
+   "h1": "Passive Income Tracker",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Passive Income Tracker. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Overview, Streams, Freedom Progress"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add a stream ]], secondary: Overview, Streams"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add a stream",
+   "primary_zone": "Z4",
+   "html": "P-100.html"
+  },
+  {
+   "id": "P-101",
+   "platform": "web",
+   "archetype": "table",
+   "title": "subscription-tracker",
+   "job": "Find recurring charges",
+   "h1": "Subscription Tracker",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Subscription Tracker. Summary strip"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: No subscriptions yet"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Add subscription ]], secondary: + Netflix, + Prime Video"
+    }
+   ],
+   "terminal": true,
+   "primary": "Add subscription",
+   "primary_zone": "Z4",
+   "html": "P-101.html"
+  },
+  {
+   "id": "P-102",
+   "platform": "web",
+   "archetype": "record",
+   "title": "real-estate",
+   "job": "Judge a property decision",
+   "h1": "Real Estate Intelligence",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Real Estate Intelligence. 14 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Buy vs Rent, True Cost, Rental Yield, Insights, Calculate 20-Year Comparison"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Compare buy and rent ]], secondary: Buy vs Rent, True Cost"
+    }
+   ],
+   "terminal": true,
+   "primary": "Compare buy and rent",
+   "primary_zone": "Z4",
+   "html": "P-102.html"
+  },
+  {
+   "id": "P-103",
+   "platform": "web",
+   "archetype": "record",
+   "title": "couple-finance",
+   "job": "Plan money with a partner",
+   "h1": "Couple & Family Finance",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Couple & Family Finance. 1 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Link with your partner"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Generate Invite Code ]], secondary: Generate Invite Code, Accept & Link"
+    }
+   ],
+   "terminal": true,
+   "primary": "Generate Invite Code",
+   "primary_zone": "Z4",
+   "html": "P-103.html"
+  },
+  {
+   "id": "P-104",
+   "platform": "web",
+   "archetype": "record",
+   "title": "portfolio",
+   "job": "Dissect an existing portfolio",
+   "h1": "Portfolio Dissector Pro",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Portfolio Dissector Pro. Several inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Drop Portfolio File, Portfolio snapshot analytics"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Analyse Portfolio ]], secondary: Analyse Portfolio (AI), Quick Risk Check"
+    }
+   ],
+   "terminal": true,
+   "primary": "Analyse Portfolio",
+   "primary_zone": "Z4",
+   "html": "P-104.html"
+  },
+  {
+   "id": "P-105",
+   "platform": "web",
+   "archetype": "record",
+   "title": "portfolio-rebalancer",
+   "job": "Bring a portfolio back to target",
+   "h1": "Portfolio Rebalancer",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Portfolio Rebalancer. Several inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Overview, Setup Targets, Action Plan"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Set target mix ]], secondary: Overview, Setup Targets"
+    }
+   ],
+   "terminal": true,
+   "primary": "Set target mix",
+   "primary_zone": "Z4",
+   "html": "P-105.html"
+  },
+  {
+   "id": "P-106",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "markets",
+   "job": "Scan today's markets",
+   "h1": "Global Markets Protocol",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Global Markets Protocol. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: The Source Code, Why Markets Exist, Equity (Stocks), Ownership, Large Cap, Mid Cap"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Open market intel ]], secondary: 🌙, 🦁 Investor"
+    }
+   ],
+   "terminal": true,
+   "primary": "Open market intel",
+   "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-106-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Read from page source; the page did not finish loading in the browser."
+    }
+   ],
+   "html": "P-106.html"
+  },
+  {
+   "id": "P-107",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "market-intel",
+   "job": "Pick an analysis view",
+   "h1": "MARKET INTELLIGENCE",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 MARKET INTELLIGENCE"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: TECHNICAL ANALYSIS, FUNDAMENTAL ANALYSIS, INTRADAY INSIGHT, SWING ANALYSIS, LONG TERM INSIGHT, [[ Open technical view ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Open technical view",
+   "primary_zone": "Z3",
+   "html": "P-107.html"
+  },
+  {
+   "id": "P-108",
+   "platform": "web",
+   "archetype": "report",
+   "title": "market-visualizer",
+   "job": "Explore one analysis visually",
+   "h1": "DEEP DIVE VISUALIZER | FIN-OS",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 market-visualizer. Summary figures"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: RETURN TO INTEL, EXIT"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Return to intel ]], secondary: RETURN TO INTEL, EXIT"
+    }
+   ],
+   "terminal": true,
+   "primary": "Return to intel",
+   "primary_zone": "Z4",
+   "html": "P-108.html"
+  },
+  {
+   "id": "P-109",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "news",
+   "job": "Read market news",
+   "h1": "GLOBAL INTEL MATRIX",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 GLOBAL INTEL MATRIX"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: REFRESH, ALL SHARDS, CRYPTO, [[ Refresh headlines ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Refresh headlines",
+   "primary_zone": "Z3",
+   "html": "P-109.html"
+  },
+  {
+   "id": "P-110",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "stock-platform",
+   "job": "Watch a simulated trading floor",
+   "h1": "Quantum Stock Engine",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Quantum Stock Engine. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: The Architecture, animated, Live Trading Floor, Watchlist, AI Insights, Market Depth, Fundamentals"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Pick a stock ]], secondary: RELIANCE, TCS"
+    }
+   ],
+   "terminal": true,
+   "primary": "Pick a stock",
+   "primary_zone": "Z4",
+   "html": "P-110.html"
+  },
+  {
+   "id": "P-111",
+   "platform": "web",
+   "archetype": "report",
+   "title": "quantedge",
+   "job": "Read quant signals and risk",
+   "h1": "QUANTEDGE MATRIX",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 QUANTEDGE MATRIX. Summary figures"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: EDGE BIAS: NEUTRAL-BULL, MEAN REVERSION"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Read alpha view ]], secondary: Alpha Intelligence, Risk Vulnerability"
+    }
+   ],
+   "terminal": true,
+   "primary": "Read alpha view",
+   "primary_zone": "Z4",
+   "html": "P-111.html"
+  },
+  {
+   "id": "P-112",
+   "platform": "web",
+   "archetype": "wizard",
+   "title": "options-intelligence",
+   "job": "Work through an options view",
+   "h1": "Options Intelligence",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "validation",
+    "submitting",
+    "error",
+    "success"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Options Intelligence. One step at a time, progress"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Next, Call Option, Put Option"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Choose call or put ]], secondary: Next, Call Option"
+    }
+   ],
+   "terminal": true,
+   "primary": "Choose call or put",
+   "primary_zone": "Z4",
+   "html": "P-112.html"
+  },
+  {
+   "id": "P-113",
+   "platform": "web",
+   "archetype": "record",
+   "title": "hedgefund",
+   "job": "Score a trade against metrics",
+   "h1": "DECISION ENGINE",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "validation",
+    "submitting",
+    "error",
+    "success",
+    "denied"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 DECISION ENGINE. 19 inputs"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: THE COMPLETE METRICS LIBRARY, EXPECTANCY - The Foundation of All Trading, MAX DRAWDOWN - The Survival Metric, THE BRAIN LAYER, TRADE PERMISSION SYSTEM, FUTURE CONSEQUENCE SIMULATOR"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Run the decision ]], secondary: OVERRIDE ANYWAY, SIMULATE NEW SESSION STATE"
+    }
+   ],
+   "terminal": true,
+   "primary": "Run the decision",
+   "primary_zone": "Z4",
+   "html": "P-113.html"
+  },
+  {
+   "id": "P-114",
+   "platform": "web",
+   "archetype": "dashboard",
+   "title": "trading-brain",
+   "job": "Review trading signals",
+   "h1": "Trady - AI Trading Brain | FIN-OS",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "partial"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 trading-brain. Key figures first"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Signal Intelligence Center"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Review signal ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Review signal",
+   "primary_zone": "Z4",
+   "html": "P-114.html"
+  },
+  {
+   "id": "P-115",
+   "platform": "web",
+   "archetype": "chat",
+   "title": "trading-coach",
+   "job": "Reflect on a trade's emotion",
+   "h1": "Emotion-Aware Trading Coach",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Emotion-Aware Trading Coach. Message history"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Profitable tha - plan pe execute kiya, Breakeven - koi bada gain/loss nahi, Loss hua - lekin stop hit kiya, process sahi tha, Bada loss - plan se bahar gaya, Calm & focused - market ko objectively dekh raha hoon"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Log a trade feeling ]], secondary: Profitable tha - plan pe execute kiya, Breakeven - koi bada gain/loss nahi"
+    }
+   ],
+   "terminal": true,
+   "primary": "Log a trade feeling",
+   "primary_zone": "Z4",
+   "html": "P-115.html"
+  },
+  {
+   "id": "P-116",
+   "platform": "web",
+   "archetype": "chat",
+   "title": "money-ai",
+   "job": "Ask Arya a money question",
+   "h1": "Arya - Your Money AI",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "empty",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Arya - Your Money AI. Message history"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Namaste! Main Arya hoon."
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Send question ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Send question",
+   "primary_zone": "Z4",
+   "html": "P-116.html"
+  },
+  {
+   "id": "P-117",
+   "platform": "web",
+   "archetype": "player",
+   "title": "reels",
+   "job": "Learn from short money reels",
+   "h1": "Money Reels",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Money Reels. Stage"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Choose: what Neha does with a raise, Is a “no-cost EMI” really free?, Drag it: ₹10 lakh left idle, That’s today’s 3."
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Choose an answer ]], secondary: English, हनद"
+    }
+   ],
+   "terminal": true,
+   "primary": "Choose an answer",
+   "primary_zone": "Z4",
+   "html": "P-117.html"
+  },
+  {
+   "id": "P-118",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "mindset-sim",
+   "job": "Choose a behaviour scenario",
+   "h1": "AI Mindset Simulator",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 AI Mindset Simulator"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: All, Market Crashes, FOMO Traps, Life Crises, Manipulation, [[ Pick a scenario ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Pick a scenario",
+   "primary_zone": "Z3",
+   "html": "P-118.html"
+  },
+  {
+   "id": "P-119",
+   "platform": "web",
+   "archetype": "listing",
+   "title": "simulator-landing",
+   "job": "Choose a simulator",
+   "h1": "Simulator Hub | FIN-OS",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "no_results",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 simulator-landing"
+    },
+    {
+     "id": "Z3",
+     "name": "choices",
+     "rank": 1,
+     "content": "Cards: MIND ENGINE COACH Arya Voice coaching · Trading psychology, [[ Open mind coach ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Open mind coach",
+   "primary_zone": "Z3",
+   "html": "P-119.html"
+  },
+  {
+   "id": "P-120",
+   "platform": "web",
+   "archetype": "docs",
+   "title": "simulator-guide",
+   "job": "Learn the simulator controls",
+   "h1": "Master The Cockpit",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "no_results"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 Master The Cockpit. Contents list"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: Top Control Bar, Your Command Center, Live Story, THE MARKET NARRATIVE, Learning Progression, LEVEL UP YOUR MINDSET"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Open the simulator ]]"
+    }
+   ],
+   "terminal": true,
+   "primary": "Open the simulator",
+   "primary_zone": "Z4",
+   "html": "P-120.html"
+  },
+  {
+   "id": "P-121",
+   "platform": "web",
+   "archetype": "player",
+   "title": "trading-simulator",
+   "job": "Practise trading without money",
+   "h1": "FIN-OS Trading Simulator",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default",
+    "loading",
+    "error"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 4,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "summary",
+     "rank": 2,
+     "content": "h1 FIN-OS Trading Simulator. Stage"
+    },
+    {
+     "id": "Z3",
+     "name": "main",
+     "rank": 3,
+     "content": "Sections: 1, 5, 10, PLAY, Reset Capital"
+    },
+    {
+     "id": "Z4",
+     "name": "action",
+     "rank": 1,
+     "content": "[[ Place a practice trade ]], secondary: 1, 5"
+    }
+   ],
+   "terminal": true,
+   "primary": "Place a practice trade",
+   "primary_zone": "Z4",
+   "html": "P-121.html"
+  },
+  {
+   "id": "P-122",
+   "platform": "web",
+   "archetype": "system",
+   "title": "404",
+   "job": "Recover from a broken link",
+   "h1": "404",
+   "viewports": [
+    390,
+    1280
+   ],
+   "states": [
+    "default"
+   ],
+   "zones": [
+    {
+     "id": "Z1",
+     "name": "header",
+     "rank": 3,
+     "content": "SHELL-01 side or top navigation, theme switch"
+    },
+    {
+     "id": "Z2",
+     "name": "message",
+     "rank": 1,
+     "content": "h1 Page not found, 1 line, [[ Go to home ]]"
+    },
+    {
+     "id": "Z3",
+     "name": "links",
+     "rank": 2,
+     "content": "_Tools_, _Calculators_"
+    }
+   ],
+   "terminal": true,
+   "primary": "Go to home",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-122-01",
+     "type": "Q",
+     "zone": "Z2",
+     "text": "This page does not exist yet. Proposed so a broken link has a way back."
+    }
+   ],
+   "html": "P-122.html"
+  },
+  {
+   "id": "P-123",
+   "platform": "web",
+   "archetype": "system",
+   "title": "chat redirects to money-ai",
+   "job": "Redirect to another page",
+   "status": "deprecated",
+   "zones": []
+  },
+  {
+   "id": "P-124",
+   "platform": "web",
+   "archetype": "system",
+   "title": "mindset-sim-hub redirects to simulator-landing",
+   "job": "Redirect to another page",
+   "status": "deprecated",
+   "zones": []
+  },
+  {
+   "id": "P-125",
+   "platform": "web",
+   "archetype": "system",
+   "title": "not-money redirects to mindset-sim",
+   "job": "Redirect to another page",
+   "status": "deprecated",
+   "zones": []
+  },
+  {
+   "id": "P-126",
+   "platform": "web",
+   "archetype": "system",
+   "title": "roadmaps redirects to roadmap",
+   "job": "Redirect to another page",
+   "status": "deprecated",
+   "zones": []
+  },
+  {
+   "id": "P-127",
+   "platform": "web",
+   "archetype": "system",
+   "title": "simulator redirects to trading-simulator",
+   "job": "Redirect to another page",
+   "status": "deprecated",
+   "zones": []
+  },
+  {
+   "id": "P-128",
+   "platform": "web",
+   "archetype": "system",
+   "title": "train-mindset redirects to simulator-landing",
+   "job": "Redirect to another page",
+   "status": "deprecated",
+   "zones": []
+  }
+ ],
+ "flows": [
+  {
+   "id": "F-01",
+   "name": "Sign up and take a first action",
+   "steps": [
+    "P-01",
+    "P-02",
+    "P-03",
+    "P-04"
+   ],
+   "unhappy": [
+    {
+     "at": "P-02",
+     "to": "P-02:error",
+     "why": "wrong password or account exists"
+    }
+   ]
+  },
+  {
+   "id": "F-02",
+   "name": "Import a statement and see the position",
+   "steps": [
+    "P-04",
+    "P-63",
+    "P-64",
+    "P-67"
+   ],
+   "unhappy": [
+    {
+     "at": "P-64",
+     "to": "P-64:error",
+     "why": "unreadable or unsupported file"
+    }
+   ]
+  },
+  {
+   "id": "F-03",
+   "name": "Score money health and act",
+   "steps": [
+    "P-04",
+    "P-60",
+    "P-69",
+    "P-76"
+   ],
+   "unhappy": [
+    {
+     "at": "P-60",
+     "to": "P-60:error",
+     "why": "required figures missing"
+    }
+   ]
+  },
+  {
+   "id": "F-04",
+   "name": "Learn a topic in depth",
+   "steps": [
+    "P-04",
+    "P-13",
+    "P-22",
+    "P-23"
+   ],
+   "unhappy": [
+    {
+     "at": "P-22",
+     "to": "P-13",
+     "why": "leaves before answering"
+    }
+   ]
+  },
+  {
+   "id": "F-05",
+   "name": "File-ready tax figures",
+   "steps": [
+    "P-69",
+    "P-86",
+    "P-87",
+    "P-89"
+   ],
+   "unhappy": [
+    {
+     "at": "P-86",
+     "to": "P-86:error",
+     "why": "income missing or out of range"
+    }
+   ]
+  },
+  {
+   "id": "F-06",
+   "name": "Sign in or create an account",
+   "steps": [
+    "P-01",
+    "P-02"
+   ],
+   "unhappy": [
+    {
+     "at": "P-02",
+     "to": "P-02:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-07",
+   "name": "Choose solo or partner planning",
+   "steps": [
+    "P-02",
+    "P-03"
+   ],
+   "unhappy": [
+    {
+     "at": "P-03",
+     "to": "P-03:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-08",
+   "name": "Pick today's next money action",
+   "steps": [
+    "P-03",
+    "P-04"
+   ],
+   "unhappy": [
+    {
+     "at": "P-04",
+     "to": "P-04:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-09",
+   "name": "Install the Android app",
+   "steps": [
+    "P-01",
+    "P-05"
+   ],
+   "unhappy": [
+    {
+     "at": "P-05",
+     "to": "P-05",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-10",
+   "name": "Change account, look and complexity",
+   "steps": [
+    "P-04",
+    "P-08"
+   ],
+   "unhappy": [
+    {
+     "at": "P-08",
+     "to": "P-08:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-11",
+   "name": "Record who you are for personalisation",
+   "steps": [
+    "P-04",
+    "P-09"
+   ],
+   "unhappy": [
+    {
+     "at": "P-09",
+     "to": "P-09:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-12",
+   "name": "Tell the team what worked",
+   "steps": [
+    "P-04",
+    "P-10"
+   ],
+   "unhappy": [
+    {
+     "at": "P-10",
+     "to": "P-10:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-13",
+   "name": "Find a planning tool",
+   "steps": [
+    "P-04",
+    "P-11"
+   ],
+   "unhappy": [
+    {
+     "at": "P-11",
+     "to": "P-11:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-14",
+   "name": "Find a calculator",
+   "steps": [
+    "P-04",
+    "P-12"
+   ],
+   "unhappy": [
+    {
+     "at": "P-12",
+     "to": "P-12:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-15",
+   "name": "Choose a foundation topic",
+   "steps": [
+    "P-04",
+    "P-13"
+   ],
+   "unhappy": [
+    {
+     "at": "P-13",
+     "to": "P-13:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-16",
+   "name": "Begin with no prior knowledge",
+   "steps": [
+    "P-13",
+    "P-14"
+   ],
+   "unhappy": [
+    {
+     "at": "P-14",
+     "to": "P-14",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-17",
+   "name": "Learn the money basics",
+   "steps": [
+    "P-13",
+    "P-15"
+   ],
+   "unhappy": [
+    {
+     "at": "P-15",
+     "to": "P-15",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-18",
+   "name": "Learn the rules behind decisions",
+   "steps": [
+    "P-13",
+    "P-16"
+   ],
+   "unhappy": [
+    {
+     "at": "P-16",
+     "to": "P-16",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-19",
+   "name": "Learn how to analyse a market",
+   "steps": [
+    "P-13",
+    "P-17"
+   ],
+   "unhappy": [
+    {
+     "at": "P-17",
+     "to": "P-17",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-20",
+   "name": "Practise fundamental analysis",
+   "steps": [
+    "P-17",
+    "P-18"
+   ],
+   "unhappy": [
+    {
+     "at": "P-18",
+     "to": "P-18",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-21",
+   "name": "Practise technical analysis",
+   "steps": [
+    "P-17",
+    "P-19"
+   ],
+   "unhappy": [
+    {
+     "at": "P-19",
+     "to": "P-19",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-22",
+   "name": "Learn market indicators",
+   "steps": [
+    "P-17",
+    "P-20"
+   ],
+   "unhappy": [
+    {
+     "at": "P-20",
+     "to": "P-20",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-23",
+   "name": "Learn company metrics",
+   "steps": [
+    "P-17",
+    "P-21"
+   ],
+   "unhappy": [
+    {
+     "at": "P-21",
+     "to": "P-21",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-24",
+   "name": "Learn what a share is",
+   "steps": [
+    "P-13",
+    "P-22"
+   ],
+   "unhappy": [
+    {
+     "at": "P-22",
+     "to": "P-22",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-25",
+   "name": "Study equity in depth",
+   "steps": [
+    "P-22",
+    "P-23"
+   ],
+   "unhappy": [
+    {
+     "at": "P-23",
+     "to": "P-23",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-26",
+   "name": "Learn what a mutual fund is",
+   "steps": [
+    "P-13",
+    "P-24"
+   ],
+   "unhappy": [
+    {
+     "at": "P-24",
+     "to": "P-24",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-27",
+   "name": "Study mutual funds in depth",
+   "steps": [
+    "P-24",
+    "P-25"
+   ],
+   "unhappy": [
+    {
+     "at": "P-25",
+     "to": "P-25",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-28",
+   "name": "Learn what an ETF is",
+   "steps": [
+    "P-13",
+    "P-26"
+   ],
+   "unhappy": [
+    {
+     "at": "P-26",
+     "to": "P-26",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-29",
+   "name": "Study ETFs in depth",
+   "steps": [
+    "P-26",
+    "P-27"
+   ],
+   "unhappy": [
+    {
+     "at": "P-27",
+     "to": "P-27",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-30",
+   "name": "Learn what debt investing is",
+   "steps": [
+    "P-13",
+    "P-28"
+   ],
+   "unhappy": [
+    {
+     "at": "P-28",
+     "to": "P-28",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-31",
+   "name": "Study the debt market in depth",
+   "steps": [
+    "P-28",
+    "P-29"
+   ],
+   "unhappy": [
+    {
+     "at": "P-29",
+     "to": "P-29",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-32",
+   "name": "Learn the money market",
+   "steps": [
+    "P-13",
+    "P-30"
+   ],
+   "unhappy": [
+    {
+     "at": "P-30",
+     "to": "P-30",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-33",
+   "name": "Study the money market in depth",
+   "steps": [
+    "P-30",
+    "P-31"
+   ],
+   "unhappy": [
+    {
+     "at": "P-31",
+     "to": "P-31",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-34",
+   "name": "Learn what moves a commodity",
+   "steps": [
+    "P-13",
+    "P-32"
+   ],
+   "unhappy": [
+    {
+     "at": "P-32",
+     "to": "P-32",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-35",
+   "name": "Study commodities in depth",
+   "steps": [
+    "P-32",
+    "P-33"
+   ],
+   "unhappy": [
+    {
+     "at": "P-33",
+     "to": "P-33",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-36",
+   "name": "Learn currency pairs",
+   "steps": [
+    "P-13",
+    "P-34"
+   ],
+   "unhappy": [
+    {
+     "at": "P-34",
+     "to": "P-34",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-37",
+   "name": "Study forex in depth",
+   "steps": [
+    "P-34",
+    "P-35"
+   ],
+   "unhappy": [
+    {
+     "at": "P-35",
+     "to": "P-35",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-38",
+   "name": "Learn how crypto works",
+   "steps": [
+    "P-13",
+    "P-36"
+   ],
+   "unhappy": [
+    {
+     "at": "P-36",
+     "to": "P-36",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-39",
+   "name": "Study crypto in depth",
+   "steps": [
+    "P-36",
+    "P-37"
+   ],
+   "unhappy": [
+    {
+     "at": "P-37",
+     "to": "P-37",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-40",
+   "name": "Learn futures and options",
+   "steps": [
+    "P-13",
+    "P-38"
+   ],
+   "unhappy": [
+    {
+     "at": "P-38",
+     "to": "P-38",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-41",
+   "name": "Study derivatives in depth",
+   "steps": [
+    "P-38",
+    "P-39"
+   ],
+   "unhappy": [
+    {
+     "at": "P-39",
+     "to": "P-39",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-42",
+   "name": "Learn how cover works",
+   "steps": [
+    "P-13",
+    "P-40"
+   ],
+   "unhappy": [
+    {
+     "at": "P-40",
+     "to": "P-40",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-43",
+   "name": "Find the kind of cover needed",
+   "steps": [
+    "P-40",
+    "P-41"
+   ],
+   "unhappy": [
+    {
+     "at": "P-41",
+     "to": "P-41:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-44",
+   "name": "See how EMI interest is front loaded",
+   "steps": [
+    "P-04",
+    "P-42"
+   ],
+   "unhappy": [
+    {
+     "at": "P-42",
+     "to": "P-42",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-45",
+   "name": "See the cost of waiting to invest",
+   "steps": [
+    "P-04",
+    "P-43"
+   ],
+   "unhappy": [
+    {
+     "at": "P-43",
+     "to": "P-43",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-46",
+   "name": "See how inflation erodes savings",
+   "steps": [
+    "P-04",
+    "P-44"
+   ],
+   "unhappy": [
+    {
+     "at": "P-44",
+     "to": "P-44",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-47",
+   "name": "See what an RBI rate change moves",
+   "steps": [
+    "P-04",
+    "P-45"
+   ],
+   "unhappy": [
+    {
+     "at": "P-45",
+     "to": "P-45",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-48",
+   "name": "See how debt compounds",
+   "steps": [
+    "P-04",
+    "P-46"
+   ],
+   "unhappy": [
+    {
+     "at": "P-46",
+     "to": "P-46",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-49",
+   "name": "See what a small change is worth",
+   "steps": [
+    "P-04",
+    "P-47"
+   ],
+   "unhappy": [
+    {
+     "at": "P-47",
+     "to": "P-47:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-50",
+   "name": "Read the detail behind an impact",
+   "steps": [
+    "P-47",
+    "P-48"
+   ],
+   "unhappy": [
+    {
+     "at": "P-48",
+     "to": "P-48:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-51",
+   "name": "Find where money leaks",
+   "steps": [
+    "P-04",
+    "P-49"
+   ],
+   "unhappy": [
+    {
+     "at": "P-49",
+     "to": "P-49",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-52",
+   "name": "Weigh money against the rest of life",
+   "steps": [
+    "P-04",
+    "P-50"
+   ],
+   "unhappy": [
+    {
+     "at": "P-50",
+     "to": "P-50",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-53",
+   "name": "Turn a money fear into steps",
+   "steps": [
+    "P-54",
+    "P-51"
+   ],
+   "unhappy": [
+    {
+     "at": "P-51",
+     "to": "P-51:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-54",
+   "name": "Build a conservative plan",
+   "steps": [
+    "P-54",
+    "P-52"
+   ],
+   "unhappy": [
+    {
+     "at": "P-52",
+     "to": "P-52:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-55",
+   "name": "Build a trader's plan",
+   "steps": [
+    "P-54",
+    "P-53"
+   ],
+   "unhappy": [
+    {
+     "at": "P-53",
+     "to": "P-53:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-56",
+   "name": "Read the personal investing roadmap",
+   "steps": [
+    "P-04",
+    "P-54"
+   ],
+   "unhappy": [
+    {
+     "at": "P-54",
+     "to": "P-54:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-57",
+   "name": "Test a money decision before acting",
+   "steps": [
+    "P-04",
+    "P-55"
+   ],
+   "unhappy": [
+    {
+     "at": "P-55",
+     "to": "P-55:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-58",
+   "name": "Pick a self assessment",
+   "steps": [
+    "P-04",
+    "P-56"
+   ],
+   "unhappy": [
+    {
+     "at": "P-56",
+     "to": "P-56:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-59",
+   "name": "Capture attitudes to money",
+   "steps": [
+    "P-56",
+    "P-57"
+   ],
+   "unhappy": [
+    {
+     "at": "P-57",
+     "to": "P-57:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-60",
+   "name": "Walk through income, costs and debts",
+   "steps": [
+    "P-56",
+    "P-58"
+   ],
+   "unhappy": [
+    {
+     "at": "P-58",
+     "to": "P-58:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-61",
+   "name": "Find a money personality",
+   "steps": [
+    "P-56",
+    "P-59"
+   ],
+   "unhappy": [
+    {
+     "at": "P-59",
+     "to": "P-59:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-62",
+   "name": "Score money health and see next moves",
+   "steps": [
+    "P-04",
+    "P-60"
+   ],
+   "unhappy": [
+    {
+     "at": "P-60",
+     "to": "P-60:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-63",
+   "name": "Learn how strong investors think",
+   "steps": [
+    "P-04",
+    "P-61"
+   ],
+   "unhappy": [
+    {
+     "at": "P-61",
+     "to": "P-61",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-64",
+   "name": "Study one investor's method",
+   "steps": [
+    "P-61",
+    "P-62"
+   ],
+   "unhappy": [
+    {
+     "at": "P-62",
+     "to": "P-62",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-65",
+   "name": "Choose how to bring in money data",
+   "steps": [
+    "P-04",
+    "P-63"
+   ],
+   "unhappy": [
+    {
+     "at": "P-63",
+     "to": "P-63:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-66",
+   "name": "Bring a bank statement in safely",
+   "steps": [
+    "P-63",
+    "P-64"
+   ],
+   "unhappy": [
+    {
+     "at": "P-64",
+     "to": "P-64:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-67",
+   "name": "Read figures out of a document",
+   "steps": [
+    "P-63",
+    "P-65"
+   ],
+   "unhappy": [
+    {
+     "at": "P-65",
+     "to": "P-65:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-68",
+   "name": "Record income and spending",
+   "steps": [
+    "P-63",
+    "P-66"
+   ],
+   "unhappy": [
+    {
+     "at": "P-66",
+     "to": "P-66:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-69",
+   "name": "See the whole position at once",
+   "steps": [
+    "P-04",
+    "P-67"
+   ],
+   "unhappy": [
+    {
+     "at": "P-67",
+     "to": "P-67:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-70",
+   "name": "Compare income with outflow",
+   "steps": [
+    "P-67",
+    "P-68"
+   ],
+   "unhappy": [
+    {
+     "at": "P-68",
+     "to": "P-68:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-71",
+   "name": "Reach every tracker and planner",
+   "steps": [
+    "P-04",
+    "P-69"
+   ],
+   "unhappy": [
+    {
+     "at": "P-69",
+     "to": "P-69:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-72",
+   "name": "Read and share the health report",
+   "steps": [
+    "P-67",
+    "P-70"
+   ],
+   "unhappy": [
+    {
+     "at": "P-70",
+     "to": "P-70:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-73",
+   "name": "See progress over time",
+   "steps": [
+    "P-67",
+    "P-71"
+   ],
+   "unhappy": [
+    {
+     "at": "P-71",
+     "to": "P-71:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-74",
+   "name": "Compare with similar people",
+   "steps": [
+    "P-67",
+    "P-72"
+   ],
+   "unhappy": [
+    {
+     "at": "P-72",
+     "to": "P-72:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-75",
+   "name": "See dates that need action",
+   "steps": [
+    "P-69",
+    "P-73"
+   ],
+   "unhappy": [
+    {
+     "at": "P-73",
+     "to": "P-73:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-76",
+   "name": "Total assets minus liabilities",
+   "steps": [
+    "P-69",
+    "P-74"
+   ],
+   "unhappy": [
+    {
+     "at": "P-74",
+     "to": "P-74:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-77",
+   "name": "Forecast spending for the month",
+   "steps": [
+    "P-69",
+    "P-75"
+   ],
+   "unhappy": [
+    {
+     "at": "P-75",
+     "to": "P-75:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-78",
+   "name": "Check months of safety money",
+   "steps": [
+    "P-69",
+    "P-76"
+   ],
+   "unhappy": [
+    {
+     "at": "P-76",
+     "to": "P-76:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-79",
+   "name": "Order debts to repay",
+   "steps": [
+    "P-69",
+    "P-77"
+   ],
+   "unhappy": [
+    {
+     "at": "P-77",
+     "to": "P-77:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-80",
+   "name": "Plan a home loan and prepayment",
+   "steps": [
+    "P-69",
+    "P-78"
+   ],
+   "unhappy": [
+    {
+     "at": "P-78",
+     "to": "P-78:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-81",
+   "name": "Cost goals and the SIP they need",
+   "steps": [
+    "P-69",
+    "P-79"
+   ],
+   "unhappy": [
+    {
+     "at": "P-79",
+     "to": "P-79:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-82",
+   "name": "Rank goals and split savings",
+   "steps": [
+    "P-79",
+    "P-80"
+   ],
+   "unhappy": [
+    {
+     "at": "P-80",
+     "to": "P-80:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-83",
+   "name": "Size the retirement corpus",
+   "steps": [
+    "P-69",
+    "P-81"
+   ],
+   "unhappy": [
+    {
+     "at": "P-81",
+     "to": "P-81:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-84",
+   "name": "Project a rising SIP",
+   "steps": [
+    "P-69",
+    "P-82"
+   ],
+   "unhappy": [
+    {
+     "at": "P-82",
+     "to": "P-82:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-85",
+   "name": "Test what-if changes",
+   "steps": [
+    "P-69",
+    "P-83"
+   ],
+   "unhappy": [
+    {
+     "at": "P-83",
+     "to": "P-83:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-86",
+   "name": "Split a bonus sensibly",
+   "steps": [
+    "P-69",
+    "P-84"
+   ],
+   "unhappy": [
+    {
+     "at": "P-84",
+     "to": "P-84:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-87",
+   "name": "Arrange salary for lower tax",
+   "steps": [
+    "P-69",
+    "P-85"
+   ],
+   "unhappy": [
+    {
+     "at": "P-85",
+     "to": "P-85:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-88",
+   "name": "Compare tax under both regimes",
+   "steps": [
+    "P-69",
+    "P-86"
+   ],
+   "unhappy": [
+    {
+     "at": "P-86",
+     "to": "P-86:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-89",
+   "name": "Gather figures for filing",
+   "steps": [
+    "P-86",
+    "P-87"
+   ],
+   "unhappy": [
+    {
+     "at": "P-87",
+     "to": "P-87:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-90",
+   "name": "Find losses and gains to harvest",
+   "steps": [
+    "P-86",
+    "P-88"
+   ],
+   "unhappy": [
+    {
+     "at": "P-88",
+     "to": "P-88:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-91",
+   "name": "Share a tax dossier with an advisor",
+   "steps": [
+    "P-86",
+    "P-89"
+   ],
+   "unhappy": [
+    {
+     "at": "P-89",
+     "to": "P-89:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-92",
+   "name": "Track and improve credit score",
+   "steps": [
+    "P-69",
+    "P-90"
+   ],
+   "unhappy": [
+    {
+     "at": "P-90",
+     "to": "P-90:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-93",
+   "name": "List policies and find gaps",
+   "steps": [
+    "P-69",
+    "P-91"
+   ],
+   "unhappy": [
+    {
+     "at": "P-91",
+     "to": "P-91:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-94",
+   "name": "Size the life cover needed",
+   "steps": [
+    "P-91",
+    "P-92"
+   ],
+   "unhappy": [
+    {
+     "at": "P-92",
+     "to": "P-92:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-95",
+   "name": "Project the EPF corpus",
+   "steps": [
+    "P-69",
+    "P-93"
+   ],
+   "unhappy": [
+    {
+     "at": "P-93",
+     "to": "P-93:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-96",
+   "name": "Track PPF and small savings",
+   "steps": [
+    "P-69",
+    "P-94"
+   ],
+   "unhappy": [
+    {
+     "at": "P-94",
+     "to": "P-94:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-97",
+   "name": "Track NPS and tax saved",
+   "steps": [
+    "P-69",
+    "P-95"
+   ],
+   "unhappy": [
+    {
+     "at": "P-95",
+     "to": "P-95:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-98",
+   "name": "Track deposits and maturities",
+   "steps": [
+    "P-69",
+    "P-96"
+   ],
+   "unhappy": [
+    {
+     "at": "P-96",
+     "to": "P-96:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-99",
+   "name": "Track physical, SGB and ETF gold",
+   "steps": [
+    "P-69",
+    "P-97"
+   ],
+   "unhappy": [
+    {
+     "at": "P-97",
+     "to": "P-97:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-100",
+   "name": "Track crypto and its tax",
+   "steps": [
+    "P-69",
+    "P-98"
+   ],
+   "unhappy": [
+    {
+     "at": "P-98",
+     "to": "P-98:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-101",
+   "name": "Review SIPs and fund overlap",
+   "steps": [
+    "P-69",
+    "P-99"
+   ],
+   "unhappy": [
+    {
+     "at": "P-99",
+     "to": "P-99:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-102",
+   "name": "Track passive income",
+   "steps": [
+    "P-69",
+    "P-100"
+   ],
+   "unhappy": [
+    {
+     "at": "P-100",
+     "to": "P-100:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-103",
+   "name": "Find recurring charges",
+   "steps": [
+    "P-69",
+    "P-101"
+   ],
+   "unhappy": [
+    {
+     "at": "P-101",
+     "to": "P-101:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-104",
+   "name": "Judge a property decision",
+   "steps": [
+    "P-69",
+    "P-102"
+   ],
+   "unhappy": [
+    {
+     "at": "P-102",
+     "to": "P-102:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-105",
+   "name": "Plan money with a partner",
+   "steps": [
+    "P-69",
+    "P-103"
+   ],
+   "unhappy": [
+    {
+     "at": "P-103",
+     "to": "P-103:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-106",
+   "name": "Dissect an existing portfolio",
+   "steps": [
+    "P-69",
+    "P-104"
+   ],
+   "unhappy": [
+    {
+     "at": "P-104",
+     "to": "P-104:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-107",
+   "name": "Bring a portfolio back to target",
+   "steps": [
+    "P-104",
+    "P-105"
+   ],
+   "unhappy": [
+    {
+     "at": "P-105",
+     "to": "P-105:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-108",
+   "name": "Scan today's markets",
+   "steps": [
+    "P-04",
+    "P-106"
+   ],
+   "unhappy": [
+    {
+     "at": "P-106",
+     "to": "P-106:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-109",
+   "name": "Pick an analysis view",
+   "steps": [
+    "P-106",
+    "P-107"
+   ],
+   "unhappy": [
+    {
+     "at": "P-107",
+     "to": "P-107:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-110",
+   "name": "Explore one analysis visually",
+   "steps": [
+    "P-107",
+    "P-108"
+   ],
+   "unhappy": [
+    {
+     "at": "P-108",
+     "to": "P-108:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-111",
+   "name": "Read market news",
+   "steps": [
+    "P-106",
+    "P-109"
+   ],
+   "unhappy": [
+    {
+     "at": "P-109",
+     "to": "P-109:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-112",
+   "name": "Watch a simulated trading floor",
+   "steps": [
+    "P-106",
+    "P-110"
+   ],
+   "unhappy": [
+    {
+     "at": "P-110",
+     "to": "P-110:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-113",
+   "name": "Read quant signals and risk",
+   "steps": [
+    "P-106",
+    "P-111"
+   ],
+   "unhappy": [
+    {
+     "at": "P-111",
+     "to": "P-111:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-114",
+   "name": "Work through an options view",
+   "steps": [
+    "P-106",
+    "P-112"
+   ],
+   "unhappy": [
+    {
+     "at": "P-112",
+     "to": "P-112:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-115",
+   "name": "Score a trade against metrics",
+   "steps": [
+    "P-106",
+    "P-113"
+   ],
+   "unhappy": [
+    {
+     "at": "P-113",
+     "to": "P-113:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-116",
+   "name": "Review trading signals",
+   "steps": [
+    "P-106",
+    "P-114"
+   ],
+   "unhappy": [
+    {
+     "at": "P-114",
+     "to": "P-114:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-117",
+   "name": "Reflect on a trade's emotion",
+   "steps": [
+    "P-106",
+    "P-115"
+   ],
+   "unhappy": [
+    {
+     "at": "P-115",
+     "to": "P-115:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-118",
+   "name": "Ask Arya a money question",
+   "steps": [
+    "P-04",
+    "P-116"
+   ],
+   "unhappy": [
+    {
+     "at": "P-116",
+     "to": "P-116:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-119",
+   "name": "Learn from short money reels",
+   "steps": [
+    "P-04",
+    "P-117"
+   ],
+   "unhappy": [
+    {
+     "at": "P-117",
+     "to": "P-117:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-120",
+   "name": "Choose a behaviour scenario",
+   "steps": [
+    "P-119",
+    "P-118"
+   ],
+   "unhappy": [
+    {
+     "at": "P-118",
+     "to": "P-118:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-121",
+   "name": "Choose a simulator",
+   "steps": [
+    "P-04",
+    "P-119"
+   ],
+   "unhappy": [
+    {
+     "at": "P-119",
+     "to": "P-119:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  },
+  {
+   "id": "F-122",
+   "name": "Learn the simulator controls",
+   "steps": [
+    "P-119",
+    "P-120"
+   ],
+   "unhappy": [
+    {
+     "at": "P-120",
+     "to": "P-120",
+     "why": "returns without acting"
+    }
+   ]
+  },
+  {
+   "id": "F-123",
+   "name": "Practise trading without money",
+   "steps": [
+    "P-119",
+    "P-121"
+   ],
+   "unhappy": [
+    {
+     "at": "P-121",
+     "to": "P-121:error",
+     "why": "page or data fails to load"
+    }
+   ]
+  }
+ ],
+ "waive": [
+  {
+   "archetype": "web:checkout",
+   "reason": "FIN-OS takes no payments and moves no money"
+  }
+ ]
+}
