@@ -7,6 +7,7 @@
 //   goals            finos_goals (name, target, date -> years from today)
 // The website guessed 30% of income as "what you can invest" and used total net worth (house, EPF and all) as "savings".
 // What the person typed is kept on the device as a draft; what the plan produced is saved under the website's keys.
+import { recordAction } from '@/lib/actions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getMany } from '@/lib/safeStore';
 import { summaryTotals, type PlanResult } from '@/lib/lifeGoals';
@@ -104,4 +105,5 @@ export async function savePlanTotals(p: PlanResult): Promise<void> {
     ['finos_goals_count', String(t.count)],
     [FEAS_KEY, String(p.feasPct)],
   ]);
+  if (t.count > 0) await recordAction('goal');
 }
