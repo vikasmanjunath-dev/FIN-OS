@@ -1,5 +1,5 @@
 /* Money Reels (web): a small, calm feed of short animated lessons. Theme tokens come from design-tokens.css; only reel-specific colours live here. */
-.rl-page { background: var(--bg-main); min-height: 100vh;
+.rl-page { background: var(--bg-main); min-height: 100vh; min-height: 100svh;
   --rl-cyan: #00D4FF; --rl-teal: #22D3A6; --rl-gold: #F0A500; --rl-purple: #B28CFF; --rl-red: #FF6B6B;
   --rl-axis: #33405F; --rl-track: #222B45; --rl-stage: #0F1730; --rl-stage-line: #2C3A66; --rl-ink: #F5F7FA; --rl-ink-soft: #9AA4B8;
   --rl-owl: #C79A62; --rl-owl-dark: #8E6A3A; --rl-belly: #F1DDBA; --rl-beak: #F0A500; --rl-focus: #4F7CFF;
