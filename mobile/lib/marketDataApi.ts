@@ -17,8 +17,33 @@ const get = (path: string, ms = 15_000) => fetchJSON(`${base()}${path}`, ms);
 export const loadQuote = (symbol: string): Promise<Loaded<Quote>> =>
   loadWithCache({ key: `quote:${symbol}`, fetcher: () => get(`/api/quote/${encodeURIComponent(symbol)}`), normalise: normaliseQuote });
 
-export const loadFundamentals = (symbol: string): Promise<Loaded<Fundamentals>> =>
-  loadWithCache({ key: `fundamentals:${symbol}`, fetcher: () => get(`/api/fundamentals/${encodeURIComponent(symbol)}`, 25_000), normalise: normaliseFundamentals });
+/** `prefetched`: this symbol's row from the bulk route, when there is one; otherwise the single-symbol route is used. */
+const loadFundamentalsWith = (symbol: string, prefetched?: unknown): Promise<Loaded<Fundamentals>> =>
+  loadWithCache({
+    key: `fundamentals:${symbol}`,
+    fetcher: () => (prefetched !== undefined ? Promise.resolve(prefetched) : get(`/api/fundamentals/${encodeURIComponent(symbol)}`, 25_000)),
+    normalise: normaliseFundamentals,
+  });
+
+export const loadFundamentals = (symbol: string): Promise<Loaded<Fundamentals>> => loadFundamentalsWith(symbol);
+
+/** One call per chunk of symbols (`GET /api/fundamentals?symbols=`) instead of one per symbol. Any failure just means no prefetched rows:
+ *  loadFundamentalsMany then asks per symbol, exactly as before. Rows are matched by their own `symbol`, never by position. */
+export const BULK_FUNDAMENTALS_CHUNK = 30;
+async function prefetchFundamentals(symbols: string[]): Promise<Record<string, unknown>> {
+  const rows: Record<string, unknown> = {};
+  for (const chunk of batches(symbols, BULK_FUNDAMENTALS_CHUNK)) {
+    try {
+      const res: any = await get(`/api/fundamentals?symbols=${chunk.map(encodeURIComponent).join(',')}`, 45_000);
+      const list: unknown[] = Array.isArray(res?.fundamentals) ? res.fundamentals : [];
+      for (const row of list) {
+        const sym = row && typeof row === 'object' ? String((row as any).symbol ?? '').toUpperCase() : '';
+        if (sym && chunk.includes(sym)) rows[sym] = row;
+      }
+    } catch { /* this chunk falls back to per-symbol requests */ }
+  }
+  return rows;
+}
 
 export const loadChart = (symbol: string, range: string): Promise<Loaded<Chart>> =>
   loadWithCache({
@@ -108,13 +133,14 @@ export async function loadFundamentalsMany(
 ): Promise<Record<string, Loaded<Fundamentals>>> {
   const out: Record<string, Loaded<Fundamentals>> = {};
   const queue = [...new Set(symbols)];
+  const bulk = queue.length > 1 ? await prefetchFundamentals(queue) : {};
   let done = 0;
   const worker = async () => {
     for (;;) {
       const s = queue.shift();
       if (s === undefined) return;
       let r: Loaded<Fundamentals>;
-      try { r = await loadFundamentals(s); } catch { r = { data: null, savedAt: null, fromCache: false, error: 'Could not load.' }; }
+      try { r = await loadFundamentalsWith(s, bulk[s]); } catch { r = { data: null, savedAt: null, fromCache: false, error: 'Could not load.' }; }
       out[s] = r; done++;
       opts.onProgress?.(done, symbols.length, s, r);
     }
