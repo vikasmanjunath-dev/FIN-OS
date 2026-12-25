@@ -27,9 +27,9 @@ Vercel hosts everything static — HTML, CSS, JS, assets, calculators, and Verce
 
 | Deployed to Vercel | NOT deployed (local only) |
 |---|---|
-| `html/` — 117 pages | `voiceagent/agent.py` |
+| `html/` — 125 pages | `voiceagent/agent.py` |
 | `index.html`, `login.html` | `app.py` (News Intel Flask) |
-| `css/` — 44 stylesheets | `services/alerts/alert-engine.py` |
+| `css/` — 48 stylesheets | `services/alerts/alert-engine.py` |
 | `js/` — 111 modules | `chatbot/brain.py` |
 | `assets/` | `services/market-intelligence/app.py` |
 | `calculators/` — 88 tools | `services/stock-engine/`, `services/rag-engine/`, `services/arya-ai/`, `services/document-ai/` |
@@ -198,7 +198,7 @@ voiceagent/agent.log
 - [ ] Calculator folder names are lowercase (will 404 on Linux/Vercel otherwise)
 - [ ] Calculator filenames match exactly what is in `js/calculators.js`
 - [ ] Anti-FOUC inline script present on all new/modified HTML pages
-- [ ] `finos-widget.js?v=10` — widget version is correct on all pages (currently v=10 across all 117 html pages + index.html + login.html and 88 calculators)
+- [ ] `finos-widget.js?v=10` — widget version is correct on all pages (currently v=10 the 120 pages and 76 calculators that load it)
 - [ ] No hardcoded dark hex colours in new inline `<style>` blocks
 - [ ] `api/` directory is present with `api/chat.js` (must not be in `.vercelignore`)
 - [ ] Test with `python -m http.server 3000` before deploying
