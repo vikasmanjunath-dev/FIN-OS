@@ -1,0 +1,8 @@
+Accessibility and UI quality pass, plus wireframes
+
+Fix the landing intro hiding the whole page, and the phone login layout.
+Restore focus rings, raise light-theme contrast, name unnamed controls,
+fix overlaps and forced-colours gaps, confirm before removing a tax
+position, add dialog keyboard handling, page metadata, skip links and a
+404 page (added to the deploy allowlist).
+Add reverse wireframes for every page, guard tests and audit scripts.
