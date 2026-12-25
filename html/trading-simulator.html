@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-    <title>Trading Simulator | India's First Thinking Trading OS | FIN-OS</title>
+    <title>Trading Simulator | India's First Thinking Trading OS | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Trading Simulator | India&#x27;s First Thinking Trading OS | FIN-OS"><meta property="og:description" content="India's first thinking trading OS — candle-by-candle simulation with real OHLC data and zero real money at risk."><meta property="og:image" content="../assets/og-image.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap">
@@ -517,7 +517,7 @@
                     </div>
                     <div class="flex items-center gap-1 mt-1">
                         <button class="qty-ctrl" id="qtyMinus">−</button>
-                        <input aria-label="Quantity" type="number" id="qtyInput" value="1" min="1"
+                        <input aria-label="Quantity" type="number" inputmode="numeric" id="qtyInput" value="1" min="1"
                             class="flex-1 bg-[#141418] border border-[#ffffff0a] rounded-lg px-2 py-1.5 text-[11px] text-center text-white outline-none font-mono">
                         <button class="qty-ctrl" id="qtyPlus">+</button>
                     </div>
@@ -527,7 +527,7 @@
                 <!-- Price -->
                 <div id="priceField">
                     <label class="field-label why-trigger" data-why="price">PRICE (₹) — LIMIT ONLY</label>
-                    <input type="number" id="priceInput" placeholder="Leave blank for Market order"
+                    <input type="number" inputmode="decimal" id="priceInput" placeholder="Leave blank for Market order"
                         class="w-full bg-[#141418] border border-[#ffffff0a] rounded-lg px-2 py-1.5 text-[11px] text-white mt-1 outline-none font-mono">
                     <p class="explain-text mt-1">Max price you're willing to pay (Limit orders only)</p>
                 </div>
@@ -539,7 +539,7 @@
                         <span
                             class="text-[8px] text-kgold font-bold bg-kgold/10 border border-kgold/30 px-1.5 py-0.5 rounded">REQUIRED</span>
                     </div>
-                    <input type="number" id="slInput" placeholder="₹ price to auto-exit if wrong"
+                    <input type="number" inputmode="decimal" id="slInput" placeholder="₹ price to auto-exit if wrong"
                         class="w-full bg-[#141418] border border-kred/30 rounded-lg px-2 py-1.5 text-[11px] text-white mt-1 outline-none font-mono">
                     <p class="explain-text mt-1" style="color:#e05260aa">Auto-exits to limit your loss. <strong
                             style="color:#e05260">Never skip this.</strong></p>
@@ -553,7 +553,7 @@
                         <span
                             class="text-[8px] text-kgreen font-bold bg-kgreen/10 border border-kgreen/30 px-1.5 py-0.5 rounded">OPTIONAL</span>
                     </div>
-                    <input type="number" id="targetInput" placeholder="₹ price to take profit"
+                    <input type="number" inputmode="decimal" id="targetInput" placeholder="₹ price to take profit"
                         class="w-full bg-[#141418] border border-kgreen/30 rounded-lg px-2 py-1.5 text-[11px] text-white mt-1 outline-none font-mono">
                     <p class="explain-text mt-1" style="color:#26a17b">Limits order to exit in profit.</p>
                 </div>
@@ -801,6 +801,10 @@
 <script src="../js/arya-guardrails.js"></script>
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
+<script src="../js/finos-dialog-keys.js"></script>
+<script>
+FinosDialogKeys(document.getElementById('onboardOverlay'), function (m) { return !m.classList.contains('hidden') && m.getClientRects().length > 0; }, null);
+</script>
 </body>
 
 </html>
