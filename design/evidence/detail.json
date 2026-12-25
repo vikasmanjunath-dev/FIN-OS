@@ -1,0 +1,1245 @@
+{
+ "html/fd-tracker.html": {
+  "light-390": {
+   "fail": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:61762/html/fd-tracker.html\", waiting until \"domcontentloaded\"\n"
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "a[href$=\"learn-equity.html\"]"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/itr-summary.html": {
+  "light-390": {
+   "fail": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:61762/html/itr-summary.html\", waiting until \"domcontentloaded\"\n"
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 2,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/simulator-guide.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "tailwind is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".block"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "tailwind is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 2,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".block"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined"
+   ]
+  }
+ },
+ "html/train-mindset.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  }
+ },
+ "html/epf-tracker.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 1,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/know-your-finances.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".term-status"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".term-status"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".term-status"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".term-status"
+     ]
+    }
+   ],
+   "errors": []
+  }
+ },
+ "html/learn-metrics.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 4,
+     "ex": [
+      ".cat-val.metric-card[data-cat=\"val\"]:nth-child(17) > .m-tag",
+      ".cat-mgmt.metric-card[data-cat=\"mgmt\"]:nth-child(21) > .m-tag",
+      ".cat-risk.metric-card[data-cat=\"risk\"]:nth-child(22) > .m-tag",
+      ".cat-risk.metric-card[data-cat=\"risk\"]:nth-child(23) > .m-tag"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/mindset-sim-hub.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  }
+ },
+ "html/simulator-landing.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 0,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".tb-back"
+     ]
+    }
+   ],
+   "errors": []
+  }
+ },
+ "html/stock-platform.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".pulse"
+     ]
+    }
+   ],
+   "errors": [
+    "Chart is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".pulse"
+     ]
+    }
+   ],
+   "errors": [
+    "Chart is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".pulse"
+     ]
+    }
+   ],
+   "errors": [
+    "Chart is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 4,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".pulse"
+     ]
+    }
+   ],
+   "errors": [
+    "Chart is not defined"
+   ]
+  }
+ },
+ "html/investor-mindset.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 7,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".font-semibold.text-neonTeal.tracking-wider"
+     ]
+    },
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 2,
+     "ex": [
+      ".nav-item.hover\\:text-white[href$=\"#opportunity\"]",
+      ".hero-cta"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "THREE is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 7,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".font-semibold.text-neonTeal.tracking-wider"
+     ]
+    },
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 4,
+     "ex": [
+      ".nav-item.hover\\:text-white[href$=\"#hero\"]",
+      ".nav-item.hover\\:text-white[href$=\"#mindset\"]",
+      ".nav-item.hover\\:text-white[href$=\"#decision\"]",
+      ".nav-item.hover\\:text-white[href$=\"#risk\"]"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "THREE is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 7,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 2,
+     "ex": [
+      ".nav-item.hover\\:text-white[href$=\"#opportunity\"]",
+      ".hero-cta"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "THREE is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 7,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 4,
+     "ex": [
+      ".nav-item.hover\\:text-white[href$=\"#hero\"]",
+      ".nav-item.hover\\:text-white[href$=\"#mindset\"]",
+      ".nav-item.hover\\:text-white[href$=\"#decision\"]",
+      ".nav-item.hover\\:text-white[href$=\"#risk\"]"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "THREE is not defined"
+   ]
+  }
+ },
+ "html/life-goals-planner.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#g-amt-1"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 6,
+     "ex": [
+      "div:nth-child(1) > a[href$=\"dashboard.html\"]",
+      "div:nth-child(1) > a[href$=\"track-finances.html\"]",
+      "div:nth-child(1) > a[href$=\"diagnostics.html\"]",
+      "div:nth-child(1) > a[href$=\"home.html\"]",
+      ".hero-badge",
+      "p"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#g-amt-1"
+     ]
+    }
+   ],
+   "errors": []
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": []
+  }
+ },
+ "html/simulator.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 20,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 9,
+     "ex": [
+      "button[data-speed=\"1\"]",
+      "button[data-speed=\"5\"]",
+      "button[data-speed=\"10\"]",
+      "button[data-tf=\"1\"]",
+      "button[data-tf=\"5\"]",
+      "button[data-tf=\"15\"]",
+      "button[data-tf=\"60\"]",
+      "button[data-tf=\"D\"]",
+      "#indBtn"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "LightweightCharts is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 19,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 9,
+     "ex": [
+      "button[data-speed=\"1\"]",
+      "button[data-speed=\"5\"]",
+      "button[data-speed=\"10\"]",
+      "button[data-tf=\"1\"]",
+      "button[data-tf=\"5\"]",
+      "button[data-tf=\"15\"]",
+      "button[data-tf=\"60\"]",
+      "button[data-tf=\"D\"]",
+      "#indBtn"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "LightweightCharts is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 20,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 7,
+     "ex": [
+      "#resetCapitalBtn",
+      "div[data-step=\"2\"]",
+      "div[data-step=\"3\"]",
+      "div[data-step=\"4\"]",
+      "div[data-step=\"5\"]",
+      "div[data-step=\"6\"]",
+      "#sellTab"
+     ]
+    },
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 9,
+     "ex": [
+      "button[data-speed=\"1\"]",
+      "button[data-speed=\"5\"]",
+      "button[data-speed=\"10\"]",
+      "button[data-tf=\"1\"]",
+      "button[data-tf=\"5\"]",
+      "button[data-tf=\"15\"]",
+      "button[data-tf=\"60\"]",
+      "button[data-tf=\"D\"]",
+      "#indBtn"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "LightweightCharts is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 19,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 7,
+     "ex": [
+      "#resetCapitalBtn",
+      "div[data-step=\"2\"]",
+      "div[data-step=\"3\"]",
+      "div[data-step=\"4\"]",
+      "div[data-step=\"5\"]",
+      "div[data-step=\"6\"]",
+      "#sellTab"
+     ]
+    },
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 9,
+     "ex": [
+      "button[data-speed=\"1\"]",
+      "button[data-speed=\"5\"]",
+      "button[data-speed=\"10\"]",
+      "button[data-tf=\"1\"]",
+      "button[data-tf=\"5\"]",
+      "button[data-tf=\"15\"]",
+      "button[data-tf=\"60\"]",
+      "button[data-tf=\"D\"]",
+      "#indBtn"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "LightweightCharts is not defined"
+   ]
+  }
+ },
+ "html/trading-simulator.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 20,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 9,
+     "ex": [
+      "button[data-speed=\"1\"]",
+      "button[data-speed=\"5\"]",
+      "button[data-speed=\"10\"]",
+      "button[data-tf=\"1\"]",
+      "button[data-tf=\"5\"]",
+      "button[data-tf=\"15\"]",
+      "button[data-tf=\"60\"]",
+      "button[data-tf=\"D\"]",
+      "#indBtn"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "LightweightCharts is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 19,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 9,
+     "ex": [
+      "button[data-speed=\"1\"]",
+      "button[data-speed=\"5\"]",
+      "button[data-speed=\"10\"]",
+      "button[data-tf=\"1\"]",
+      "button[data-tf=\"5\"]",
+      "button[data-tf=\"15\"]",
+      "button[data-tf=\"60\"]",
+      "button[data-tf=\"D\"]",
+      "#indBtn"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "LightweightCharts is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 20,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 7,
+     "ex": [
+      "#resetCapitalBtn",
+      "div[data-step=\"2\"]",
+      "div[data-step=\"3\"]",
+      "div[data-step=\"4\"]",
+      "div[data-step=\"5\"]",
+      "div[data-step=\"6\"]",
+      "#sellTab"
+     ]
+    },
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 9,
+     "ex": [
+      "button[data-speed=\"1\"]",
+      "button[data-speed=\"5\"]",
+      "button[data-speed=\"10\"]",
+      "button[data-tf=\"1\"]",
+      "button[data-tf=\"5\"]",
+      "button[data-tf=\"15\"]",
+      "button[data-tf=\"60\"]",
+      "button[data-tf=\"D\"]",
+      "#indBtn"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "LightweightCharts is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 19,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 7,
+     "ex": [
+      "#resetCapitalBtn",
+      "div[data-step=\"2\"]",
+      "div[data-step=\"3\"]",
+      "div[data-step=\"4\"]",
+      "div[data-step=\"5\"]",
+      "div[data-step=\"6\"]",
+      "#sellTab"
+     ]
+    },
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 9,
+     "ex": [
+      "button[data-speed=\"1\"]",
+      "button[data-speed=\"5\"]",
+      "button[data-speed=\"10\"]",
+      "button[data-tf=\"1\"]",
+      "button[data-tf=\"5\"]",
+      "button[data-tf=\"15\"]",
+      "button[data-tf=\"60\"]",
+      "button[data-tf=\"D\"]",
+      "#indBtn"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "LightweightCharts is not defined"
+   ]
+  }
+ },
+ "html/cryptodetail.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "Chart is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "Chart is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "a[href$=\"#hero\"]"
+     ]
+    }
+   ],
+   "errors": [
+    "Chart is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "Chart is not defined"
+   ]
+  }
+ },
+ "html/investor-profile.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 20,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 19,
+     "ex": [
+      ".bg-white\\/10",
+      "button[data-target=\"simons\"]",
+      "button[data-target=\"soros\"]",
+      "button[data-target=\"burry\"]",
+      "button[data-target=\"lynch\"]",
+      "button[data-target=\"dalio\"]",
+      "button[data-target=\"livermore\"]",
+      "button[data-target=\"munger\"]",
+      "button[data-target=\"naval\"]",
+      "button[data-target=\"graham\"]",
+      ".bg-green-500\\/20",
+      "button[data-view=\"simons\"]",
+      "button[data-view=\"soros\"]",
+      "button[data-view=\"burry\"]",
+      "button[data-view=\"lynch\"]",
+      "button[data-view=\"livermore\"]",
+      "button[data-view=\"munger\"]",
+      "button[data-view=\"naval\"]",
+      "button[data-view=\"graham\"]"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "gsap is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 20,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "tailwind is not defined",
+    "gsap is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 3,
+   "small": 20,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#iap-btn"
+     ]
+    },
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "n": 19,
+     "ex": [
+      ".bg-white\\/10",
+      "button[data-target=\"simons\"]",
+      "button[data-target=\"soros\"]",
+      "button[data-target=\"burry\"]",
+      "button[data-target=\"lynch\"]",
+      "button[data-target=\"dalio\"]",
+      "button[data-target=\"livermore\"]",
+      "button[data-target=\"munger\"]",
+      "button[data-target=\"naval\"]",
+      "button[data-target=\"graham\"]",
+      ".bg-green-500\\/20",
+      "button[data-view=\"simons\"]",
+      "button[data-view=\"soros\"]",
+      "button[data-view=\"burry\"]",
+      "button[data-view=\"lynch\"]",
+      "button[data-view=\"livermore\"]",
+      "button[data-view=\"munger\"]",
+      "button[data-view=\"naval\"]",
+      "button[data-view=\"graham\"]"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "gsap is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 3,
+   "small": 20,
+   "skip": false,
+   "main": true,
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      "#iap-btn"
+     ]
+    }
+   ],
+   "errors": [
+    "tailwind is not defined",
+    "gsap is not defined"
+   ]
+  }
+ },
+ "html/life-wealth.html": {
+  "light-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "Chart is not defined"
+   ]
+  },
+  "light-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "Chart is not defined"
+   ]
+  },
+  "dark-390": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "Chart is not defined"
+   ]
+  },
+  "dark-1280": {
+   "over": 0,
+   "h1": 1,
+   "small": 0,
+   "skip": false,
+   "main": true,
+   "axe": [],
+   "errors": [
+    "Chart is not defined"
+   ]
+  }
+ }
+}
