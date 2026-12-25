@@ -88,7 +88,7 @@ export interface CloudClient {
  * The tables THIS APP writes. The website can also have written profile, transactions, goals, budgets and others for the same
  * account: those are removed by "Delete my account" (supabase/delete_account.sql), not by "Delete my cloud copy".
  */
-export const CLOUD_TABLES = ['tracker_snapshot', 'holdings'] as const;
+export const CLOUD_TABLES = ['tracker_snapshot', 'holdings', 'usage_weekly'] as const;
 
 /** Keys that link this phone's data to one account. Removed when that account is deleted. */
 export const ACCOUNT_LINK_KEYS = ['finos_holdings_owner', 'finos_holdings_last_sync', 'finos_holdings_tombstones_v1', 'finos_tracker_sync_meta'] as const;
@@ -107,7 +107,10 @@ export async function deleteCloudData(client?: CloudClient | null): Promise<{ ok
   if (!user) return { ok: false, error: 'You are not signed in.' };
   for (const table of CLOUD_TABLES) {
     const { error } = await client.from(table).delete().eq('user_id', user.id);
-    if (error) return { ok: false, error: `${table}: ${error.message}` };
+    // the counts table is new: on a server where its SQL has not been run there is nothing to delete
+    if (error && !(table === 'usage_weekly' && /PGRST205|42P01|does not exist|Could not find the table/i.test(`${(error as { code?: string }).code ?? ''} ${error.message}`))) {
+      return { ok: false, error: `${table}: ${error.message}` };
+    }
   }
   return { ok: true };
 }
