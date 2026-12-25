@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { recordAction } from '@/lib/actions';
 import { type IndexedTxn, type Kind, normalizeAll, toRaw } from '@/lib/budget';
 import { toLedger, mergeLedger, undoBatch } from '@/lib/statementImport';
 import { asList, keepIfUnreadable } from '@/lib/safeStore';
@@ -59,6 +60,7 @@ export function addTransaction(e: TxnInput): Promise<string> {
     const id = newId();
     raw.push(toRaw({ id, ...e }));
     await writeRaw(raw);
+    await recordAction('transaction');
     return id;
   });
 }
@@ -115,7 +117,7 @@ export function importStatementRows(rows: ImportRow[], batch = `imp_${Date.now()
   return exclusive(async () => {
     const raw = await readRawStrict();
     const { merged, added, duplicates } = mergeLedger(raw, toLedger(rows, { batch }));
-    if (added) await writeRaw(merged);
+    if (added) { await writeRaw(merged); await recordAction('import'); }
     return { added, duplicates, batch };
   });
 }
