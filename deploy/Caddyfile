@@ -1,0 +1,7 @@
+# Terminates HTTPS (Let's Encrypt, automatic) in front of the nginx api-gateway. CORS and rate limits stay in nginx-gateway.conf.
+{$API_DOMAIN} {
+	encode gzip
+	reverse_proxy api-gateway:80 {
+		header_up X-Forwarded-For {remote_host}
+	}
+}
