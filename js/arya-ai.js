@@ -893,7 +893,7 @@ Keep it conversational, use ₹ and Indian numbers (L, Cr, K).
           <div class="brief-icon">🧠</div>
           <div style="flex:1;">
             <div class="brief-title">Arya's Morning Brief</div>
-            <div class="brief-time" id="arya-brief-time">${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})} · For ${name}</div>
+            <div class="brief-time" id="arya-brief-time">${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})} · For ${String(name).replace(/[<>&]/g, '')}</div>
           </div>
           <button id="arya-brief-refresh-btn"
             onclick="AryaAI._refreshDashBrief()"
