@@ -1271,14 +1271,14 @@
       "text": "Your financial life on one chronological line — past milestones and the ones still ahead."
      },
      {
-      "line": 300,
+      "line": 301,
       "text": "Health score trajectory over time — milestones, dips & comebacks"
      }
     ],
     "notCarried": [
      {
       "file": "html/timeline.html",
-      "line": 363,
+      "line": 364,
       "quote": "function generateDemoData",
       "what": "Generated sample scores for the last 90 days (about 52 rising to 71) and milestones built from them.",
       "why": "The page invents them whenever it cannot get real history."
@@ -1549,7 +1549,7 @@
       "text": "FIN•OS God Mode X-Ray — Precision financial analysis for Indian professionals. Understand your cashflow, FIRE horizon, and net worth in minutes."
      },
      {
-      "line": 345,
+      "line": 349,
       "text": "God Mode X-Ray: Financial Input"
      }
     ],
