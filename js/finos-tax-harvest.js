@@ -374,7 +374,10 @@ window.FinosTaxHarvest = (function () {
   }
 
   function _deletePosition(id) {
-    _savePositions(_loadPositions().filter(p => String(p.id) !== String(id)));
+    const all = _loadPositions();
+    const gone = all.find(p => String(p.id) === String(id));
+    if (!gone || !window.confirm(`Remove ${gone.name} from your positions? This cannot be undone.`)) return;
+    _savePositions(all.filter(p => p !== gone));
     renderPositions(document.getElementById('th-tab-positions'));
     const overview = document.getElementById('th-tab-overview');
     if (overview) renderOverview(overview);
