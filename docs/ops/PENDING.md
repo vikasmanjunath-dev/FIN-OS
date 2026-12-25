@@ -2,6 +2,12 @@
 
 Last updated: 2026-10-22 (after the Money Reels, Expo SDK 57 and download-page work). This is the working list: each item has a status. Items under "Needs you" cannot be done from the code side.
 
+## Update 2026-12-24 (uncommitted)
+
+Built, locally tested: money-action counter on web and phone (consent `actions`, table `supabase/usage_weekly.sql`), voice agent takes the user id only from a verified token, `api/chat.js` needs a signed-in token, encrypted dump script `scripts/backup_db.sh`, scoped privacy claims. Written, not yet run: CI jobs and `.github/workflows/probe.yml`. Working list: `planning/backlog.md`.
+
+Still urgent (needs you): `profiles` rows are readable with the public key (probe 2026-12-23: 13 rows). Run `supabase/profiles_rls.sql`, then `usage_weekly.sql` with the other SQL files.
+
 ## Needs you (blocked on access, a decision or a person)
 
 | # | Item | What is needed |
