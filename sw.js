@@ -9,7 +9,7 @@
 // Cache version — bump this manually when deploying breaking CSS/JS changes.
 // Format: finos-YYYY-MM-DD-N (N = daily build counter).
 // The inject-sw-version.js build script can override this automatically.
-const CACHE_NAME = (typeof __CACHE_VERSION__ !== 'undefined') ? __CACHE_VERSION__ : 'finos-2026-10-16-1';
+const CACHE_NAME = (typeof __CACHE_VERSION__ !== 'undefined') ? __CACHE_VERSION__ : 'finos-2026-12-25-1';
 
 // Shared reminder-selection logic (pure; same file the page uses). importScripts() is only allowed during the
 // worker's initial evaluation, so it must be here and not inside the periodicsync handler. Failure is non-fatal.
@@ -46,6 +46,7 @@ const PRECACHE_ASSETS = [
   './js/ui.js',
   './js/mobile-nav.js',
   './js/pwa-init.js',
+  './js/finos-actions.js',
   './js/theme-init.js',
   './js/guard.js',
   './js/supabase-config.js',
@@ -387,7 +388,11 @@ self.addEventListener('notificationclick', function (event) {
 
   if (event.action === 'dismiss') return;
 
-  const targetUrl = event.notification.data?.url || '/html/dashboard.html';
+  let targetUrl = '/html/dashboard.html';
+  try {
+    const wanted = new URL(event.notification.data?.url || targetUrl, self.location.origin);
+    if (wanted.origin === self.location.origin) targetUrl = wanted.href;      // never leave the site from a push payload
+  } catch (e) { /* keep the dashboard */ }
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true })
