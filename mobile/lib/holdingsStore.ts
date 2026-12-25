@@ -2,6 +2,7 @@
 // and optional cloud sync to Supabase. A module-level store (not per-component state) so the
 // Portfolio screen, Settings and the auth listener all see and mutate the same data.
 
+import { recordAction } from '@/lib/actions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ENDPOINTS } from '@/constants/endpoints';
 import { supabase } from '@/lib/supabase';
@@ -204,6 +205,7 @@ export async function importHoldings(incoming: NewHolding[]) {
   const next = state.holdings.map(h => (patches.has(h.id) ? { ...h, ...patches.get(h.id)!, updatedAt: now } : h));
   plan.add.forEach(h => next.push({ ...h, id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, updatedAt: now }));
   await persist(next);
+  await recordAction('import');
   const added = new Set(plan.add.map(holdingKey));
   tombstones = tombstones.filter(t => !added.has(t.key));       // importing something deleted earlier brings it back
   saveTombstones();
