@@ -7,7 +7,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
-  <title>Real Estate Intelligence | FIN-OS</title>
+  <title>Real Estate Intelligence | FIN-OS</title><meta name="description" content="Compare buying with renting, true ownership cost and rental yield."><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Real Estate Intelligence | FIN-OS"><meta property="og:description" content="Compare buying with renting, true ownership cost and rental yield."><meta property="og:image" content="../assets/og-image.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap">
@@ -286,28 +286,28 @@
             <div>
               <div style="font-size:13px;font-weight:700;color:#22d3a6;margin-bottom:14px;">BUY Scenario</div>
               <label class="re-label">Property Price (₹)</label>
-              <input class="re-input" id="prop-price" type="number" value="8000000">
+              <input class="re-input" id="prop-price" type="number" inputmode="decimal" value="8000000">
               <label class="re-label">Down Payment (%)</label>
-              <input class="re-input" id="down-pct" type="number" value="20" min="10" max="50">
+              <input class="re-input" id="down-pct" type="number" inputmode="decimal" value="20" min="10" max="50">
               <label class="re-label">Home Loan Rate (%)</label>
-              <input class="re-input" id="loan-rate" type="number" value="8.5" step="0.1">
+              <input class="re-input" id="loan-rate" type="number" inputmode="decimal" value="8.5" step="0.1">
               <label class="re-label">Loan Tenure (years)</label>
-              <input class="re-input" id="loan-tenure" type="number" value="20" min="5" max="30">
+              <input class="re-input" id="loan-tenure" type="number" inputmode="numeric" value="20" min="5" max="30">
               <label class="re-label">Annual Property Appreciation (%)</label>
               <input class="re-input" id="prop-app" type="number" value="6" step="0.5">
               <label class="re-label">Monthly Maintenance (₹)</label>
-              <input class="re-input" id="maintenance" type="number" value="5000">
+              <input class="re-input" id="maintenance" type="number" inputmode="decimal" value="5000">
               <label class="re-label">Stamp Duty + Registration + Other Buying Costs (%)</label>
-              <input class="re-input" id="buy-cost" type="number" value="7" step="0.5">
+              <input class="re-input" id="buy-cost" type="number" inputmode="decimal" value="7" step="0.5">
               <label class="re-label">Selling Costs (%)</label>
-              <input class="re-input" id="sell-cost" type="number" value="2" step="0.5">
+              <input class="re-input" id="sell-cost" type="number" inputmode="decimal" value="2" step="0.5">
               <label class="re-label">Capital Gains Tax on Sale (%)</label>
-              <input class="re-input" id="sale-tax" type="number" value="12.5" step="0.5">
+              <input class="re-input" id="sale-tax" type="number" inputmode="decimal" value="12.5" step="0.5">
             </div>
             <div>
               <div style="font-size:13px;font-weight:700;color:#f0a500;margin-bottom:14px;">RENT Scenario</div>
               <label class="re-label">Current Monthly Rent (₹)</label>
-              <input class="re-input" id="rent" type="number" value="25000">
+              <input class="re-input" id="rent" type="number" inputmode="decimal" value="25000">
               <label class="re-label">Annual Rent Increase (%)</label>
               <input class="re-input" id="rent-inc" type="number" value="7" step="0.5">
               <label class="re-label">Investment Return on Savings (%)</label>
@@ -339,7 +339,7 @@
           <div class="re-two-col">
             <div>
               <label class="re-label">Property Price (₹)</label>
-              <input class="re-input" id="tco-price" type="number" value="8000000">
+              <input class="re-input" id="tco-price" type="number" inputmode="decimal" value="8000000">
               <label class="re-label">State (for stamp duty)</label>
               <select class="re-select" id="tco-state">
                 <option value="6">Maharashtra (6%)</option>
@@ -359,13 +359,13 @@
             </div>
             <div>
               <label class="re-label">Loan Amount (₹)</label>
-              <input class="re-input" id="tco-loan" type="number" value="6400000">
+              <input class="re-input" id="tco-loan" type="number" inputmode="decimal" value="6400000">
               <label class="re-label">Processing Fee (%)</label>
-              <input class="re-input" id="tco-proc" type="number" value="0.5" step="0.1">
+              <input class="re-input" id="tco-proc" type="number" inputmode="decimal" value="0.5" step="0.1">
               <label class="re-label">Annual Society / Maintenance (₹)</label>
-              <input class="re-input" id="tco-maint" type="number" value="60000">
+              <input class="re-input" id="tco-maint" type="number" inputmode="decimal" value="60000">
               <label class="re-label">Furnishing Budget (₹)</label>
-              <input class="re-input" id="tco-furnish" type="number" value="500000">
+              <input class="re-input" id="tco-furnish" type="number" inputmode="decimal" value="500000">
             </div>
           </div>
           <button class="re-calc-btn" onclick="calcTCO()">📊 Show True Cost</button>
@@ -380,19 +380,19 @@
           <div class="re-two-col">
             <div>
               <label class="re-label">Property Price (₹)</label>
-              <input class="re-input" id="ry-price" type="number" value="5000000">
+              <input class="re-input" id="ry-price" type="number" inputmode="decimal" value="5000000">
               <label class="re-label">Monthly Rental Income (₹)</label>
-              <input class="re-input" id="ry-rent" type="number" value="18000">
+              <input class="re-input" id="ry-rent" type="number" inputmode="decimal" value="18000">
               <label class="re-label">Annual Maintenance + Property Tax (₹)</label>
-              <input class="re-input" id="ry-costs" type="number" value="40000">
+              <input class="re-input" id="ry-costs" type="number" inputmode="decimal" value="40000">
               <label class="re-label">Monthly Loan EMI, if any (₹)</label>
-              <input class="re-input" id="ry-emi" type="number" value="0">
+              <input class="re-input" id="ry-emi" type="number" inputmode="decimal" value="0">
             </div>
             <div>
               <label class="re-label">Expected Annual Appreciation (%)</label>
               <input class="re-input" id="ry-app" type="number" value="6" step="0.5">
               <label class="re-label">Holding Period (years)</label>
-              <input class="re-input" id="ry-years" type="number" value="10" min="1" max="30">
+              <input class="re-input" id="ry-years" type="number" inputmode="numeric" value="10" min="1" max="30">
               <label class="re-label">Equity Market CAGR Alternative (%)</label>
               <input class="re-input" id="ry-eq" type="number" value="13" step="0.5">
             </div>
