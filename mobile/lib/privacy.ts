@@ -30,7 +30,7 @@ export const FLOWS: Flow[] = [
   {
     id: 'account', kind: 'account', title: 'Sign-in and sync (Supabase)',
     when: 'Only if you sign in.',
-    sent: 'Your email and password to sign in (or, if this build offers Continue with Google, you sign in on Google\'s own page in your phone\'s browser and the app receives only a one-time code), then your holdings and your tracker data (everything except device-only settings) so they follow you to the website and your other devices. The sign-in is kept on this phone encrypted under a key in the phone\'s secure storage.',
+    sent: 'Your email and password to sign in (or, if this build offers Continue with Google, you sign in on Google\'s own page in your phone\'s browser and the app receives only a one-time code), then your holdings and your tracker data (everything except device-only settings) so they follow you to the website and your other devices. If you switch on “Count my money actions”, also a weekly count of them. The sign-in is kept on this phone encrypted under a key in the phone\'s secure storage.',
     personal: true, optional: true,
     control: 'Use the app without an account and nothing is sent. Sign out any time (this signs out this phone only); delete your cloud copy or your account from Privacy & your data. Deleting the account also removes what the website saved for it.',
   },
@@ -83,7 +83,7 @@ export const NOT_DOING = [
   'No analytics, advertising or tracking SDKs.',
   'No access to your contacts, photos, location, camera or microphone.',
   'No selling or sharing of your data.',
-  'No crash, feedback or usage data is sent automatically: it stays on this phone until you read it and choose to share it.',
+  'No crash reports, feedback or screen counts are sent automatically: they stay on this phone until you read them and choose to share them. The one exception is the weekly count of your money actions, and only if you switch it on while signed in.',
 ];
 
 /**
@@ -117,6 +117,7 @@ export const DATA_ITEMS: { key: string; label: string; kind: 'list' | 'value' }[
   { key: 'finos_feedback_log', label: 'Feedback you saved', kind: 'list' },
   { key: 'finos_diag_crashes', label: 'Crash notes (redacted)', kind: 'list' },
   { key: 'finos_usage', label: 'Screen counts (only if you turned them on)', kind: 'value' },
+  { key: 'finos_actions', label: 'Weekly count of money actions', kind: 'value' },
   { key: 'finos_consents', label: 'Your choices about sharing', kind: 'value' },
   { key: 'finos_onboarding_mobile', label: 'Welcome tour progress', kind: 'value' },
   { key: 'finos_reels_watched', label: 'Which money reels you watched and whether you answered the question right (syncs with your other tracker data if you sign in)', kind: 'value' },
