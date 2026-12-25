@@ -7,7 +7,7 @@
   <meta name="description" content="AI Life Goals Planner — priority scoring, inflation-adjusted SIP per goal, and feasibility checks against your real savings rate.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B0D12">
-<title>AI Life Goals Planner | FIN-OS</title>
+<title>AI Life Goals Planner | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="AI Life Goals Planner | FIN-OS"><meta property="og:description" content="AI Life Goals Planner — priority scoring, inflation-adjusted SIP per goal, and feasibility checks against your real savings rate."><meta property="og:image" content="../assets/og-image.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <script src="../js/supabase-config.js"></script>
   <script src="../js/finos-taxdates.js"></script>
@@ -16,7 +16,7 @@
 <script src="../js/arya-ai.js?v=8"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-body {background:var(--bg-main);color:var(--text-primary);min-height:100vh;}
+body {background:var(--bg-main);color:var(--text-primary);min-height:100vh; min-height:100svh;}
 
 .page > *{max-width:900px;margin-left:auto;margin-right:auto;}
 .page > *:first-child{margin-top:40px;}
@@ -45,7 +45,6 @@ body {background:var(--bg-main);color:var(--text-primary);min-height:100vh;}
 
 /* ── Goals ── */
 .goals-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
-@media (max-width:600px){.goal-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.goal-row>*{min-width:0;}.goal-row .inp-field{width:100%;min-width:0;box-sizing:border-box;}.goal-row>:first-child{grid-column:1 / -1;}.goal-del{justify-self:end;}}
 @media (min-width:769px){
   /* Extra rows push the delete (X) button into the fixed bottom-right
      finos-fab's zone; this keeps every row's delete button clear of it
@@ -53,6 +52,7 @@ body {background:var(--bg-main);color:var(--text-primary);min-height:100vh;}
   .goals-list{padding-right:80px;}
 }
 .goal-row{display:grid;grid-template-columns:1fr 130px 90px 90px 36px;gap:8px;align-items:end;}
+@media (max-width:600px){.goal-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.goal-row>*{min-width:0;}.goal-row .inp-field{width:100%;min-width:0;box-sizing:border-box;}.goal-row>:first-child{grid-column:1 / -1;}.goal-del{justify-self:end;}}
 .goal-del{width:36px;height:36px;border-radius:8px;background:rgba(255,107,107,.08);
   border:1px solid rgba(255,107,107,.2);color:#ff6b6b;cursor:pointer;font-size:16px;
   display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;}
@@ -168,8 +168,16 @@ body {background:var(--bg-main);color:var(--text-primary);min-height:100vh;}
   <link rel="stylesheet" href="../css/components.css?v=2">
   <link rel="stylesheet" href="../css/theme.css?v=2">
   <link rel="stylesheet" href="../css/interactions.css">
+<style>
+/* a11y-contrast 2026-12 */
+[data-theme="light"] .hero p { color: var(--text-secondary); }
+[data-theme="light"] .hero-badge { color: var(--ok-ink); }
+[data-theme="light"] .hero h1 { background: none; -webkit-text-fill-color: var(--text-primary); }
+[data-theme="light"] .page a[style*="rgba(255,255,255,.55)"] { color: var(--text-secondary) !important; border-color: var(--border-medium) !important; }
+</style>
 </head>
 <body data-nav-parent="tools.html">
+<a class="finos-skip-link" href="#main">Skip to content</a>
 
 <aside class="sidebar" role="complementary" aria-label="Navigation">
 
@@ -271,7 +279,7 @@ body {background:var(--bg-main);color:var(--text-primary);min-height:100vh;}
   </aside>
 
 <button id="themeToggle" class="theme-btn theme-btn--floating" aria-label="Toggle theme">🌙</button>
-<div class="page">
+<div class="page" role="main" id="main">
 
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
     <a href="dashboard.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;
@@ -312,23 +320,23 @@ body {background:var(--bg-main);color:var(--text-primary);min-height:100vh;}
     <div class="input-grid">
       <div class="inp-wrap">
         <label class="inp-label">Your Age</label>
-        <input class="inp-field" id="inAge" type="number" placeholder="e.g. 28" min="18" max="80">
+        <input class="inp-field" id="inAge" type="number" inputmode="numeric" placeholder="e.g. 28" min="18" max="80">
       </div>
       <div class="inp-wrap">
         <label class="inp-label">Monthly Income ₹</label>
-        <input class="inp-field" id="inIncome" type="number" placeholder="e.g. 120000">
+        <input class="inp-field" id="inIncome" type="number" inputmode="decimal" placeholder="e.g. 120000">
       </div>
       <div class="inp-wrap">
         <label class="inp-label">Current Savings ₹</label>
-        <input class="inp-field" id="inSavings" type="number" placeholder="e.g. 320000">
+        <input class="inp-field" id="inSavings" type="number" inputmode="decimal" placeholder="e.g. 320000">
       </div>
       <div class="inp-wrap">
         <label class="inp-label">Monthly Investable ₹</label>
-        <input class="inp-field" id="inSurplus" type="number" placeholder="e.g. 35000">
+        <input class="inp-field" id="inSurplus" type="number" inputmode="decimal" placeholder="e.g. 35000">
       </div>
       <div class="inp-wrap">
         <label class="inp-label">Retirement Age</label>
-        <input class="inp-field" id="inRetireAge" type="number" placeholder="e.g. 58" min="40" max="70">
+        <input class="inp-field" id="inRetireAge" type="number" inputmode="numeric" placeholder="e.g. 58" min="40" max="70">
       </div>
       <div class="inp-wrap">
         <label class="inp-label">Expected Return %</label>
@@ -416,11 +424,11 @@ function addGoal(preset = null) {
     </div>
     <div class="inp-wrap">
       <label class="inp-label">Target ₹</label>
-      <input class="inp-field" id="g-amt-${id}" type="number" value="${g.amount}" placeholder="e.g. 5000000">
+      <input class="inp-field" id="g-amt-${id}" type="number" inputmode="decimal" value="${g.amount}" placeholder="e.g. 5000000">
     </div>
     <div class="inp-wrap">
       <label class="inp-label">In (years)</label>
-      <input class="inp-field" id="g-yrs-${id}" type="number" value="${g.years}" placeholder="10" min="1" max="40">
+      <input class="inp-field" id="g-yrs-${id}" type="number" inputmode="numeric" value="${g.years}" placeholder="10" min="1" max="40">
     </div>
     <div class="inp-wrap">
       <label class="inp-label">Inflation %</label>
@@ -537,6 +545,7 @@ function generateRoadmap() {
     localStorage.setItem('finos_goals_count',        processed.length.toString());
     localStorage.setItem('finos_life_goals_feasibility',  feasPct.toString());   // its own key: finos_goals_feasibility belongs to the Goal optimizer
     window.FinosContext?.update?.({ goalsMonthlyRequired: totalSIPNeeded });
+    if (processed.length) window.FinosActions?.record('goal');
   } catch {}
 
   btn.disabled = false; btn.textContent = '🗺️ Regenerate Roadmap';
