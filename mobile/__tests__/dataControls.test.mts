@@ -42,11 +42,17 @@ function fakeClient(opts: { user?: { id: string } | null; failTable?: string; rp
   return { client, calls };
 }
 
-test('delete cloud copy removes only the signed-in person\'s rows from both tables', async () => {
+test('delete cloud copy removes only the signed-in person\'s rows from every synced table', async () => {
   const { client, calls } = fakeClient();
   const r = await dc.deleteCloudData(client);
   assert.equal(r.ok, true);
-  assert.deepEqual(calls, ['delete tracker_snapshot where user_id=u1', 'delete holdings where user_id=u1']);
+  assert.deepEqual(calls, ['delete tracker_snapshot where user_id=u1', 'delete holdings where user_id=u1', 'delete usage_weekly where user_id=u1']);
+});
+
+test('delete cloud copy still succeeds where the counts table was never created', async () => {
+  const client: any = { auth: { async getUser() { return { data: { user: { id: 'u1' } } }; } },
+    from: (table: string) => ({ delete: () => ({ eq: async () => ({ error: table === 'usage_weekly' ? { code: 'PGRST205', message: "Could not find the table 'public.usage_weekly'" } : null }) }) }) };
+  assert.equal((await dc.deleteCloudData(client)).ok, true);
 });
 
 test('delete cloud copy: not signed in, no client, or a failing table is reported, not swallowed', async () => {
