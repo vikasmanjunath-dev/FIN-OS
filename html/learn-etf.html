@@ -35,6 +35,11 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@finos_app">
   <link rel="stylesheet" href="../css/interactions.css">
+<style>/* Scripts add to this page after it appears. Keep what they push around unseen until then; the animation
+   reveals it anyway if a script fails. */
+body:not([data-filled]) :is(#scrollContainer) { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
+@keyframes finos-reveal { to { visibility: visible; } }</style>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 </head>
 <body data-nav-parent="markets.html">
 
@@ -295,5 +300,6 @@
 <script src="../js/arya-lazy.js"></script>
 <script src="../js/finos-learn-nav.js"></script>
 <script src="../js/sidebar.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
 </body>
 </html>
