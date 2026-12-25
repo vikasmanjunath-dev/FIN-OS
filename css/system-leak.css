@@ -173,7 +173,7 @@
 /* Ensure the wrapper allows for 3D perspective */
 .content-wrapper {
   perspective: 2000px;
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100svh;
 }
 
 /* Base state for cards: Hidden until revealed */
@@ -471,11 +471,11 @@
 /* --- WARNING BOX REFINEMENT --- */
 .system-warning-box {
     background: rgba(255, 165, 2, 0.05); /* Orange tint */
-    border: 1px solid var(--warning-orange);
+    border: 1px solid var(--color-warning);
     border-radius: 24px; padding: 25px;
 }
 
-.warning-header { color: var(--warning-orange); font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;}
+.warning-header { color: var(--color-warning); font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;}
 
 .meter-header { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 10px; font-family: var(--font-mono); }
 
@@ -670,7 +670,7 @@
     position: relative;
     transform-style: preserve-3d;
     transform: rotateX(-20deg) rotateY(45deg);
-    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 .h-face {
@@ -719,7 +719,7 @@
     border: 1px solid rgba(79, 124, 255, 0.3);
     border-radius: 10px;
     font-family: var(--font-mono);
-    transition: all 2s ease-in;
+    transition: all 2s ease-in; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 
@@ -1043,7 +1043,7 @@
     backdrop-filter: blur(10px);
     /* Sci-fi angled corners */
     clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 /* --- PRIMARY BUTTON: "SCAN MY TRANSACTIONS" (Neon Lime Active State) --- */
