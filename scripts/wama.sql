@@ -13,5 +13,5 @@ UNION ALL
 SELECT 'w4_retention_pct', to_char(c.start, 'IYYY-"W"IW'),
        round(100.0 * count(w.user_id) / nullif(count(*), 0), 1)
 FROM cohort c LEFT JOIN w ON w.user_id = c.user_id AND w.monday = c.start + 28 AND w.actions > 0
-WHERE c.start + 28 <= current_date GROUP BY c.start
+WHERE c.start + 35 <= current_date GROUP BY c.start      -- only once week 4 is over
 ORDER BY 1, 2;
