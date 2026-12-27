@@ -1583,7 +1583,7 @@ const AI={
     if(role==='arya'){
       d.innerHTML=`<span class="msg-lbl">ARYA</span><span class="msg-text">${text||''}</span>`;
     } else {
-      d.innerHTML=`<span class="msg-text">${text||''}</span>`;
+      d.innerHTML=`<span class="msg-text">${_h(text)}</span>`;
     }
     msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
     return d;

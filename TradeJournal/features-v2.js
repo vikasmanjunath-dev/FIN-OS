@@ -1113,7 +1113,7 @@ function renderPeerAccountability() {
         <div style="font-size:12px;font-weight:700;margin-bottom:8px">🤝 Buddy System</div>
         <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Share your vault code with a trading buddy to compare discipline scores (not P&L)</div>
         <div class="peer-invite-row">
-          <input type="text" class="form-input" id="buddy-code-input" placeholder="Enter buddy's vault code" value="${buddyCode}" style="font-size:12px;padding:6px 10px">
+          <input type="text" class="form-input" id="buddy-code-input" placeholder="Enter buddy's vault code" value="${buddyCode.replace(/[<>"]/g,'')}" style="font-size:12px;padding:6px 10px">
           <button class="btn-primary" onclick="window._saveBuddyCode()" style="font-size:11px;padding:6px 12px">Connect</button>
         </div>
         <div style="margin-top:8px;font-size:10px;color:var(--text3)">Your code: <code style="background:var(--bg5);padding:2px 6px;border-radius:4px;font-family:var(--font-mono)">${generateVaultCode()}</code></div>

@@ -2028,7 +2028,7 @@ function _buildMetrics(){
     `Sessions: ${st.sess||0}`,
     `FOMO Blocked: ${st.fomo||0}`,
     `Archetype: ${st.arch||'—'}`
-  ].map(t=>`<div class="arya-metric">${t}</div>`).join('');
+  ].map(t=>`<div class="arya-metric">${String(t).replace(/</g,'&lt;')}</div>`).join('');
 }
 
 function openAryaPanel(){
@@ -2070,7 +2070,7 @@ function appendAryaMsg(role,text){
   const bub=document.createElement('div');bub.className='arya-bubble '+(role==='ai'?'ai':'usr');bub.innerHTML=formatAryaText(text);
   wrap.appendChild(av);wrap.appendChild(bub);body.appendChild(wrap);body.scrollTop=body.scrollHeight;return bub;
 }
-function formatAryaText(t){return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');}
+function formatAryaText(t){return String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');}
 function showAryaThinking(){const body=document.getElementById('arya-body');const wrap=document.createElement('div');wrap.className='arya-msg ai';wrap.id='arya-thinking-row';const av=document.createElement('div');av.className='arya-msg-av ai';av.textContent='🧠';const th=document.createElement('div');th.className='arya-thinking';th.innerHTML='<span></span><span></span><span></span>';wrap.appendChild(av);wrap.appendChild(th);body.appendChild(wrap);body.scrollTop=body.scrollHeight;}
 function removeAryaThinking(){const el=document.getElementById('arya-thinking-row');if(el)el.remove();}
 document.addEventListener('keydown',e=>{if((e.altKey||e.metaKey)&&e.key==='m'){e.preventDefault();openAryaPanel();}});

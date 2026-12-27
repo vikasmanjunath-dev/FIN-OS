@@ -358,9 +358,9 @@
                 <div class="hs-bar-fill"
                   style="width:${p.pct}%;background:${barColor}"></div>
               </div>
-              <div class="hs-pillar-headline">${p.headline}</div>
+              <div class="hs-pillar-headline">${String(p.headline ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}</div>
               ${(p.tips || []).map(t =>
-                `<div class="hs-tip">💡 ${t}</div>`
+                `<div class="hs-tip">💡 ${String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}</div>`
               ).join('')}
             </div>`;
         }).join('')}

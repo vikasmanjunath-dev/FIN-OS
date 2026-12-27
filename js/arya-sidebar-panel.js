@@ -3596,12 +3596,12 @@ ${ctx}`;
         return;
       }
       hl.innerHTML = runs.slice(0, 8).map(r => `
-        <div class="agt-hist-item" data-id="${r.id}" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:7px;padding:7px 9px;cursor:pointer">
+        <div class="agt-hist-item" data-id="${_plain(r.id)}" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:7px;padding:7px 9px;cursor:pointer">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
             <span style="font-size:10px;color:rgba(255,255,255,.65);flex:1;line-height:1.3">${r.goal.slice(0,70)}${r.goal.length>70?'…':''}</span>
             <span style="font-size:8.5px;color:rgba(255,255,255,0.58);white-space:nowrap">${r.ts.split(',')[0]}</span>
           </div>
-          <div id="agt-hist-ans-${r.id}" style="display:none;font-size:9.5px;color:rgba(255,255,255,.55);margin-top:6px;line-height:1.5;border-top:1px solid rgba(255,255,255,.06);padding-top:6px">${r.answer.slice(0,300)}…</div>
+          <div id="agt-hist-ans-${_plain(r.id)}" style="display:none;font-size:9.5px;color:rgba(255,255,255,.55);margin-top:6px;line-height:1.5;border-top:1px solid rgba(255,255,255,.06);padding-top:6px">${r.answer.slice(0,300)}…</div>
         </div>`).join('');
       hl.querySelectorAll('.agt-hist-item').forEach(item => {
         item.addEventListener('click', () => {

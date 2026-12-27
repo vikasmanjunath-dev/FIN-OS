@@ -2661,7 +2661,7 @@ function populateSetupSelects(){
 }
 
 // ── SIGNALS TAB ──
-let watchlist=(()=>{const d=["^NSEI","RELIANCE.NS","HDFC.NS","INFY.NS","ICICIBANK.NS"];try{const v=JSON.parse(localStorage.getItem('trady_watchlist')||'null');return Array.isArray(v)?v.filter(s=>typeof s==='string'&&/^[A-Za-z0-9^.&-]{1,24}$/.test(s)):d;}catch(e){return d;}})();
+let watchlist=(()=>{const d=["^NSEI","RELIANCE.NS","HDFC.NS","INFY.NS","ICICIBANK.NS"];try{const v=JSON.parse(localStorage.getItem('trady_watchlist')||'null');return Array.isArray(v)?v.filter(s=>typeof s==='string'&&/^[A-Z0-9&.^=_-]+$/i.test(s)&&/^[A-Za-z0-9^.&-]{1,24}$/.test(s)):d;}catch(e){return d;}})();
 let activeTF='1d';
 let sigHistory=((v)=>Array.isArray(v)?v:[])(_safeParse(localStorage.getItem('trady_sighist'),'[]')).filter(s=>s&&typeof s==='object');
 
@@ -2671,12 +2671,12 @@ function renderWL(){
   const el=document.getElementById('watchlistChips');if(!el)return;
   el.innerHTML=watchlist.map(sym=>`<div style="display:inline-flex;align-items:center;background:var(--trady-card);border:1px solid var(--trady-border);border-radius:8px;overflow:hidden;"><button style="padding:6px 12px;background:none;border:none;color:rgba(255,255,255,.7);font-size:12px;font-weight:700;cursor:pointer;font-family:'JetBrains Mono',monospace;" onclick="loadSym('${sym}')">${sym}</button><button style="padding:6px 8px;background:none;border:none;color:rgba(255,77,77,.4);cursor:pointer;font-size:14px;" onclick="removeWL('${sym}')">×</button></div>`).join('');
 }
-function addToWatchlist(){const sym=document.getElementById('wlAddInput')?.value.trim().toUpperCase();if(!sym||watchlist.includes(sym))return;watchlist.push(sym);localStorage.setItem('trady_watchlist',JSON.stringify(watchlist));document.getElementById('wlAddInput').value='';renderWL();}
+function addToWatchlist(){const sym=document.getElementById('wlAddInput')?.value.trim().toUpperCase().replace(/[^A-Z0-9&.^=_-]/g,'');if(!sym||watchlist.includes(sym))return;watchlist.push(sym);localStorage.setItem('trady_watchlist',JSON.stringify(watchlist));document.getElementById('wlAddInput').value='';renderWL();}
 function removeWL(sym){watchlist=watchlist.filter(s=>s!==sym);localStorage.setItem('trady_watchlist',JSON.stringify(watchlist));renderWL();}
 function loadSym(sym){document.getElementById('symbolInput').value=sym;analyzeSymbol();}
 
 async function analyzeSymbol(){
-  const sym=document.getElementById('symbolInput')?.value.trim().toUpperCase();if(!sym)return;
+  const sym=document.getElementById('symbolInput')?.value.trim().toUpperCase().replace(/[^A-Z0-9&.^=_-]/g,'');if(!sym)return;
   const out=document.getElementById('signalFeedOutput');
   out.innerHTML=`<div style="text-align:center;padding:30px;color:rgba(255,255,255,0.58);font-size:13px;"><div class="analysis-spinner" style="margin:0 auto 12px;"></div>Fetching ${sym}…</div>`;
   try{
@@ -2793,7 +2793,7 @@ function renderRulesVault(){
 
 // ── PLAYBOOK ──
 function savePlaybook(type){const map={setups:'pbSetups',avoid:'pbAvoid',rules:'pbRules',edge:'pbEdge'};const v=document.getElementById(map[type])?.value.trim();if(!v)return;const k=`trady_pb_${type}`;const items=((v)=>Array.isArray(v)?v:[])(_safeParse(localStorage.getItem(k),'[]'));items.push(v);localStorage.setItem(k,JSON.stringify(items));document.getElementById(map[type]).value='';renderPlaybook(type);}
-function renderPlaybook(type){const map={setups:'pbSetupsList',avoid:'pbAvoidList',rules:'pbRulesList',edge:'pbEdgeList'};const el=document.getElementById(map[type]);if(!el)return;const items=((v)=>Array.isArray(v)?v:[])(_safeParse(localStorage.getItem(`trady_pb_${type}`),'[]'));el.innerHTML=items.map((it,i)=>`<div class="pb-saved-item"><span>${it}</span><button class="pb-del" onclick="delPb('${type}',${i})">×</button></div>`).join('')||'<div style="color:rgba(255,255,255,0.58);font-size:12px;padding:8px 0;">Nothing saved yet.</div>';}
+function renderPlaybook(type){const map={setups:'pbSetupsList',avoid:'pbAvoidList',rules:'pbRulesList',edge:'pbEdgeList'};const el=document.getElementById(map[type]);if(!el)return;const items=((v)=>Array.isArray(v)?v:[])(_safeParse(localStorage.getItem(`trady_pb_${type}`),'[]'));el.innerHTML=items.map((it,i)=>`<div class="pb-saved-item"><span>${String(it??'').replace(/</g,'&lt;')}</span><button class="pb-del" onclick="delPb('${type}',${i})">×</button></div>`).join('')||'<div style="color:rgba(255,255,255,0.58);font-size:12px;padding:8px 0;">Nothing saved yet.</div>';}
 function delPb(type,idx){const k=`trady_pb_${type}`;const items=((v)=>Array.isArray(v)?v:[])(_safeParse(localStorage.getItem(k),'[]'));items.splice(idx,1);localStorage.setItem(k,JSON.stringify(items));renderPlaybook(type);}
 
 // ── SEASONAL CAL ──

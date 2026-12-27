@@ -34,3 +34,21 @@ for (const file of ['js/finos-fd-tracker.js', 'js/finos-sip-tracker.js', 'js/fin
 test('net worth history keeps only real months', () => {
   assert.strictEqual(read('js/finos-net-worth.js').split('/^[\\d-]+$/.test(x.month)').length - 1, 2);
 });
+
+test('TradeBook guard covers rules and snapshots, and swaps markup as it is typed', () => {
+  class Storage { constructor(m) { this.m = m; } getItem(k) { return this.m[k] ?? null; } }
+  const on = {};
+  new Function('Storage', 'document', read('TradeJournal/inert-store.js'))(Storage, { addEventListener: (n, f) => { on[n] = f; } });
+  assert.ok(!new Storage({ tradebook_rules: JSON.stringify([{ name: BAD }]) }).getItem('tradebook_rules').includes('<'));
+  const field = { tagName: 'INPUT', type: 'text', value: 'a<b>"c', selectionStart: 2, setSelectionRange() {} };
+  on.input({ target: field });
+  assert.strictEqual(field.value, 'a‹b›″c');
+});
+
+for (const [file, needle] of [
+  ['js/finos-health-score.js', "String(p.headline ?? '').replace"],
+  ['js/arya-sidebar-panel.js', 'data-id="${_plain(r.id)}"'],
+  ['html/simulator-landing.html', "replace(/</g,'&lt;').replace(/>/g,'&gt;')"],
+  ['html/financial-hub.html', '<span class="msg-text">${_h(text)}</span>'],
+  ['html/trading-brain.html', "replace(/[^A-Z0-9&.^=_-]/g,'')"],
+]) test(`${file} keeps its escape`, () => assert.ok(read(file).includes(needle)));
