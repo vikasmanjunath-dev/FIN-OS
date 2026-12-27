@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+<script>function _h(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}</script>
 <script src="../js/finos-vault-boot.js"></script>
 <script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta charset="UTF-8">
@@ -15,7 +16,7 @@
 <link rel="stylesheet" href="../css/base.css?v=2">
 <link rel="stylesheet" href="../css/layout.css?v=4">
 <link rel="stylesheet" href="../css/theme.css?v=2">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script><script src="../js/finos-a11y.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <script src="../js/supabase-config.js"></script>
 <script src="../js/finos-tracker-sync.js"></script>
@@ -568,6 +569,9 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@finos_app">
   <link rel="stylesheet" href="../css/interactions.css">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+<link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
 <div class="app">
@@ -1333,7 +1337,7 @@ const GL={
 
     v('gl-feas').innerHTML=goals.map(g=>`
       <div class="feas-row ${g.ok?'feas-ok':'feas-warn'}">
-        <span>${g.ok?'✅':'⚠️'} <strong>${g.name}</strong></span>
+        <span>${g.ok?'✅':'⚠️'} <strong>${_h(g.name)}</strong></span>
         <span style="font-size:12px;color:#8892a4;">SIP needed: <strong style="color:${g.ok?'#22c55e':'#eab308'}">${inr(g.sip)}/mo</strong> · Target ${g.yrs}yr: ${inr(Math.round(g.target))}</span>
       </div>`).join('');
 
@@ -1482,7 +1486,7 @@ const TL={
   ICONS:{investment:'📈',goal:'🎯',job:'💼',purchase:'🏠',debt:'💳',milestone:'⭐'},
   STORAGE:'finos_timeline_v1',
   init(){
-    v('tl-date').value=new Date().toISOString().slice(0,7);
+    v('tl-date').value=new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 7);
     try{const s=localStorage.getItem(this.STORAGE);if(s)this.items=JSON.parse(s);}catch{}
     if(!this.items.length){
       this.items=[
@@ -1525,7 +1529,7 @@ const TL={
         <div class="tl-body">
           <div class="tl-body-top">
             <div style="flex:1;min-width:0;">
-              <div class="tl-note">${this.ICONS[it.type]||'⭐'} ${it.note}</div>
+              <div class="tl-note">${this.ICONS[it.type]||'⭐'} ${String(it.note??'').replace(/</g,'&lt;')}</div>
               <div class="tl-date">${it.date}</div>
             </div>
             <div class="tl-actions">
@@ -1614,7 +1618,7 @@ const RPT={
     const nw=parseFloat(prof.net_worth||localStorage.getItem('finos_net_worth')||0);
     const sr=parseFloat(budget.savings_rate||localStorage.getItem('finos_savings_rate')||0);
     const income=budget.income_monthly||0;
-    const name=localStorage.getItem('finos_display_name')||'Investor';
+    const name=_h(localStorage.getItem('finos_display_name')||'Investor');
 
     function grade(s){
       if(s>=80)return{g:'A',c:'#22c55e'};if(s>=65)return{g:'B+',c:'#86efac'};
@@ -1633,7 +1637,7 @@ const RPT={
     el.innerHTML=`<div style="max-width:680px;margin:0 auto;">
       <div class="hf-card" style="text-align:center;padding:32px;">
         <div style="font-size:10px;font-weight:800;color:#6b7589;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;">FIN•OS FINANCIAL REPORT</div>
-        <div style="font-size:26px;font-weight:900;color:#fff;margin-bottom:4px;">${name}</div>
+        <div style="font-size:26px;font-weight:900;color:#fff;margin-bottom:4px;">${_h(name)}</div>
         <div style="font-size:12px;color:#6b7589;">${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</div>
         <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin:24px 0 8px;">
           <div class="rpt-grade" style="background:${c}18;color:${c};border:2px solid ${c};">${g}</div>
@@ -1660,15 +1664,15 @@ const RPT={
         ${goals.map(g=>`
           <div style="margin-bottom:14px;">
             <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
-              <span style="font-size:13px;color:#eef0f4;">${g.name}</span>
-              <span style="font-size:12px;font-weight:700;color:${(g.progress||0)>=50?'#22c55e':'#eab308'}">${g.progress||0}%</span>
+              <span style="font-size:13px;color:#eef0f4;">${_h(g.name)}</span>
+              <span style="font-size:12px;font-weight:700;color:${(g.progress||0)>=50?'#22c55e':'#eab308'}">${Number(g.progress)||0}%</span>
             </div>
             <div class="rpt-progress"><div class="rpt-progress-bar" style="width:${Math.min(g.progress||0,100)}%;background:${(g.progress||0)>=50?'#22c55e':'#eab308'};"></div></div>
           </div>`).join('')}
       </div></div>`:''}
 
       ${budget.top_categories?.length?`<div class="hf-card"><div class="rpt-sec"><h3>💸 Top Spending</h3>
-        ${budget.top_categories.slice(0,5).map(c=>`<div class="rpt-row"><span>${c.cat}</span><span>${inr(c.amt)} ${income?'('+pct(c.amt,income)+'%)':''}</span></div>`).join('')}
+        ${budget.top_categories.slice(0,5).map(c=>`<div class="rpt-row"><span>${_h(c.cat)}</span><span>${inr(c.amt)} ${income?'('+pct(c.amt,income)+'%)':''}</span></div>`).join('')}
       </div></div>`:''}
 
       <div class="hf-card"><div class="rpt-sec"><h3>💡 Arya's Recommendations</h3>
@@ -1757,5 +1761,6 @@ const DOC={
 <script src="../js/arya-lazy.js"></script>
   <script src="../js/interactions.js" defer></script>
 <script src="../js/pwa-init.js"></script>
+<script src="../js/finos-mobile.js" defer></script>
 </body>
 </html>
