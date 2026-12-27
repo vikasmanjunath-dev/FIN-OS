@@ -54,3 +54,19 @@ Scope: `js/finos-personalization.js`. Evidence: `tests/nudge-escape.test.js` and
 | 49 | Same defect elsewhere | Restored backup and vault import values | TODO |
 | 50 | Same defect elsewhere | Chat panel roadmap and calendar tabs | TODO |
 | 51 | Same defect elsewhere | wt-design copy of this file needs the same fix on merge | TODO |
+
+## Hostile storage crawl, 2026-12-27
+218 pages, 204 storage keys, three data shapes, on a copy of the last commit. Vault keys were left out (a planted vault record shows the lock screen). One page load failed (`html/tracker.html`, one shape).
+
+| # | Flaw | Status |
+|---|---|---|
+| 52 | TradeBook trade symbol, strategy and tag name | VERIFIED |
+| 53 | FD tracker record id inside `onclick` | VERIFIED |
+| 54 | SIP fund name and id (SIP page and MF intelligence) | VERIFIED |
+| 55 | Passive income stream id and type | VERIFIED |
+| 56 | Net worth history month (two pages) | VERIFIED |
+| 57 | Financial hub report: display name, category, note | VERIFIED |
+| 58 | Fields a page only shows after a click or form step are not covered by the crawl | TODO |
+| 59 | `html/tracker.html` under the failed data shape | TODO |
+
+Items 43-51 above: the crawl found no other flaw on initial load and tab clicks.
