@@ -74,8 +74,10 @@
   }
 
   /* ── Data layer ─────────────────────────────────────────────────── */
+  // Stored text is user input and reaches innerHTML: ids keep safe characters, text loses markup characters.
+  const inert = (e) => { const o = { ...e }; for (const k in o) if (typeof o[k] === 'string') o[k] = k === 'id' ? o[k].replace(/[^\w.-]/g, '') : o[k].replace(/[<>"]/g, (c) => ({ '<': '‹', '>': '›', '"': '″' }[c])); return o; };
   function load() {
-    try { return ((v)=>Array.isArray(v)?v:[])(JSON.parse(localStorage.getItem(STORE_KEY)||'[]')).filter(e => e && typeof e === 'object'); } catch { return []; }
+    try { return ((v)=>Array.isArray(v)?v:[])(JSON.parse(localStorage.getItem(STORE_KEY)||'[]')).filter(e => e && typeof e === 'object').map(inert); } catch { return []; }
   }
   function save(arr) { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); }
 
@@ -123,7 +125,9 @@
     const cfs = [];
     for (let m = 0; canEstimate && m < months; m++) {
       const d = new Date(start);
+      const dom = d.getDate();
       d.setMonth(d.getMonth() + m);
+      if (d.getDate() !== dom) d.setDate(0);   // 31 Aug + 6 months is 28 Feb, not 3 Mar
       cfs.push({ amount: -monthly, date: localISODate(d) });
     }
     cfs.push({ amount: currentValue, date: localISODate(today) });
@@ -364,7 +368,7 @@
           <label style="font-size:11px;font-weight:700;color:#8892A4;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:6px;">SIP Start Date</label>
           <input id="sip-start-date" type="month"
             style="width:100%;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#F5F7FA;font-size:13px;box-sizing:border-box;outline:none;"
-            max="${new Date().toISOString().slice(0, 7)}" value="${new Date(Date.now() - 86400000*365).toISOString().slice(0,7)}">
+            max="${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 7)}" value="${new Date(Date.now() - 86400000*365).toISOString().slice(0,7)}">
         </div>
 
         <!-- Category -->

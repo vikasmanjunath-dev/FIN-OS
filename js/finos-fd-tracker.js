@@ -52,7 +52,9 @@
   function addYears(startDate, years) {
     const d = localDay(startDate);
     d.setFullYear(d.getFullYear() + Math.floor(years));
+    const dom = d.getDate();
     d.setMonth(d.getMonth() + Math.round((years % 1) * 12));
+    if (d.getDate() !== dom) d.setDate(0);   // 31 Aug + 6 months is 28 Feb, not 3 Mar
     return d;
   }
 
@@ -182,7 +184,9 @@
   }
 
   /* ── Data layer ─────────────────────────────────────────────────── */
-  function load() { try { return ((v)=>Array.isArray(v)?v:[])(JSON.parse(localStorage.getItem(STORE_KEY)||'[]')).filter(e => e && typeof e === 'object'); } catch { return []; } }
+  // Stored text is user input and reaches innerHTML: ids keep safe characters, text loses markup characters.
+  const inert = (e) => { const o = { ...e }; for (const k in o) if (typeof o[k] === 'string') o[k] = k === 'id' ? o[k].replace(/[^\w.-]/g, '') : o[k].replace(/[<>"]/g, (c) => ({ '<': '‹', '>': '›', '"': '″' }[c])); return o; };
+  function load() { try { return ((v)=>Array.isArray(v)?v:[])(JSON.parse(localStorage.getItem(STORE_KEY)||'[]')).filter(e => e && typeof e === 'object').map(inert); } catch { return []; } }
   function save(arr) { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); }
 
   function getTotals() {
@@ -469,7 +473,7 @@
 
         <div style="margin-bottom:14px;">
           <label style="${_lbl}">Start Date</label>
-          <input id="fd-start" type="date" style="${_inp}" max="${new Date().toISOString().slice(0,10)}">
+          <input id="fd-start" type="date" style="${_inp}" max="${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}">
         </div>
 
         <div id="fd-term-row" style="margin-bottom:14px;">
@@ -492,7 +496,7 @@
     document.body.appendChild(modal);
 
     // Set today as default start date
-    document.getElementById('fd-start').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('fd-start').value = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
     _onTypeChange();
   }
 

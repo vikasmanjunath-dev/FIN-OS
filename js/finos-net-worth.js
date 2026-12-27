@@ -119,7 +119,7 @@
     const { netWorth } = compute();
     const now = new Date();
     const today  = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`; // local YYYY-MM
-    const history = (Array.isArray(ls(HISTORY_KEY)) ? ls(HISTORY_KEY).filter(x => x && typeof x === 'object') : []);
+    const history = (Array.isArray(ls(HISTORY_KEY)) ? ls(HISTORY_KEY).filter(x => x && typeof x === 'object' && /^\d{4}-\d{2}/.test(x.month) && /^[\d-]+$/.test(x.month)) : []);
     const existing = history.findIndex(h => h.month === today);
     if (existing >= 0) history[existing].value = netWorth;
     else history.push({ month: today, value: netWorth });
@@ -402,7 +402,7 @@
   ══════════════════════════════════════════════════════════════════ */
   function renderTimeline(container) {
     if (!container) return;
-    const history = (Array.isArray(ls(HISTORY_KEY)) ? ls(HISTORY_KEY).filter(x => x && typeof x === 'object') : []);
+    const history = (Array.isArray(ls(HISTORY_KEY)) ? ls(HISTORY_KEY).filter(x => x && typeof x === 'object' && /^\d{4}-\d{2}/.test(x.month) && /^[\d-]+$/.test(x.month)) : []);
 
     if (history.length < 2) {
       container.innerHTML = `

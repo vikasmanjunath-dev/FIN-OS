@@ -44,10 +44,12 @@ window.FinosPassiveIncome = (function () {
     { id: 's6', type: 'other',     label: 'Other Passive Income', monthly: 0, taxable: false, note: '' },
   ];
 
+  // Stored text is user input and reaches innerHTML: ids keep safe characters, text loses markup characters.
+  const inert = (e) => { const o = { ...e }; for (const k in o) if (typeof o[k] === 'string') o[k] = k === 'id' ? o[k].replace(/[^\w.-]/g, '') : o[k].replace(/[<>"]/g, (c) => ({ '<': '‹', '>': '›', '"': '″' }[c])); return o; };
   function _loadStreams() {
     try {
       const raw = JSON.parse(gss(STREAM_KEY) || 'null');
-      if (Array.isArray(raw) && raw.length) { const ok = raw.filter(x => x && typeof x === 'object'); if (ok.length) return ok; }
+      if (Array.isArray(raw) && raw.length) { const ok = raw.filter(x => x && typeof x === 'object'); if (ok.length) return ok.map(inert); }
     } catch {}
     // Auto-seed from other trackers on first load
     const seeded = JSON.parse(JSON.stringify(DEFAULT_STREAMS));
@@ -119,7 +121,7 @@ window.FinosPassiveIncome = (function () {
       byType[s.type] += Number(s.monthly) || 0;
     });
     const typeRows = Object.entries(byType).filter(([,v]) => v > 0).map(([t, v]) => {
-      const m = TYPE_META[t] || { icon:'💡', color:'#888', label: t };
+      const m = TYPE_META[t] || { icon:'💡', color:'#888', label: esc(t) };
       const pct = total > 0 ? (v / total * 100).toFixed(0) : 0;
       return `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--border-soft);border:1px solid var(--border-soft);border-radius:10px;margin-bottom:6px;">
         <span style="font-size:18px;">${m.icon}</span>
@@ -218,7 +220,7 @@ window.FinosPassiveIncome = (function () {
     const streams = _loadStreams();
 
     function _rowHtml(s, i) {
-      const m = TYPE_META[s.type] || { icon:'💡', color:'#888', label: s.type };
+      const m = TYPE_META[s.type] || { icon:'💡', color:'#888', label: esc(s.type) };
       return `<div id="pi-row-${s.id}" style="padding:14px 16px;background:var(--border-soft);border:1px solid var(--border-soft);border-radius:12px;margin-bottom:8px;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
           <span style="font-size:18px;">${m.icon}</span>
