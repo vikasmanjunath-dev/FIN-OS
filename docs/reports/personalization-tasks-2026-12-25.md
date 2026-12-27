@@ -66,7 +66,9 @@ Scope: `js/finos-personalization.js`. Evidence: `tests/nudge-escape.test.js` and
 | 55 | Passive income stream id and type | VERIFIED |
 | 56 | Net worth history month (two pages) | VERIFIED |
 | 57 | Financial hub report: display name, category, note | VERIFIED |
-| 58 | Fields a page only shows after a click or form step are not covered by the crawl | TODO |
-| 59 | `html/tracker.html` under the failed data shape | TODO |
+| 58 | Fields shown after a click or form step: six root causes fixed | VERIFIED |
+| 59 | `html/tracker.html` under the failed data shape | VERIFIED |
 
 Items 43-51 above: the crawl found no other flaw on initial load and tab clicks.
+
+Click-and-form crawl, 2026-12-27: forms filled and up to 45 controls clicked twice per page. After the fixes no page reported a hit; six that timed out passed on retry. Not exercised: delete, reset, export, lock and vault controls, and file uploads.
