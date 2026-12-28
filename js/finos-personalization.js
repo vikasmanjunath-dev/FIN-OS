@@ -458,8 +458,12 @@
 
     /* ── Money Score (js/finos-money-score.js, html/money-score.html) ── */
     let msNudge = null;
+    // Home shows the score as its hero, so the same message is not repeated as a nudge there.
+    const hasScoreHero = typeof document !== 'undefined' && !!(document.querySelector && document.querySelector('.sb-hero, [data-score-hero]'));
     const ms = safeJson('finos_money_score', null);
-    if (!ms || !ms.inputs) {
+    if (hasScoreHero) {
+      // nothing: see above
+    } else if (!ms || !ms.inputs) {
       msNudge = {
         type: 'good', icon: '🧭', title: 'Get your Money Score in 60 seconds',
         body: 'One number for your financial health, plus the 3 moves that would lift it most. Free, and it stays on your device.',
