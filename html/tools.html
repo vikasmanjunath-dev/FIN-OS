@@ -4,7 +4,7 @@
 <head>
 <script src="../js/finos-vault-boot.js"></script>
 <script>
-(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
+(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -186,6 +186,7 @@
   <link rel="stylesheet" href="../css/interactions.css">
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 
 <body>
@@ -729,6 +730,8 @@
         <a href="life-goals-planner.html"   class="qc-chip"><span class="qc-chip-icon">🧭</span> Life Goals Planner</a>
         <a href="budget-forecast.html"      class="qc-chip"><span class="qc-chip-icon">🔮</span> Budget Forecast</a>
         <a href="subscription-tracker.html" class="qc-chip"><span class="qc-chip-icon">🔁</span> Subscription Tracker</a>
+        <a href="lent.html"                 class="qc-chip"><span class="qc-chip-icon">🤝</span> Lent and Borrowed</a>
+        <a href="next-30-days.html"         class="qc-chip"><span class="qc-chip-icon">📅</span> Next 30 Days</a>
         <a href="track-finances.html"       class="qc-chip" style="border-style:dashed;color:var(--text-muted);"><span class="qc-chip-icon">➕</span> All 29 Trackers</a>
       </div>
     </section>
@@ -749,5 +752,6 @@
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
   <script src="../js/interactions.js" defer></script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
