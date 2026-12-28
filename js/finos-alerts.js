@@ -938,7 +938,7 @@
             const _stopPoll = window.FinosAPI.poll(fetchAlerts, 5 * 60 * 1000);
             window.addEventListener('beforeunload', _stopPoll, { once: true });
           } else {
-            const _pollInterval = setInterval(fetchAlerts, 5 * 60 * 1000);
+            const _pollInterval = setInterval(() => { if (!document.hidden) fetchAlerts(); }, 5 * 60 * 1000);
             window.addEventListener('beforeunload', () => clearInterval(_pollInterval), { once: true });
           }
         }
