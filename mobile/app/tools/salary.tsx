@@ -65,7 +65,7 @@ export default function SalaryScreen() {
         {started && (
           <View style={s.pills}>
             {([['new', 'NEW REGIME', c.taxNew], ['old', 'OLD REGIME', c.taxOld]] as const).map(([id, name, tax]) => (
-              <View key={id} style={[s.pill, c.betterRegime === id && { borderColor: Colors.teal, backgroundColor: 'rgba(34,211,166,0.08)' }]}>
+              <View key={id} style={[s.pill, c.betterRegime === id && { borderColor: Colors.teal, backgroundColor: 'rgba(61,220,151,0.08)' }]}>
                 <Text style={[Typography.label, { fontSize: 9 }]}>{name}</Text>
                 <Text style={[s.pillVal, c.betterRegime === id && { color: Colors.teal }]}>{inr(tax)}</Text>
                 {c.betterRegime === id && <Text style={s.better}>BETTER ✓</Text>}
@@ -121,7 +121,7 @@ export default function SalaryScreen() {
             <Text style={s.big}>{inr(hra.exempt)}</Text>
             <Text style={Typography.caption}>{`of ${inr(c.hraRcvd)} HRA received · ${inr(hra.taxable)} stays taxable`}</Text>
             {hra.legs.map(l => (
-              <View key={l.id} style={[s.leg, l.isMin && { borderColor: Colors.teal + '66', backgroundColor: 'rgba(34,211,166,0.07)' }]}>
+              <View key={l.id} style={[s.leg, l.isMin && { borderColor: Colors.teal + '66', backgroundColor: 'rgba(61,220,151,0.07)' }]}>
                 <Text style={[s.legTxt, !l.isMin && { color: Colors.textMuted }]}>{`${l.id} — ${l.label}`}</Text>
                 <Text style={[s.legVal, l.isMin && { color: Colors.teal }]}>{inr(l.value)}</Text>
               </View>
