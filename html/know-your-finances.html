@@ -195,8 +195,8 @@
 <style>/* Scripts add to this page after it appears. Keep what they push around unseen until then; the animation
    reveals it anyway if a script fails. */
 body:not([data-filled]) :is(#inputSection) { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
-@keyframes finos-reveal { to { visibility: visible; } }</style>
-<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+@keyframes finos-reveal { to { visibility: visible; } }</style><link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 
 <body>
@@ -636,5 +636,6 @@ Tone: sharp, direct, data-driven. Each bullet = 1 sentence. Use their actual num
 })();
 </script>
 <script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
