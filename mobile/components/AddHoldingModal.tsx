@@ -1,3 +1,4 @@
+import { ymd } from '@/lib/budget';
 import React, { useState } from 'react';
 import { Modal, View, Text, TextInput, ScrollView, StyleSheet, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -78,7 +79,7 @@ export function AddHoldingModal({ visible, onClose, onAdd }: Props) {
       avgPrice: avgN,
       sipMonthly: picked.type === 'Stock' ? undefined : sipN || undefined,
       lastPrice: picked.price ?? undefined,
-      priceDate: picked.price != null ? new Date().toISOString().slice(0, 10) : undefined,
+      priceDate: picked.price != null ? ymd(new Date()) : undefined,
     });
     setSaving(false);
     close();
@@ -198,7 +199,7 @@ const styles = StyleSheet.create({
 
   seg: { flexDirection: 'row', backgroundColor: Colors.bg, borderRadius: Radii.md, padding: 3, marginBottom: Spacing.md, borderWidth: 1, borderColor: Colors.border },
   segBtn: { flex: 1, paddingVertical: Spacing.sm, alignItems: 'center', borderRadius: Radii.sm },
-  segBtnOn: { backgroundColor: 'rgba(0,212,255,0.12)', borderWidth: 1, borderColor: 'rgba(0,212,255,0.3)' },
+  segBtnOn: { backgroundColor: 'rgba(182,255,59,0.12)', borderWidth: 1, borderColor: 'rgba(182,255,59,0.3)' },
   segTxt: { fontSize: 12, fontWeight: '600', color: Colors.textMuted },
   segTxtOn: { color: Colors.cyan, fontWeight: '700' },
 
