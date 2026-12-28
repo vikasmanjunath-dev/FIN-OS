@@ -88,6 +88,6 @@ test('voice journal history shows imported statement text as text', () => {
   const txns = [{ source: 'voice_journal', type: 'expense', amount: 5, date: '2027-01-02', category: '<img src=x onerror=1>', description: '"><script>x</script>' }];
   new Function('document', 'localStorage', '_qlINR', `${cut('_qlEsc')}${cut('_qlRenderHistory')} _qlRenderHistory();`)(
     { getElementById: () => el }, { getItem: () => JSON.stringify(txns) }, (n) => `₹${n}`);
-  assert.ok(el.innerHTML.includes('&lt;img'));
+  assert.ok(el.innerHTML.includes('&#60;img'));
   assert.ok(!/<img|<script/.test(el.innerHTML));
 });
