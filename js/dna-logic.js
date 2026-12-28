@@ -561,7 +561,7 @@ function _saveDNASnapshot() {
         const dna = JSON.parse(raw);
         if (!dna.scores) return;
         const history = ((v)=>Array.isArray(v)?v:[])(JSON.parse(localStorage.getItem('FINOS_DNA_HISTORY')||'[]'));
-        const today = new Date().toISOString().slice(0, 10);
+        const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
         const entry = { date: today, scores: dna.scores, archetype: localStorage.getItem('finos_financial_dna') || '' };
         if (history.length && history[history.length - 1].date === today) {
             history[history.length - 1] = entry;
