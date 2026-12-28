@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  <meta charset="UTF-8" />
 <script src="../js/finos-vault-boot.js"></script>
 <script>
 (function(){
@@ -22,7 +23,6 @@
   if(['small','normal','large'].includes(s.fontSize))document.documentElement.setAttribute('data-font-size',s.fontSize);
 })();
 </script>
-  <meta charset="UTF-8" />
   <meta name="description" content="FIN•OS settings — theme, accent colour, notifications and account preferences.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
-  <title>Settings | FIN-OS</title>
+  <title>Settings | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Settings | FIN-OS"><meta property="og:description" content="FIN•OS settings — theme, accent colour, notifications and account preferences."><meta property="og:image" content="../assets/og-image.png">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
   <script src="../js/supabase-config.js"></script>
@@ -51,6 +51,12 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@finos_app">
   <link rel="stylesheet" href="../css/interactions.css">
+<style>/* Saved data is drawn after the scripts load. Keep what it pushes around unseen until then, so nothing jumps.
+   The animation reveals it anyway if a script fails. */
+body:not([data-filled]) .settings-card { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
+@keyframes finos-reveal { to { visibility: visible; } }</style>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
 
@@ -210,7 +216,7 @@
           <div class="setting-row sign-out-row auth-required">
             <div class="label-group">
               <label class="danger-text">Terminate Session</label>
-              <span>Securely sign out from this device.</span>
+              <span>Ends your sign-in on this device and every other one.</span>
             </div>
             <!-- id added so doSignOut() can disable it during async operation -->
             <button class="btn-danger" id="signOutBtn" onclick="doSignOut()">Sign Out</button>
@@ -237,7 +243,7 @@
               <label>Interface Theme</label>
               <span>Controls colors across every page.</span>
             </div>
-            <select id="themeSelect" onchange="setTheme(this.value)">
+            <select id="themeSelect" aria-label="Interface theme" onchange="setTheme(this.value)">
               <option value="dark">Dark Mode</option>
               <option value="light">Light Mode</option>
               <option value="system">Follow System</option>
@@ -325,22 +331,30 @@
               <label>Response Language</label>
               <span>How the AI communicates with you.</span>
             </div>
-            <select id="aiLangSelect" onchange="setAILang(this.value)">
+            <select id="aiLangSelect" aria-label="Arya language" onchange="setAILang(this.value)">
               <option value="hinglish">Hinglish (Default)</option>
               <option value="english">Pure English</option>
               <option value="hindi">Pure Hindi</option>
             </select>
           </div>
 
+          <div class="setting-row">
+            <div class="label-group">
+              <label for="hideAmountsToggle">Hide amounts</label>
+              <span>Covers rupee figures on screen when others can see it. Charts and input boxes are not covered.</span>
+            </div>
+            <input type="checkbox" id="hideAmountsToggle" style="width:44px;height:44px;cursor:pointer;">
+          </div>
+
           <!-- Interface language -->
           <div class="setting-row">
             <div class="label-group">
               <label for="uiLangSelect">Interface Language</label>
-              <span>Menus, buttons and labels. Your numbers and notes are never translated.</span>
+              <span>Menus, buttons and labels. Your numbers and notes are never translated. Hindi is in beta: some text is still in English.</span>
             </div>
             <select id="uiLangSelect" onchange="setUILang(this.value)">
               <option value="en" data-no-i18n>English</option>
-              <option value="hi" data-no-i18n>हिन्दी (Hindi)</option>
+              <option value="hi" data-no-i18n>हिन्दी (Hindi, beta)</option>
             </select>
           </div>
 
@@ -396,7 +410,7 @@
               <span>Keeps recent Arya conversations, and what Arya learns from them (topics, preferences, mood notes), on this device. Turning it off clears both and stops recording.</span>
             </div>
             <label class="toggle-wrap">
-              <input type="checkbox" id="aiMemoryToggle" onchange="setAIMemory(this.checked)">
+              <input type="checkbox" id="aiMemoryToggle" aria-label="Arya memory" onchange="setAIMemory(this.checked)">
               <span class="toggle-track"><span class="toggle-thumb"></span></span>
             </label>
           </div>
@@ -413,7 +427,7 @@
               <label>Number Format</label>
               <span>Indian: 1,00,000 &nbsp;|&nbsp; Western: 100,000</span>
             </div>
-            <select id="numberFormatSelect" onchange="setNumberFormat(this.value)">
+            <select id="numberFormatSelect" aria-label="Number format" onchange="setNumberFormat(this.value)">
               <option value="indian">Indian (Lakhs / Crores)</option>
               <option value="western">Western (Millions / Billions)</option>
             </select>
@@ -455,7 +469,7 @@
               <span>Disables animations and transitions site-wide.</span>
             </div>
             <label class="toggle-wrap">
-              <input type="checkbox" id="reduceMotionToggle" onchange="toggleReduceMotion(this.checked)">
+              <input type="checkbox" id="reduceMotionToggle" aria-label="Reduce motion" onchange="toggleReduceMotion(this.checked)">
               <span class="toggle-track"><span class="toggle-thumb"></span></span>
             </label>
           </div>
@@ -466,7 +480,7 @@
               <span>Increases text contrast for readability.</span>
             </div>
             <label class="toggle-wrap">
-              <input type="checkbox" id="highContrastToggle" onchange="toggleHighContrast(this.checked)">
+              <input type="checkbox" id="highContrastToggle" aria-label="High contrast" onchange="toggleHighContrast(this.checked)">
               <span class="toggle-track"><span class="toggle-thumb"></span></span>
             </label>
           </div>
@@ -547,7 +561,7 @@
               <label>Export My Data</label>
               <span>Download FIN•OS data and offline records as plain JSON. This file is not encrypted; store it securely.</span>
             </div>
-            <button class="btn-outline" onclick="exportData()">Export JSON</button>
+            <button class="btn-outline" onclick="exportData()">Export JSON</button> <button class="btn-outline" onclick="exportReport()">Readable report</button><div id="sync-status" style="flex-basis:100%;font-size:13px;line-height:1.7;margin-top:8px;"></div>
           </div>
 
           <div class="setting-row">
@@ -805,6 +819,7 @@
 <script src="../js/finos-reminders.js"></script>
 <script src="../js/finos-i18n.js"></script>
 <script src="../js/finos-vault.js"></script>
+<script src="../js/finos-backup-compare.js"></script>
 <script src="../js/settings.js?v=4"></script>
 <script src="../js/mobile-nav.js" defer></script>
 <script src="../js/pwa-init.js"></script>
@@ -1029,7 +1044,7 @@ input:checked + .toggle-slider::before { transform: translateX(20px); }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `finos-brain-${new Date().toISOString().slice(0,10)}.json`;
+    a.download = `finos-brain-${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1118,5 +1133,7 @@ input:checked + .toggle-slider::before { transform: translateX(20px); }
   _initSettingsAA();
 })();
 </script>
+<script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
