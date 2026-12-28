@@ -152,13 +152,13 @@
       if (_tickerFailures >= 3 && _tickerInterval) {
         clearInterval(_tickerInterval);
         const backoff = Math.min(600000, 60000 * Math.pow(2, _tickerFailures - 2));
-        _tickerInterval = setInterval(updateTickerWithBackoff, backoff);
+        _tickerInterval = setInterval(() => { if (!document.hidden) updateTickerWithBackoff(); }, backoff);
       }
     }
   }
   document.addEventListener('DOMContentLoaded', () => {
     updateTickerWithBackoff();
-    _tickerInterval = setInterval(updateTickerWithBackoff, 60000);
+    _tickerInterval = setInterval(() => { if (!document.hidden) updateTickerWithBackoff(); }, 60000);
   });
 
   /* ═══════════════════════════════════════════════════
