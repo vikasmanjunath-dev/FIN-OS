@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -62,7 +63,7 @@ export default function HealthScreen() {
           </View>
           <Bar pct={p.hasData ? p.pct : 0} color={pillarColor(p.pct)} />
           <Text style={s.pHeadline}>{p.headline}</Text>
-          {p.tips[0] && <Text style={s.pTip}>💡 {p.tips[0]}</Text>}
+          {p.tips[0] && <IconText style={s.pTip} text={`💡 ${p.tips[0]}`} />}
           {!p.hasData && p.name === 'Behaviour' ? (
             <TouchableOpacity accessibilityRole="button" onPress={() => router.push('/tools/dna' as any)} style={{ marginTop: 8, minHeight: 44, justifyContent: 'center' }}>
               <Text style={{ color: Colors.cyan, fontWeight: '700', fontSize: 13 }}>Take the 9-question Financial DNA quiz →</Text>
@@ -88,7 +89,7 @@ const s = StyleSheet.create({
   score: { fontSize: 48, fontWeight: '900', letterSpacing: -2 },
   outOf: { fontSize: 18, fontWeight: '700', color: Colors.textMuted },
   tier: { borderWidth: 1, borderRadius: Radii.full, paddingHorizontal: 12, paddingVertical: 5, fontSize: 12, fontWeight: '800', overflow: 'hidden' },
-  next: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(0,212,255,0.06)', borderWidth: 1, borderColor: 'rgba(0,212,255,0.25)', borderRadius: Radii.lg, padding: Spacing.md, marginBottom: Spacing.md },
+  next: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(182,255,59,0.06)', borderWidth: 1, borderColor: 'rgba(182,255,59,0.25)', borderRadius: Radii.lg, padding: Spacing.md, marginBottom: Spacing.md },
   nextLabel: { ...Typography.label, color: Colors.cyan, marginBottom: 3 },
   nextTip: { ...Typography.body, lineHeight: 19 },
   pHead: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginBottom: Spacing.sm },
