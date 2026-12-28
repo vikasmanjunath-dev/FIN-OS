@@ -888,4 +888,4 @@ def cache_stats():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("server:app", host=HOST, port=PORT, reload=True, log_level="info")
+    uvicorn.run("server:app", host=HOST, port=PORT, reload=os.getenv("ARYA_RELOAD") == "1", log_level="info")
