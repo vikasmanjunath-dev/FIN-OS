@@ -142,7 +142,7 @@ const s = StyleSheet.create({
   del: { color: Colors.textMuted, fontSize: 16, padding: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: Colors.border },
-  chipOn: { backgroundColor: 'rgba(240,165,0,0.15)', borderColor: Colors.gold },
+  chipOn: { backgroundColor: 'rgba(255,194,75,0.15)', borderColor: Colors.gold },
   chipTxt: { color: Colors.textMuted, fontSize: 12, fontWeight: '700' },
   lbl: { ...Typography.label, marginBottom: 4 },
   input: { minHeight: 44, color: Colors.textPrimary, borderWidth: 1, borderColor: Colors.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 10, fontSize: 15 },
