@@ -409,10 +409,10 @@ const chart = new Chart(ctx, {
 
 // Calculate
 function calculate() {
-  const n = +nominalNum.value / 100;
-  const i = +inflationNum.value / 100;
+  const n = Math.min(+nominalNum.value, 100) / 100;
+  const i = Math.min(+inflationNum.value, 100) / 100;
   const p = +principalNum.value;
-  const t = +yearsNum.value;
+  const t = Math.min(+yearsNum.value, 100);   // a typed 1e12 would print ₹∞
 
   // Real rate formula
   const realRate = ((1 + n) / (1 + i)) - 1;
