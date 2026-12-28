@@ -3,7 +3,7 @@
 <head>
 <script src="../js/finos-vault-boot.js"></script>
 <script>
-(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
+(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
   <meta charset="UTF-8">
   <meta name="description" content="Train your investor mindset — simulators for psychology, bias and decision making.">
@@ -358,9 +358,9 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@finos_app">
   <link rel="stylesheet" href="../css/interactions.css">
-<style>/* keep the back link clear of the floating controls */ .topbar { padding-right: 72px; } @media (min-width: 769px) { .topbar { padding-right: 172px; } }</style>
-<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+<style>/* keep the back link clear of the floating controls */ .topbar { padding-right: 72px; } @media (min-width: 769px) { .topbar { padding-right: 172px; } }</style><link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body data-nav-parent="tools.html">
 <h1 class="finos-sr-only">Simulator hub</h1>
@@ -2368,5 +2368,6 @@ document.addEventListener('keydown',e=>{if((e.altKey||e.metaKey)&&e.key==='m'){e
 <script>
 FinosDialogKeys(document.getElementById('readinessModal'), function (m) { return m.classList.contains('open'); }, closeReadinessGate);
 </script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
