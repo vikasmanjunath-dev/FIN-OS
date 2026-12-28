@@ -14,10 +14,13 @@ import { syncRecurring } from '@/lib/recurringStorage';
 import { startTrackerSync } from '@/lib/trackerSyncStore';
 import { installLanguagePatch } from '@/lib/i18nPatch';
 import { loadLang } from '@/lib/i18n';
+import { loadHideAmounts } from '@/lib/hideAmounts';
 import { syncReminders } from '@/lib/remindersStorage';
 import { syncReelReminders } from '@/lib/reelRemindersStorage';
 import { startNotificationTaps } from '@/lib/notificationTaps';
-import { installThemePatch, loadTheme, useMode } from '@/lib/theme';
+import { installThemePatch, loadTheme, setFontsReady, useMode } from '@/lib/theme';
+import { useFonts, Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold } from '@expo-google-fonts/manrope';
+import { JetBrainsMono_700Bold, JetBrainsMono_800ExtraBold } from '@expo-google-fonts/jetbrains-mono';
 import { LIGHT_BG, LIGHT_SURFACE } from '@/lib/themeCore';
 import { LockGate } from '@/components/LockGate';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -39,12 +42,18 @@ function Shell({ children }: { children: React.ReactNode }) {
   return <View style={{ flex: 1, backgroundColor: Colors.bg, paddingTop: insets.top }}>{children}</View>;
 }
 
+// A link that opens an inner screen first still gets the tabs underneath it, so Back has somewhere to go.
+export const unstable_settings = { initialRouteName: '(tabs)' };
+
 export default function RootLayout() {
   const mode = useMode();
+  const [fontsLoaded, fontError] = useFonts({ Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold, JetBrainsMono_700Bold, JetBrainsMono_800ExtraBold });
+  const fontsDone = fontsLoaded || !!fontError;      // a font that fails to load leaves the phone's own font, never a blank app
+  setFontsReady(fontsLoaded);
   // The navigator paints its own background behind every screen (visible during slide / swipe-back); it must match the app in both modes.
   const navTheme = React.useMemo(() => {
     const light = mode === 'light', base = light ? DefaultTheme : DarkTheme;
-    return { ...base, colors: { ...base.colors, background: light ? LIGHT_BG : Colors.bg, card: light ? LIGHT_SURFACE : Colors.surface, text: light ? '#0F172A' : Colors.textPrimary, border: light ? 'rgba(15,23,42,0.10)' : Colors.border, primary: light ? '#0A6FB0' : Colors.cyan } };
+    return { ...base, colors: { ...base.colors, background: light ? LIGHT_BG : Colors.bg, card: light ? LIGHT_SURFACE : Colors.surface, text: light ? '#0B1530' : Colors.textPrimary, border: light ? 'rgba(15,23,42,0.10)' : Colors.border, primary: light ? '#3F6D00' : Colors.cyan } };
   }, [mode]);
   const epoch = useEraseEpoch();          // bumps after "delete everything": the navigator below is rebuilt from empty storage
   const pathname = usePathname();
@@ -59,6 +68,7 @@ export default function RootLayout() {
     syncRecurring();
     startTrackerSync();
     loadLang();
+    loadHideAmounts();
     syncReminders().catch(() => {});
     syncReelReminders().catch(() => {});
     const sub = AppState.addEventListener('change', st => { if (st === 'active') { syncReminders().catch(() => {}); syncReelReminders().catch(() => {}); } });
@@ -72,6 +82,7 @@ export default function RootLayout() {
     return () => { sub.remove(); stopTaps(); };
   }, []);
 
+  if (!fontsDone) return null;            // the splash screen is still up
   return (
     <SafeAreaProvider>
     <Shell>
