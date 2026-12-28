@@ -1,5 +1,7 @@
 # FIN-OS RAG — Pipeline Reference
 
+> Checked 2026-12-27: `js/arya-rag-ui.js`, `embedding/bm25.py` named below do not exist in the repository. Treat this document as partly a plan; the code is the reference.
+
 > Version: 1.5 | Date: June 21, 2026 — corrected several sections that had stayed frozen at "Phase 1+2"/"not yet built" framing for HyDE, multi-hop, the faithfulness guard, and the Arya frontend integration, all of which are now actually built (Phases 3-5). Also fixed an internal contradiction (§1 said RBI crawler "not built" while its own next paragraph described it as built), a wrong module path (`embedding/bm25.py` doesn't exist), and removed Supabase-dependent mechanisms (de-dup hash lookup, incremental versioning, scheduler) that reference tables that were never created.
 > Implementation: `services/rag-engine/` (FastAPI, port 7476) — Phases 1-5 live, see [RAG_PHASES.md](RAG_PHASES.md)
 
@@ -50,7 +52,7 @@ Runs **before** any chunk is persisted:
 - User-uploaded documents (ITR, Form 16, bank statements) get the **strictest** scrub pass; public regulatory documents get a lighter pass (mostly irrelevant, but defensive)
 
 ### Scheduler — ✅ built (corrected Oct 2026; this section previously said no scheduler exists)
-`services/rag-engine/scheduler.py` (not `ingestion/scheduler.py`) runs an APScheduler `BackgroundScheduler` in IST with 6 jobs: `sched_news` every 2 hours, `sched_sebi` and `sched_rbi` Sundays 02:00, `sched_irdai` and `sched_pfrda` Sundays 02:30, `sched_finos_pages` Sundays 03:00. Job defaults are `misfire_grace_time` 6 hours, `coalesce=True`, `max_instances=1`, so a run missed while the laptop slept still fires on wake. The job list and next run times are in `GET /api/health` and [RAG_STATUS.md](RAG_STATUS.md). Ingestion endpoints (all async RQ jobs; poll `GET /api/ingest/status/{job_id}`):
+`services/rag-engine/scheduler.py` (not `scheduler.py`) runs an APScheduler `BackgroundScheduler` in IST with 6 jobs: `sched_news` every 2 hours, `sched_sebi` and `sched_rbi` Sundays 02:00, `sched_irdai` and `sched_pfrda` Sundays 02:30, `sched_finos_pages` Sundays 03:00. Job defaults are `misfire_grace_time` 6 hours, `coalesce=True`, `max_instances=1`, so a run missed while the laptop slept still fires on wake. The job list and next run times are in `GET /api/health` and [RAG_STATUS.md](RAG_STATUS.md). Ingestion endpoints (all async RQ jobs; poll `GET /api/ingest/status/{job_id}`):
 
 | Endpoint | What it does | Trigger |
 |---|---|---|
