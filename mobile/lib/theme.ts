@@ -1,7 +1,7 @@
 // The person's appearance choice (system / dark / light) and the patch that makes every screen follow it.
 // Screens are written against the dark palette; in light mode the core components map the colours they are about to draw.
-import { useSyncExternalStore } from 'react';
-import { Appearance, StyleSheet, View, Text, TextInput, ScrollView, TouchableOpacity, Pressable, ActivityIndicator, Switch, RefreshControl } from 'react-native';
+import { createContext, createElement, useContext, useSyncExternalStore } from 'react';
+import { Appearance, Platform, StyleSheet, View, Text, TextInput, ScrollView, TouchableOpacity, Pressable, ActivityIndicator, Switch, RefreshControl, KeyboardAvoidingView, FlatList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COLOR_KEYS, lightColor, lightStyle } from '@/lib/themeCore';
 
@@ -111,25 +111,69 @@ function withInputHeight(props: any): any {
   return { ...props, style: [props.style, { minHeight: MIN_TARGET }] };
 }
 
+/** Manrope is one file per weight, so the weight picks the file. Text that sets neither size nor weight (a nested span) inherits its parent. */
+const FAMILY: Record<string, string> = { '600': 'Manrope_600SemiBold', '700': 'Manrope_700Bold', bold: 'Manrope_700Bold', '800': 'Manrope_800ExtraBold', '900': 'Manrope_800ExtraBold' };
+let fontsReady = false;
+export function setFontsReady(v: boolean) { fontsReady = v; }
+function withFont(props: any): any {
+  if (!fontsReady || !props || typeof props.style === 'function') return props;
+  const st: any = StyleSheet.flatten(props.style) ?? {};
+  if (st.fontFamily && st.fontFamily !== 'monospace') return props;
+  if (st.fontSize == null && st.fontWeight == null) return props;
+  const fontFamily = st.fontFamily === 'monospace' ? 'JetBrainsMono_700Bold' : FAMILY[String(st.fontWeight)] ?? 'Manrope_500Medium';
+  return { ...props, style: [props.style, { fontFamily, fontWeight: 'normal' }] };
+}
+
+/** Screens drawn on their own dark stage (reels) stay dark in light mode: wrap them in `<DarkOnly.Provider value>`. */
+export const DarkOnly = createContext(false);
+export function useDrawMode(): ThemeMode { const m = useMode(); return useContext(DarkOnly) ? 'dark' : m; }
+
+function adjust(props: any, mode: ThemeMode, capFont: boolean, touch: boolean | 'input'): any {
+  let p = mode === 'light' ? themeProps(props) : props;
+  if (capFont && p && p.maxFontSizeMultiplier == null) p = { ...p, maxFontSizeMultiplier: MAX_FONT_SCALE };
+  if (capFont) p = withFont(p);
+  if (touch === true) p = withTouchTarget(p); else if (touch === 'input') p = withInputHeight(p);
+  return p;
+}
+
 function wrap(component: any, capFont = false, touch: boolean | 'input' = false) {
-  if (!component) return;
+  if (!component) return false;
   const target = typeof component.render === 'function' ? component : component.type && typeof component.type.render === 'function' ? component.type : null;
-  if (!target || target.__finosThemed) return;
+  if (!target) return false;
+  if (target.__finosThemed) return true;
   const orig = target.render;
   target.render = function (props: any, ref: any) {
-    const m = useMode();                                  // every wrapped component redraws when the choice changes: no screen reload
-    let p = m === 'light' ? themeProps(props) : props;
-    if (capFont && p && p.maxFontSizeMultiplier == null) p = { ...p, maxFontSizeMultiplier: MAX_FONT_SCALE };
-    if (touch === true) p = withTouchTarget(p); else if (touch === 'input') p = withInputHeight(p);
-    return orig.call(this, p, ref);
+    const m = useDrawMode();                              // every wrapped component redraws when the choice changes: no screen reload
+    return orig.call(this, adjust(props, m, capFont, touch), ref);
   };
   target.__finosThemed = true;
+  return true;
+}
+
+// On a phone React Native 0.86 ships these as plain function components with no `.render` to wrap (see i18nPatch.ts),
+// so the export on the `react-native` object is replaced instead. `ref` is an ordinary prop in React 19 and passes through.
+function wrapNative(name: string, capFont: boolean, touch: boolean | 'input') {
+  const RN: any = require('react-native');
+  const Orig: any = RN[name];
+  if (!Orig || Orig.__finosThemed) return;
+  const Wrapped: any = (props: any) => createElement(Orig, adjust(props, useDrawMode(), capFont, touch));
+  Object.assign(Wrapped, Orig);                           // keep statics such as TextInput.State
+  Wrapped.displayName = Orig.displayName ?? name;
+  Wrapped.__finosThemed = true;
+  Object.defineProperty(RN, name, { configurable: true, enumerable: true, get: () => Wrapped });
 }
 
 export function installThemePatch() {
   if (installed) return;
   installed = true;
-  [[View, false, false], [Text, true, false], [TextInput, true, 'input'], [ScrollView, false, false], [TouchableOpacity, false, true], [Pressable, false, true], [ActivityIndicator, false, false], [Switch, false, false], [RefreshControl, false, false]]
-    .forEach(([c, cap, touch]) => { try { wrap(c, cap as boolean, touch as boolean | 'input'); } catch { /* a component that is not wrappable keeps the dark palette */ } });
+  const list: [string, any, boolean, boolean | 'input'][] = [
+    ['View', View, false, false], ['Text', Text, true, false], ['TextInput', TextInput, true, 'input'], ['ScrollView', ScrollView, false, false],
+    ['TouchableOpacity', TouchableOpacity, false, true], ['Pressable', Pressable, false, true], ['ActivityIndicator', ActivityIndicator, false, false],
+    ['Switch', Switch, false, false], ['RefreshControl', RefreshControl, false, false], ['KeyboardAvoidingView', KeyboardAvoidingView, false, false], ['FlatList', FlatList, false, false],
+  ];
+  for (const [name, c, cap, touch] of list) {
+    // a component that cannot be wrapped keeps the dark palette
+    try { if (!wrap(c, cap, touch) && Platform.OS !== 'web') wrapNative(name, cap, touch); } catch { /* leave it as React Native ships it */ }
+  }
 }
 void COLOR_KEYS;
