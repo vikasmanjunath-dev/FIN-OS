@@ -253,7 +253,7 @@
         ${report.totalSIPs === 0
           ? `<div class="sip-empty">
               <p>No SIPs found. Add your SIP details to get intelligent recommendations.</p>
-              <button class="sip-btn-primary" onclick="window.location.href='../calculators/sip.html'">Set Up Your First SIP →</button>
+              <button class="sip-btn-primary" onclick="window.location.href='../calculators/investment%20%26%20wealth/sip.html'">Set Up Your First SIP →</button>
             </div>` : ''}
       </div>
 
