@@ -1,3 +1,4 @@
+import { Glyph } from '@/components/ui/Glyph';
 import React from 'react';
 import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -20,13 +21,12 @@ export function MetricCard({ label, value, sub, accent = Colors.cyan, icon, styl
   const { width, flex, margin, marginHorizontal, marginVertical, ...inner } = (StyleSheet.flatten(style) ?? {}) as ViewStyle;
   const card = (
     <LinearGradient
-      colors={gradient ?? ['#0D1117', '#111827']}
+      colors={gradient ?? ['#0B1531', '#121F43']}
       style={[styles.card, onPress ? inner : style]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
     >
-      <View style={[styles.accentBar, { backgroundColor: accent }]} />
-      {icon && <Text style={styles.icon}>{icon}</Text>}
+      {icon && <Glyph icon={icon} size={22} color={accent} style={styles.icon} />}
       <Text style={styles.label}>{label}</Text>
       <Text style={[styles.value, { color: accent }]}>{value}</Text>
       {sub && <Text style={styles.sub}>{sub}</Text>}
