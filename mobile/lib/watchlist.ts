@@ -1,5 +1,6 @@
 // A watchlist: stocks and funds you follow without owning. Pure rules; fetching lives in watchlistStorage.ts.
 // The price when you added an item is kept, so "since you added it" is a real number, not a guess.
+import { ymd } from './budget.ts';
 export type WatchType = 'Stock' | 'MF';
 export interface WatchItem { id: string; type: WatchType; symbol: string; name: string; addedAt: string; refPrice: number | null; lastPrice: number | null; priceDate: string | null }
 export const WATCH_KEY = 'finos_watchlist';
@@ -39,7 +40,7 @@ export function add(items: WatchItem[], type: WatchType, rawSymbol: string, name
   if (items.some(i => i.id === itemId(type, symbol))) return { ok: false, error: `${symbol} is already on your watchlist.` };
   if (items.length >= MAX_ITEMS) return { ok: false, error: `The watchlist holds ${MAX_ITEMS} items. Remove one first.` };
   const p = price !== null && Number.isFinite(price) && price > 0 ? Math.round(price * 100) / 100 : null;
-  const item: WatchItem = { id: itemId(type, symbol), type, symbol, name: name.trim().slice(0, 80) || symbol, addedAt: now.toISOString(), refPrice: p, lastPrice: p, priceDate: p !== null ? now.toISOString().slice(0, 10) : null };
+  const item: WatchItem = { id: itemId(type, symbol), type, symbol, name: name.trim().slice(0, 80) || symbol, addedAt: now.toISOString(), refPrice: p, lastPrice: p, priceDate: p !== null ? ymd(now) : null };
   return { ok: true, items: [item, ...items] };
 }
 
