@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { useToast } from '@/components/ui/Toast';
 import { View, Text, TextInput, StyleSheet, Alert, Platform } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
 import { router } from 'expo-router';
@@ -48,9 +49,19 @@ export default function GoalsScreen() {
     setName(''); setTarget(''); setSaved(''); setWhen('');
   };
 
+  const toast = useToast();
+  const goalsRef = useRef(data.goals);
+  goalsRef.current = data.goals;
   const update = (id: string, patch: Partial<Goal>) => save({ goals: data.goals.map(g => (g.id === id ? { ...g, ...patch } : g)) });
   const remove = (g: Goal) => {
-    const go = () => save({ goals: data.goals.filter(x => x.id !== g.id) });
+    const go = () => {
+      const at = data.goals.findIndex(x => x.id === g.id);
+      save({ goals: data.goals.filter(x => x.id !== g.id) });
+      toast.show({ text: 'Goal deleted', tone: 'success', actionLabel: 'Undo', onAction: () => {
+        const now = goalsRef.current.filter(x => x.id !== g.id);              // goals added since the delete are kept
+        save({ goals: [...now.slice(0, at), g, ...now.slice(at)] });
+      } });
+    };
     if (Platform.OS === 'web') { if (window.confirm(`Delete "${g.name}"?`)) go(); return; }
     Alert.alert('Delete goal', `Delete "${g.name}"?`, [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: go }]);
   };
