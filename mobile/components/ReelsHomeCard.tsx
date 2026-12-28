@@ -1,3 +1,4 @@
+import { Glyph } from '@/components/ui/Glyph';
 import React, { useMemo } from 'react';
 import { LIBRARY } from '@/lib/reels/library';
 import { dueCount } from '@/lib/reels/recall';
@@ -51,7 +52,7 @@ export function ReelsHomeCard({ j, open }: { j: ReturnType<typeof useReelsJourne
     <View style={s.box}>
       <TouchableOpacity activeOpacity={0.8} onPress={() => open('/learn/reels')} accessibilityRole="button" accessibilityLabel={card.a11y[lang]} style={s.main}>
         <View style={s.info}>
-        <View style={s.icon}><Text style={s.iconTxt}>🎬</Text></View>
+        <View style={s.icon}><Glyph icon="🎬" size={20} color={Colors.cyan} /></View>
         <View style={s.body}>
           <Text style={s.heading}>{card.heading[lang]}{card.season ? `  ${card.season.badge} ${card.season.label[lang]}` : ''}</Text>
           {card.title ? <Text style={s.title}>{card.title[lang]}</Text> : null}
