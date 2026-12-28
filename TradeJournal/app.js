@@ -1443,10 +1443,10 @@ function openTradeModal(id) {
           <div class="trd-note-lbl" style="color:${b.col}">${b.lbl}</div>
           ${b.key}
         </div>`).join('') || `<div style="color:var(--text3);font-size:13px;text-align:center;padding:28px">No notes recorded for this trade.</div>`}
-      ${trade.chartUrl ? `
+      ${/^https?:\/\//i.test(trade.chartUrl || '') ? `
       <div class="trd-note-block" style="border-left:3px solid var(--accent)">
         <div class="trd-note-lbl" style="color:var(--accent)">Chart Link</div>
-        <a href="${trade.chartUrl}" target="_blank" style="color:var(--accent);word-break:break-all;font-size:12.5px">${trade.chartUrl}</a>
+        <a href="${trade.chartUrl}" target="_blank" rel="noopener" style="color:var(--accent);word-break:break-all;font-size:12.5px">${trade.chartUrl}</a>
       </div>` : ''}
     </div><!-- /notes -->
 
