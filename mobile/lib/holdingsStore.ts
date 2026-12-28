@@ -2,6 +2,7 @@
 // and optional cloud sync to Supabase. A module-level store (not per-component state) so the
 // Portfolio screen, Settings and the auth listener all see and mutate the same data.
 
+import { ymd } from './budget.ts';
 import { recordAction } from '@/lib/actions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ENDPOINTS } from '@/constants/endpoints';
@@ -150,7 +151,7 @@ export async function refreshPrices() {
     const results = await Promise.allSettled(jobs);
     if (results.every(r => r.status === 'rejected')) throw new Error('backend unreachable');
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = ymd(new Date());
     // Read state again: the user may have added/removed holdings while prices were loading.
     // Price refreshes deliberately do NOT touch updatedAt, so they never win a sync conflict.
     await persist(state.holdings.map(h => {
