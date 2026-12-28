@@ -361,6 +361,8 @@ const years = document.getElementById("years");
 const yearsNum = document.getElementById("yearsNum");
 
 // Sync
+// a typed number never exceeds its slider's maximum (huge values overflowed to Infinity)
+document.addEventListener('input', (e) => { const s = e.target.type === 'number' && document.getElementById(e.target.id.replace(/Num$/, '')); if (s && s.type === 'range' && +e.target.value > +s.max) e.target.value = s.max; }, true);
 cash.oninput = () => cashNum.value = cash.value;
 cashNum.oninput = () => cash.value = cashNum.value;
 savings.oninput = () => savingsNum.value = savings.value;
