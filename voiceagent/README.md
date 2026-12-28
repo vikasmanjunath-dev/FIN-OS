@@ -107,7 +107,7 @@ Open `https://finos1.vercel.app` → click the AI FAB → widget shows **ONLINE*
 | File | Role |
 |---|---|
 | `agent.py` | WebSocket server (plain ws://) — STT pipeline, LLM inference, TTS, memory, wake-word opt-in |
-| `index.html` | Voice agent UI (3-col: memory · chat orb · stats) + Navigation Engine (130+ routes) + 👂 wake-word toggle |
+| `index.html` | Voice agent UI (3-col: memory · chat orb · stats) + 👂 wake-word toggle |
 | `requirements.txt` | Python deps: `faster-whisper==1.2.1`, `ollama>=0.1.9`, `edge-tts>=6.1.9`, `websockets>=12.0`, `httpx>=0.27.0`, `python-dotenv>=1.0.1`, `psutil>=5.9.0`, `sentence-transformers>=2.7.0`, `openwakeword>=0.6.0` (+ `scipy<1.14` pin — version conflict with `numpy==1.26.4`; see requirements.txt comment) |
 | `schema.sql` | Supabase `agent_memories` table DDL |
 | `.env.example` | Template for `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `OLLAMA_MODEL` |
@@ -193,27 +193,6 @@ Always `ws://127.0.0.1:8765` — even from HTTPS pages on finos1.vercel.app. The
 
 ---
 
-## Navigation Engine (`index.html`)
-
-Intercepts navigation intent **before** messages are sent to Ollama.
-
-```
-User input (typed or voice)
-  → detectNavIntent(text)
-      ├─ NAV_TRIGGER regex (English + Hindi/Hinglish trigger words)
-      └─ FINOS_PAGES[130+] keyword matching (longest match wins)
-           ↓ match found
-  → navigateTo(page)
-      ├─ shows "📍 Navigating to [Label]..." bubble in chat
-      └─ after 200ms: postMessage { type:'finos_navigate', url, label }
-           ↓ received by finos-widget.js
-  → closeWidget() → 240ms → window.location.href = url
-```
-
-Total latency: ~440ms. Covers all 96 HTML pages + all 88 calculators.
-
----
-
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
@@ -241,7 +220,6 @@ Total latency: ~440ms. Covers all 96 HTML pages + all 88 calculators.
 | Protocol | `wss://` (TLS) | **`ws://`** (plain) | No cert trust step, works immediately |
 | Widget iframe load | on click | **2s preload** | Zero wait time on open |
 | Context send delay | 800ms | **200ms** | Faster profile sync |
-| Navigation delay | 1000ms | **200ms** | 5× faster navigation |
 
 ## Who the user is
 The page sends the Supabase access token with its context. The server asks Supabase who owns it and uses only that id; a `user_id`
