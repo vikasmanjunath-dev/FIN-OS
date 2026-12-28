@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -59,7 +60,7 @@ export default function DebtScreen() {
             { id: 'snowball', name: '⛄ Snowball', sub: 'Smallest balance first', r: p.snowball, saved: p.swSaved, order: p.snowballOrder, win: !p.avWins },
           ] as const).map(c => (
             <Card key={c.id} accent={c.win ? Colors.teal : undefined}>
-              {c.win && <Text style={s.badge}>⭐ RECOMMENDED</Text>}
+              {c.win && <IconText style={s.badge} text="⭐ RECOMMENDED" />}
               <Text style={s.name}>{c.name}</Text>
               <Text style={Typography.caption}>{c.sub}</Text>
               <Row k="Total interest" v={inr(c.r.totalInterest)} color={Colors.red} />
