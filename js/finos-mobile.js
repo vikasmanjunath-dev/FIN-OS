@@ -30,12 +30,13 @@
     const depth = path.split('/').filter(Boolean).length;
     const base = depth <= 1 ? '.' : '..';
 
+    const svg = (d) => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>';
     const tabs = [
-      { href: `${base}/html/home.html`,         icon: '🏠', label: 'Home',   match: 'home' },
-      { href: `${base}/html/portfolio.html`,     icon: '📈', label: 'Invest', match: 'portfolio' },
-      { href: `${base}/html/track-finances.html`,icon: '💰', label: 'Track',  match: 'track' },
-      { href: `${base}/html/learn-equity.html`,  icon: '📚', label: 'Learn',  match: 'learn' },
-      { href: `${base}/voiceagent/index.html`,   icon: '✨', label: 'Arya',   match: 'voiceagent' }
+      { href: `${base}/html/home.html`,           icon: svg('M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'), label: 'Home',  match: 'home' },
+      { href: `${base}/html/money-score.html`,    icon: svg('M4 19a8 8 0 1 1 16 0M12 19l4-6'), label: 'Score', match: 'money-score' },
+      { href: `${base}/html/track-finances.html`, icon: svg('M4 20V10M10 20V4M16 20v-7M21 20H3'), label: 'Track', match: 'track' },
+      { href: `${base}/html/learn-equity.html`,   icon: svg('M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20V5'), label: 'Learn', match: 'learn' },
+      { href: `${base}/voiceagent/index.html`,    icon: svg('M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z'), label: 'Arya',  match: 'voiceagent' }
     ];
 
     const nav = document.createElement('nav');
@@ -46,7 +47,7 @@
 
     nav.innerHTML = tabs.map(t => `
       <a href="${t.href}" class="finos-bottom-nav-tab ${isActive(t.match)}"
-        aria-label="${t.label}" onclick="hapticNav()">
+        aria-label="${t.label}" ${isActive(t.match) ? 'aria-current="true"' : ''} onclick="hapticNav()">
         <span class="nav-icon">${t.icon}</span>
         <span class="nav-label">${t.label}</span>
       </a>`).join('');
@@ -120,10 +121,15 @@
       if (k === '⌫') { amount = amount.slice(0,-1); }
       else if (k === '✓') { qcSave(); return; }
       else if (amount.length < 7) { amount += k; }
+      resetSave();
       document.getElementById('qcAmount').textContent = amount ? '₹' + Number(amount).toLocaleString('en-IN') : '₹0';
     };
 
+    let dupAsked = null;
+    const resetSave = () => { dupAsked = null; const b = document.querySelector('.finos-qc-save'); if (b) b.textContent = 'Save Transaction'; };
+
     window.qcSelectCat = function(el, cat) {
+      resetSave();
       document.querySelectorAll('.finos-qc-cat').forEach(b => b.classList.remove('selected'));
       el.classList.add('selected');
       selectedCat = cat;
@@ -138,16 +144,27 @@
         category: selectedCat,
         type: selectedCat,
         label: document.getElementById('qcNote').value || selectedCat.replace(/_/g,' '),
-        date: new Date().toISOString().slice(0,10),
+        date: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10),
         ts: Date.now()
       };
       try {
         const txns = ((v)=>Array.isArray(v)?v:[])(JSON.parse(localStorage.getItem('finos_transactions')||'[]'));
+        // Same amount, category and day: ask once, never block (two identical fares are common).
+        const dupKey = [amt, txn.category, txn.date].join('|');
+        if (dupAsked !== dupKey && txns.some(t => t && Number(t.amount) === amt && t.category === txn.category && t.date === txn.date)) {
+          dupAsked = dupKey;
+          document.querySelector('.finos-qc-save').textContent = 'Already logged today. Tap again to add';
+          return;
+        }
+        dupAsked = null;
         txns.push(txn);
         localStorage.setItem('finos_transactions', JSON.stringify(txns));
         window.FinosActions?.record('transaction');
         window._finosRequestContext?.();
-      } catch (_) {}
+      } catch (_) {
+        document.querySelector('.finos-qc-save').textContent = 'Not saved';
+        return;
+      }
       haptic([10,5,10]);
       // Show success flash
       const saveBtn = document.querySelector('.finos-qc-save');
@@ -298,6 +315,11 @@
     // decide visibility, so rotation/resize can never strand or leak it.
     injectBottomNav();
     initQuickCapture();
+    // App-icon shortcut "Add expense" (IDEA-036): open the quick add once, then drop the flag so a reload does not.
+    if (/[?&]add=expense\b/.test(global.location && global.location.search || '') && typeof global.openQuickCapture === 'function') {
+      global.history.replaceState(null, '', global.location.pathname);
+      setTimeout(() => global.openQuickCapture(), 0);
+    }
     if (isMobile()) {
       initSwipeGestures();
       initPullToRefresh();
