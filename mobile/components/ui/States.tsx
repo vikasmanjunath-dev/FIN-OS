@@ -10,7 +10,7 @@ type Icon = React.ComponentProps<typeof Ionicons>['name'];
 export function EmptyState({ icon = 'sparkles-outline', title, body, actionLabel, onAction }: { icon?: Icon; title: string; body?: string; actionLabel?: string; onAction?: () => void }) {
   return (
     <View accessible accessibilityRole="summary" style={{ alignItems: 'center', paddingVertical: Spacing.xl, paddingHorizontal: Spacing.lg, gap: Spacing.sm }}>
-      <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: 'rgba(0,212,255,0.10)', alignItems: 'center', justifyContent: 'center', marginBottom: Spacing.xs }}>
+      <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: 'rgba(182,255,59,0.10)', alignItems: 'center', justifyContent: 'center', marginBottom: Spacing.xs }}>
         <Ionicons name={icon} size={26} color={Colors.cyan} />
       </View>
       <Text style={[Type.headline, { textAlign: 'center' }]}>{title}</Text>
