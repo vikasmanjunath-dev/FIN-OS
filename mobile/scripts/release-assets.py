@@ -5,7 +5,7 @@
     python3 mobile/scripts/release-assets.py --check    # regenerates in memory and fails if a committed file differs
 
 The mark is the ⬡ the app already shows on its login, lock and settings screens: a cyan hexagon outline with a purple
-core, on the app's #080B14 background. Nothing here is a photograph or a claim; no text is baked into the icon itself.
+core, on the app's #040A1B background. Nothing here is a photograph or a claim; no text is baked into the icon itself.
 
 Rules each output has to meet (they are asserted by mobile/__tests__/releaseAssets.test.mts):
   icon.png                        1024x1024, RGB, NO alpha channel (App Store rejects an alpha channel), full bleed
@@ -25,10 +25,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.normpath(os.path.join(HERE, '..', 'assets'))
 STORE = os.path.join(ASSETS, 'store')
 
-BG = (0x08, 0x0B, 0x14)          # Colors.bg
-BG_LIFT = (0x12, 0x1A, 0x30)     # centre of the soft glow behind the mark
-CYAN = (0x00, 0xD4, 0xFF)        # Colors.cyan
-PURPLE = (0x7B, 0x2F, 0xF7)      # Colors.purple
+BG = (0x04, 0x0A, 0x1B)          # Colors.bg
+BG_LIFT = (0x12, 0x1F, 0x43)     # centre of the soft glow behind the mark
+CYAN = (0xB6, 0xFF, 0x3B)        # Colors.cyan
+PURPLE = (0x4F, 0x7C, 0xFF)      # Colors.purple
 WHITE = (255, 255, 255)
 SS = 4                           # supersampling factor (anti-aliasing)
 
