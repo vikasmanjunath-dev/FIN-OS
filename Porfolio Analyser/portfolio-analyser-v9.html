@@ -15288,8 +15288,10 @@ function restorePortfolioFromStorage() {
       return false;
     }
 
-    const restoredEQ = JSON.parse(savedEQ) || [];
-    const restoredMF = JSON.parse(savedMF) || [];
+    // Restored holdings are printed into HTML; drop the characters that could make markup (same as safeStr).
+    const _inert = (k, x) => (typeof x === 'string' ? x.replace(/[<>"]/g, '') : x);
+    const restoredEQ = JSON.parse(savedEQ, _inert) || [];
+    const restoredMF = JSON.parse(savedMF, _inert) || [];
     if(!restoredEQ.length && !restoredMF.length) return false;
 
     EQ = restoredEQ;
