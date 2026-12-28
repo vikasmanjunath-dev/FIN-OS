@@ -206,6 +206,10 @@ function calculate() {
   document.getElementById('newTaxVal').textContent = format(newTax);
   
   const vEl = document.getElementById('verdictVal');
+  let even = document.getElementById('breakEven');
+  if (!even) { even = Object.assign(document.createElement('p'), { id: 'breakEven' }); even.style.cssText = 'margin:10px 0 0;font-size:13px;line-height:1.6;'; vEl.after(even); }
+  const need = income > 0 ? FinosTaxCore.breakEvenDeduction(income) : null;
+  even.textContent = need === null ? '' : need === 0 ? 'At this income the old regime costs no more even with no extra deductions.' : `The old regime catches up once your deductions (80C, 80D, HRA and others, besides the ₹50,000 standard one) reach ₹${need.toLocaleString('en-IN')}.`;
   const diff = Math.abs(oldTax - newTax);
   
   if (newTax < oldTax) {
