@@ -3,7 +3,7 @@
 <head>
 <script src="../js/finos-vault-boot.js"></script>
 <script>
-(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
+(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
   <meta charset="UTF-8">
   <meta name="description" content="Scan any stock across intraday, swing, and long-term timeframes — fundamental and technical verdicts in one pass.">
@@ -137,6 +137,7 @@
   <meta name="twitter:site" content="@finos_app">
   <link rel="stylesheet" href="../css/interactions.css">
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
 
@@ -298,6 +299,12 @@
   </main>
 
   <script>
+  // Server text goes into this page's HTML, so angle brackets are swapped for look-alikes as it is parsed.
+  async function inertJSON(res) {
+    return JSON.parse(await res.text(), (k, v) => (typeof v === 'string' ? v.replace(/</g, '‹').replace(/>/g, '›') : v));
+  }
+</script>
+<script>
     let currentCategory = 'technical';
     let currentMode = 'intraday';
     let _lastSymbol = '';
@@ -340,7 +347,7 @@
 
       try {
         const res  = await fetch(`http://127.0.0.1:5000/analyze?symbol=${encodeURIComponent(symbol)}&mode=${currentMode}`, { signal: AbortSignal.timeout(45000) });
-        const data = await res.json();
+        const data = await inertJSON(res);
 
         if (data.status === 'success') {
           consoleDiv.innerHTML = data.html;
@@ -349,7 +356,7 @@
           // Show AI Explain button after successful analysis
           document.getElementById('mi-ai-explain-panel').style.display = 'block';
         } else {
-          consoleDiv.innerHTML = `<span style="color:var(--neon-red)">ERROR: ${data.message}</span>`;
+          consoleDiv.innerHTML = `<span style="color:var(--neon-red)">ERROR: ${String(data.message).replace(/</g,'&lt;')}</span>`;
         }
       } catch(e) {
         consoleDiv.innerHTML = `<span style="color:var(--neon-red)">CONNECTION FAILED: Ensure app.py is running on port 5000.</span>`;
@@ -396,11 +403,11 @@
         });
 
         if (explainResp.ok) {
-          data = await explainResp.json();
+          data = await inertJSON(explainResp);
         } else {
           // Fallback to legacy /ai-explain GET
           const res = await fetch(`http://127.0.0.1:5000/ai-explain?symbol=${encodeURIComponent(_lastSymbol)}&mode=${_lastMode}`, { signal: AbortSignal.timeout(90000) });
-          data = await res.json();
+          data = await inertJSON(res);
         }
 
         if (data.status === 'success') {
@@ -452,7 +459,7 @@
       // Direct flask fallback
       try {
         const res  = await fetch(`http://127.0.0.1:5000/sentiment?symbol=${encodeURIComponent(symbol)}`, { signal: AbortSignal.timeout(30000) });
-        const data = await res.json();
+        const data = await inertJSON(res);
 
         const colors = {
           bullish: { bg:'rgba(0,255,136,.08)', border:'rgba(0,255,136,.2)', dot:'#00ff88', label:'BULLISH ▲' },
@@ -566,5 +573,6 @@
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
   <script src="../js/interactions.js" defer></script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
