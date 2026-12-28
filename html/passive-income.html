@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
@@ -26,7 +26,7 @@
   <script src="../js/finos-tracker-sync.js"></script>
   <script src="../js/finos-taxdates.js"></script>
   <script src="../js/finos-context.js?v=4" defer></script>
-  <script src="../js/finos-passive-income.js?v=2" defer></script>
+  <script src="../js/finos-passive-income.js?v=2" defer></script><script src="../js/finos-dividends.js" defer></script>
 
   <style>
     .pi-page { background: var(--bg-main); min-height: 100vh; min-height: 100svh; }
@@ -62,6 +62,7 @@
     }
   </style>
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body data-nav-section="track-finances.html">
 <div class="app">
@@ -136,6 +137,7 @@
         <div id="pi-panel-freedom" style="min-height:120px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.58);font-size:14px;">Loading…</div>
       </div>
     </div>
+    <div id="dividend-log"></div>
   </main>
 </div>
 
