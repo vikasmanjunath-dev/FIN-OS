@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta charset="UTF-8">
   <meta name="description" content="AI Life Goals Planner — priority scoring, inflation-adjusted SIP per goal, and feasibility checks against your real savings rate.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -177,6 +177,7 @@ body {background:var(--bg-main);color:var(--text-primary);min-height:100vh; min-
 </style>
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body data-nav-parent="tools.html">
 <a class="finos-skip-link" href="#main">Skip to content</a>
@@ -556,6 +557,13 @@ function generateRoadmap() {
   setTimeout(() => loadAryaNarratives(phases, { age, income, surplus, processed, feasPct }), 200);
 }
 
+// Deposits tagged to a goal on the FD tracker (amount put in; interest not counted).
+const DEPOSIT_LINE = '{amount} already in deposits tagged to this goal (not subtracted from the SIP above)';
+function depositedFor(name) {
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem('finos_fd_portfolio') || '[]'); } catch (_) {}
+  return (Array.isArray(list) ? list : []).reduce((sum, e) => sum + (e && e.goal === name && Number(e.principal) > 0 ? Number(e.principal) : 0), 0);
+}
 function renderResults(data) {
   const res = document.getElementById('results');
   res.classList.add('active');
@@ -608,7 +616,8 @@ function renderResults(data) {
           <div class="prog-bar-fill" style="width:${pct}%;background:${color};"></div>
         </div>
         <div class="goal-prog-detail">
-          <span>Target: ${fmt(g.inflatedTarget)} in ${g.years}yr (inflation-adjusted)</span>
+          ${depositedFor(g.name) ? `<span>${(window.FinosI18n ? FinosI18n.t(DEPOSIT_LINE) : DEPOSIT_LINE).replace('{amount}', fmt(depositedFor(g.name)))}</span>` : ''}
+          <span>Target: ${fmt(g.inflatedTarget)} in ${g.years}yr (inflation-adjusted)</span>${g.sipLater > g.sipNeeded ? `<span>Start 6 months later: ${fmt(g.sipLater)}/mo (+${fmt(g.sipLater - g.sipNeeded)}), at ${+(g.returnRate * 100).toFixed(1)}% a year assumed</span>` : ''}
           <span>${pct}% of total SIP</span>
         </div>
       </div>`;
@@ -770,5 +779,6 @@ document.addEventListener('finos-context-ready', () => {
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
 <script src="../js/sidebar.js"></script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
