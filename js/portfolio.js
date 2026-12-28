@@ -356,6 +356,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       let totalValue = 0;
       let unknownList = []; // Track unclassified items
+      const rows = [];
 
       let stats = {
         Equity: { total: 0, caps: { Large: 0, Mid: 0, Small: 0, Unknown: 0 }, sectors: {} },
@@ -393,6 +394,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         // 3. Aggregate
+        rows.push({ symbol: sym, value: Number(item.value) || 0, sector });
         if (type === 'Equity') {
           stats.Equity.total += item.value;
           stats.Equity.caps[cap] = (stats.Equity.caps[cap] || 0) + item.value;
@@ -415,6 +417,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       // UI Updates
       const setText = (id, txt) => { const el = document.getElementById(id); if(el) el.innerText = txt; };
       setText('totalValue', `₹${(totalValue/100000).toFixed(2)} Lakh`);
+
+      // Concentration: say which single name or sector holds more than a quarter of the money.
+      let warnBox = document.getElementById('concentrationWarn');
+      if (!warnBox && dashSec) { warnBox = Object.assign(document.createElement('div'), { id: 'concentrationWarn' }); warnBox.setAttribute('role', 'status'); warnBox.style.cssText = 'grid-column:1/-1;padding:12px 16px;border-radius:12px;border:2px solid #C77700;color:inherit;font-weight:600;font-size:13.5px;line-height:1.7;'; dashSec.prepend(warnBox); }
+      if (warnBox) {
+        const flags = window.PortfolioAnalytics && PortfolioAnalytics.concentration ? PortfolioAnalytics.concentration(rows) : [];
+        warnBox.textContent = flags.length ? 'Concentrated: ' + flags.map(f => `${f.name} ${f.kind === 'sector' ? 'sector ' : ''}is ${f.pct}% of your money`).join('; ') + '.' : '';
+        warnBox.hidden = !flags.length;
+      }
 
       let topAsset = "None", maxVal = -1;
       if (stats.Equity.total > maxVal) { maxVal = stats.Equity.total; topAsset = "Equity"; }
