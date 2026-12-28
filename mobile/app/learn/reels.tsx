@@ -1,3 +1,5 @@
+import { goBack } from '@/lib/goBack';
+import { DarkOnly } from '@/lib/theme';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, AppState, FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -67,7 +69,11 @@ const END: EndCard = { id: '__end', end: true };
 const isEnd = (x: Item): x is EndCard => 'end' in x;
 
 /** Money reels: a full-screen, swipe-up feed of short animated lessons with Mitra the owl. One reel plays at a time. */
-export default function ReelsScreen() {
+export default function ReelsRoute() {
+  return <DarkOnly.Provider value><ReelsScreen /></DarkOnly.Provider>;
+}
+
+function ReelsScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const lang = useLang();
   const { width } = useWindowDimensions();
@@ -140,7 +146,7 @@ export default function ReelsScreen() {
     if (!episodeDone.current && episode && episode.picks.length > 0 && episode.picks.every(p => answeredIds.current.has(p.reel.id))) { episodeDone.current = true; recordStat('epfin'); }
   }, [episode]);
   const answered = useCallback((rid: string, correct: boolean) => { Haptics.notificationAsync(correct ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {}); for (const f of countAnswer(answeredIds.current, rid, correct)) recordStat(f); noteEpisodeProgress(rid); recordWatched(rid, correct).then(() => reloadJourney()); }, [reloadJourney, noteEpisodeProgress]);
-  const next = useCallback(() => { if (active < reels.length - 1) list.current?.scrollToIndex({ index: active + 1, animated: true }); else router.back(); }, [active, reels.length]);
+  const next = useCallback(() => { if (active < reels.length - 1) list.current?.scrollToIndex({ index: active + 1, animated: true }); else goBack(); }, [active, reels.length]);
   const pick = useCallback((k: Tab) => { stopSpeaking(); startDone.current = true; if (k === 'saved') setSavedSnap(j.profile.saved ?? []); setTopic(k); setActive(0); list.current?.scrollToOffset({ offset: 0, animated: false }); }, [j.profile.saved]);
   const actFor = (rid: string) => { const a = ACT_ALL[rid]; return a ? { label: a.label[lang], onPress: () => { j.beginMove(rid); router.push(a.href as any); } } : null; };
   const streakLine = j.streak > 0 ? (lang === 'hi' ? `🔥 ${j.streak} दिन की लकीर` : `🔥 ${j.streak}-day streak`) : null;
