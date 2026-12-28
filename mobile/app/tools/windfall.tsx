@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useFocusEffect } from 'expo-router';
@@ -57,7 +58,7 @@ export default function WindfallScreen() {
               </View>
             </View>
             <Bar pct={pct} color={s.color} />
-            <Text style={[Typography.caption, { marginTop: 6 }]}>{`📍 ${s.vehicle}`}</Text>
+            <IconText style={[Typography.caption, { marginTop: 6 }]} text={`📍 ${s.vehicle}`} />
           </Card>
         );
       })}
