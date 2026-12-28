@@ -34,12 +34,12 @@
         "tagline": "Protecting the CPU from the 14% Indian medical inflation bug.",
         "taglineSource": {
           "file": "html/insurance-directory.html",
-          "line": 202,
+          "line": 203,
           "quote": "Protecting the CPU from the 14% Indian medical inflation bug."
         },
         "headingSource": {
           "file": "html/insurance-directory.html",
-          "line": 201,
+          "line": 202,
           "quote": "Base Hardware: Health Insurance"
         },
         "features": [
@@ -48,7 +48,7 @@
             "text": "Infinite refills for different illnesses.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 209,
+              "line": 210,
               "quote": "Restoration: Infinite refills for different illnesses."
             }
           },
@@ -57,7 +57,7 @@
             "text": "Boosting cover by 50% for every healthy year.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 210,
+              "line": 211,
               "quote": "No-Claim Bonus (NCB): Boosting cover by 50% for every healthy year."
             }
           },
@@ -66,7 +66,7 @@
             "text": "Handling the \"small bugs\" like doctor visits and tests.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 211,
+              "line": 212,
               "quote": "OPD Cover: Handling the \"small bugs\" like doctor visits and tests."
             }
           }
@@ -76,7 +76,7 @@
           "fictional": true,
           "source": {
             "file": "html/insurance-directory.html",
-            "line": 215,
+            "line": 216,
             "quote": "Sharma Ji saved ₹15 Lakhs for his daughter's wedding. One he"
           }
         }
@@ -87,7 +87,7 @@
         "color": "#22d3a6",
         "source": {
           "file": "html/insurance-hub.html",
-          "line": 316,
+          "line": 335,
           "quote": "health: { icon:'🏥', label:'Health Insurance'"
         },
         "recBaseUnused": 1000000
@@ -108,12 +108,12 @@
         "tagline": "Lump-sum payout upon detection of \"System Crashes\" like Cancer or Paralysis.",
         "taglineSource": {
           "file": "html/insurance-directory.html",
-          "line": 244,
+          "line": 245,
           "quote": "Lump-sum payout upon detection of \"System Crashes\" like Cancer or Paralysis."
         },
         "headingSource": {
           "file": "html/insurance-directory.html",
-          "line": 243,
+          "line": 244,
           "quote": "System Buffer: Critical Illness"
         },
         "features": [
@@ -122,7 +122,7 @@
             "text": "Use it for EMI, travel, or therapy — not just hospital.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 251,
+              "line": 252,
               "quote": "Lump Sum: Use it for EMI, travel, or therapy — not just hospital."
             }
           },
@@ -131,7 +131,7 @@
             "text": "Covering 30+ major bugs in the human hardware.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 252,
+              "line": 253,
               "quote": "Disease Matrix: Covering 30+ major bugs in the human hardware."
             }
           }
@@ -141,7 +141,7 @@
           "fictional": true,
           "source": {
             "file": "html/insurance-directory.html",
-            "line": 256,
+            "line": 257,
             "quote": "Health insurance pays the hospital, but it doesn't pay for t"
           }
         }
@@ -152,7 +152,7 @@
         "color": "#ff4444",
         "source": {
           "file": "html/insurance-hub.html",
-          "line": 322,
+          "line": 341,
           "quote": "critical: { icon:'❤️', label:'Critical Illness'"
         },
         "recBaseUnused": 5000000
@@ -173,12 +173,12 @@
         "tagline": "Absolute income replacement. No money-back junk. Only pure protection.",
         "taglineSource": {
           "file": "html/insurance-directory.html",
-          "line": 223,
+          "line": 224,
           "quote": "Absolute income replacement. No money-back junk. Only pure protection."
         },
         "headingSource": {
           "file": "html/insurance-directory.html",
-          "line": 222,
+          "line": 223,
           "quote": "Pure Code: Term Life Insurance"
         },
         "features": [
@@ -187,7 +187,7 @@
             "text": "Ensuring the money goes to wife/kids, not your creditors.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 230,
+              "line": 231,
               "quote": "MWP Act: Ensuring the money goes to wife/kids, not your creditors."
             }
           },
@@ -196,7 +196,7 @@
             "text": "Finishing premiums in 5-10 years while you're earning.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 231,
+              "line": 232,
               "quote": "Limited Pay: Finishing premiums in 5-10 years while you're earning."
             }
           },
@@ -205,7 +205,7 @@
             "text": "Look for 99%+ CSR for 3 consecutive years.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 232,
+              "line": 233,
               "quote": "Claim Settlement: Look for 99%+ CSR for 3 consecutive years."
             }
           }
@@ -215,7 +215,7 @@
           "fictional": true,
           "source": {
             "file": "html/insurance-directory.html",
-            "line": 236,
+            "line": 237,
             "quote": "Rajesh, the sole earner, has a ₹75 Lakh Home Loan for his 2B"
           }
         }
@@ -226,7 +226,7 @@
         "color": "#00d4ff",
         "source": {
           "file": "html/insurance-hub.html",
-          "line": 317,
+          "line": 336,
           "quote": "life_term: { icon:'🛡️', label:'Term Life'"
         },
         "recBaseUnused": 10000000
@@ -245,12 +245,12 @@
         "tagline": "Covers the \"Living Death\" — when the CPU works but the limbs (I/O) fail.",
         "taglineSource": {
           "file": "html/insurance-directory.html",
-          "line": 264,
+          "line": 265,
           "quote": "Covers the \"Living Death\" — when the CPU works but the limbs (I/O) fail."
         },
         "headingSource": {
           "file": "html/insurance-directory.html",
-          "line": 263,
+          "line": 264,
           "quote": "I/O Protection: Personal Accident"
         },
         "features": [
@@ -259,7 +259,7 @@
             "text": "100% payout for permanent total disability.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 271,
+              "line": 272,
               "quote": "PTD: 100% payout for permanent total disability."
             }
           },
@@ -268,7 +268,7 @@
             "text": "Weekly salary payout if you're home-bound.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 272,
+              "line": 273,
               "quote": "TTD: Weekly salary payout if you're home-bound."
             }
           },
@@ -277,7 +277,7 @@
             "text": "Covers home/car mods for accessibility.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 273,
+              "line": 274,
               "quote": "Modification: Covers home/car mods for accessibility."
             }
           }
@@ -287,7 +287,7 @@
           "fictional": true,
           "source": {
             "file": "html/insurance-directory.html",
-            "line": 277,
+            "line": 278,
             "quote": "A bike skid on a pothole leads to a permanent knee disabilit"
           }
         }
@@ -309,7 +309,7 @@
         "color": "#7b2ff7",
         "source": {
           "file": "html/insurance-hub.html",
-          "line": 318,
+          "line": 337,
           "quote": "life_ulip: { icon:'📈', label:'ULIP'"
         },
         "recBaseUnused": 5000000
@@ -330,12 +330,12 @@
         "tagline": "Protecting your physical server room (House) from fire, flood, and theft.",
         "taglineSource": {
           "file": "html/insurance-directory.html",
-          "line": 285,
+          "line": 286,
           "quote": "Protecting your physical server room (House) from fire, flood, and theft."
         },
         "headingSource": {
           "file": "html/insurance-directory.html",
-          "line": 284,
+          "line": 285,
           "quote": "External Shield: Home & Property"
         },
         "features": [
@@ -344,7 +344,7 @@
             "text": "Rebuilding costs at today's inflation rates.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 292,
+              "line": 293,
               "quote": "Structure: Rebuilding costs at today's inflation rates."
             }
           },
@@ -353,7 +353,7 @@
             "text": "Insuring gadgets, gold, and tech inside.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 293,
+              "line": 294,
               "quote": "Contents: Insuring gadgets, gold, and tech inside."
             }
           }
@@ -363,7 +363,7 @@
           "fictional": true,
           "source": {
             "file": "html/insurance-directory.html",
-            "line": 297,
+            "line": 298,
             "quote": "You spent ₹8 Lakhs on a premium modular kitchen and smart el"
           }
         }
@@ -374,7 +374,7 @@
         "color": "#c7f000",
         "source": {
           "file": "html/insurance-hub.html",
-          "line": 320,
+          "line": 339,
           "quote": "home: { icon:'🏠', label:'Home Insurance'"
         },
         "recBaseUnused": 3000000
@@ -395,7 +395,7 @@
         "color": "#ff9500",
         "source": {
           "file": "html/insurance-hub.html",
-          "line": 319,
+          "line": 338,
           "quote": "vehicle: { icon:'🚗', label:'Vehicle Insurance'"
         },
         "recBaseUnused": 500000
@@ -414,12 +414,12 @@
         "tagline": "Shielding you from \"Lawsuit Malware\" if you accidentally damage others.",
         "taglineSource": {
           "file": "html/insurance-directory.html",
-          "line": 305,
+          "line": 306,
           "quote": "Shielding you from \"Lawsuit Malware\" if you accidentally damage others."
         },
         "headingSource": {
           "file": "html/insurance-directory.html",
-          "line": 304,
+          "line": 305,
           "quote": "Legal Firewall: Liability Insurance"
         },
         "features": [
@@ -428,7 +428,7 @@
             "text": "Mandatory car cover for others' damage.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 312,
+              "line": 313,
               "quote": "Third-Party: Mandatory car cover for others' damage."
             }
           },
@@ -437,7 +437,7 @@
             "text": "Essential for Doctors/CA/Engineers against errors.",
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 313,
+              "line": 314,
               "quote": "Professional: Essential for Doctors/CA/Engineers against errors."
             }
           }
@@ -447,7 +447,7 @@
           "fictional": true,
           "source": {
             "file": "html/insurance-directory.html",
-            "line": 317,
+            "line": 318,
             "quote": "You are a freelance architect. A small calculation error in "
           }
         }
@@ -469,7 +469,7 @@
         "color": "#00d4ff",
         "source": {
           "file": "html/insurance-hub.html",
-          "line": 321,
+          "line": 340,
           "quote": "travel: { icon:'✈️', label:'Travel Insurance'"
         },
         "recBaseUnused": 1000000
