@@ -74,7 +74,7 @@
       if (!this._enabled()) return;
       this.episodes.unshift({
         ts: Date.now(),
-        date: new Date().toISOString().slice(0, 10),
+        date: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10),
         topic,
         summary: summary.slice(0, 200),
         tags,
@@ -276,7 +276,7 @@
 
       // Proactive suggestion: if user visited a page 3+ times, suggest action
       const suggestions = [
-        { page: 'learn-mf',    msg: 'Tune Mutual Funds 3+ baar padha — SIP set up karte hain?', link: '../calculators/sip.html' },
+        { page: 'learn-mf',    msg: 'Tune Mutual Funds 3+ baar padha — SIP set up karte hain?', link: '../calculators/investment%20%26%20wealth/sip.html' },
         { page: 'learn-fno',   msg: 'F&O 3 baar explore kiya — "Am I ready for F&O?" quiz lo?', link: '../html/dna.html' },
         { page: 'calculators', msg: 'Tune 3+ calculators use kiye — ek consolidated financial plan banate hain?', link: '../html/diagnostics.html' }
       ];
