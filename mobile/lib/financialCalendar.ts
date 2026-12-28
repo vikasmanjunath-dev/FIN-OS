@@ -100,7 +100,7 @@ const TYPE_LABEL: Record<string, string> = {
 };
 
 /** RFC 5545 TEXT escaping. */
-export const icsEscape = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
+export const icsEscape = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
 
 /** Folds a content line to 75 octets, never splitting a UTF-8 character. */
 export function foldLine(line: string): string {
