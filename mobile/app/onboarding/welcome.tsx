@@ -235,6 +235,6 @@ const s = StyleSheet.create({
   secondaryTxt: { color: Colors.textPrimary, fontWeight: '700', fontSize: 14 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   chip: { borderWidth: 1, borderColor: Colors.border, borderRadius: Radii.full, paddingHorizontal: 14, paddingVertical: 9 },
-  chipOn: { borderColor: Colors.cyan, backgroundColor: 'rgba(0,212,255,0.12)' },
+  chipOn: { borderColor: Colors.cyan, backgroundColor: 'rgba(182,255,59,0.12)' },
   chipTxt: { color: Colors.textMuted, fontSize: 13, fontWeight: '700' },
 });
