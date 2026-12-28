@@ -6,11 +6,11 @@ export type AssetClass = 'equity' | 'debt' | 'gold' | 'realestate' | 'crypto' | 
 export const CLASSES: AssetClass[] = ['equity', 'debt', 'gold', 'realestate', 'crypto', 'govt'];
 export const CLASS_META: Record<AssetClass, { label: string; icon: string; color: string; desc: string; locked: boolean }> = {
   equity: { label: 'Equity', icon: '📈', color: '#4F7CFF', desc: 'Stocks and equity mutual funds', locked: false },
-  debt: { label: 'Debt', icon: '🏦', color: '#00D4FF', desc: 'FDs, deposits, bonds', locked: false },
+  debt: { label: 'Debt', icon: '🏦', color: '#B6FF3B', desc: 'FDs, deposits, bonds', locked: false },
   gold: { label: 'Gold', icon: '🥇', color: '#FFB347', desc: 'Physical gold, SGB, gold ETF', locked: false },
   realestate: { label: 'Real estate', icon: '🏠', color: '#34D399', desc: 'Property value', locked: true },
-  crypto: { label: 'Crypto', icon: '🪙', color: '#B28CFF', desc: 'Bitcoin and other coins', locked: false },
-  govt: { label: 'Govt savings', icon: '🏛️', color: '#22D3A6', desc: 'EPF, NPS, PPF', locked: true },
+  crypto: { label: 'Crypto', icon: '🪙', color: '#9DB5FF', desc: 'Bitcoin and other coins', locked: false },
+  govt: { label: 'Govt savings', icon: '🏛️', color: '#3DDC97', desc: 'EPF, NPS, PPF', locked: true },
 };
 export type Alloc = Record<AssetClass, number>;
 export const DEFAULT_TARGET: Alloc = { equity: 50, debt: 20, gold: 10, realestate: 10, crypto: 5, govt: 5 };
