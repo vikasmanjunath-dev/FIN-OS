@@ -28,7 +28,7 @@ window.FinosGoalOptimizer = (function () {
   'use strict';
 
   const gs  = k => parseFloat(localStorage.getItem(k)) || 0;
-  const ss  = (k, v) => localStorage.setItem(k, String(v));
+  const ss  = (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* storage full: pwa-init warns */ } };
   const gss = k => localStorage.getItem(k) || '';
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const INR = v => '₹' + Math.abs(Math.round(v)).toLocaleString('en-IN');
@@ -85,6 +85,17 @@ window.FinosGoalOptimizer = (function () {
     return GOAL_RETURNS.default;
   }
 
+  /* What the badge says, from recorded amounts only: it compares the monthly amount on the goal with the one needed. */
+  function _goalStatus(g, target, inflated, funded, monthsLeft, sipNeeded) {
+    if (!(target > 0)) return { ok: false, tone: 'none', text: 'No target amount set' };
+    if (funded >= inflated) return { ok: true, tone: 'ok', text: 'Funded' };
+    if (monthsLeft <= 0) return { ok: false, tone: 'late', text: 'Date has passed' };
+    const monthly = Number(g.monthly_sip) || Number(g.sip) || Number(g.monthly) || 0;
+    if (!(monthly > 0)) return { ok: false, tone: 'none', text: 'No monthly amount recorded' };
+    if (monthly >= sipNeeded) return { ok: true, tone: 'ok', text: 'On track' };
+    return { ok: false, tone: 'late', text: `Behind by ₹${Math.ceil(sipNeeded - monthly).toLocaleString('en-IN')} a month` };
+  }
+
   function _deadline(value, today) {
     if (!value) return { month: null, monthsLeft: 120 };
     const text = String(value);
@@ -138,13 +149,14 @@ window.FinosGoalOptimizer = (function () {
       const annualR     = _goalReturn(g);
       const sipNeeded   = _sip(targetInflated, annualR, monthsLeft, fundedAmt);
       const priority    = _priorityScore(g, monthsLeft, sipNeeded, income);
-      const onTrack     = progress >= Math.max(0, 100 - (monthsLeft / (120) * 100)); // rough on-track check
+      const status      = _goalStatus(g, targetToday, targetInflated, fundedAmt, monthsLeft, sipNeeded);
+      const onTrack     = status.ok;
 
       return {
         ...g,
         id: g.id || `g${i}`,
         monthsLeft, yearsLeft, targetInflated, progress, fundedAmt,
-        annualR, sipNeeded, priority, onTrack,
+        annualR, sipNeeded, priority, onTrack, status,
         targetDate: deadline.month,
       };
     }).sort((a, b) => b.priority - a.priority);
@@ -235,6 +247,7 @@ window.FinosGoalOptimizer = (function () {
               <div style="font-size:13px;font-weight:700;color:${g.monthsLeft <= 6 ? '#EF4444' : '#F5F7FA'};">${timeLabel}${g.targetDate ? ` · ${g.targetDate}` : ''}</div>
             </div>
           </div>
+          <div class="go-status" style="font-size:12px;font-weight:700;margin:0 0 6px;color:${{ ok: '#22D3A6', late: '#FFB347', none: 'var(--text-muted)' }[g.status.tone]};">${g.status.text}</div>
           <div style="height:4px;background:var(--border-soft);border-radius:2px;overflow:hidden;">
             <div style="height:100%;width:${Math.min(g.progress,100)}%;background:${ringColor};border-radius:2px;transition:width .6s;"></div>
           </div>
