@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script src="../../js/finos-vault-boot.js"></script>
+<meta charset="UTF-8">
+<title>Fund Fee Cost • FIN-OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B0D12">
+<link rel="manifest" href="../../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/icon-192.svg">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIN-OS">
+<meta property="og:title" content="Fund Fee Cost • FIN-OS">
+<meta property="og:description" content="What a mutual fund expense ratio costs you in rupees.">
+<meta property="og:image" content="/assets/icons/icon-512.svg">
+<meta name="description" content="What a mutual fund expense ratio costs you in rupees, per year and over time.">
+<script src="../../js/finos-prefs.js?v=2"></script>
+<link rel="stylesheet" href="../../css/design-tokens.css">
+<link rel="stylesheet" href="../../css/base.css?v=2">
+<link rel="stylesheet" href="../../css/theme.css?v=2">
+<link rel="stylesheet" href="../../css/scoreboard.css">
+<style>
+  body { margin: 0; background: var(--bg-main); color: var(--text-primary); }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 96px; }
+  a.back { display: inline-flex; min-height: 44px; align-items: center; color: var(--text-secondary); }
+  label { display: block; margin: 14px 0 4px; font-weight: 700; }
+  input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; border-radius: 12px; font: inherit; border: 2px solid var(--border-medium); background: var(--bg-surface); color: var(--text-primary); }
+  .out { margin-top: 20px; padding: 20px; border-radius: 22px; background: var(--bg-surface); }
+  .out strong { display: block; font-size: 2rem; }
+</style>
+</head>
+<body>
+<main id="main">
+  <a class="back" href="../../html/calculators.html">← Back to Calculators</a>
+  <h1>Fund Fee Cost</h1>
+  <p>An expense ratio is taken quietly from your fund every year. See it in rupees.</p>
+  <form id="ff" novalidate>
+    <label for="ff-value">Invested now (₹)</label><input id="ff-value" data-amount inputmode="decimal" placeholder="e.g. 5L">
+    <label for="ff-monthly">Adding every month (₹)</label><input id="ff-monthly" data-amount inputmode="decimal" placeholder="e.g. 10,000">
+    <label for="ff-ratio">Expense ratio (% per year)</label><input id="ff-ratio" type="number" min="0" max="5" step="0.01" placeholder="From the fund factsheet">
+    <label for="ff-return">Assumed yearly return before fees (%)</label><input id="ff-return" type="number" min="0" max="30" step="0.5" value="10">
+  </form>
+  <div class="out" role="status" id="ff-out">Enter an amount and the expense ratio.</div>
+  <p><small>A projection at a steady return, not a promise. Real returns vary year to year.</small></p>
+</main>
+<script src="../../js/finos-amount.js"></script>
+<script src="../../js/finos-fund-fee.js"></script>
+<script>
+(function () {
+  var out = document.getElementById('ff-out');
+  var $ = function (id) { return document.getElementById(id).value.trim(); };
+  var money = function (n) { return '₹' + n.toLocaleString('en-IN'); };
+  var amount = function (id) { return $(id) ? FinosAmount.parse($(id)) : 0; };
+  function line(tag, text) { var e = document.createElement(tag); e.textContent = text; out.appendChild(e); }
+  function paint() {
+    var r = $('ff-ratio') && $('ff-return') ? FinosFundFee.cost({ value: amount('ff-value'), monthly: amount('ff-monthly'), ratio: Number($('ff-ratio')), returnPct: Number($('ff-return')) }) : null;
+    out.textContent = '';
+    if (!r) { line('p', 'Enter an amount and the expense ratio (0 to 5%).'); return; }
+    line('span', 'Lost to fees over 10 years');
+    line('strong', money(r.drag));
+    line('p', 'This year, about ' + money(r.yearly) + ' on what you hold now.');
+    line('p', 'After 10 years: ' + money(r.withFee) + ' with the fee, ' + money(r.without) + ' without it.');
+  }
+  document.getElementById('ff').addEventListener('input', paint);
+  document.getElementById('ff').addEventListener('change', paint);
+  document.getElementById('ff').addEventListener('submit', function (e) { e.preventDefault(); });
+})();
+</script>
+<script src="../../js/pwa-init.js"></script>
+</body>
+</html>
