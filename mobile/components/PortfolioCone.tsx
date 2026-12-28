@@ -1,3 +1,4 @@
+import { useMask } from '@/lib/hideAmounts';
 import React, { useState } from 'react';
 import { View, Text } from 'react-native';
 import Svg, { Path, Line, Text as SvgText } from 'react-native-svg';
@@ -9,6 +10,7 @@ import { inrShort } from '@/components/TrackerUI';
 /** The range of simulated portfolio values over time: 5th-95th and 25th-75th percentile bands and the median line. */
 export function PortfolioCone({ cone, height = 220 }: { cone: Cone; height?: number }) {
   const T = useThemed();
+  const mask = useMask();   // SVG text is outside the Text patch that hides amounts
   const [w, setW] = useState(0);
   const pl = 8, pr = 8, pt = 12, pb = 26;
   const pts = cone.points;
@@ -35,7 +37,7 @@ export function PortfolioCone({ cone, height = 220 }: { cone: Cone; height?: num
             <Path d={line} fill="none" stroke={c} strokeWidth={2} strokeLinejoin="round" />
             <SvgText x={pl} y={height - 8} fill={T(Colors.textMuted)} fontSize={10}>Now</SvgText>
             <SvgText x={w - pr} y={height - 8} fill={T(Colors.textMuted)} fontSize={10} textAnchor="end">{`${cone.assumptions.years} years`}</SvgText>
-            <SvgText x={pl} y={y(hi) + 10} fill={T(Colors.textMuted)} fontSize={10}>{inrShort(hi)}</SvgText>
+            <SvgText x={pl} y={y(hi) + 10} fill={T(Colors.textMuted)} fontSize={10}>{mask(inrShort(hi))}</SvgText>
           </Svg>
         )}
       </View>
