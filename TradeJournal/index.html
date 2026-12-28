@@ -2117,7 +2117,7 @@ input::-webkit-calendar-picker-indicator { opacity:.4; cursor:pointer; }
             <button class="btn-primary" onclick="exportData()">📤 Export JSON</button>
             <button class="btn-secondary" onclick="document.getElementById('import-file').click()">📥 Import JSON</button>
             <input type="file" id="import-file" accept=".json" onchange="importData(event)" style="display:none">
-            <button class="btn-secondary" onclick="exportCSV()">📊 Export CSV</button>
+            <button class="btn-secondary" onclick="exportCSV()">📊 Export CSV</button><button class="btn-secondary" onclick="exportFYSummary()">🧾 Tax year summary</button>
             <button class="btn-secondary" onclick="exportPDFReport()">📄 Export PDF Report</button>
             <button class="btn-danger" onclick="confirmClear()">🗑 Clear All Data</button>
           </div>
@@ -2273,7 +2273,7 @@ input::-webkit-calendar-picker-indicator { opacity:.4; cursor:pointer; }
 <script src="inert-store.js"></script>
 <script src="sync.js"></script>
 <script src="dynamic.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=2"></script><script src="fy-summary.js"></script>
 <script src="insights.js"></script>
 <script src="hub_upgrades.js"></script>
 <script src="stats.js"></script>
