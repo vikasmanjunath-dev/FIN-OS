@@ -568,7 +568,36 @@ async def morning_brief_job():
 # ══════════════════════════════════════════════════════════════════════════════
 # FASTAPI APP
 # ══════════════════════════════════════════════════════════════════════════════
+class BodyLimit:
+    """413 for a request body over `limit` bytes, whether its length is declared or it arrives in chunks."""
+
+    def __init__(self, app, limit):
+        self.app, self.limit = app, limit
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        declared = dict(scope.get("headers") or []).get(b"content-length")
+        read, size = [], 0
+        if declared is None:
+            while True:
+                message = await receive()
+                read.append(message)
+                size += len(message.get("body", b""))
+                if size > self.limit or not message.get("more_body"):
+                    break
+        if size > self.limit or (declared or b"").isdigit() and int(declared) > self.limit:
+            await send({"type": "http.response.start", "status": 413, "headers": [(b"content-type", b"application/json")]})
+            return await send({"type": "http.response.body", "body": b'{"detail":"Request too large"}'})
+
+        async def again():
+            return read.pop(0) if read else await receive()
+
+        return await self.app(scope, again, send)
+
+
 app = FastAPI(title="FIN-OS Alert Engine", version="2.0")
+app.add_middleware(BodyLimit, limit=1024 * 1024)
 
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
