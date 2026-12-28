@@ -1,5 +1,6 @@
 # FIN-OS — Local Setup Guide
 
+
 > Version: 1.4 | Date: June 10, 2026
 
 This guide gets the full stack running on your machine from scratch.
@@ -76,11 +77,9 @@ pip install -r requirements.txt
 cp .env.example .env
 # Edit .env:
 SUPABASE_URL=https://oeapcyucnduhwpgxfknb.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=eyJ...
+SUPABASE_SERVICE_KEY=eyJ...
 OLLAMA_MODEL=qwen2.5:3b          # recommended for latency; change to qwen3:14b for quality
 OLLAMA_BASE_URL=http://localhost:11434
-WHISPER_MODEL=tiny
-VOICE_NAME=en-IN-NeerjaNeural
 ```
 
 ### Step 4 — Start the agent
@@ -125,10 +124,9 @@ pip install -r requirements.txt
 cp .env.example .env
 # Edit .env:
 SUPABASE_URL=https://oeapcyucnduhwpgxfknb.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=eyJ...
+SUPABASE_SERVICE_KEY=eyJ...
 VAPID_PRIVATE_KEY=...   # generate with: python -c "from py_vapid import Vapid01; v=Vapid01(); v.generate_keys(); print(v.private_pem().decode())"
 VAPID_PUBLIC_KEY=...
-VAPID_CLAIMS_EMAIL=your@email.com
 
 uvicorn alert-engine:app --host 0.0.0.0 --port 8001
 ```
@@ -270,14 +268,9 @@ curl -s http://localhost:5000/api/intel | python3 -c "import sys,json; d=json.lo
 | Variable | Used by | Where |
 |---|---|---|
 | `SUPABASE_URL` | all backends | `.env` in each service |
-| `SUPABASE_SERVICE_ROLE_KEY` | all backends | `.env` only — never browser |
-| `VITE_SUPABASE_URL` | React budget app | `ExpenseTracker/finos-budget/.env` |
-| `VITE_SUPABASE_ANON_KEY` | React budget app | `ExpenseTracker/finos-budget/.env` |
+| `SUPABASE_SERVICE_KEY` | all backends | `.env` only — never browser |
 | `OLLAMA_MODEL` | voiceagent | `voiceagent/.env` (e.g. `qwen2.5:3b`) |
 | `OLLAMA_BASE_URL` | voiceagent | `voiceagent/.env` |
-| `WHISPER_MODEL` | voiceagent | `voiceagent/.env` |
-| `VOICE_NAME` | voiceagent | `voiceagent/.env` |
 | `VAPID_PRIVATE_KEY` | alert engine | `services/alerts/.env` |
 | `VAPID_PUBLIC_KEY` | alert engine | `services/alerts/.env` |
-| `VAPID_CLAIMS_EMAIL` | alert engine | `services/alerts/.env` |
 | `OPENROUTER_API_KEY` | api/chat.js (Vercel only) | Vercel dashboard env vars |
