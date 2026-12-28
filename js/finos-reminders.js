@@ -46,16 +46,16 @@
       fresh.push(Object.assign({}, e, { daysAway, key }));
     });
     // soonest first; ties → money leaving the account first (tax/insurance/sip) over informational ones
-    const rank = { tax: 0, insurance: 1, budget: 1, sip: 2, sub: 2, fd: 3, ppf: 3, goal: 4 };
+    const rank = { tax: 0, insurance: 1, budget: 1, sip: 2, sub: 2, lending: 2, fd: 3, ppf: 3, goal: 4 };
     fresh.sort((a, b) => a.daysAway - b.daysAway || (rank[a.type] ?? 9) - (rank[b.type] ?? 9));
     return fresh.slice(0, o.max);
   }
 
   function when(n) { return n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
   function message(r) {
-    const label = { tax: 'Tax', insurance: 'Insurance', sip: 'SIP', fd: 'Maturity', ppf: 'Maturity', goal: 'Goal', budget: 'Budget', sub: 'Subscription' }[r.type] || 'Reminder';
+    const label = { tax: 'Tax', insurance: 'Insurance', sip: 'SIP', fd: 'Maturity', ppf: 'Maturity', goal: 'Goal', budget: 'Budget', sub: 'Subscription', backup: 'Backup', lending: 'Money' }[r.type] || 'Reminder';
     const body = (r.sub || '').replace(/\s*Statutory default.*$/, '');
-    if (r.type === 'budget') return { title: `${label}: ${r.title}`, body };                // already about "now"; no "today" suffix
+    if (r.type === 'budget' || r.type === 'backup') return { title: r.type === 'backup' ? r.title : `${label}: ${r.title}`, body };                // already about "now"; no "today" suffix
     return { title: `${label}: ${r.title} — ${when(r.daysAway)}`, body };
   }
 
@@ -67,11 +67,31 @@
     try { if (root.FinosStore) root.FinosStore.set(k, v); else root.localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* quota / private mode */ }
   }
 
+  /* Speaks only after someone has backed up once, when that backup is over 60 days old; said once a month. */
+  function backupEvents(last, todayISO) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(last))) return [];
+    const age = daysBetween(last, todayISO);
+    if (!(age > 60)) return [];
+    return [{ type: 'backup', date: todayISO, title: 'Back up your data', sub: `Your last backup was ${age} days ago.`, once: true, key: `backup|${todayISO.slice(0, 7)}` }];
+  }
+
+  /* Money lent or borrowed with a due date (finos_lending, from html/lent.html). */
+  function lendingEvents(list, hide) {
+    return (Array.isArray(list) ? list : []).filter((e) => e && !e.settled && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && Number(e.amount) > 0 && e.person)
+      .map((e) => {
+        const amount = hide ? 'money' : `₹${Math.round(Number(e.amount)).toLocaleString('en-IN')}`;   // notifications cannot be masked later
+        return { type: 'lending', date: e.date, title: e.kind === 'lent' ? `${e.person} owes you ${amount}` : `You owe ${e.person} ${amount}`, sub: '' };
+      });
+  }
+
+  function hidden() { try { return root.localStorage.getItem('finos_hide_amounts') === '1'; } catch (_) { return false; } }
+
   function allEvents() {
     let ev = [];
     if (root.FinosCalendar && root.FinosCalendar.collectEvents) { try { ev = root.FinosCalendar.collectEvents(3); } catch (_) { ev = []; } }
     if (root.FinosBudget && root.FinosBudget.alertEvents) { try { ev = ev.concat(root.FinosBudget.alertEvents()); } catch (_) { /* budgets are optional */ } }
-    return ev;
+    let last = null; try { last = root.localStorage.getItem('finos_last_backup'); } catch (_) { /* blocked */ }
+    return ev.concat(lendingEvents(read('finos_lending', []), hidden()), backupEvents(last, localISO(new Date())));
   }
 
   function upcoming(days) {
@@ -166,5 +186,5 @@
     });
   }
 
-  return { select, message, upcoming, run, boot, enableSystem, disableSystem, systemEnabled, enableBackground, mirror, LEAD };
+  return { select, backupEvents, lendingEvents, message, upcoming, run, boot, enableSystem, disableSystem, systemEnabled, enableBackground, mirror, LEAD };
 });
