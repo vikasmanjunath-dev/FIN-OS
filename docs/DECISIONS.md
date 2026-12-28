@@ -3,7 +3,7 @@ Version: 1.0   Date: 2026-12-23   Status: DRAFT
 Owner: project owner   Reader: owner, builder   Answers: what was chosen and what waits
 Classification: internal
 Source of truth: owner instructions, `sml/TRACKER.md`, `ops/OPEN-ITEMS.md`, git history
-Current as of: f20f7c0, 2026-12-23
+Current as of: f3ed1e1c, 2026-12-25 (rows about changed code re-read)
 
 Next free number: decision 7, assumption 3, open question 1.
 
@@ -20,11 +20,11 @@ Next free number: decision 7, assumption 3, open question 1.
 ## Pending (the owner decides)
 | ID | Decision needed | Recommendation | Evidence | Cost of waiting | Blocks |
 | --- | --- | --- | --- | --- | --- |
-| P1 | Rotate the voice TLS key and redeploy (the allowlist is already written) | Yes, now | [Threat model](security/THREAT_MODEL.md) TH-01, TH-02 | the files stay public | release |
+| P1 | Replace the voice TLS key; decide whether the repository stays public; publish only the public files | Yes, now | [Threat model](security/THREAT_MODEL.md) TH-01, TH-02 | the key and internal notes stay public | release |
 | P2 | Apply the Supabase SQL or confirm the project is retired | Apply or retire | PENDING U1 | accounts stay unusable or exposed | sign-in |
-| P3 | Voice agent trusts a client `user_id` | Require and verify the session token | backend-security #13 | any local page could act as a user | multi-user use |
+| P3 | Deploy and try the new voice sign-in check | Try with a real account | `voiceagent/security_policy.py` | unproven fix | multi-user use |
 | P4 | Operator name, grievance officer, legal review of privacy and terms | Before public launch | PENDING U2, U7 | launch blocked | stores |
-| P5 | Real quota for `api/chat.js` | Firewall rate limit plus sign-in | backend-security #7 | credit can be drained | cost |
+| P5 | Add a shared quota for `api/chat.js` (sign-in is now required in code) | Firewall rate rule and a monthly spend cap | planning T-202 | credit can be drained | cost |
 
 ## Assumptions
 | ID | Assumption | Reason | Check by |
@@ -36,3 +36,5 @@ Next free number: decision 7, assumption 3, open question 1.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-23 | documentation engineer | First log, back-filled from trackers and code |
+| 1.2 | 2026-12-25 | documentation engineer | Rechecked against f3ed1e1c |
+| 1.3 | 2026-12-27 | documentation engineer | P1 updated after the live probe |
