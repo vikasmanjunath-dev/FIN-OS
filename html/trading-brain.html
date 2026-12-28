@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="../css/theme.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <script src="../js/supabase-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script src="../js/finos-a11y.js"></script>
 
 <style>
 /* ═══════════════════════════════════════════
@@ -1278,8 +1278,8 @@ hr.trady { border: none; border-top: 1px solid var(--trady-border); margin: 16px
   .g2-tables { grid-template-columns: 1fr; }
   .cal-strip { grid-template-columns: repeat(4, 1fr); }
 }
-</style>
-<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+</style><link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body data-nav-section="markets.html">
 <h1 class="finos-sr-only">Trading brain</h1>
@@ -1952,7 +1952,7 @@ hr.trady { border: none; border-top: 1px solid var(--trady-border); margin: 16px
     </div>
   </div>
 
-  <div class="chat-messages" id="chatMessages">
+  <div class="chat-messages" id="chatMessages" tabindex="0" role="log" aria-label="Conversation">
     <!-- Trady intro message -->
     <div class="msg trady">
       <div class="msg-sender">TRADY</div>
@@ -2864,6 +2864,19 @@ document.addEventListener('DOMContentLoaded',init);
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
 <script src="../js/interactions.js" defer></script>
+<script>
+// Error state: if no market data has arrived, replace the "Loading…" placeholders. Late data simply overwrites these.
+(function showLoadFailure(){
+  setTimeout(function(){
+    var msg='Market data is unavailable. Check your connection, then search a symbol to retry.';
+    var bias=document.getElementById('biasContent');
+    if(bias&&/Loading market context/.test(bias.textContent))bias.textContent=msg;
+    document.querySelectorAll('.sig-sym,#brainTopSignals,#brainTopSignals *,#leftSignalFeed *').forEach(function(el){
+      if(el.children.length<=1&&/^\s*Loading( signals)?…/.test(el.textContent))el.textContent=el.classList.contains('sig-sym')?'No data':msg;
+    });
+  },6000);
+})();
+</script>
 </body>
 </html>
 
