@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React, { useRef, useCallback, useState } from 'react';
 import { View, Text, StyleSheet, FlatList, TextInput, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { Tap, TouchableOpacity } from '@/components/ui/Tap';
@@ -104,7 +105,7 @@ export default function AryaScreen() {
       <View style={styles.tabsWrap}>
         <AryaTabs current="chat" />
         <Tap accessibilityRole="switch" accessibilityState={{ checked: toolsOn }} accessibilityLabel={toolsOn ? 'Arya tools are on. Switch them off' : 'Arya tools are off. Switch them on'} onPress={toggleTools} style={styles.toolsRow}>
-          <Text style={styles.toolsTxt}>{toolsOn ? '🔧 Tools on: Arya may read your records or look up public prices, and shows every call.' : '🔧 Tools off: Arya answers in words only and reads nothing.'}</Text>
+          <IconText style={styles.toolsTxt} text={toolsOn ? '🔧 Tools on: Arya may read your records or look up public prices, and shows every call.' : '🔧 Tools off: Arya answers in words only and reads nothing.'} />
           <Text style={styles.toolsLink}>{toolsOn ? 'Turn off' : 'Turn on'}</Text>
         </Tap>
       </View>
@@ -183,7 +184,7 @@ const styles = StyleSheet.create({
   headerLeft: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, flexShrink: 1 },
   avatarRing: {
     width: 40, height: 40, borderRadius: Radii.full,
-    backgroundColor: 'rgba(123,47,247,0.15)', borderWidth: 1.5, borderColor: Colors.purple,
+    backgroundColor: 'rgba(79,124,255,0.15)', borderWidth: 1.5, borderColor: Colors.purple,
     alignItems: 'center', justifyContent: 'center',
   },
   avatarGlyph: { fontSize: 18, color: Colors.purpleInk },
@@ -220,16 +221,16 @@ const styles = StyleSheet.create({
   },
   sendBtn: {
     width: 44, height: 44, borderRadius: Radii.full,
-    backgroundColor: Colors.purple, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: Colors.cyan, alignItems: 'center', justifyContent: 'center',
   },
-  sendBtnDisabled: { backgroundColor: 'rgba(123,47,247,0.25)' },
+  sendBtnDisabled: { backgroundColor: 'rgba(182,255,59,0.22)' },
   stopBtn: { backgroundColor: Colors.red },
-  sendIcon: { color: '#fff', fontSize: 18, fontWeight: '700' },
+  sendIcon: { color: Colors.bg, fontSize: 18, fontWeight: '700' },
   sendIconDisabled: { color: Colors.textMuted },
 
   streamingBadge: {
     position: 'absolute', bottom: 80, alignSelf: 'center',
-    backgroundColor: 'rgba(123,47,247,0.15)', borderWidth: 1, borderColor: 'rgba(123,47,247,0.3)',
+    backgroundColor: 'rgba(79,124,255,0.15)', borderWidth: 1, borderColor: 'rgba(79,124,255,0.3)',
     borderRadius: Radii.full, paddingHorizontal: Spacing.md, paddingVertical: 6,
   },
   streamingText: { ...Typography.caption, color: Colors.purpleInk, fontWeight: '700' },
