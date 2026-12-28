@@ -153,7 +153,11 @@
         if (Object.keys(row).length) usage.days[d] = row;
       });
     }
-    return { app: 'FIN-OS', kind: 'feedback-report', v: 1, generatedAt: dayOf(o.now), feedback, usage };
+    const out = { app: 'FIN-OS', kind: 'feedback-report', v: 1, generatedAt: dayOf(o.now), feedback, usage };
+    // Script errors, only when the person asked for them to be kept; digits, links and emails are removed again here.
+    const errors = (Array.isArray(o.errors) ? o.errors : []).slice(-20).map((e) => e && /^\d{4}-\d{2}-\d{2}$/.test(e.day) ? { day: e.day, page: cleanPath(e.page), message: redact(e.message) } : null).filter((e) => e && e.message);
+    if (errors.length) out.errors = errors;
+    return out;
   }
 
   /**
@@ -232,7 +236,8 @@
   Usage.get = () => rd(KEY_USAGE, { v: 1, days: {} });
   Usage.clear = () => wr(KEY_USAGE, { v: 1, days: {} });
 
-  function report() { return buildReport({ feedback: Log.list(), usage: Usage.get(), now: new Date(), include: { feedback: true, usage: true } }); }
+  function errorLog() { try { return JSON.parse(root.localStorage.getItem('finos_error_log') || '[]'); } catch (_) { return []; } }
+  function report() { return buildReport({ errors: errorLog(), feedback: Log.list(), usage: Usage.get(), now: new Date(), include: { feedback: true, usage: true } }); }
 
   function download() {
     const blob = new Blob([JSON.stringify(report(), null, 2)], { type: 'application/json' });
