@@ -135,7 +135,7 @@ export default function FundsHome() {
             <Text style={s.body}>{sip.paidCount} of 12 months have an entry that mentions SIP, investment, MF or mutual fund. Current streak: {sip.streak} month{sip.streak === 1 ? '' : 's'}{sip.streak === 0 && sip.streakThroughLastMonth > 0 ? ` (${sip.streakThroughLastMonth} up to last month; this month has no entry yet)` : ''}.</Text>
             <View style={s.cal}>
               {sip.months.map(m => (
-                <View key={m.month} style={[s.cell, m.paid ? { backgroundColor: 'rgba(34,211,166,0.45)' } : { backgroundColor: 'rgba(255,255,255,0.06)' }]} accessible accessibilityLabel={`${m.month}: ${m.paid ? 'entry found' : 'no entry'}`}>
+                <View key={m.month} style={[s.cell, m.paid ? { backgroundColor: 'rgba(61,220,151,0.45)' } : { backgroundColor: 'rgba(255,255,255,0.06)' }]} accessible accessibilityLabel={`${m.month}: ${m.paid ? 'entry found' : 'no entry'}`}>
                   <Text style={s.cellTxt}>{m.month.slice(5)}</Text>
                 </View>
               ))}
@@ -158,7 +158,7 @@ const s = StyleSheet.create({
   searchRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: Spacing.md },
   input: { flexGrow: 1, flexShrink: 1, flexBasis: 160, minHeight: 44, backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.borderMed, borderRadius: Radii.md, padding: 12, color: Colors.textPrimary, fontSize: 14 },
   go: { backgroundColor: Colors.cyan, borderRadius: Radii.md, paddingHorizontal: 16, justifyContent: 'center', minHeight: 44, minWidth: 44 },
-  goTxt: { color: '#001018', fontWeight: '800', fontSize: 13 },
+  goTxt: { color: Colors.bg, fontWeight: '800', fontSize: 13 },
   body: { color: Colors.textPrimary, fontSize: 13, lineHeight: 19, marginTop: 4 },
   name: { color: Colors.textPrimary, fontSize: 14, fontWeight: '700' },
   variant: { marginTop: Spacing.md, paddingTop: Spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: Colors.border },
