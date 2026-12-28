@@ -1,3 +1,5 @@
+import { IconText } from '@/components/ui/Glyph';
+import { getLang } from '@/lib/i18n';
 import React, { useCallback } from 'react';
 import { ScrollView, View, Text, StyleSheet, RefreshControl } from 'react-native';
 import { router } from 'expo-router';
@@ -43,7 +45,7 @@ export default function TrackScreen() {
       {/* ── Header ── */}
       <View style={styles.header}>
         <Text style={Typography.h2}>Track Finances</Text>
-        <Text style={Typography.caption}>{new Date().toLocaleString('en-IN', { month: 'long', year: 'numeric' })}</Text>
+        <Text style={Typography.caption}>{new Date().toLocaleString(getLang() === 'hi' ? 'hi-IN' : 'en-IN', { month: 'long', year: 'numeric' })}</Text>
       </View>
 
       {/* ── Income vs Expense ── */}
@@ -88,9 +90,7 @@ export default function TrackScreen() {
         onPress={() => { Haptics.selectionAsync(); router.push('/tracker/import' as any); }} />
 
       <View style={styles.aaInfoBox}>
-        <Text style={styles.aaInfoText}>
-          🔗 Account Aggregator (automatic bank sync) is not connected yet — FIN·OS has no live provider integration, so there is nothing to link here.
-        </Text>
+        <IconText style={styles.aaInfoText} text="🔗 Account Aggregator (automatic bank sync) is not connected yet — FIN·OS has no live provider integration, so there is nothing to link here." />
       </View>
     </ScrollView>
   );
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   sectionTitle: { ...Typography.h3 },
   sectionSub: { ...Typography.caption, marginTop: 2 },
 
-  aaInfoBox: { marginHorizontal: Spacing.lg, backgroundColor: 'rgba(123,47,247,0.06)', borderWidth: 1, borderColor: 'rgba(123,47,247,0.2)', borderRadius: Radii.md, padding: Spacing.md, marginBottom: Spacing.md },
+  aaInfoBox: { marginHorizontal: Spacing.lg, backgroundColor: 'rgba(79,124,255,0.06)', borderWidth: 1, borderColor: 'rgba(79,124,255,0.2)', borderRadius: Radii.md, padding: Spacing.md, marginBottom: Spacing.md },
   aaInfoText: { ...Typography.caption, lineHeight: 18 },
 
   providerCard: { marginHorizontal: Spacing.lg, backgroundColor: Colors.surface, borderRadius: Radii.lg, borderWidth: 1, padding: Spacing.md, marginBottom: Spacing.sm },
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   providerLogo: { fontSize: 28 },
   providerName: { ...Typography.body, fontWeight: '700' },
   providerBanks: { ...Typography.caption, marginTop: 2 },
-  popularBadge: { backgroundColor: 'rgba(240,165,0,0.1)', borderWidth: 1, borderColor: 'rgba(240,165,0,0.25)', borderRadius: Radii.full, paddingHorizontal: 8, paddingVertical: 3 },
+  popularBadge: { backgroundColor: 'rgba(255,194,75,0.1)', borderWidth: 1, borderColor: 'rgba(255,194,75,0.25)', borderRadius: Radii.full, paddingHorizontal: 8, paddingVertical: 3 },
   popularText: { fontSize: 10, color: Colors.gold, fontWeight: '700' },
   connectBtn: { borderWidth: 1, borderRadius: Radii.md, paddingVertical: Spacing.sm, alignItems: 'center' },
   connectBtnText: { fontSize: 13, fontWeight: '700' },
