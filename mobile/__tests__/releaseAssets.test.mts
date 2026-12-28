@@ -73,8 +73,9 @@ test('icon.png: 1024 x 1024, RGB with NO alpha channel (the App Store rejects an
     const c = at(p, x, y);
     assert.ok(Math.abs(c.r - r) < 6 && Math.abs(c.g - g) < 6 && Math.abs(c.b - b) < 6, `corner ${x},${y} is not the background colour`);
   }
-  const mid = at(p, 512, 512);                          // the purple core
-  assert.ok(mid.b > 200 && mid.r > 80 && mid.g < 80, 'centre should be the purple core');
+  const mid = at(p, 512, 512);                          // the core is drawn in the theme's second accent
+  const [cr, cg, cb] = hex(/purple:\s*'(#[0-9A-Fa-f]{6})'/.exec(theme)![1]);
+  assert.ok(Math.abs(mid.r - cr) < 12 && Math.abs(mid.g - cg) < 12 && Math.abs(mid.b - cb) < 12, 'centre should be the accent core');
   assert.ok(reach(p).count > 1024 * 1024 * 0.9, 'every pixel is opaque');
 });
 
