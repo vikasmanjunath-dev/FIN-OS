@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta charset="UTF-8">
   <meta name="description" content="30 seconds, 3 questions, before you trade — a real-time emotional clearance check to catch fear, greed and overconfidence.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -153,9 +153,9 @@
   <meta property="og:image" content="/assets/icons/icon-512.svg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@finos_app">
-  <link rel="stylesheet" href="../css/interactions.css">
-<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/interactions.css"><link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
 <div class="app">
@@ -579,7 +579,7 @@ function saveHistory(score, symbol) {
   const key   = 'tc_history_' + today;
   const hist  = ((v)=>Array.isArray(v)?v:[])(JSON.parse(localStorage.getItem(key)||'[]'));
   hist.push({ score, symbol, time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
-  localStorage.setItem(key, JSON.stringify(hist));
+  localStorage.setItem(key, JSON.stringify(hist.slice(-50)));   // a day of repeat scoring must not grow without limit
   renderHistory();
 }
 
@@ -658,5 +658,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
