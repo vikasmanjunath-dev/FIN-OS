@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -48,7 +49,7 @@ export default function InsuranceHub() {
               const meta = POLICY_META[p.type as keyof typeof POLICY_META];
               return (
                 <View key={p.id} style={s.polRow}>
-                  <Text style={s.polName}>{meta?.icon ?? '📄'} {meta?.label ?? String(p.type)} · {p.provider || 'Insurer not recorded'}</Text>
+                  <IconText style={s.polName} text={`${meta?.icon ?? '📄'} ${meta?.label ?? String(p.type)} · ${p.provider || 'Insurer not recorded'}`} />
                   <Text style={Typography.caption}>
                     {pr.total ? `${pr.checked} of ${pr.total} questions looked at${pr.concerns ? ` · ${pr.concerns} need a look` : ''}` : 'No questions for this type'}
                   </Text>
@@ -113,7 +114,7 @@ export default function InsuranceHub() {
             accessibilityRole="button" accessibilityLabel={`${c.label}, ${n ? `${n} recorded` : 'none recorded'}`}>
             <Card>
               <View style={s.rowHead}>
-                <Text style={s.title}>{c.hub?.icon ?? '🛡️'} {c.label}</Text>
+                <IconText style={s.title} text={`${c.hub?.icon ?? '🛡️'} ${c.label}`} />
                 <Pill text={n ? `${n} recorded` : 'None recorded'} color={n ? Colors.teal : Colors.textMuted} />
               </View>
               <Text style={s.body}>{c.summary}</Text>
