@@ -1,5 +1,7 @@
 # Arya AI — Complete Reference
 
+> Checked 2026-12-28: these names appear nowhere in the source code (documentation files excluded): `buildMyTab`, `wireMyTab`, `buildMySection`, `wireMySection`. Treat the parts that cite them as out of date.
+
 > Version: 7.0 | Date: July 14, 2026  
 > File: `js/arya-sidebar-panel.js` · **7,945 lines** · IIFE `'use strict'`
 
