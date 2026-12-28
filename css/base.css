@@ -150,10 +150,26 @@ textarea:focus-visible,
   box-shadow: 0 0 0 4px var(--accent-soft, rgba(79,124,255,0.20));
 }
 
+/* Token addendum A-01: info colour as TEXT on light surfaces (#0284c7 is 4.1:1).
+   Derived from existing tokens; dark mode keeps --color-info (8.3:1). */
+:root[data-theme="light"] { --info-ink: color-mix(in srgb, var(--color-info) 80%, var(--text-primary)); }
+
+/* A-02: brand blue as a FILL under white text (#4F7CFF gives 3.71:1; this gives about 4.8:1). */
+:root { --accent-fill: color-mix(in srgb, var(--accent-primary) 85%, black); }
+
+/* Step 3b: many page and widget rules say `outline: none`, some at ID level, and beat
+   steps 2 and 3. This puts the keyboard ring back above them. The `:not(#id)` pair
+   raises specificity and leaves the two widgets with their own ring (below) alone.
+   !important is needed because inline `style="outline:none"` beats any selector. */
+html:not([data-focus-source="mouse"]) :focus-visible:not(#finos-fab):not(#fs-toggle):not(#fs-input) {
+  outline: 2px solid var(--accent, #4F7CFF) !important;
+  outline-offset: 2px;
+}
+
 /* Step 4: High-contrast mode — always show full ring */
 @media (forced-colors: active) {
-  :focus-visible {
-    outline: 3px solid ButtonText;
+  html:not([data-focus-source="mouse"]) :focus-visible:not(#finos-fab):not(#fs-toggle):not(#fs-input) {
+    outline: 3px solid ButtonText !important;
     outline-offset: 3px;
   }
 }
@@ -372,7 +388,7 @@ html[data-theme="light"] {
   text-decoration: none;
 
   /* Initial State */
-  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -532,4 +548,34 @@ html[data-theme="light"] {
    also applies on pages that only load base.css. */
 @media (max-width: 400px) {
   .mob-topbar .mob-logo-text { text-align: left !important; }
+}
+
+/* TARGET SIZE FLOOR (WCAG 2.5.8, 24x24 CSS px): controls the Dec 2026 audit found smaller. */
+button[data-speed], button[data-tf], button[data-target], button[data-view], #indBtn,
+.tb-back, .hero-cta, #g-amt-1, a.nav-item, .bg-white\/10:is(button, a), .bg-green-500\/20:is(button, a) {
+  min-height: 24px;
+  min-width: 24px;
+}
+/* text-sized controls: vertical padding widens the touch area without moving the line */
+#forgotPasswordLink, #skipLink, .dash-section-link, .dl-back { padding-block: 4px; }
+.finos-toast__close, #scenarioSelect, #resetCapitalBtn, #guideDismiss { min-width: 24px; min-height: 24px; }
+a.tb-back, a.nav-item.hover\:text-white:not(.flex) { display: inline-flex; align-items: center; }
+
+/* The floating back button covered the bottom tabs on phones: lift it above them. */
+@media (max-width: 768px) {
+  #floatBackBtn { left: 16px !important; bottom: calc(136px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* Skip link and screen-reader-only text for pages that do not load ui.js. */
+.finos-skip-link { position: absolute; left: 8px; top: -60px; z-index: 10000; padding: 10px 14px; border-radius: 8px; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-soft); }
+.finos-skip-link:focus { top: 8px; }
+.finos-sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Date and time fields keep focus on an inner segment, so :focus-visible misses the field itself. */
+html:not([data-focus-source="mouse"]) input:is([type="date"], [type="month"], [type="time"], [type="datetime-local"]):focus { outline: 2px solid var(--accent, #4F7CFF) !important; outline-offset: 2px; }
+
+/* Forced colours drop fills, so every button needs an edge of its own. */
+@media (forced-colors: active) {
+  button, [role="button"], input[type="submit"] { border: 1px solid ButtonText !important; }
+  [aria-selected="true"], [aria-pressed="true"], button.active { border-width: 3px !important; }
 }
