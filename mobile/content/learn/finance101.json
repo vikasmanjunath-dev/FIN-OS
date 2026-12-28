@@ -7,7 +7,7 @@
   {
    "blocks": [
     {
-     "line": 151,
+     "line": 152,
      "t": "p",
      "text": "Before money becomes numbers, it becomes behavior."
     }
@@ -17,74 +17,74 @@
   {
    "blocks": [
     {
-     "line": 159,
+     "line": 160,
      "t": "p",
      "text": "If your salary comes on the 1st and vanishes by the 15th, this page is for you."
     },
     {
-     "line": 160,
+     "line": 161,
      "t": "p",
      "text": "We are not here to sell you insurance. We are here to fix the operating system in your head."
     },
     {
-     "line": 169,
+     "line": 170,
      "t": "p",
      "text": "Module 01"
     }
    ],
    "heading": "⚠️ The Reality Check",
-   "line": 158
+   "line": 159
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 174,
+     "line": 175,
      "t": "h",
      "text": "🚫 The Lie"
     },
     {
-     "line": 175,
+     "line": 176,
      "t": "p",
      "text": "\"Paisa haath ka mail hai\" (Money is dirt). Yet, everyone panics when it's gone."
     },
     {
      "level": 3,
-     "line": 176,
+     "line": 177,
      "t": "h",
      "text": "✅ The FIN-OS Truth"
     },
     {
-     "line": 177,
+     "line": 178,
      "t": "p",
      "text": "Money is Stored Energy. It is your time and effort frozen into a number. If you waste money, you are burning your own life hours."
     },
     {
      "kind": "note",
-     "line": 181,
+     "line": 182,
      "t": "callout",
      "text": "Income: The river (Salary, Rent).\nWealth: The Dam (Assets, FD, Stocks).\nHigh Salary + Zero Assets = Poor with an iPhone.",
      "title": "Income vs Wealth"
     },
     {
-     "line": 195,
+     "line": 196,
      "t": "p",
      "text": "Module 02"
     }
    ],
    "heading": "What is Money?",
-   "line": 170
+   "line": 171
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 206,
+     "line": 207,
      "t": "h",
      "text": "The \"Log Kya Kahenge\" Tax"
     },
     {
-     "line": 207,
+     "line": 208,
      "t": "p",
      "text": "Society rewards appearance, not stability. You buy things to impress people you don't even like."
     },
@@ -93,248 +93,248 @@
       "🍔 Needs: Roti, Kapda, Makaan, Wifi.",
       "🚗 Wants (Disguised): \"Car is required for status\", \"New phone for work\", \"Grand wedding for parents\"."
      ],
-     "line": 210,
+     "line": 211,
      "t": "ul"
     },
     {
      "kind": "note",
-     "line": 216,
+     "line": 217,
      "t": "callout",
      "text": "EMI isn't affordability. It is future income spent today.\nBuying a sofa on EMI? You just sold your freedom for foam.",
      "title": "💀 The EMI Disease"
     },
     {
-     "line": 225,
+     "line": 226,
      "t": "p",
      "text": "Module 03"
     }
    ],
    "heading": "Spending: The Silent Killer",
-   "line": 196
+   "line": 197
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 234,
+     "line": 235,
      "t": "h",
      "text": "Bad Debt"
     },
     {
-     "line": 235,
+     "line": 236,
      "t": "p",
      "text": "The Definition"
     },
     {
-     "line": 236,
+     "line": 237,
      "t": "p",
      "text": "Wealth Destroyer"
     },
     {
-     "line": 237,
+     "line": 238,
      "t": "p",
      "text": "Any loan taken for a depreciating asset or lifestyle. It steals from your future."
     },
     {
-     "line": 239,
+     "line": 240,
      "t": "p",
      "text": "🚗 Car Loan 📱 iPhone EMI 💍 Personal Loan"
     },
     {
      "level": 3,
-     "line": 247,
+     "line": 248,
      "t": "h",
      "text": "Good Debt"
     },
     {
-     "line": 248,
+     "line": 249,
      "t": "p",
      "text": "The Definition"
     },
     {
-     "line": 249,
+     "line": 250,
      "t": "p",
      "text": "Leverage"
     },
     {
-     "line": 250,
+     "line": 251,
      "t": "p",
      "text": "A loan that increases your income or net worth over time. Ideally, someone else pays it off."
     },
     {
-     "line": 252,
+     "line": 253,
      "t": "p",
      "text": "🎓 Education Loan 🏭 Business Loan 🏠 Rental Property"
     },
     {
      "level": 3,
-     "line": 260,
+     "line": 261,
      "t": "h",
      "text": "The Ugly Trap"
     },
     {
-     "line": 261,
+     "line": 262,
      "t": "p",
      "text": "The Killer"
     },
     {
-     "line": 262,
+     "line": 263,
      "t": "p",
      "text": "\"Minimum Due\""
     },
     {
-     "line": 263,
+     "line": 264,
      "t": "p",
      "text": "Paying only the minimum due lets interest continue to accrue. The rate and charges depend on the card issuer and your agreement; check the card’s current terms and try to pay the full statement balance."
     },
     {
-     "line": 265,
+     "line": 266,
      "t": "p",
      "text": "💳 Revolving Credit 🎰 BNPL (Buy Now Pay Later)"
     },
     {
-     "line": 275,
+     "line": 276,
      "t": "p",
      "text": "Module 04"
     }
    ],
    "heading": "Debt: The Good, The Bad, The Ugly",
-   "line": 226
+   "line": 227
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 280,
+     "line": 281,
      "t": "h",
      "text": "Why Indians Save Emotionally"
     },
     {
-     "line": 281,
+     "line": 282,
      "t": "p",
      "text": "We save for Marriages and Gold (Emotion), but ignore Inflation and Emergencies (Logic)."
     },
     {
      "kind": "note",
-     "line": 285,
+     "line": 286,
      "t": "callout",
      "text": "This is not \"Savings\". This is Survival Money.\n- Amount: 6 Months of Expenses (Rent + Food + EMI).\n- Location: Liquid Fund or Separate Bank Account.\n- Rule: Do not touch unless you lose your job or land in a hospital.",
      "title": "🛡️ The Emergency Fund Rule"
     },
     {
-     "line": 304,
+     "line": 305,
      "t": "p",
      "text": "Module 06"
     }
    ],
    "heading": "Saving: The Financial Airbag",
-   "line": 276
+   "line": 277
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 313,
+     "line": 314,
      "t": "h",
      "text": "The House"
     },
     {
-     "line": 314,
+     "line": 315,
      "t": "p",
      "text": "Is it an Asset?"
     },
     {
-     "line": 315,
+     "line": 316,
      "t": "p",
      "text": "NO (Mostly)"
     },
     {
-     "line": 316,
+     "line": 317,
      "t": "p",
      "text": "If you live in it, it takes money out of your pocket (Maintenance, Tax, EMI). It's a Liability."
     },
     {
      "level": 3,
-     "line": 321,
+     "line": 322,
      "t": "h",
      "text": "The Car"
     },
     {
-     "line": 322,
+     "line": 323,
      "t": "p",
      "text": "Is it an Asset?"
     },
     {
-     "line": 323,
+     "line": 324,
      "t": "p",
      "text": "NEVER"
     },
     {
-     "line": 324,
+     "line": 325,
      "t": "p",
      "text": "A car is a useful asset that usually depreciates over time. The rate depends on the model, condition, use, and resale market; it is not a fixed immediate loss."
     },
     {
      "level": 3,
-     "line": 329,
+     "line": 330,
      "t": "h",
      "text": "Gold Jewelry"
     },
     {
-     "line": 330,
+     "line": 331,
      "t": "p",
      "text": "Is it an Asset?"
     },
     {
-     "line": 331,
+     "line": 332,
      "t": "p",
      "text": "EMOTIONAL"
     },
     {
-     "line": 332,
+     "line": 333,
      "t": "p",
      "text": "Jewellery can include making charges and resale deductions. Compare the full purchase and resale terms. A Sovereign Gold Bond, a gold ETF, and app-based digital gold are different products with different risks."
     },
     {
      "level": 3,
-     "line": 337,
+     "line": 338,
      "t": "h",
      "text": "Stocks / Mutual Funds"
     },
     {
-     "line": 338,
+     "line": 339,
      "t": "p",
      "text": "Is it an Asset?"
     },
     {
-     "line": 339,
+     "line": 340,
      "t": "p",
      "text": "YES"
     },
     {
-     "line": 340,
+     "line": 341,
      "t": "p",
      "text": "Some assets may generate income or appreciate over time, but each has costs and risks. Choose based on your goals, time horizon, and ability to absorb losses."
     },
     {
-     "line": 348,
+     "line": 349,
      "t": "p",
      "text": "Module 07"
     }
    ],
    "heading": "Investing: Assets vs Liabilities",
-   "line": 305
+   "line": 306
   },
   {
    "blocks": [
     {
-     "line": 355,
+     "line": 356,
      "t": "p",
      "text": "Age 20-25"
     },
     {
      "level": 3,
-     "line": 356,
+     "line": 357,
      "t": "h",
      "text": "The Rookie"
     },
@@ -344,17 +344,17 @@
       "✅ Build Skills > Savings.",
       "✅ Start a small SIP (Habit building)."
      ],
-     "line": 358,
+     "line": 359,
      "t": "ul"
     },
     {
-     "line": 365,
+     "line": 366,
      "t": "p",
      "text": "Age 26-35"
     },
     {
      "level": 3,
-     "line": 366,
+     "line": 367,
      "t": "h",
      "text": "The Grinder"
     },
@@ -364,17 +364,17 @@
       "✅ Buy Term Insurance (Before it gets expensive).",
       "✅ Review EPF and PPF as separate products; their contribution, withdrawal, and tax rules differ. Check the current rules before choosing."
      ],
-     "line": 368,
+     "line": 369,
      "t": "ul"
     },
     {
-     "line": 375,
+     "line": 376,
      "t": "p",
      "text": "Age 36-45"
     },
     {
      "level": 3,
-     "line": 376,
+     "line": 377,
      "t": "h",
      "text": "The Family Anchor"
     },
@@ -384,17 +384,17 @@
       "✅ Clear bad debts (Credit cards/Personal loans).",
       "✅ Increase Health Cover."
      ],
-     "line": 378,
+     "line": 379,
      "t": "ul"
     },
     {
-     "line": 385,
+     "line": 386,
      "t": "p",
      "text": "Age 46+"
     },
     {
      "level": 3,
-     "line": 386,
+     "line": 387,
      "t": "h",
      "text": "The Monk"
     },
@@ -404,165 +404,165 @@
       "✅ Shift Equity to Debt (Protect capital).",
       "✅ Plan Estate/Will."
      ],
-     "line": 388,
+     "line": 389,
      "t": "ul"
     },
     {
-     "line": 400,
+     "line": 401,
      "t": "p",
      "text": "Module 08"
     }
    ],
    "heading": "Life Stages: The Roadmap",
-   "line": 349
+   "line": 350
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 405,
+     "line": 406,
      "t": "h",
      "text": "Your Salary grows 8%. Expenses grow 12%."
     },
     {
-     "line": 406,
+     "line": 407,
      "t": "p",
      "text": "You are getting poorer silently. This is called Lifestyle Inflation."
     },
     {
-     "line": 407,
+     "line": 408,
      "t": "p",
      "text": "CPI tracks a defined basket of household goods and services. Your personal cost changes depend on your own spending mix; school, healthcare, and food costs may move differently."
     },
     {
-     "line": 409,
+     "line": 410,
      "t": "p",
      "text": "💭 Think: What did a Samosa cost 10 years ago? What does it cost now?"
     },
     {
-     "line": 414,
+     "line": 415,
      "t": "p",
      "text": "Illustrative index only; these values are not official CPI data or a measured household sample."
     },
     {
-     "line": 421,
+     "line": 422,
      "t": "p",
      "text": "Module 09"
     }
    ],
    "heading": "Inflation: The Invisible Thief",
-   "line": 401
+   "line": 402
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 430,
+     "line": 431,
      "t": "h",
      "text": "The Poor Mindset"
     },
     {
-     "line": 431,
+     "line": 432,
      "t": "p",
      "text": "The Belief"
     },
     {
-     "line": 432,
+     "line": 433,
      "t": "p",
      "text": "\"If I earn more, I will save more.\""
     },
     {
-     "line": 433,
+     "line": 434,
      "t": "p",
      "text": "Reality: Parkinson’s Law. As income rises, your expenses will rise to match it immediately. You stay broke at a higher level."
     },
     {
      "level": 3,
-     "line": 438,
+     "line": 439,
      "t": "h",
      "text": "The Rich Mindset"
     },
     {
-     "line": 439,
+     "line": 440,
      "t": "p",
      "text": "The Habit"
     },
     {
-     "line": 440,
+     "line": 441,
      "t": "p",
      "text": "\"Pay Yourself First\""
     },
     {
-     "line": 441,
+     "line": 442,
      "t": "p",
      "text": "Reality: Invest 20% the moment salary hits. Spend whatever is left. Wealth is what you don't see (Investments), not what you show (Gadgets)."
     },
     {
      "level": 3,
-     "line": 446,
+     "line": 447,
      "t": "h",
      "text": "The \"Sharmaji\" Trap"
     },
     {
-     "line": 447,
+     "line": 448,
      "t": "p",
      "text": "The Trigger"
     },
     {
-     "line": 448,
+     "line": 449,
      "t": "p",
      "text": "Social Comparison"
     },
     {
-     "line": 449,
+     "line": 450,
      "t": "p",
      "text": "Reality: You buy things you don't need, with money you don't have, to impress people you don't even like. Status games have no winners."
     },
     {
      "level": 3,
-     "line": 454,
+     "line": 455,
      "t": "h",
      "text": "The FOMO Disease"
     },
     {
-     "line": 455,
+     "line": 456,
      "t": "p",
      "text": "The Trigger"
     },
     {
-     "line": 456,
+     "line": 457,
      "t": "p",
      "text": "\"Everyone is buying Crypto/Options\""
     },
     {
-     "line": 457,
+     "line": 458,
      "t": "p",
      "text": "Reality: You only hear about their wins, never their losses. Investing based on excitement is gambling. Boring is profitable."
     },
     {
      "level": 3,
-     "line": 462,
+     "line": 463,
      "t": "h",
      "text": "Retail Therapy"
     },
     {
-     "line": 463,
+     "line": 464,
      "t": "p",
      "text": "The Trigger"
     },
     {
-     "line": 464,
+     "line": 465,
      "t": "p",
      "text": "Instant Gratification"
     },
     {
-     "line": 465,
+     "line": 466,
      "t": "p",
      "text": "Reality: The happiness of a new purchase lasts 48 hours. The pain of the EMI lasts 12 months. Choose your pain wisely."
     }
    ],
    "heading": "Psychology: The Core DNA",
-   "line": 422
+   "line": 423
   }
  ],
  "source": "html/finance101.html",
