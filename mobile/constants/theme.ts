@@ -2,37 +2,48 @@
 // Mirrors css/design-tokens.css from the web app
 
 export const Colors = {
-  // Backgrounds
-  bg:        '#080B14',   // page background
-  surface:   '#0D1117',   // card surface
-  surfaceAlt:'#111827',   // elevated card
-  overlay:   'rgba(255,255,255,0.03)',
+  // Backgrounds: the website's navy (css/landing2.css), so app and site read as one product
+  bg:        '#040A1B',
+  surface:   '#0B1531',
+  surfaceAlt:'#121F43',
+  overlay:   'rgba(255,255,255,0.04)',
 
   // Borders
-  border:    'rgba(255,255,255,0.06)',
-  borderMed: 'rgba(255,255,255,0.12)',
-  borderHi:  'rgba(255,255,255,0.20)',
+  border:    'rgba(255,255,255,0.09)',
+  borderMed: 'rgba(255,255,255,0.16)',
+  borderHi:  'rgba(255,255,255,0.24)',
 
-  // Brand accents
-  cyan:      '#00D4FF',
-  teal:      '#22D3A6',
-  purple:    '#7B2FF7',
-  purpleInk: '#B28CFF',   // purple for TEXT on dark surfaces (7.6:1; #7B2FF7 is 3.4:1 and only fine for fills)
-  gold:      '#F0A500',
-  red:       '#FF4444',
-  orange:    '#FF6B35',
+  // Brand accents. The names are kept (screens already use them); `cyan` is the primary tint, now lime.
+  cyan:      '#B6FF3B',
+  teal:      '#3DDC97',
+  purple:    '#4F7CFF',
+  purpleInk: '#9DB5FF',   // blue for TEXT on dark surfaces; #4F7CFF is for fills
+  gold:      '#FFC24B',
+  red:       '#FF6B75',
+  orange:    '#FF8A4C',
 
   // Text
-  textPrimary: '#F5F7FA',
-  textMuted:   '#8892A4',
-  textDim:     'rgba(255,255,255,0.50)',   // 5.3:1 on bg; 0.30 was 2.6:1 and failed contrast for text
+  textPrimary: '#EAF0FF',
+  textMuted:   '#96A6CC',
+  textDim:     'rgba(255,255,255,0.55)',
 
   // Gradients (as arrays for LinearGradient)
-  gradientCard:  ['#0D1117', '#111827'] as const,
-  gradientCyan:  ['rgba(0,212,255,0.15)', 'rgba(0,212,255,0.0)'] as const,
-  gradientTeal:  ['rgba(34,211,166,0.15)', 'rgba(34,211,166,0.0)'] as const,
-  gradientPurple:['rgba(123,47,247,0.15)', 'rgba(123,47,247,0.0)'] as const,
+  gradientCard:  ['#0B1531', '#121F43'] as const,
+  gradientCyan:  ['rgba(182,255,59,0.15)', 'rgba(182,255,59,0.0)'] as const,
+  gradientTeal:  ['rgba(61,220,151,0.15)', 'rgba(61,220,151,0.0)'] as const,
+  gradientPurple:['rgba(79,124,255,0.15)', 'rgba(79,124,255,0.0)'] as const,
 };
+
+/** The lime score block stays lime in both themes; lib/themeCore.ts leaves these values alone. */
+export const Brand = {
+  lime: '#B8FF3C',
+  ink: '#07122B',
+  edge: '#679A0F',                  // the pressable ledge under the navy button on the lime block
+  track: 'rgba(7,18,43,0.14)',
+};
+
+/** Manrope + JetBrains Mono, as on the website. lib/theme.ts picks the Manrope file from each style's fontWeight. */
+export const Fonts = { mono: 'JetBrainsMono_800ExtraBold' };
 
 export const Spacing = {
   xs:  4,
@@ -44,27 +55,28 @@ export const Spacing = {
 };
 
 export const Radii = {
-  sm:  8,
-  md:  12,
-  lg:  16,
-  xl:  24,
+  sm:  10,
+  md:  16,
+  lg:  22,
+  xl:  30,
   full: 9999,
 };
 
 export const Typography = {
   h1: { fontSize: 28, fontWeight: '800' as const, color: Colors.textPrimary },
   h2: { fontSize: 22, fontWeight: '700' as const, color: Colors.textPrimary },
-  h3: { fontSize: 18, fontWeight: '700' as const, color: Colors.textPrimary },
+  h3: { fontSize: 19, fontWeight: '800' as const, color: Colors.textPrimary },
   body: { fontSize: 14, fontWeight: '400' as const, color: Colors.textPrimary },
   caption: { fontSize: 12, fontWeight: '400' as const, color: Colors.textMuted },
-  label: { fontSize: 11, fontWeight: '600' as const, color: Colors.textMuted, letterSpacing: 0.8, textTransform: 'uppercase' as const },
+  label: { fontSize: 13, fontWeight: '700' as const, color: Colors.textMuted },
   mono: { fontSize: 13, fontFamily: 'monospace' as const, color: Colors.textPrimary },
 };
 
 /** Shared button geometry. Every button is at least 48 px tall (Apple asks 44 pt, Android 48 dp), uses the same corner radius and the
  *  same label size, so screens stop inventing their own. Colours stay per screen (the accent of the feature it belongs to). */
 export const Btn = {
-  base: { minHeight: 48, borderRadius: Radii.md, paddingHorizontal: Spacing.md, paddingVertical: 12, alignItems: 'center' as const, justifyContent: 'center' as const, flexDirection: 'row' as const, gap: Spacing.sm },
+  base: { minHeight: 48, borderRadius: Radii.md, paddingHorizontal: Spacing.md, paddingVertical: 12, alignItems: 'center' as const, justifyContent: 'center' as const, flexDirection: 'row' as const, gap: Spacing.sm,
+    borderBottomWidth: 4, borderBottomColor: 'rgba(0,0,0,0.24)' },   // the chunky ledge: every button looks pressable
   text: { fontSize: 15, fontWeight: '800' as const },
   small: { minHeight: 44, borderRadius: Radii.full, paddingHorizontal: Spacing.md, paddingVertical: 8, alignItems: 'center' as const, justifyContent: 'center' as const },
   link: { minHeight: 44, justifyContent: 'center' as const },
@@ -84,7 +96,7 @@ export const Semantic = {
  *  Weights are limited to 400 / 500 / 600 / 700. */
 export const Type = {
   largeTitle: { fontSize: 34, lineHeight: 41, fontWeight: '700' as const, letterSpacing: -0.7, color: Colors.textPrimary },
-  title1:     { fontSize: 28, lineHeight: 34, fontWeight: '700' as const, letterSpacing: -0.5, color: Colors.textPrimary },
+  title1:     { fontSize: 28, lineHeight: 36, fontWeight: '800' as const, letterSpacing: -0.5, color: Colors.textPrimary },
   title2:     { fontSize: 22, lineHeight: 28, fontWeight: '700' as const, letterSpacing: -0.35, color: Colors.textPrimary },
   title3:     { fontSize: 20, lineHeight: 25, fontWeight: '600' as const, letterSpacing: -0.25, color: Colors.textPrimary },
   headline:   { fontSize: 16, lineHeight: 21, fontWeight: '600' as const, color: Colors.textPrimary },
