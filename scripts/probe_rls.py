@@ -18,6 +18,14 @@ def tables():
     return sorted(set(re.findall(r"(?im)^\s*create table (?:if not exists )?(?:public\.)?(\w+)", sql)))
 
 
+def elsewhere():
+    """Tables the live project may hold that supabase/*.sql does not create: other schema files, and names only the apps use."""
+    others = [ROOT / "services" / "alerts" / "schema.sql", ROOT / "voiceagent" / "schema.sql"]
+    sql = "\n".join(p.read_text() for p in others if p.exists())
+    found = re.findall(r"(?im)^\s*create table (?:if not exists )?(?:public\.)?(\w+)", sql)
+    return sorted((set(found) | {"user_context", "financial_profiles"}) - set(tables()))
+
+
 def config():
     js = (ROOT / "js" / "supabase-config.js").read_text()
     return (re.search(r"SUPABASE_URL\s*=\s*'([^']+)'", js)[1],
@@ -50,10 +58,13 @@ def verdict(status, count):
 def main(get=fetch):
     url, key = config()
     bad = 0
-    for t in tables():
+    extra = elsewhere()
+    for t in tables() + extra:
         status, count = get(url, key, t)
         v = verdict(status, count)
-        bad += v != "PASS"
+        if status == 404 and t in extra:
+            v = "ABSENT"  # not in this project, so nothing to leak
+        bad += v not in ("PASS", "ABSENT")
         print(f"{v:7} {t} (http {status}, visible rows {count})")
     return 1 if bad else 0
 
