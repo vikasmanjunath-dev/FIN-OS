@@ -1,10 +1,13 @@
-/**
- * Vault boot gate — must be the FIRST script in <head>.   (v1.0, ~1 KB)
- *
- * If the passcode lock is on and this tab hasn't been unlocked, stop the page right here and show the lock screen.
- * Stopping matters: otherwise every tracker script would run against empty storage and might write defaults or
- * sync "empty" data to the cloud. When the lock is off (the default), this does nothing and costs nothing.
- */
+/** Vault boot gate: the FIRST script in <head>. With the passcode lock on and this tab not unlocked, stop the page here, so no
+ *  tracker script runs against empty storage, and show the lock screen. Also stands in memory storage when storage is blocked. */
+try { window.localStorage.length; } catch (e) {
+  ['localStorage', 'sessionStorage'].forEach((name) => {
+    const m = new Map();
+    Object.defineProperty(window, name, { value: { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)),
+      removeItem: (k) => m.delete(k), clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } } });
+  });
+  addEventListener('DOMContentLoaded', () => document.body.prepend(Object.assign(document.createElement('p'), { textContent: 'Your browser is blocking storage: nothing you enter here will be saved.' })));
+}
 (function () {
   try {
     if (!localStorage.getItem('finos_vault_meta')) return;            // lock not enabled
