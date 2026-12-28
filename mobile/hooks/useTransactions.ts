@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { onTrackersPulled } from '@/lib/trackerSyncStore';
 import { IndexedTxn } from '@/lib/budget';
-import { loadTransactions, addTransaction, updateTransaction, removeTransaction, TxnInput } from '@/lib/txnStorage';
+import { loadTransactions, addTransaction, updateTransaction, removeTransaction, restoreTransaction, setSplits, Removed, TxnInput } from '@/lib/txnStorage';
 import { loadTrackerData, persistDerived } from '@/lib/trackerStorage';
 import { syncRecurring } from '@/lib/recurringStorage';
 
@@ -37,5 +37,9 @@ export function useTransactions() {
   const update = useCallback(async (id: string, e: TxnInput) => { const ok = await updateTransaction(id, e); await after(); return ok; }, [after]);
   const remove = useCallback(async (id: string) => { const ok = await removeTransaction(id); await after(); return ok; }, [after]);
 
-  return { txns, loaded, add, update, remove, reload };
+  const restore = useCallback(async (r: Removed) => { await restoreTransaction(r); await after(); }, [after]);
+
+  const split = useCallback(async (id: string, parts: Parameters<typeof setSplits>[1]) => { const ok = await setSplits(id, parts); await after(); return ok; }, [after]);
+
+  return { txns, loaded, add, update, remove, restore, split, reload };
 }
