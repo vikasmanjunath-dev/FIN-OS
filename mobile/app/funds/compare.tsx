@@ -59,7 +59,8 @@ export default function FundCompare() {
           </TouchableOpacity>
         </Card>
       ) : null}
-      {items && items.length === 1 ? <Card><Text style={s.body}>One fund chosen. Add one or two more from the search to compare.</Text></Card> : null}
+      {items && items.length === 1 ? <Card><Text style={s.body}>One fund chosen. Add one or two more from the search to compare.</Text>
+        <TouchableOpacity style={{ marginTop: Spacing.sm }} onPress={() => load()} accessibilityRole="button"><Text style={s.body}>Try again</Text></TouchableOpacity></Card> : null}
       {missing.length > 0 ? <Card accent={Colors.gold}><Text style={s.body}>No data found for scheme code{missing.length > 1 ? 's' : ''} {missing.join(', ')}. Remove {missing.length > 1 ? 'them' : 'it'} from the list.</Text></Card> : null}
 
       {items && items.map(({ rec, stale }) => (
