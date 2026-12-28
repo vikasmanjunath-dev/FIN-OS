@@ -5,7 +5,7 @@
 <head>
 <script src="../js/finos-vault-boot.js"></script>
 <script>
-(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
+(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/theme.css?v=2">
   <link rel="stylesheet" href="../css/insight-cards.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" crossorigin="anonymous"></script><script src="../js/finos-a11y.js"></script>
   <script src="../js/supabase-config.js"></script>
   <script src="../js/finos-taxdates.js"></script>
   <script src="../js/finos-context.js?v=4" defer></script>
@@ -387,6 +387,7 @@ body:not([data-filled]) .dash-header ~ * { visibility: hidden; animation: finos-
 /* the badges wrap while their text loads: keep room for two rows on a phone */
 @media (max-width: 640px) { .dash-meta { min-height: 53px; align-content: flex-start; } }</style>
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 
 <body>
@@ -533,28 +534,28 @@ body:not([data-filled]) .dash-header ~ * { visibility: hidden; animation: finos-
       <div class="kpi-grid">
 
         <div class="kpi-card" style="--kpi-color:#4ade80">
-          <p class="kpi-label">💚 Health Score</p>
+          <p class="kpi-label">Health Score</p>
           <div class="kpi-value" id="kpi-health">—</div>
           <div class="kpi-delta" id="kpi-health-delta">Calculating…</div>
           <span class="kpi-bg-icon">💚</span>
         </div>
 
         <div class="kpi-card" style="--kpi-color:#4f7cff">
-          <p class="kpi-label">💰 Est. Net Worth</p>
+          <p class="kpi-label">Est. Net Worth</p>
           <div class="kpi-value" id="kpi-networth">—</div>
           <div class="kpi-delta" id="kpi-networth-delta">Add finances to track</div>
           <span class="kpi-bg-icon">📈</span>
         </div>
 
         <div class="kpi-card" style="--kpi-color: var(--accent-secondary)">
-          <p class="kpi-label">🏦 Savings Rate</p>
+          <p class="kpi-label">Savings Rate</p>
           <div class="kpi-value" id="kpi-savings">—</div>
           <div class="kpi-delta" id="kpi-savings-delta">vs 20% target</div>
           <span class="kpi-bg-icon">💹</span>
         </div>
 
         <div class="kpi-card" style="--kpi-color:#f0a500">
-          <p class="kpi-label">🔥 FIRE Progress</p>
+          <p class="kpi-label">FIRE Progress</p>
           <div class="kpi-value" id="kpi-fire">—</div>
           <div class="kpi-delta" id="kpi-fire-delta">Financial independence</div>
           <span class="kpi-bg-icon">🎯</span>
@@ -797,6 +798,8 @@ body:not([data-filled]) .dash-header ~ * { visibility: hidden; animation: finos-
       else if (health >= 60) { d.className = 'kpi-delta up';   d.textContent = '↑ Good standing'; }
       else if (health >= 40) { d.className = 'kpi-delta';      d.textContent = '→ Room to improve'; }
       else                   { d.className = 'kpi-delta down'; d.textContent = '↓ Needs attention'; }
+    } else {
+      document.getElementById('kpi-health-delta').textContent = 'Not scored yet';
     }
     if (netWorth > 0) {
       document.getElementById('kpi-networth').textContent = fmt(netWorth);
@@ -879,8 +882,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
 </script>
 <script src="../js/finos-format.js"></script>
-<script src="../js/finos-budget.js"></script>
-<script src="../js/finos-budget-ui.js"></script>
+<script src="../js/finos-budget.js"></script><script src="../js/finos-sample.js" defer></script><script src="../js/finos-today.js" defer></script>
+<script>/* after ready: the card mounts itself and nothing else calls it */
+document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { var s = document.createElement('script'); s.src = '../js/finos-budget-ui.js'; document.body.appendChild(s); }, 0); });</script>
 <script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||(!m.matches&&!/[?&]add=expense/.test(location.search)))return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
