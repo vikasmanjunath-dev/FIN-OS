@@ -370,7 +370,7 @@ window.fetchLTP = async function() {
   const statusEl = G('ltp-status');
   if (statusEl) statusEl.innerHTML = '<span class="ltp-status manual">⏳ Fetching...</span>';
   try {
-    const resp = await fetch(`https://www.google.com/finance/quote/${symbol}:NSE`);
+    const resp = await fetch(`https://www.google.com/finance/quote/${symbol}:NSE`, { signal: AbortSignal.timeout(10000) });
     if (statusEl) statusEl.innerHTML = '<span class="ltp-status manual">Manual entry</span>';
     showToast('Use manual LTP — live fetch requires API key', 'warn');
   } catch {
