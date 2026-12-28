@@ -469,7 +469,7 @@ input[type=range]::-webkit-slider-thumb{
   /* Collapse to chat + status only, hide memory panel */
   #app {
     grid-template-columns: 1fr 170px;
-    grid-template-rows: 54px 1fr 110px;
+    grid-template-rows: 54px minmax(0,1fr) auto;
   }
   #panel-left { display: none; }
   #panel-mid  { grid-column: 1; grid-row: 2; }
@@ -481,14 +481,19 @@ input[type=range]::-webkit-slider-thumb{
 @media (max-width: 420px) {
   /* Single-column: hide status panel too, full-width chat */
   #app {
-    grid-template-columns: 1fr;
-    grid-template-rows: 54px 1fr 110px;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: 54px minmax(0,1fr) auto;
   }
   #panel-left  { display: none; }
   #panel-right { display: none; }
   #panel-mid   { grid-column: 1; grid-row: 2; }
   #bar         { grid-column: 1; }
-  #topbar      { grid-column: 1; }
+  #topbar      { grid-column: 1; padding: 0 10px; gap: 8px; overflow-x: auto; }
+  #bar         { padding: 8px 10px; gap: 6px; min-width: 0; flex-wrap: wrap; align-content: center; }
+  #bar .modetabs { flex: 1 0 100%; flex-direction: row; }
+  #bar .btn    { flex: 1 0 44px; min-height: 44px; }
+  #inp         { flex: 1 0 100%; min-width: 0; height: 56px; }
+  .logo span   { display: none; }
 }
 </style>
 </head>
