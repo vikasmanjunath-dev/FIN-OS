@@ -72,12 +72,25 @@ export function updateSubscription(id: string, patch: Partial<SubscriptionInput>
   });
 }
 
-export function removeSubscription(id: string): Promise<boolean> {
+/** The record that was taken out and where it sat, so a delete can be undone. */
+export interface RemovedSubscription { record: Subscription; index: number }
+
+export function removeSubscription(id: string): Promise<RemovedSubscription | null> {
   return exclusive(async () => {
     const list = await readStrict();
-    const next = list.filter(s => s.id !== id);
-    if (next.length === list.length) return false;
-    await writeAll(next);
-    return true;
+    const index = list.findIndex(s => s.id === id);
+    if (index < 0) return null;
+    const [record] = list.splice(index, 1);
+    await writeAll(list);
+    return { record, index };
+  });
+}
+
+export function restoreSubscription({ record, index }: RemovedSubscription): Promise<void> {
+  return exclusive(async () => {
+    const list = await readStrict();
+    if (list.some(s => s.id === record.id)) return;
+    list.splice(Math.min(index, list.length), 0, record);
+    await writeAll(list);
   });
 }
