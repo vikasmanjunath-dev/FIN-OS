@@ -1,5 +1,7 @@
 # FIN-OS RAG — Implementation Phases
 
+> Checked 2026-12-27: `js/arya-rag-ui.js` named below does not exist in the repository. Treat this document as partly a plan; the code is the reference.
+
 > Version: 2.0 | Date: June 21, 2026 — Phase 6 now has two real, verified items: cold-start warmup (8.4s moved from first-query to boot) and async ingestion via RQ (with a genuine macOS fork-crash bug found, root-caused to torch via presidio's spaCy dependency, and fixed with `SimpleWorker`). Phase 5: four of six deliverables built and verified — faithfulness guard, namespace isolation pytest, Prometheus `/api/metrics`, a 10-question Indian finance benchmark (90% passing). RAGAS attempted and abandoned for a concrete reason, not skipped. Phase 6 overall remains an unscheduled wishlist, not "in progress" — items are picked up opportunistically.
 > Total estimated timeline: ~9 weeks, solo developer. Each phase is independently shippable.
 
