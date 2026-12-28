@@ -7,17 +7,17 @@
   {
    "blocks": [
     {
-     "line": 147,
+     "line": 148,
      "t": "p",
      "text": "When the RBI Governor speaks, your EMI moves."
     },
     {
-     "line": 147,
+     "line": 148,
      "t": "p",
      "text": "RBI"
     },
     {
-     "line": 147,
+     "line": 148,
      "t": "p",
      "text": "You"
     }
@@ -33,12 +33,12 @@
       "Banks increase Loan Rates to match RBI.",
       "Your loan’s tenure or EMI may change after a rate reset, depending on the loan terms, lender, and repayment instructions. Check the revised amortisation schedule."
      ],
-     "line": 161,
+     "line": 162,
      "t": "ol"
     }
    ],
    "heading": "The Chain Reaction",
-   "line": 159
+   "line": 160
   }
  ],
  "source": "html/insight-rbi.html",
