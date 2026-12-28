@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+<script src="js/finos-vault-boot.js"></script>
 <script>
-(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');})();
+(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');})();
 </script>
 <script src="js/ui.js?v=5"></script>
   <meta charset="UTF-8">
@@ -798,6 +799,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
 @media (max-width: 360px) { .text-reveal { font-size: 1.6rem; } .main-viewport { padding-inline: 14px; } .auth-glass { padding: 20px; } }
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="css/scoreboard.css">
 </head>
 <body>
 
@@ -818,7 +820,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
     <div class="portal-grid">
       <section class="manifesto" aria-labelledby="manifesto-heading">
         <h1 class="text-reveal" id="manifesto-heading">
-          STOP SCROLLING.<br><span class="gradient-text">START COMPOUNDING.</span>
+          Stop scrolling.<br><span class="gradient-text">Start compounding.</span>
         </h1>
 
         <div class="analogy-vault">
@@ -855,6 +857,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
             <form method="post" id="identityForm" class="auth-form active"
                   role="tabpanel" aria-labelledby="tab-signin" novalidate>
               <div class="input-group">
+                <p id="emailHint" hidden style="margin:0 0 8px;font-size:13px;"><span></span> <button type="button" style="min-height:44px;padding:0 8px;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;">Forget</button></p>
                 <label for="loginEmail">Email address</label>
                 <input type="email" id="loginEmail" name="email"
                        autocomplete="email" required
@@ -879,6 +882,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
                 </div>
                 <a href="#" class="forgot-link" id="forgotPasswordLink">Forgot password?</a>
               </div>
+              <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;"><input type="checkbox" id="rememberEmail" style="width:20px;height:20px;"> Remember which email I used (shown masked on this device)</label>
               <button type="submit" class="glow-btn" id="signinBtn">Sign In</button>
               <div class="auth-divider"><span>or</span></div>
               <button type="button" class="btn-google-neo" id="googleAuthLogin">
@@ -1117,6 +1121,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
           setButtonState(btn, false, '', 'Sign In');
           $("loginPass").focus();
         } else {
+          window.FinosEmailHint?.record(email);
           window.location.href = "html/profile.html";
         }
       });
@@ -1282,5 +1287,6 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
 }
 </style>
   <script src="js/interactions.js" defer></script>
+<script src="js/finos-email-hint.js"></script>
 </body>
 </html>
