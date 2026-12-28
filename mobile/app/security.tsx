@@ -1,3 +1,4 @@
+import { ymd } from '@/lib/budget';
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, TextInput, StyleSheet, Platform, Share, Alert } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -15,7 +16,7 @@ import { buildBackup, restoreBackup, summarise } from '@/lib/backup';
 import { decryptBackup, encryptBackup, isEncryptedBackup, PHONE_ITER } from '@/lib/vaultCrypto';
 
 const MIN_BACKUP_PASS = 8;
-const day = () => new Date().toISOString().slice(0, 10);
+const day = () => ymd(new Date());
 
 function Field({ label, value, onChange, secure = true, numeric = false }: { label: string; value: string; onChange: (v: string) => void; secure?: boolean; numeric?: boolean }) {
   return (
@@ -211,10 +212,10 @@ export default function SecurityScreen() {
 
 const s = StyleSheet.create({
   input: { backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: Radii.md, color: Colors.textPrimary, paddingHorizontal: 12, paddingVertical: 11, fontSize: 15, marginTop: 6 },
-  btn: { borderWidth: 1, borderColor: 'rgba(0,212,255,0.4)', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  btn: { borderWidth: 1, borderColor: 'rgba(182,255,59,0.4)', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
   btnTxt: { color: Colors.cyan, fontWeight: '800', fontSize: 14 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { borderWidth: 1, borderColor: Colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
-  chipOn: { borderColor: Colors.cyan, backgroundColor: 'rgba(0,212,255,0.12)' },
+  chipOn: { borderColor: Colors.cyan, backgroundColor: 'rgba(182,255,59,0.12)' },
   chipTxt: { color: Colors.textMuted, fontSize: 12, fontWeight: '700' },
 });
