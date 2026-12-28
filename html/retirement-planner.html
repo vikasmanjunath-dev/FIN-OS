@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
@@ -60,6 +60,7 @@
     }
   </style>
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body data-nav-section="track-finances.html">
 <div class="app">
@@ -197,5 +198,11 @@
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
 <script src="../js/interactions.js" defer></script>
+<script>
+// The Save button can wait until the page is up (keeps it out of the load budget). finos-widget.js brings finos-actions.js.
+addEventListener('DOMContentLoaded', function () {
+  setTimeout(function () { var s = document.createElement('script'); s.src = '../js/finos-plan-save.js'; document.body.appendChild(s); }, 0);
+});
+</script>
 </body>
 </html>
