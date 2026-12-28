@@ -1,3 +1,4 @@
+import { useMask } from '@/lib/hideAmounts';
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -60,6 +61,7 @@ export const NOT_ADVICE = 'This journal records and counts what you entered. It 
 /** Running total of net profit, trade by trade, with the lowest-from-peak stretch shaded. */
 export function EquityChart({ points, height = 170 }: { points: EquityPoint[]; height?: number }) {
   const T = useThemed();
+  const mask = useMask();   // SVG text is outside the Text patch that hides amounts
   const [w, setW] = useState(0);
   if (points.length === 0) return null;
   const pl = 8, pr = 8, pt = 14, pb = 28;
@@ -77,8 +79,8 @@ export function EquityChart({ points, height = 170 }: { points: EquityPoint[]; h
         <Svg width={w} height={height}>
           <Line x1={pl} x2={w - pr} y1={y(0)} y2={y(0)} stroke={T(Colors.borderHi)} strokeDasharray="3 4" strokeWidth={1} />
           <Path d={line} fill="none" stroke={col} strokeWidth={2} strokeLinejoin="round" />
-          <SvgText x={pl} y={y(hi) - 3} fill={T(Colors.textMuted)} fontSize={10}>{pnlText(hi)}</SvgText>
-          <SvgText x={pl} y={Math.min(height - pb - 2, y(lo) - 3)} fill={T(Colors.textMuted)} fontSize={10}>{pnlText(lo)}</SvgText>
+          <SvgText x={pl} y={y(hi) - 3} fill={T(Colors.textMuted)} fontSize={10}>{mask(pnlText(hi))}</SvgText>
+          <SvgText x={pl} y={Math.min(height - pb - 2, y(lo) - 3)} fill={T(Colors.textMuted)} fontSize={10}>{mask(pnlText(lo))}</SvgText>
           <SvgText x={pl} y={height - 8} fill={T(Colors.textMuted)} fontSize={10}>{points[0].date.slice(5)}</SvgText>
           <SvgText x={w - pr} y={height - 8} fill={T(Colors.textMuted)} fontSize={10} textAnchor="end">{points[points.length - 1].date.slice(5)}</SvgText>
         </Svg>
