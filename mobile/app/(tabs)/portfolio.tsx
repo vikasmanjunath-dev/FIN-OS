@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React, { useState, useMemo } from 'react';
 import { ScrollView, View, Text, StyleSheet, RefreshControl, Alert, Platform } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -119,7 +120,7 @@ export default function PortfolioScreen() {
           </View>
           <View style={styles.actions}>
           <TouchableOpacity style={styles.addBtn} onPress={() => router.push('/tracker/watchlist' as any)} accessibilityRole="button" accessibilityLabel="Open your watchlist">
-            <Text style={styles.addBtnTxt}>👁 Watch</Text>
+            <IconText style={styles.addBtnTxt} text="👁 Watch" />
           </TouchableOpacity>
           <TouchableOpacity style={styles.addBtn} onPress={() => router.push('/tracker/holdings-import')} accessibilityRole="button" accessibilityLabel="Import holdings from a broker file">
             <Text style={styles.addBtnTxt}>⇪ Import</Text>
@@ -140,7 +141,7 @@ export default function PortfolioScreen() {
         ) : (
           <>
             {/* ── Summary Card ── */}
-            <LinearGradient colors={['#0D1117', '#111827']} style={styles.summaryCard}>
+            <LinearGradient colors={['#0B1531', '#121F43']} style={styles.summaryCard}>
               <View style={[styles.summaryBar, { backgroundColor: totalGain >= 0 ? Colors.teal : Colors.red }]} />
               <Text style={styles.summaryLabel}>CURRENT VALUE</Text>
               <Text style={styles.summaryValue}>{inr(totalCurrent)}</Text>
@@ -310,13 +311,13 @@ const styles = StyleSheet.create({
   insightRow: { flexDirection: 'row', gap: Spacing.sm, marginBottom: Spacing.sm, alignItems: 'flex-start' },
   insightIcon: { fontSize: 14, marginTop: 1 },
   insightText: { ...Typography.caption, flex: 1, lineHeight: 17 },
-  deepDiveBtn: { marginTop: Spacing.md, paddingVertical: Spacing.sm, alignItems: 'center', backgroundColor: 'rgba(123,47,247,0.1)', borderWidth: 1, borderColor: 'rgba(123,47,247,0.25)', borderRadius: Radii.md },
-  growthBtn: { marginTop: Spacing.sm, paddingVertical: Spacing.sm, alignItems: 'center', borderWidth: 1, borderColor: 'rgba(0,212,255,0.3)', backgroundColor: 'rgba(0,212,255,0.06)', borderRadius: Radii.md },
+  deepDiveBtn: { marginTop: Spacing.md, paddingVertical: Spacing.sm, alignItems: 'center', backgroundColor: 'rgba(79,124,255,0.1)', borderWidth: 1, borderColor: 'rgba(79,124,255,0.25)', borderRadius: Radii.md },
+  growthBtn: { marginTop: Spacing.sm, paddingVertical: Spacing.sm, alignItems: 'center', borderWidth: 1, borderColor: 'rgba(182,255,59,0.3)', backgroundColor: 'rgba(182,255,59,0.06)', borderRadius: Radii.md },
   growthBtnText: { fontSize: 13, fontWeight: '700', color: Colors.cyan },
   growthBtnSub: { ...Typography.caption, marginTop: 2 },
   deepDiveBtnText: { fontSize: 13, fontWeight: '700', color: Colors.purpleInk },
 
-  addBtn: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,212,255,0.12)', borderWidth: 1, borderColor: 'rgba(0,212,255,0.35)', borderRadius: Radii.full, paddingHorizontal: Spacing.sm },
+  addBtn: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(182,255,59,0.12)', borderWidth: 1, borderColor: 'rgba(182,255,59,0.35)', borderRadius: Radii.full, paddingHorizontal: Spacing.sm },
   addBtnTxt: { color: Colors.cyan, fontWeight: '800', fontSize: 14 },
   removeTxt: { color: Colors.textDim, fontSize: 10, marginTop: 6 },
   hint: { ...Typography.caption, textAlign: 'center', marginTop: Spacing.xs },
