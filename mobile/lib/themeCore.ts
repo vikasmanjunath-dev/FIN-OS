@@ -11,18 +11,18 @@ export const COLOR_KEYS = ['backgroundColor', 'color', 'borderColor', 'borderTop
 
 /** exact dark value (upper-case hex or rgba without spaces) -> light value */
 const TOKENS: Record<string, string> = {
-  '#080B14': '#F4F6FA', '#0D1117': '#FFFFFF', '#111827': '#EEF2F8',
-  '#F5F7FA': '#0F172A', '#8892A4': '#475569',
-  '#00D4FF': '#075985', '#22D3A6': '#065F46', '#7B2FF7': '#6D28D9', '#B28CFF': '#6D28D9', '#F0A500': '#92400E', '#FF4444': '#B91C1C', '#FF6B35': '#A3330A',
-  '#FFB347': '#92400E', '#FF6B6B': '#B91C1C', '#4F7CFF': '#2447C7', '#34D399': '#065F46', '#60A5FA': '#1E40AF', '#A78BFA': '#6D28D9', '#C7F000': '#3F6212',
+  '#040A1B': '#F6F8FD', '#0B1531': '#FFFFFF', '#121F43': '#EEF2FB',
+  '#EAF0FF': '#0B1530', '#96A6CC': '#46526F', '#06122B': '#FFFFFF',
+  '#B6FF3B': '#3F6D00', '#3DDC97': '#066046', '#4F7CFF': '#2447C7', '#9DB5FF': '#2447C7', '#FFC24B': '#8A4B00', '#FF6B75': '#B3202E', '#FF8A4C': '#A3330A',
+  '#FFB347': '#92400E', '#FF6B6B': '#B91C1C', '#34D399': '#065F46', '#60A5FA': '#1E40AF', '#A78BFA': '#6D28D9', '#C7F000': '#3F6212',
   '#F97316': '#A3330A', '#EF4444': '#B91C1C', '#FFA07A': '#A3330A',
-  'RGBA(255,255,255,0.03)': 'rgba(15,23,42,0.04)', 'RGBA(255,255,255,0.06)': 'rgba(15,23,42,0.10)', 'RGBA(255,255,255,0.12)': 'rgba(15,23,42,0.16)',
-  'RGBA(255,255,255,0.2)': 'rgba(15,23,42,0.28)', 'RGBA(255,255,255,0.5)': '#4F5F76',
+  'RGBA(255,255,255,0.03)': 'rgba(15,23,42,0.04)', 'RGBA(255,255,255,0.04)': 'rgba(15,23,42,0.05)', 'RGBA(255,255,255,0.06)': 'rgba(15,23,42,0.10)', 'RGBA(255,255,255,0.09)': 'rgba(15,23,42,0.11)',
+  'RGBA(255,255,255,0.12)': 'rgba(15,23,42,0.16)', 'RGBA(255,255,255,0.16)': 'rgba(15,23,42,0.18)', 'RGBA(255,255,255,0.2)': 'rgba(15,23,42,0.28)', 'RGBA(255,255,255,0.24)': 'rgba(15,23,42,0.28)', 'RGBA(255,255,255,0.5)': '#4F5F76', 'RGBA(255,255,255,0.55)': '#4F5F76',
 };
 
 /** rgb of the accent tokens, so rgba(accent, alpha) keeps the alpha and takes the darker accent */
 const ACCENT_RGB: Record<string, [number, number, number]> = {};
-['#00D4FF', '#22D3A6', '#7B2FF7', '#B28CFF', '#F0A500', '#FF4444', '#FF6B35', '#4F7CFF', '#FFB347', '#FF6B6B', '#34D399', '#60A5FA', '#A78BFA', '#C7F000', '#F97316', '#EF4444'].forEach(h => {
+['#B6FF3B', '#3DDC97', '#4F7CFF', '#9DB5FF', '#FFC24B', '#FF6B75', '#FF8A4C', '#FFB347', '#FF6B6B', '#34D399', '#60A5FA', '#A78BFA', '#C7F000', '#F97316', '#EF4444'].forEach(h => {
   const p = parseHex(h)!; ACCENT_RGB[`${p.r},${p.g},${p.b}`] = hexToRgb(TOKENS[h]);
 });
 
@@ -60,7 +60,9 @@ const cache = new Map<string, string>();
 const produced = new Set<string>();
 const canon = (c: string) => c.trim().replace(/\s+/g, '').toUpperCase();
 Object.values(TOKENS).forEach(v => produced.add(canon(v)));
-produced.add('#FFFFFF'); produced.add('#F4F6FA'); produced.add('#0F172A');
+produced.add('#FFFFFF'); produced.add('#F6F8FD'); produced.add('#0B1530');
+// Brand colours (constants/theme.ts) stay as drawn in both themes: the lime score block and the ink on it.
+['#B8FF3C', '#07122B', '#679A0F', 'RGBA(7,18,43,0.14)'].forEach(v => produced.add(v));
 
 /** The light-mode value of a colour. `key` is the style property it came from (shadows are left alone). */
 export function lightColor(input: string, key?: string): string {
@@ -99,7 +101,7 @@ function compute(input: string): string {
   if (black) return solid ? '#FFFFFF' : input;                              // dark text on a bright fill becomes light text on the darker fill; scrims stay
   const { h, s, l } = hslOf(c.r, c.g, c.b);
   if (l > 0.72 && s < 0.25) return rgba(15, 23, 42, c.a);                  // near-white neutral
-  if (l < 0.18) return solid ? '#F4F6FA' : input;                           // a near-black surface becomes the light page; scrims stay
+  if (l < 0.18) return solid ? '#F6F8FD' : input;                           // a near-black surface becomes the light page; scrims stay
   if (l > 0.42) { const [r, g, b] = rgbOfHsl(h, Math.max(s, 0.5), 0.36); return rgba(r, g, b, c.a); }
   return input;
 }
@@ -128,6 +130,6 @@ export function contrast(fg: string, bg: string): number {
   const L1 = lum(a.r, a.g, a.b), L2 = lum(b.r, b.g, b.b);
   return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
 }
-export const LIGHT_BG = '#F4F6FA';
+export const LIGHT_BG = '#F6F8FD';
 export const LIGHT_SURFACE = '#FFFFFF';
 export const LIGHT_TOKENS = TOKENS;
