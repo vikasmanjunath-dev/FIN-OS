@@ -18,6 +18,7 @@ Usage:
   python3 tests/static_audit.py --json     # machine-readable output
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -44,7 +45,12 @@ STYLE_BLOCK_RE = re.compile(r'<style\b[^>]*>(.*?)</style>', re.I | re.S)
 
 
 def html_files():
-    for p in sorted(ROOT.rglob("*.html")):
+    found = []
+    for root, dirs, files in os.walk(ROOT):
+        # prune here, not after: walking node_modules and virtual environments takes minutes
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".") and d != "site-packages" and not os.path.exists(os.path.join(root, d, "pyvenv.cfg"))]
+        found += [Path(root) / f for f in files if f.endswith(".html")]
+    for p in sorted(found):
         parts = p.relative_to(ROOT).parts
         # dot-directories (.claude/worktrees/..., .git) hold copies of the site made by tooling, not pages that ship
         if any(part in SKIP_DIRS or part.startswith(".") for part in parts):
