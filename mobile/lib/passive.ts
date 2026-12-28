@@ -7,10 +7,10 @@ export interface Stream { id: string; type: StreamType; label: string; monthly: 
 
 export const STREAM_KEY = 'finos_passive_streams';
 export const TYPE_META: Record<StreamType, { icon: string; color: string; label: string }> = {
-  dividend: { icon: '📊', color: '#22D3A6', label: 'Dividends' },
-  fd: { icon: '🏦', color: '#00D4FF', label: 'FD / debt' },
+  dividend: { icon: '📊', color: '#3DDC97', label: 'Dividends' },
+  fd: { icon: '🏦', color: '#B6FF3B', label: 'FD / debt' },
   rental: { icon: '🏠', color: '#FFB347', label: 'Rental' },
-  swp: { icon: '📈', color: '#B28CFF', label: 'SWP' },
+  swp: { icon: '📈', color: '#9DB5FF', label: 'SWP' },
   sgb: { icon: '🥇', color: '#F59E0B', label: 'SGB' },
   other: { icon: '💡', color: '#4F7CFF', label: 'Other' },
 };
