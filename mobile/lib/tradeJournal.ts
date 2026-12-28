@@ -37,7 +37,7 @@ export const ENERGY = ['🔋 100% — Fresh', '🔋 75% — Good', '🔋 50% —
 export const TAG_TYPES = [
   { id: 'market_regime', label: 'Market regime' }, { id: 'setup', label: 'Setup type' }, { id: 'condition', label: 'Market condition' }, { id: 'custom', label: 'Custom' },
 ] as const;
-export const TAG_COLORS = ['#00ff88', '#00d4ff', '#f7b731', '#ff4d6d', '#a29bfe', '#ff9f43', '#ff6b9d', '#26de81'] as const;
+export const TAG_COLORS = ['#00ff88', '#B6FF3B', '#f7b731', '#ff4d6d', '#a29bfe', '#ff9f43', '#ff6b9d', '#26de81'] as const;
 /** The website's example setups, offered as suggestions only (the person can type anything). */
 export const SETUP_SUGGESTIONS = [
   'Momentum Long', 'Momentum Short', 'ORB (Opening Range Breakout)', 'BB Breakout', 'RSI Reversal', 'Trend Follow', 'Scalp', 'Gap & Go', 'VWAP Bounce', 'EMA Crossover',
