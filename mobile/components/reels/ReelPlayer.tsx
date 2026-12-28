@@ -426,7 +426,7 @@ const s = StyleSheet.create({
   again: { flexGrow: 1, flexBasis: 120, minHeight: 48, paddingVertical: 8, paddingHorizontal: Spacing.sm, alignItems: 'center', justifyContent: 'center', borderRadius: Radii.lg, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.25)' },
   againTxt: { color: '#fff', fontWeight: '800', fontSize: 15, textAlign: 'center' },
   next: { flexGrow: 1.4, flexBasis: 130, minHeight: 48, paddingVertical: 8, paddingHorizontal: Spacing.sm, alignItems: 'center', justifyContent: 'center', borderRadius: Radii.lg, backgroundColor: Colors.cyan },
-  nextTxt: { color: '#000', fontWeight: '900', fontSize: 15, textAlign: 'center' },
+  nextTxt: { color: Colors.bg, fontWeight: '900', fontSize: 15, textAlign: 'center' },
   group: { marginTop: Spacing.md },
   groupTag: { color: Colors.textMuted, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
   chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, marginTop: Spacing.xs },
