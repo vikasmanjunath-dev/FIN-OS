@@ -18,6 +18,7 @@ Usage:
 """
 import argparse
 import contextlib
+import os
 import functools
 import http.server
 import socketserver
@@ -61,11 +62,33 @@ def list_pages(only=None):
     return pages
 
 
+PIXEL = b"GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00\xff\xff\xff!\xf9\x04\x01\x00\x00\x00\x00,\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;"
+
+
+def is_cloud_only(path):
+    try:
+        return bool(getattr(os.stat(path), "st_flags", 0) & 0x40000000)     # SF_DATALESS
+    except OSError:
+        return False
+
+
 @contextlib.contextmanager
 def static_server():
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass
+
+        def do_GET(self):
+            # macOS may keep an image only in iCloud; reading it then blocks for minutes and every page load times out.
+            path = self.translate_path(self.path)
+            if path.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".gif")) and is_cloud_only(path):
+                self.send_response(200)
+                self.send_header("Content-Type", "image/gif")
+                self.send_header("Content-Length", str(len(PIXEL)))
+                self.end_headers()
+                self.wfile.write(PIXEL)
+                return None
+            return super().do_GET()
     handler = functools.partial(Quiet, directory=str(ROOT))
     socketserver.ThreadingTCPServer.allow_reuse_address = True
     socketserver.ThreadingTCPServer.request_queue_size = 128  # the default of 5 drops requests on script-heavy pages
