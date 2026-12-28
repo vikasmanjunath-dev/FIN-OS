@@ -39,7 +39,9 @@ const yearsFrom = (startDate: string, now: Date) => (now.getTime() - localDay(st
 function addYears(startDate: string, years: number): Date {
   const d = localDay(startDate);
   d.setFullYear(d.getFullYear() + Math.floor(years));
+  const dom = d.getDate();
   d.setMonth(d.getMonth() + Math.round((years % 1) * 12));
+  if (d.getDate() !== dom) d.setDate(0);   // 31 Aug + 6 months is 28 Feb, not 3 Mar
   return d;
 }
 
