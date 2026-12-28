@@ -27,7 +27,7 @@ export function SourceLine({ sources }: { sources: Source[] }) {
 export function Chip({ label, on, onPress, color = Colors.cyan, a11y }: { label: string; on: boolean; onPress: () => void; color?: string; a11y?: string }) {
   return (
     <TouchableOpacity onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y ?? label} accessibilityState={{ selected: on }}
-      style={[s.chip, on && { borderColor: color, backgroundColor: 'rgba(0,212,255,0.10)' }]}>
+      style={[s.chip, on && { borderColor: color, backgroundColor: 'rgba(182,255,59,0.10)' }]}>
       <Text style={[s.chipTxt, on && { color }]}>{label}</Text>
     </TouchableOpacity>
   );
