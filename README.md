@@ -41,6 +41,7 @@ The six docs added after PRD/FRD/TRD are exports of living Claude Docs; the onli
 | [PENDING.md](docs/ops/PENDING.md) | The working list: what needs you, build order, known quirks |
 | [UPGRADES_OCT_2026.md](docs/features/UPGRADES_OCT_2026.md) | October 2026 six-stage upgrade pass — what was added, where, what is not done |
 | [PREPAY_OFFERS_SUBSCRIPTIONS.md](docs/features/PREPAY_OFFERS_SUBSCRIPTIONS.md) | Prepay-vs-Invest, Job-Offer Comparer and Subscription Tracker — pages, logic modules, tests |
+| [RECORDS_AND_NEXT30.md](docs/features/RECORDS_AND_NEXT30.md) | Lent and Borrowed, Next 30 Days: pages, logic modules, what they store, tests |
 
 Component READMEs: [mobile/](mobile/README.md) · [services/gateway/](services/gateway/README.md) · [supabase/](supabase/README.md) · [TradeJournal/](TradeJournal/README.md)
 
@@ -48,9 +49,9 @@ Component READMEs: [mobile/](mobile/README.md) · [services/gateway/](services/g
 
 | Doc | What it covers |
 |---|---|
-| [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) | System map, AI pipeline, widget lifecycle, navigation engine, data flows |
+| [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) | System map, AI pipeline, widget lifecycle, data flows |
 | [SETUP.md](docs/ops/SETUP.md) | Local dev setup — voice agent, Portfolio.AI server, all services |
-| [VOICE_AGENT.md](docs/architecture/VOICE_AGENT.md) | Voice agent config, ws:// connection, navigation engine, latency tuning |
+| [VOICE_AGENT.md](docs/architecture/VOICE_AGENT.md) | Voice agent config, ws:// connection, latency tuning |
 | [VOICE_AI.md](docs/architecture/VOICE_AI.md) | Voice AI model selection, STT/TTS pipeline |
 | [ARYA_AI.md](docs/architecture/ARYA_AI.md) | Arya AI assistant architecture across the site |
 | [ARYA_UPGRADES.md](docs/architecture/ARYA_UPGRADES.md) | Arya feature upgrade history |
@@ -101,7 +102,6 @@ FIN•OS is a full-stack personal finance operating system built for Indian user
 | STT | faster-whisper tiny int8 (local, 8 threads) |
 | TTS | Edge Neural — en-IN-PrabhatNeural / hi-IN-MadhurNeural |
 | Widget coverage | 120 of 127 pages and 76 of 90 calculators (`finos-widget.js?v=10`) |
-| Navigation engine | 130+ routes, voice + text navigation |
 | Vercel Edge Function | `api/chat.js` — OpenRouter proxy (deployed, `CLOUD_MODE=false`) |
 | Portfolio.AI version | **v10** — **22,570 lines**, 10 pages, Arya AI on all pages, QGLP + rich macro context + smart chips, server.py :8766 |
 
@@ -142,7 +142,6 @@ Browser (finos1.vercel.app — HTTPS)
       └─ renderTimeline() — horizontal life-journey timeline (drag-scroll)
        │
        │  iframe: voiceagent/index.html (same Vercel origin)
-       │    ├─ Navigation Engine: FINOS_PAGES[130+] + detectNavIntent()
        │    └─ WS_URL: ws://127.0.0.1:8765 (plain, no SSL)
        │
        │  ws://127.0.0.1:8765  (plain WebSocket — no SSL)
@@ -177,7 +176,7 @@ api/chat.js  →  POST /api/chat  →  OpenRouter (deployed, disabled)
 
 ```bash
 cd "Initial Deployment"
-python -m http.server 3000
+python3 -m http.server 3000
 # Open http://localhost:3000
 ```
 
@@ -401,7 +400,7 @@ Initial Deployment/
 │   └── core-thinking/
 ├── voiceagent/
 │   ├── agent.py                WebSocket AI server (ws://127.0.0.1:8765 — plain, no SSL)
-│   ├── index.html              Voice agent UI + navigation engine (standalone — needs its own run.sh, 404s under a plain static server)
+│   ├── index.html              Voice agent UI (standalone — needs its own run.sh, 404s under a plain static server)
 │   ├── requirements.txt        faster-whisper, ollama, edge-tts, websockets, httpx
 │   ├── schema.sql              Supabase agent_memories table DDL
 │   └── .env.example            Env var template
