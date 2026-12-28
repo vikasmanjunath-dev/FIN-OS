@@ -13,9 +13,9 @@ export type EventType = 'sip' | 'fd' | 'ppf' | 'insurance' | 'goal' | 'tax' | 's
 export interface CalEvent { date: string; title: string; sub: string; type: EventType; amount?: number }
 
 export const EVENT_META: Record<EventType, { icon: string; color: string; label: string }> = {
-  sip: { icon: '📈', color: '#00D4FF', label: 'SIP debit' },
-  fd: { icon: '💰', color: '#22D3A6', label: 'FD / RD matures' },
-  ppf: { icon: '📜', color: '#7B2FF7', label: 'PPF matures' },
+  sip: { icon: '📈', color: '#B6FF3B', label: 'SIP debit' },
+  fd: { icon: '💰', color: '#3DDC97', label: 'FD / RD matures' },
+  ppf: { icon: '📜', color: '#4F7CFF', label: 'PPF matures' },
   insurance: { icon: '🛡️', color: '#F97316', label: 'Insurance renewal' },
   goal: { icon: '🎯', color: '#C7F000', label: 'Goal deadline' },
   tax: { icon: '🧾', color: '#EF4444', label: 'Tax deadline' },
@@ -72,7 +72,9 @@ export interface Sources {
 function addYearsFrac(startDate: string, years: number) {
   const d = localDay(startDate);
   d.setFullYear(d.getFullYear() + Math.floor(years));
+  const dom = d.getDate();
   d.setMonth(d.getMonth() + Math.round((years % 1) * 12));
+  if (d.getDate() !== dom) d.setDate(0);   // 31 Aug + 6 months is 28 Feb, not 3 Mar
   return d;
 }
 
@@ -107,6 +109,11 @@ function fdEvents(portfolio: FDEntry[], now: Date): CalEvent[] {
     const label = entry.bank || (entry as any).institution || (plain ? type.toUpperCase() : (INSTRUMENTS as any)[type]?.label || type.toUpperCase());
     const principal = Number(entry.principal || entry.annualAmount || (entry.monthlyAmount || 0) * 12) || 0;
     events.push({ date: isoDate(mat), title: label + ' Matures', sub: principal > 0 ? short(principal) + ' principal' : '', type: entry.type === 'ppf' ? 'ppf' : 'fd', amount: principal });
+    if (entry.type !== 'ppf') [30, 7].forEach(n => {                       // notice to decide: renew or move the money
+      const soon = new Date(mat);
+      soon.setDate(soon.getDate() - n);
+      events.push({ date: isoDate(soon), title: `${label} matures in ${n} days`, sub: 'Decide whether to renew or move the money.', type: 'fd', amount: principal });
+    });
   });
   return events;
 }
