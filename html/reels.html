@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="../css/interactions.css">
   <link rel="stylesheet" href="../css/reels.css">
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body class="rl-body" data-nav-section="foundations.html">
 <div class="app">
@@ -74,7 +75,7 @@
         <h1 class="rl-title" id="rl-title">Money Reels</h1>
         <div class="rl-lang" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="true">English</button>
-          <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+          <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी <small lang="en">beta</small></button>
         </div>
       </div>
       <p class="rl-sub" id="rl-sub">Three short animated lessons a day, with a moment to try it yourself. For education, not advice.</p>
@@ -104,6 +105,8 @@
 <script src="../js/finos-taxcore.js"></script>
 <script src="../js/reels-eval.js"></script>
 <script src="../js/reels.js" defer></script>
+<script src="../js/reels-search.js" defer></script>
+<script src="../js/reels-missed.js" defer></script>
 <script src="../js/ui.js?v=5" defer></script>
 <script src="../js/mobile-nav.js" defer></script>
 <script src="../js/pwa-init.js"></script>
