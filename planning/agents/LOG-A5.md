@@ -1,0 +1,22 @@
+- 2026-12-27 A5: FEATURES-101.md published (101 rows, all areas); A4 can start at F-001. Cron keep-alive not created (needs owner).
+- 2026-12-27 A5: injection sweep 217/217 clean (4 payload sets); attribute set running; commit message in planning/COMMIT_MSG_injection.txt
+- 2026-12-27 A5: a11y 15/15 (cause of errors: offloaded js/markets.js)
+- 2026-12-27 A5 reviewed F-001..003: budget+import tests 55/55, carry edge cases ok, rule text safe. No defect. Note: changing a limit also changes past carry (acceptable; say so in UI help later).
+- 2026-12-27 A5 reviewed F-011/012: numbers-only restore, textContent rendering: ok. TradeJournal F-041..049: tags, charges, daily loss limit, heatmap, position size, drawdown, weekly review, expectancy all present in UI, no page errors (presence only, behaviour not tested) -> A4 need not build. Added D-106..108.
+- 2026-12-27 A5 reviewed F-021 (.ics text escaped), F-050 (CSV cells fixed/numeric), F-092 (textContent): ok
+- 2026-12-27 A5 (TASKS 1) reviewed F-004..010: undo restores by position, set-aside and daily-pace maths ok; budget/subs/goal/score node tests 92/92. No defect.
+- 2026-12-27 A5 BUG fixed: F-066 stored last-backup date in UTC (failed tests/local-date guard); now local date. JS 778/779 before fix, guard passes after.
+- 2026-12-27 A5 (TASKS 2,3) F-013..040: JS tests cover logic (all pass), injection sweep of 28 changed pages clean; print/CSV/words UI not re-exercised by A5.
+- 2026-12-27 A5 (TASKS 8,10,14,15) F-102..125 published; agents/OWNER-DECISIONS.md written.
+- 2026-12-27 A5 (TASKS 12,13) R-012..014 added; plan.md re-baseline: batch 2 after launch unless defect.
+- 2026-12-28 A5 (TASKS 7,9) backlog rows ticked from tracker; F-126..150 published.
+- 2026-12-28 A5 (TASKS 16,21) F-131/137/139/140/146 confirmed not yet built; batches traced or parked.
+- 2026-12-28 A5 (TASKS 22,23) owner decisions refreshed; beta blockers A3-003, A3-018 added to tracker.
+- 2026-12-28 A5 (TASKS 18) injection sweep on A2's changed pages: 15 pages, 0 findings.
+- 2026-12-28 A5 (TASKS 19) tests/test_perf_budget.py not loosened vs HEAD; skips found are environment guards.
+- 2026-12-28 A5 (TASKS 24,25) estimate in plan.md; pre-mortem R-016; duplicate R-012 → R-015.
+- 2026-12-28 A5 note: STOP file applies to A6-A9 only.
+- 2026-12-28 A5 (TASKS 20,26-29,31,32) no F/IDEA overlap (word match); IDs unique; progress 62/146 matches; no dead links/TBD; KR1.1 date → 01-06 (D-109); risk owners added.
+- 2026-12-28 A5 (TASKS 30) NOT done: disk now 35 GiB free but js/tracker.js, html/indian_market_final.json, calculator-base.css still will not download; 5 JS tests unverified.
+- 2026-12-28 A5 (TASKS 33-35) A1 ideas are separate from FEATURES; no A4 work after F-101; for commit: add tests/injection_sweep.py and planning/COMMIT_MSG_injection.txt (not listed in COMMIT-PREP/FILES).
+- 2026-12-29 A5 (TASKS 30) closed on A4's run (809/810 + rerun 14/14); not rerun by A5.
