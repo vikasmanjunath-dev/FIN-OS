@@ -15,6 +15,9 @@ mv "$out.part" "$out"
 (cd "$out_dir" && shasum -a 256 "$(basename "$out")" > "$(basename "$out").sha256")        # catches a damaged copy before a restore
 echo "$out"
 # Restore drill (into a scratch database, never production):
+#   Use a NEW SUPABASE PROJECT as the scratch database. A plain PostgreSQL has no auth schema: the rows come back, but the
+#   row security policies are lost with errors that psql only prints (tests/test_backup_restore_pg.py).
+#   The dump holds the public schema only: sign-in accounts (auth.users) are not in it.
 #   (cd ~/finos-backups && shasum -a 256 -c FILE.sha256)                      # must print OK
 #   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BACKUP_PASSPHRASE -in FILE | psql "$SCRATCH_DB_URL"
 #   then compare: select count(*) from <table>;  for each public table
