@@ -761,8 +761,9 @@ Rules:
   }
 
   function _ollamaOfflineMsg() {
+    if (!(/^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test((typeof location !== 'undefined' && location.hostname) || ''))) return 'Arya is not available right now. Everything else on this page works without it.';
     return `⚠️ Arya offline — agent.py running? If yes, browser is blocking the cert.
-      <a href="https://127.0.0.1:8767" target="_blank"
+      <a href="https://127.0.0.1:8767" target="_blank" rel="noopener"
          onclick="setTimeout(function(){AryaAI._retryAllPanels&&AryaAI._retryAllPanels();},2800)"
          style="color:#00ff88;text-decoration:underline;cursor:pointer;font-weight:700;">
         👉 Click here to trust certificate
@@ -893,7 +894,7 @@ Keep it conversational, use ₹ and Indian numbers (L, Cr, K).
           <div class="brief-icon">🧠</div>
           <div style="flex:1;">
             <div class="brief-title">Arya's Morning Brief</div>
-            <div class="brief-time" id="arya-brief-time">${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})} · For ${String(name).replace(/[<>&]/g, '')}</div>
+            <div class="brief-time" id="arya-brief-time">${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})} · For ${String(name).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
           </div>
           <button id="arya-brief-refresh-btn"
             onclick="AryaAI._refreshDashBrief()"
