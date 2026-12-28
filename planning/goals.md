@@ -29,7 +29,7 @@ Inputs: activation % (action in first session) · actions per WAMA · W4 retenti
 | KR | Baseline → target | Date | Source |
 |---|---|---|---|
 | **O1 Safe to share** ||||
-| KR1.1 non-site files reachable publicly | 8 of 14 probed [F] → 0 | 2026-12-30 | `scripts/probe_exposure.sh` |
+| KR1.1 non-site files reachable publicly | 8 of 14 probed [F] → 0 | 2027-01-06 (D-109) | `scripts/probe_exposure.sh` |
 | KR1.2 user tables passing anon-read probe | [F] 0 verified; `profiles` leaks 13 rows → 6/6 | 2027-01-06 | `scripts/probe_rls.py` |
 | KR1.3 open TH-01/02/03/07 | 4 → 0 | 2027-01-27 | `docs/security/THREAT_MODEL.md` |
 | **O2 Works for real people** ||||
