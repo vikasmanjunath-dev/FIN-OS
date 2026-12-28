@@ -37,12 +37,12 @@ export const INSURANCE_CONTENT = {
           "tagline": "Protecting the CPU from the 14% Indian medical inflation bug.",
           "taglineSource": {
             "file": "html/insurance-directory.html",
-            "line": 202,
+            "line": 203,
             "quote": "Protecting the CPU from the 14% Indian medical inflation bug."
           },
           "headingSource": {
             "file": "html/insurance-directory.html",
-            "line": 201,
+            "line": 202,
             "quote": "Base Hardware: Health Insurance"
           },
           "features": [
@@ -51,7 +51,7 @@ export const INSURANCE_CONTENT = {
               "text": "Infinite refills for different illnesses.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 209,
+                "line": 210,
                 "quote": "Restoration: Infinite refills for different illnesses."
               }
             },
@@ -60,7 +60,7 @@ export const INSURANCE_CONTENT = {
               "text": "Boosting cover by 50% for every healthy year.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 210,
+                "line": 211,
                 "quote": "No-Claim Bonus (NCB): Boosting cover by 50% for every healthy year."
               }
             },
@@ -69,7 +69,7 @@ export const INSURANCE_CONTENT = {
               "text": "Handling the \"small bugs\" like doctor visits and tests.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 211,
+                "line": 212,
                 "quote": "OPD Cover: Handling the \"small bugs\" like doctor visits and tests."
               }
             }
@@ -79,7 +79,7 @@ export const INSURANCE_CONTENT = {
             "fictional": true,
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 215,
+              "line": 216,
               "quote": "Sharma Ji saved ₹15 Lakhs for his daughter's wedding. One he"
             }
           }
@@ -90,7 +90,7 @@ export const INSURANCE_CONTENT = {
           "color": "#22d3a6",
           "source": {
             "file": "html/insurance-hub.html",
-            "line": 316,
+            "line": 335,
             "quote": "health: { icon:'🏥', label:'Health Insurance'"
           },
           "recBaseUnused": 1000000
@@ -111,12 +111,12 @@ export const INSURANCE_CONTENT = {
           "tagline": "Lump-sum payout upon detection of \"System Crashes\" like Cancer or Paralysis.",
           "taglineSource": {
             "file": "html/insurance-directory.html",
-            "line": 244,
+            "line": 245,
             "quote": "Lump-sum payout upon detection of \"System Crashes\" like Cancer or Paralysis."
           },
           "headingSource": {
             "file": "html/insurance-directory.html",
-            "line": 243,
+            "line": 244,
             "quote": "System Buffer: Critical Illness"
           },
           "features": [
@@ -125,7 +125,7 @@ export const INSURANCE_CONTENT = {
               "text": "Use it for EMI, travel, or therapy — not just hospital.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 251,
+                "line": 252,
                 "quote": "Lump Sum: Use it for EMI, travel, or therapy — not just hospital."
               }
             },
@@ -134,7 +134,7 @@ export const INSURANCE_CONTENT = {
               "text": "Covering 30+ major bugs in the human hardware.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 252,
+                "line": 253,
                 "quote": "Disease Matrix: Covering 30+ major bugs in the human hardware."
               }
             }
@@ -144,7 +144,7 @@ export const INSURANCE_CONTENT = {
             "fictional": true,
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 256,
+              "line": 257,
               "quote": "Health insurance pays the hospital, but it doesn't pay for t"
             }
           }
@@ -155,7 +155,7 @@ export const INSURANCE_CONTENT = {
           "color": "#ff4444",
           "source": {
             "file": "html/insurance-hub.html",
-            "line": 322,
+            "line": 341,
             "quote": "critical: { icon:'❤️', label:'Critical Illness'"
           },
           "recBaseUnused": 5000000
@@ -176,12 +176,12 @@ export const INSURANCE_CONTENT = {
           "tagline": "Absolute income replacement. No money-back junk. Only pure protection.",
           "taglineSource": {
             "file": "html/insurance-directory.html",
-            "line": 223,
+            "line": 224,
             "quote": "Absolute income replacement. No money-back junk. Only pure protection."
           },
           "headingSource": {
             "file": "html/insurance-directory.html",
-            "line": 222,
+            "line": 223,
             "quote": "Pure Code: Term Life Insurance"
           },
           "features": [
@@ -190,7 +190,7 @@ export const INSURANCE_CONTENT = {
               "text": "Ensuring the money goes to wife/kids, not your creditors.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 230,
+                "line": 231,
                 "quote": "MWP Act: Ensuring the money goes to wife/kids, not your creditors."
               }
             },
@@ -199,7 +199,7 @@ export const INSURANCE_CONTENT = {
               "text": "Finishing premiums in 5-10 years while you're earning.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 231,
+                "line": 232,
                 "quote": "Limited Pay: Finishing premiums in 5-10 years while you're earning."
               }
             },
@@ -208,7 +208,7 @@ export const INSURANCE_CONTENT = {
               "text": "Look for 99%+ CSR for 3 consecutive years.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 232,
+                "line": 233,
                 "quote": "Claim Settlement: Look for 99%+ CSR for 3 consecutive years."
               }
             }
@@ -218,7 +218,7 @@ export const INSURANCE_CONTENT = {
             "fictional": true,
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 236,
+              "line": 237,
               "quote": "Rajesh, the sole earner, has a ₹75 Lakh Home Loan for his 2B"
             }
           }
@@ -229,7 +229,7 @@ export const INSURANCE_CONTENT = {
           "color": "#00d4ff",
           "source": {
             "file": "html/insurance-hub.html",
-            "line": 317,
+            "line": 336,
             "quote": "life_term: { icon:'🛡️', label:'Term Life'"
           },
           "recBaseUnused": 10000000
@@ -248,12 +248,12 @@ export const INSURANCE_CONTENT = {
           "tagline": "Covers the \"Living Death\" — when the CPU works but the limbs (I/O) fail.",
           "taglineSource": {
             "file": "html/insurance-directory.html",
-            "line": 264,
+            "line": 265,
             "quote": "Covers the \"Living Death\" — when the CPU works but the limbs (I/O) fail."
           },
           "headingSource": {
             "file": "html/insurance-directory.html",
-            "line": 263,
+            "line": 264,
             "quote": "I/O Protection: Personal Accident"
           },
           "features": [
@@ -262,7 +262,7 @@ export const INSURANCE_CONTENT = {
               "text": "100% payout for permanent total disability.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 271,
+                "line": 272,
                 "quote": "PTD: 100% payout for permanent total disability."
               }
             },
@@ -271,7 +271,7 @@ export const INSURANCE_CONTENT = {
               "text": "Weekly salary payout if you're home-bound.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 272,
+                "line": 273,
                 "quote": "TTD: Weekly salary payout if you're home-bound."
               }
             },
@@ -280,7 +280,7 @@ export const INSURANCE_CONTENT = {
               "text": "Covers home/car mods for accessibility.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 273,
+                "line": 274,
                 "quote": "Modification: Covers home/car mods for accessibility."
               }
             }
@@ -290,7 +290,7 @@ export const INSURANCE_CONTENT = {
             "fictional": true,
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 277,
+              "line": 278,
               "quote": "A bike skid on a pothole leads to a permanent knee disabilit"
             }
           }
@@ -312,7 +312,7 @@ export const INSURANCE_CONTENT = {
           "color": "#7b2ff7",
           "source": {
             "file": "html/insurance-hub.html",
-            "line": 318,
+            "line": 337,
             "quote": "life_ulip: { icon:'📈', label:'ULIP'"
           },
           "recBaseUnused": 5000000
@@ -333,12 +333,12 @@ export const INSURANCE_CONTENT = {
           "tagline": "Protecting your physical server room (House) from fire, flood, and theft.",
           "taglineSource": {
             "file": "html/insurance-directory.html",
-            "line": 285,
+            "line": 286,
             "quote": "Protecting your physical server room (House) from fire, flood, and theft."
           },
           "headingSource": {
             "file": "html/insurance-directory.html",
-            "line": 284,
+            "line": 285,
             "quote": "External Shield: Home & Property"
           },
           "features": [
@@ -347,7 +347,7 @@ export const INSURANCE_CONTENT = {
               "text": "Rebuilding costs at today's inflation rates.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 292,
+                "line": 293,
                 "quote": "Structure: Rebuilding costs at today's inflation rates."
               }
             },
@@ -356,7 +356,7 @@ export const INSURANCE_CONTENT = {
               "text": "Insuring gadgets, gold, and tech inside.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 293,
+                "line": 294,
                 "quote": "Contents: Insuring gadgets, gold, and tech inside."
               }
             }
@@ -366,7 +366,7 @@ export const INSURANCE_CONTENT = {
             "fictional": true,
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 297,
+              "line": 298,
               "quote": "You spent ₹8 Lakhs on a premium modular kitchen and smart el"
             }
           }
@@ -377,7 +377,7 @@ export const INSURANCE_CONTENT = {
           "color": "#c7f000",
           "source": {
             "file": "html/insurance-hub.html",
-            "line": 320,
+            "line": 339,
             "quote": "home: { icon:'🏠', label:'Home Insurance'"
           },
           "recBaseUnused": 3000000
@@ -398,7 +398,7 @@ export const INSURANCE_CONTENT = {
           "color": "#ff9500",
           "source": {
             "file": "html/insurance-hub.html",
-            "line": 319,
+            "line": 338,
             "quote": "vehicle: { icon:'🚗', label:'Vehicle Insurance'"
           },
           "recBaseUnused": 500000
@@ -417,12 +417,12 @@ export const INSURANCE_CONTENT = {
           "tagline": "Shielding you from \"Lawsuit Malware\" if you accidentally damage others.",
           "taglineSource": {
             "file": "html/insurance-directory.html",
-            "line": 305,
+            "line": 306,
             "quote": "Shielding you from \"Lawsuit Malware\" if you accidentally damage others."
           },
           "headingSource": {
             "file": "html/insurance-directory.html",
-            "line": 304,
+            "line": 305,
             "quote": "Legal Firewall: Liability Insurance"
           },
           "features": [
@@ -431,7 +431,7 @@ export const INSURANCE_CONTENT = {
               "text": "Mandatory car cover for others' damage.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 312,
+                "line": 313,
                 "quote": "Third-Party: Mandatory car cover for others' damage."
               }
             },
@@ -440,7 +440,7 @@ export const INSURANCE_CONTENT = {
               "text": "Essential for Doctors/CA/Engineers against errors.",
               "source": {
                 "file": "html/insurance-directory.html",
-                "line": 313,
+                "line": 314,
                 "quote": "Professional: Essential for Doctors/CA/Engineers against errors."
               }
             }
@@ -450,7 +450,7 @@ export const INSURANCE_CONTENT = {
             "fictional": true,
             "source": {
               "file": "html/insurance-directory.html",
-              "line": 317,
+              "line": 318,
               "quote": "You are a freelance architect. A small calculation error in "
             }
           }
@@ -472,7 +472,7 @@ export const INSURANCE_CONTENT = {
           "color": "#00d4ff",
           "source": {
             "file": "html/insurance-hub.html",
-            "line": 321,
+            "line": 340,
             "quote": "travel: { icon:'✈️', label:'Travel Insurance'"
           },
           "recBaseUnused": 1000000
@@ -499,12 +499,12 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-directory.html",
-            "line": 164,
+            "line": 165,
             "quote": "14%"
           },
           {
             "file": "html/insurance-directory.html",
-            "line": 165,
+            "line": 166,
             "quote": "Medical Inflation"
           }
         ],
@@ -522,12 +522,12 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-directory.html",
-            "line": 168,
+            "line": 169,
             "quote": "12L"
           },
           {
             "file": "html/insurance-directory.html",
-            "line": 169,
+            "line": 170,
             "quote": "Avg ICU Bill (₹)"
           }
         ],
@@ -545,17 +545,17 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-directory.html",
-            "line": 172,
+            "line": 173,
             "quote": "99%+"
           },
           {
             "file": "html/insurance-directory.html",
-            "line": 173,
+            "line": 174,
             "quote": "Target CSR"
           },
           {
             "file": "html/insurance-directory.html",
-            "line": 232,
+            "line": 233,
             "quote": "Look for 99%+ CSR for 3 consecutive years."
           }
         ],
@@ -573,17 +573,17 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-directory.html",
-            "line": 176,
+            "line": 177,
             "quote": "30+"
           },
           {
             "file": "html/insurance-directory.html",
-            "line": 177,
+            "line": 178,
             "quote": "Critical Illnesses"
           },
           {
             "file": "html/insurance-directory.html",
-            "line": 252,
+            "line": 253,
             "quote": "Covering 30+ major bugs in the human hardware."
           }
         ],
@@ -605,7 +605,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/learn-insurance.html",
-            "line": 612,
+            "line": 613,
             "quote": "data: [5, 9.6, 18.5]"
           }
         ],
@@ -623,7 +623,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 336,
+            "line": 355,
             "quote": "income > 0 ? income * 12 * 2 : 0"
           }
         ],
@@ -641,7 +641,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 337,
+            "line": 356,
             "quote": "income > 0 ? income * 12 * 15 : 0"
           }
         ],
@@ -659,7 +659,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 339,
+            "line": 358,
             "quote": "income > 0 ? income * 12 * 5 : 0"
           }
         ],
@@ -677,7 +677,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 338,
+            "line": 357,
             "quote": "vehicle: 500000"
           }
         ],
@@ -698,7 +698,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 391,
+            "line": 410,
             "quote": "one hospitalization can cost ₹5-25L"
           }
         ],
@@ -719,7 +719,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 392,
+            "line": 411,
             "quote": "Hospital bills at AIIMS/Apollo can be ₹15-30L"
           }
         ],
@@ -740,7 +740,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 396,
+            "line": 415,
             "quote": "treatment can cost ₹10-50L"
           }
         ],
@@ -761,7 +761,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 396,
+            "line": 415,
             "quote": "rider costs ~₹3-5K/year"
           }
         ],
@@ -779,7 +779,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 395,
+            "line": 414,
             "quote": "Third-party vehicle insurance is legally mandatory in India."
           }
         ],
@@ -797,7 +797,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/insurance-hub.html",
-            "line": 396,
+            "line": 415,
             "quote": "if (age > 35 && !policies.some(p => p.type === 'critical'))"
           }
         ],
@@ -815,12 +815,12 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/learn-insurance.html",
-            "line": 534,
+            "line": 535,
             "quote": "No Room Rent Cap"
           },
           {
             "file": "html/learn-insurance.html",
-            "line": 535,
+            "line": 536,
             "quote": "If your policy has a cap (e.g., 1% of sum insured), and you take a better room, the company will cut your entire bill proportionally."
           }
         ],
@@ -838,12 +838,12 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/learn-insurance.html",
-            "line": 538,
+            "line": 539,
             "quote": "No Co-Pay"
           },
           {
             "file": "html/learn-insurance.html",
-            "line": 539,
+            "line": 540,
             "quote": "Co-pay means you pay a percentage of every bill."
           }
         ],
@@ -861,7 +861,7 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/learn-insurance.html",
-            "line": 518,
+            "line": 519,
             "quote": "Insurance is not an investment."
           }
         ],
@@ -879,12 +879,12 @@ export const INSURANCE_CONTENT = {
         "sources": [
           {
             "file": "html/learn-insurance.html",
-            "line": 577,
+            "line": 578,
             "quote": "High (e.g. Earphones)"
           },
           {
             "file": "html/learn-insurance.html",
-            "line": 582,
+            "line": 583,
             "quote": "Low (e.g. Death)"
           }
         ],
