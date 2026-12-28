@@ -24,7 +24,7 @@ window.FinosNPSTracker = (function () {
   'use strict';
 
   const gs  = k => { const v = Number(localStorage.getItem(k)); return Number.isFinite(v) && v > 0 ? v : 0; };
-  const ss  = (k, v) => localStorage.setItem(k, v);
+  const ss  = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage full: pwa-init warns */ } };
   const gss = k => localStorage.getItem(k) || '';
   const INR = v => '₹' + Math.abs(Math.round(v)).toLocaleString('en-IN');
   const esc = v => String(v).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
