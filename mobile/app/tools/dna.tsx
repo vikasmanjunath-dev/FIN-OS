@@ -48,7 +48,7 @@ export default function DnaScreen() {
           const picked = answers[step.lvl] === o.text;
           return (
             <TouchableOpacity key={o.text} accessibilityRole="button" accessibilityState={{ selected: picked }} accessibilityLabel={o.text}
-              style={[s.opt, picked && { borderColor: Colors.cyan, backgroundColor: 'rgba(0,212,255,0.12)' }]} onPress={() => choose(o.text)}>
+              style={[s.opt, picked && { borderColor: Colors.cyan, backgroundColor: 'rgba(182,255,59,0.12)' }]} onPress={() => choose(o.text)}>
               <Text style={[Typography.body, picked && { color: Colors.cyan }]}>{o.text}</Text>
             </TouchableOpacity>
           );
