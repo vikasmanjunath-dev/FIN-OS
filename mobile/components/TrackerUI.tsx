@@ -1,3 +1,4 @@
+import { useThemed } from '@/lib/theme';
 import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, View, Text, TextInput, StyleSheet, ViewStyle } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -11,6 +12,8 @@ import { Reveal } from '@/components/ui/Reveal';
 import { parseTrackerMoney, parseTrackerNumber } from '@/lib/trackerInput';
 import { canRenderLoadedTrackerData, getTrackerStorageStatus, subscribeTrackerStorageStatus, type TrackerStorageIssue } from '@/lib/trackerStorageStatus';
 import { translate } from '@/lib/i18n';
+
+import { Glyph, IconText, plainText } from '@/components/ui/Glyph';
 
 export const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 export const inrShort = (n: number) => {
@@ -29,7 +32,7 @@ export function TrackerStorageNotice() {
   useEffect(() => subscribeTrackerStorageStatus(setIssue), []);
   if (!issue) return null;
   return (
-    <View accessibilityRole="alert" style={{ backgroundColor: 'rgba(255,68,68,0.08)', borderColor: Colors.red, borderWidth: 1, borderRadius: Radii.md, padding: Spacing.md, marginBottom: Spacing.md }}>
+    <View accessibilityRole="alert" style={{ backgroundColor: 'rgba(255,107,117,0.08)', borderColor: Colors.red, borderWidth: 1, borderRadius: Radii.md, padding: Spacing.md, marginBottom: Spacing.md }}>
       <Text style={{ color: Colors.red, fontSize: 13, lineHeight: 19 }}>{issue.message}</Text>
     </View>
   );
@@ -53,13 +56,14 @@ export function TrackerScreen({ title, subtitle, children, scrollRef }: { title:
     ? React.Children.toArray(children).map((c, i) => (i < REVEAL_MAX && React.isValidElement(c) ? <Reveal key={c.key ?? i} index={i + 1}>{c}</Reveal> : c))
     : null;
 
+  const themed = useThemed();   // the two animated layers below are not reached by the theme patch on phones
   return (
     <View style={ui.root}>
       <Animated.ScrollView ref={scrollRef as any} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={[ui.content, { paddingTop: BAR_H + Spacing.sm, paddingBottom: 80 + insets.bottom }]}
         keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
         <Reveal index={0}>
           {/* a heading for screen readers; at large text a long title shrinks (native) or wraps at a word, and is capped at 1.4x, instead of breaking mid-word */}
-          <Text accessibilityRole="header" style={[Type.title1, { flexShrink: 1 }]} maxFontSizeMultiplier={1.4}>{title}</Text>
+          <Text accessibilityRole="header" style={[Type.title1, { flexShrink: 1, fontSize: 32, lineHeight: 40, letterSpacing: -0.8 }]} maxFontSizeMultiplier={1.4}>{title}</Text>
           {subtitle ? <Text style={[Typography.caption, { marginTop: 4, marginBottom: Spacing.lg, lineHeight: 17 }]}>{subtitle}</Text> : <View style={{ height: Spacing.lg }} />}
         </Reveal>
         {issue && <TrackerStorageNotice />}
@@ -72,9 +76,9 @@ export function TrackerScreen({ title, subtitle, children, scrollRef }: { title:
           <Ionicons name="chevron-back" size={22} color={Colors.cyan} />
           <Text style={ui.back}>Back</Text>
         </TouchableOpacity>
-        <Animated.Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" numberOfLines={1} style={[ui.barTitle, inlineTitle]}>{title}</Animated.Text>
+        <Animated.Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" numberOfLines={1} style={[ui.barTitle, { color: themed(Colors.textPrimary) }, inlineTitle]}>{title}</Animated.Text>
         <View style={{ width: 72 }} />
-        <Animated.View pointerEvents="none" style={[ui.hairline, hairline]} />
+        <Animated.View pointerEvents="none" style={[ui.hairline, { backgroundColor: themed('rgba(255,255,255,0.18)') }, hairline]} />
       </Glass>
     </View>
   );
@@ -83,10 +87,10 @@ export function TrackerScreen({ title, subtitle, children, scrollRef }: { title:
 /** A card that goes somewhere: title, one line of explanation and a chevron, so it reads as tappable (not as another static note). */
 export function NavCard({ title, sub, onPress, accent = Colors.cyan, style }: { title: string; sub?: string; onPress: () => void; accent?: string; style?: ViewStyle }) {
   return (
-    <TouchableOpacity activeOpacity={0.8} onPress={onPress} accessibilityRole="button" accessibilityLabel={sub ? `${title}. ${sub}` : title}
+    <TouchableOpacity activeOpacity={0.8} onPress={onPress} accessibilityRole="button" accessibilityLabel={sub ? `${plainText(title)}. ${sub}` : plainText(title)}
       style={[ui.navCard, { borderColor: accent + '44' }, style]}>
       <View style={{ flex: 1 }}>
-        <Text style={ui.navTitle}>{title}</Text>
+        <IconText text={title} style={ui.navTitle} />
         {sub ? <Text style={ui.navSub}>{sub}</Text> : null}
       </View>
       <Text style={[ui.navChevron, { color: accent }]} accessibilityElementsHidden importantForAccessibility="no">›</Text>
@@ -157,7 +161,7 @@ export function MoneyField({
 
   return (
     <View style={ui.fieldRow}>
-      {icon ? <Text style={ui.fieldIcon}>{icon}</Text> : null}
+      {icon ? <View style={ui.fieldIcon}><Glyph icon={icon} size={18} color={Colors.textMuted} /></View> : null}
       <View style={{ flex: 1, paddingRight: Spacing.sm }}>
         <Text style={ui.fieldLabel}>{label}</Text>
         {sub ? <Text style={ui.fieldSub}>{sub}</Text> : null}
@@ -202,8 +206,8 @@ export const ui = StyleSheet.create({
   navTitle: { ...Typography.body, fontWeight: '700', marginBottom: 2 },
   navSub: { ...Typography.caption, lineHeight: 18 },
   navChevron: { fontSize: 28, lineHeight: 30, fontWeight: '300' },
-  cardBar: { position: 'absolute', top: 0, left: 0, right: 0, height: 2 },
-  sectionLabel: { ...Typography.label, marginTop: Spacing.sm, marginBottom: Spacing.sm },
+  cardBar: { position: 'absolute', top: 0, left: 0, right: 0, height: 4 },
+  sectionLabel: { ...Typography.h3, letterSpacing: -0.3, marginTop: Spacing.md, marginBottom: Spacing.sm },
   barTrack: { backgroundColor: 'rgba(255,255,255,0.07)', borderRadius: 4, overflow: 'hidden' },
   statLabel: { ...Typography.caption, marginBottom: 2 },
   statValue: { fontSize: 15, fontWeight: '800', color: Colors.textPrimary },
@@ -244,7 +248,7 @@ export function NumberField({ label, sub, value, onCommit, suffix, min = 0, max,
   };
   return (
     <View style={ui.fieldRow}>
-      {icon ? <Text style={ui.fieldIcon}>{icon}</Text> : null}
+      {icon ? <View style={ui.fieldIcon}><Glyph icon={icon} size={18} color={Colors.textMuted} /></View> : null}
       <View style={{ flex: 1, paddingRight: Spacing.sm }}>
         <Text style={ui.fieldLabel}>{label}</Text>
         {sub ? <Text style={ui.fieldSub}>{sub}</Text> : null}
@@ -279,7 +283,7 @@ export function TextField({ label, sub, value, onCommit, placeholder, validate, 
   return (
     <View style={{ borderBottomWidth: 1, borderBottomColor: Colors.border }}>
       <View style={[ui.fieldRow, { borderBottomWidth: 0 }]}>
-        {icon ? <Text style={ui.fieldIcon}>{icon}</Text> : null}
+        {icon ? <View style={ui.fieldIcon}><Glyph icon={icon} size={18} color={Colors.textMuted} /></View> : null}
         <View style={{ flex: 1, paddingRight: Spacing.sm }}>
           <Text style={ui.fieldLabel}>{label}</Text>
           {sub ? <Text style={ui.fieldSub}>{sub}</Text> : null}
