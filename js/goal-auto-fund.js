@@ -27,7 +27,8 @@
 
   function daysLeft(dateStr) {
     if (!dateStr) return 9999;
-    return Math.max(0, Math.floor((new Date(dateStr) - Date.now()) / 86400000));
+    const days = Math.floor((new Date(dateStr) - Date.now()) / 86400000);
+    return Number.isFinite(days) ? Math.max(0, days) : 9999;   // an unreadable saved date counts as no date
   }
 
   function monthsLeft(dateStr) {
