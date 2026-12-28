@@ -9,7 +9,7 @@ BASE_DIR = Path(__file__).parent
 
 # ── Server ────────────────────────────────────────────────────────────────────
 PORT          = int(os.getenv("ARYA_PORT", 7475))
-HOST          = os.getenv("ARYA_HOST", "0.0.0.0")
+HOST          = os.getenv("ARYA_HOST", "127.0.0.1")   # containers pass --host themselves
 # Browser origins allowed to call this API from a page. An explicit list: never "*" (server.py also drops a "*" entry).
 # Pages served from localhost / 127.0.0.1 on any port are always allowed (dev servers use many ports); see CORS_LOCAL_REGEX.
 CORS_ORIGINS  = [o.strip() for o in os.getenv(
