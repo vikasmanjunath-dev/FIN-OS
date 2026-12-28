@@ -1,3 +1,4 @@
+import { Glyph } from '@/components/ui/Glyph';
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, TextInput, StyleSheet, Alert, Platform } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -64,7 +65,7 @@ export default function FixedIncomeScreen() {
         return (
           <Card key={e.id}>
             <View style={s.head}>
-              <Text style={s.icon}>{def?.icon || '💰'}</Text>
+              <Glyph icon={def?.icon || '💰'} size={20} color={Colors.cyan} />
               <View style={{ flex: 1 }}>
                 <Text style={s.name}>{e.label || def?.label || e.type}</Text>
                 <Text style={Typography.caption}>{(e.bank ? e.bank + ' · ' : '') + `${e.rate || def?.rate || '—'}% a year · matures ${fmtDate(m.maturityDate)}`}</Text>
@@ -150,7 +151,7 @@ const s = StyleSheet.create({
   lbl: { ...Typography.label, marginBottom: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 4 },
   chip: { minHeight: 44, justifyContent: 'center', maxWidth: '100%', paddingHorizontal: 10, paddingVertical: 8, borderRadius: Radii.md ?? 10, borderWidth: 1, borderColor: Colors.border },
-  chipOn: { backgroundColor: 'rgba(0,212,255,0.15)', borderColor: Colors.cyan },
+  chipOn: { backgroundColor: 'rgba(182,255,59,0.15)', borderColor: Colors.cyan },
   chipTxt: { flexShrink: 1, color: Colors.textMuted, fontSize: 12, fontWeight: '700' },
   chipTxtOn: { color: Colors.textPrimary },
   inputRow: { minHeight: 44, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: Colors.border, borderRadius: 10, paddingHorizontal: 10 },
