@@ -1,3 +1,4 @@
+import { useThemed } from '@/lib/theme';
 import React, { useEffect } from 'react';
 import { DimensionValue, StyleProp, View, ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
@@ -13,7 +14,8 @@ export function Skeleton({ width = '100%', height = 14, radius = Radii.sm, style
     o.value = withRepeat(withSequence(withTiming(1, { duration: 900, easing: Easing.inOut(Easing.quad) }), withTiming(0.55, { duration: 900, easing: Easing.inOut(Easing.quad) })), -1);
   }, [reduce, o]);
   const a = useAnimatedStyle(() => ({ opacity: o.value }));
-  return <Animated.View style={[{ width, height, borderRadius: radius, backgroundColor: 'rgba(255,255,255,0.08)' }, style, a]} />;
+  const themed = useThemed();
+  return <Animated.View style={[{ width, height, borderRadius: radius, backgroundColor: themed('rgba(255,255,255,0.08)') }, style, a]} />;
 }
 
 /** A card-shaped skeleton: a title line and a few body lines. Announces itself once as "Loading". */
