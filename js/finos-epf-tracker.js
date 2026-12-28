@@ -30,7 +30,10 @@
   const EPF_EMPR_RATE  = 0.0367;  // 3.67% to EPF
   const EPS_RATE       = 0.0833;  // 8.33% to EPS
   const EPS_WAGE_CAP   = 15000;   // EPS pensionable wage cap
-  const EPF_INTEREST   = 8.25;    // % p.a. FY 2025-26
+  let EPF_INTEREST = 8.25;      // default % p.a., FY 2025-26; the person can change it (finos_epf_rate)
+  const DEFAULT_RATE = EPF_INTEREST;
+  const storedRate = () => { try { const v = localStorage.getItem('finos_epf_rate'); return window.FinosDepositTools ? window.FinosDepositTools.rateOr(v, DEFAULT_RATE) : DEFAULT_RATE; } catch { return DEFAULT_RATE; } };
+  EPF_INTEREST = storedRate();
   const RETIRE_AGE_DEF = 58;
 
   /* ── Helpers ─────────────────────────────────────────────────────── */
@@ -241,7 +244,7 @@
         </div>
 
         <div class="epf-rates-box">
-          <div class="epf-rate-item"><span class="epf-rate-lbl">EPF Interest Rate</span><span class="epf-rate-val">8.25% p.a.</span><span class="epf-rate-note">FY 2025-26</span></div>
+          <div class="epf-rate-item"><label class="epf-rate-lbl" for="epf-rate">EPF interest rate (% a year)</label><input type="number" id="epf-rate" class="epf-inp" min="0" max="20" step="0.05" value="${EPF_INTEREST}" onchange="FinosEPFTracker._setRate(this.value)"><span class="epf-rate-note">Used for estimates. 8.25% was the FY 2025-26 rate.</span></div>
           <div class="epf-rate-item"><span class="epf-rate-lbl">Employee EPF</span><span class="epf-rate-val">12%</span><span class="epf-rate-note">of Basic+DA</span></div>
           <div class="epf-rate-item"><span class="epf-rate-lbl">Employer EPF</span><span class="epf-rate-val">3.67%</span><span class="epf-rate-note">of Basic+DA</span></div>
           <div class="epf-rate-item"><span class="epf-rate-lbl">EPS contribution</span><span class="epf-rate-val">8.33%</span><span class="epf-rate-note">cap ₹1,250/mo</span></div>
@@ -250,6 +253,13 @@
   }
 
   let _saveTimer = null;
+  function _setRate(value) {
+    try { localStorage.setItem('finos_epf_rate', String(value).trim()); } catch { /* storage full: pwa-init warns */ }
+    EPF_INTEREST = storedRate();
+    const field = document.getElementById('epf-rate'); if (field) field.value = EPF_INTEREST;
+    _autoSave();
+  }
+
   function _autoSave() {
     clearTimeout(_saveTimer);
     _saveTimer = setTimeout(saveAll, 600);
@@ -282,7 +292,7 @@
           <div class="epf-balance-lbl">Current EPF Corpus</div>
           <div class="epf-balance-val">${INR(bal)}</div>
           ${doj ? `<div class="epf-balance-sub">Service: ${age.yearsService} years</div>` : ''}
-          <div class="epf-balance-badge">Projection assumption: 8.25% p.a. for FY 2025-26</div>
+          <div class="epf-balance-badge">Estimate assuming ${EPF_INTEREST}% p.a.</div>
         </div>
 
         <!-- Contribution breakdown -->
@@ -402,7 +412,7 @@
           <div class="epf-proj-meta">
             ${yearsMonths(age.monthsToRetire)} to go
             · ${INR(c.totalEPF)}/mo contribution
-            · 8.25% assumed annual rate (FY 2025-26)
+            · ${EPF_INTEREST}% assumed annual rate
           </div>
         </div>
 
@@ -459,13 +469,13 @@
 
         <!-- Assumption note -->
         <div class="epf-assumption-note">
-          Assumptions: 8.25% annual rate for FY 2025-26 used as a future estimate · Current salary · Continuous employment till retirement.
+          Assumptions: ${EPF_INTEREST}% a year used as a future estimate · Current salary · Continuous employment till retirement.
           EPS pension capped at 35 years pensionable service · Statutory formula.
         </div>
       </div>`;
   }
 
   /* ── Export ──────────────────────────────────────────────────────── */
-  global.FinosEPFTracker = { renderForm, renderOverview, renderProjection, _autoSave, saveAll };
+  global.FinosEPFTracker = { renderForm, renderOverview, renderProjection, _autoSave, _setRate, saveAll };
 
 })(window);
