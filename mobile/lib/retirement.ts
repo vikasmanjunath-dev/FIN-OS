@@ -162,10 +162,10 @@ export interface Instrument {
 }
 
 export const INSTRUMENTS: Record<SmallSavingsType, Instrument> = {
-  PPF:  { name: 'Public Provident Fund',          rate: 7.1, compounding: 'annual',      maxYrs: 15,  minAmt: 500,  maxAmt: 150000,  taxFree: true,  c80c: true,  color: '#00D4FF' },
+  PPF:  { name: 'Public Provident Fund',          rate: 7.1, compounding: 'annual',      maxYrs: 15,  minAmt: 500,  maxAmt: 150000,  taxFree: true,  c80c: true,  color: '#B6FF3B' },
   SSY:  { name: 'Sukanya Samriddhi Yojana',       rate: 8.2, compounding: 'annual',      maxYrs: 21,  minAmt: 250,  maxAmt: 150000,  taxFree: true,  c80c: true,  color: '#9B5DE5' },
   NSC:  { name: 'National Savings Certificate',   rate: 7.7, compounding: 'half-yearly', maxYrs: 5,   minAmt: 1000, maxAmt: null,    taxFree: false, c80c: true,  color: '#FFB347' },
-  SCSS: { name: 'Senior Citizens Savings Scheme', rate: 8.2, compounding: 'quarterly',   maxYrs: 5,   minAmt: 1000, maxAmt: 3000000, taxFree: false, c80c: true,  color: '#22D3A6' },
+  SCSS: { name: 'Senior Citizens Savings Scheme', rate: 8.2, compounding: 'quarterly',   maxYrs: 5,   minAmt: 1000, maxAmt: 3000000, taxFree: false, c80c: true,  color: '#3DDC97' },
   KVP:  { name: 'Kisan Vikas Patra',              rate: 7.5, compounding: 'annual',      maxYrs: 9.6, minAmt: 1000, maxAmt: null,    taxFree: false, c80c: false, color: '#EF4444' },
 };
 
@@ -246,13 +246,13 @@ export interface Policy {
 }
 
 export const POLICY_META: Record<PolicyType, { icon: string; label: string; color: string }> = {
-  health:    { icon: '🏥', label: 'Health insurance', color: '#22D3A6' },
-  life_term: { icon: '🛡️', label: 'Term life',        color: '#00D4FF' },
-  life_ulip: { icon: '📈', label: 'ULIP',             color: '#7B2FF7' },
+  health:    { icon: '🏥', label: 'Health insurance', color: '#3DDC97' },
+  life_term: { icon: '🛡️', label: 'Term life',        color: '#B6FF3B' },
+  life_ulip: { icon: '📈', label: 'ULIP',             color: '#4F7CFF' },
   vehicle:   { icon: '🚗', label: 'Vehicle',          color: '#FF9500' },
   home:      { icon: '🏠', label: 'Home',             color: '#C7F000' },
-  travel:    { icon: '✈️', label: 'Travel',           color: '#00D4FF' },
-  critical:  { icon: '❤️', label: 'Critical illness', color: '#FF4444' },
+  travel:    { icon: '✈️', label: 'Travel',           color: '#B6FF3B' },
+  critical:  { icon: '❤️', label: 'Critical illness', color: '#FF6B75' },
 };
 
 export interface Gap { icon: string; title: string; severity: 'critical' | 'high' | 'medium' | 'low'; msg: string }
