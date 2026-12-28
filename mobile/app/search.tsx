@@ -1,3 +1,4 @@
+import { Glyph } from '@/components/ui/Glyph';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, TextInput, ScrollView, StyleSheet, Keyboard } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -55,7 +56,7 @@ export default function SearchScreen() {
 function Row({ e, onPress }: { e: Entry; onPress: () => void }) {
   return (
     <TouchableOpacity style={s.row} accessibilityRole="button" accessibilityLabel={`${e.title}. ${e.sub}`} onPress={onPress}>
-      <Text style={s.icon}>{e.icon}</Text>
+      <Glyph icon={e.icon} size={20} color={Colors.cyan} style={s.icon} />
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={s.title}>{e.title}</Text>
         <Text style={Typography.caption} numberOfLines={1}>{`${e.group} · ${e.sub}`}</Text>
