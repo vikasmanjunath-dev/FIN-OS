@@ -1,5 +1,7 @@
 # FIN-OS — Technical Requirements Document (TRD)
 
+> Checked 2026-12-28: these names appear nowhere in the source code (documentation files excluded): `USE_PIPER`, `FINOS_PAGES`, `NAV_TRIGGER`. Treat the parts that cite them as out of date.
+
 **Owner:** Vikas Manjunath | **Version:** 1.9 | **Date:** June 21, 2026 | **Status:** Active — RAG stack table now reflects two real Phase 6 builds (startup warmup, async RQ ingestion with a genuine macOS fork-crash bug found and fixed)
 
 ---
