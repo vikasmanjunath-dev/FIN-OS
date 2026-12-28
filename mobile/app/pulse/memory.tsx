@@ -1,3 +1,4 @@
+import { ymd } from '@/lib/budget';
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -19,7 +20,7 @@ const KINDS: { id: Exclude<MemoryKind, 'topic'>; label: string }[] = [
   { id: 'fact', label: 'Fact' }, { id: 'preference', label: 'Preference' }, { id: 'goal', label: 'Goal' }, { id: 'plan', label: 'Plan' }, { id: 'event', label: 'Event' },
 ];
 const KEEP: { id: string; label: string }[] = [{ id: 'forever', label: 'Until I delete it' }, { id: '30', label: '30 days' }, { id: '365', label: '1 year' }];
-const dayText = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const dayText = (ms: number) => ymd(new Date(ms));
 
 export default function ArYaMemoryScreen() {
   const [prefs, setPrefs] = useState<AryaPrefs>(DEFAULT_PREFS);
@@ -186,7 +187,7 @@ const s = StyleSheet.create({
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   topic: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderTopWidth: 1, borderTopColor: Colors.border },
   btn: { backgroundColor: Colors.cyan, borderRadius: Radii.md, paddingVertical: 9, paddingHorizontal: 14 },
-  btnTxt: { color: '#001018', fontWeight: '800', fontSize: 13 },
+  btnTxt: { color: Colors.bg, fontWeight: '800', fontSize: 13 },
   btnGhost: { borderWidth: 1, borderColor: Colors.borderMed, borderRadius: Radii.md, paddingVertical: 8, paddingHorizontal: 12, alignSelf: 'flex-start' },
   btnGhostTxt: { color: Colors.textPrimary, fontWeight: '700', fontSize: 13 },
   btnDanger: { borderWidth: 1, borderColor: Colors.red, borderRadius: Radii.md, paddingVertical: 8, paddingHorizontal: 12 },
