@@ -1,0 +1,12 @@
+- A3-001 Arya panel injection closed, 13/13 injection+chat tests. commit: "security: escape the remaining stored values in the Arya panel"
+- A3-002..014 ported from branch chore/app-web-layout-v3 into the live tree. Node tests pass; full Python run in progress. commit: "fix: close launcher, origin, upload, link and phone bugs found during the layout audit"
+- A3-015/016 fixed; full Python run: 895 pass, 12 fail, 15 errors (mostly page-load timeouts under load; rerunning). commit: "fix: Hindi money-score card text and infinite results on huge inputs"
+- Reran a11y + card-style tests alone: 41/41 pass. A3-019 closed.
+- A3 tasks 10, 12: A3-020..022 fixed; node 632 pass + the date fix. commit: "fix: time limits on requests, no polling in hidden tabs, local backup date"
+- A3 tasks 3-5 (partial): A3-023/024 fixed. commit: "fix: pwa language race and damaged chat history"
+- A3 task 1-6: every page (219) under 6 storage conditions; only A3-023/024, now fixed; timeouts were load (all load ~1s alone). No errors with storage full or blocked.
+- A3 task 11, 13: A3-025; no other uncapped saved log found; no unhandled rejections seen in the harness.
+- A3 task 14-16: trackers re-read before writing (no overwrite; open tab is stale until reload). Loan schedule, past-date goal and hand-worked SIP tests already exist and pass. commit: "fix: cap trading coach history"
+- A3 task 7-9: 90/91 calculators clean for zero/empty/negative/huge/decimal/comma; home loan freeze fixed (A3-026). commit: "fix: home loan page no longer freezes on huge tenure"
+- A3 task 7-9 done: all 91 calculators clean for zero/empty/negative/huge/decimal/comma.
+- A3 task 17: slow 4G, 375px, 2x CPU. First paint / load / transfer: index 1.6/1.9s 152KB, login 2.0/2.5s 241KB, home 2.9/6.2s 857KB, dashboard 3.1/8.2s 1200KB, sip 3.2/4.0s 517KB. No errors. Dashboard weight ties to A3-018.
