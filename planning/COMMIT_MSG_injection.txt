@@ -1,0 +1,6 @@
+Treat saved, imported and server data as text on every page
+
+Saved values, object keys, restored portfolios, server replies and citation
+links could inject markup into the Arya panel and several trackers. Escape or
+neutralise them where they are read or printed, and add tests/injection_sweep.py
+(all pages, hostile storage; SWEEP=1 bash scripts/verify.sh).
