@@ -112,5 +112,5 @@ const s = StyleSheet.create({
   ghost: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: Radii.lg, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.25)', marginTop: Spacing.md },
   ghostTxt: { color: '#fff', fontSize: 14, fontWeight: '800' },
   close: { minHeight: 48, borderRadius: Radii.lg, backgroundColor: Colors.cyan, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.md },
-  closeTxt: { color: '#000', fontSize: 15, fontWeight: '900' },
+  closeTxt: { color: Colors.bg, fontSize: 15, fontWeight: '900' },
 });
