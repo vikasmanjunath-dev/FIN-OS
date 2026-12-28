@@ -16,12 +16,12 @@
       "sources": [
         {
           "file": "html/insurance-directory.html",
-          "line": 164,
+          "line": 165,
           "quote": "14%"
         },
         {
           "file": "html/insurance-directory.html",
-          "line": 165,
+          "line": 166,
           "quote": "Medical Inflation"
         }
       ],
@@ -39,12 +39,12 @@
       "sources": [
         {
           "file": "html/insurance-directory.html",
-          "line": 168,
+          "line": 169,
           "quote": "12L"
         },
         {
           "file": "html/insurance-directory.html",
-          "line": 169,
+          "line": 170,
           "quote": "Avg ICU Bill (₹)"
         }
       ],
@@ -62,17 +62,17 @@
       "sources": [
         {
           "file": "html/insurance-directory.html",
-          "line": 172,
+          "line": 173,
           "quote": "99%+"
         },
         {
           "file": "html/insurance-directory.html",
-          "line": 173,
+          "line": 174,
           "quote": "Target CSR"
         },
         {
           "file": "html/insurance-directory.html",
-          "line": 232,
+          "line": 233,
           "quote": "Look for 99%+ CSR for 3 consecutive years."
         }
       ],
@@ -90,17 +90,17 @@
       "sources": [
         {
           "file": "html/insurance-directory.html",
-          "line": 176,
+          "line": 177,
           "quote": "30+"
         },
         {
           "file": "html/insurance-directory.html",
-          "line": 177,
+          "line": 178,
           "quote": "Critical Illnesses"
         },
         {
           "file": "html/insurance-directory.html",
-          "line": 252,
+          "line": 253,
           "quote": "Covering 30+ major bugs in the human hardware."
         }
       ],
@@ -122,7 +122,7 @@
       "sources": [
         {
           "file": "html/learn-insurance.html",
-          "line": 612,
+          "line": 613,
           "quote": "data: [5, 9.6, 18.5]"
         }
       ],
@@ -140,7 +140,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 336,
+          "line": 355,
           "quote": "income > 0 ? income * 12 * 2 : 0"
         }
       ],
@@ -158,7 +158,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 337,
+          "line": 356,
           "quote": "income > 0 ? income * 12 * 15 : 0"
         }
       ],
@@ -176,7 +176,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 339,
+          "line": 358,
           "quote": "income > 0 ? income * 12 * 5 : 0"
         }
       ],
@@ -194,7 +194,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 338,
+          "line": 357,
           "quote": "vehicle: 500000"
         }
       ],
@@ -215,7 +215,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 391,
+          "line": 410,
           "quote": "one hospitalization can cost ₹5-25L"
         }
       ],
@@ -236,7 +236,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 392,
+          "line": 411,
           "quote": "Hospital bills at AIIMS/Apollo can be ₹15-30L"
         }
       ],
@@ -257,7 +257,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 396,
+          "line": 415,
           "quote": "treatment can cost ₹10-50L"
         }
       ],
@@ -278,7 +278,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 396,
+          "line": 415,
           "quote": "rider costs ~₹3-5K/year"
         }
       ],
@@ -296,7 +296,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 395,
+          "line": 414,
           "quote": "Third-party vehicle insurance is legally mandatory in India."
         }
       ],
@@ -314,7 +314,7 @@
       "sources": [
         {
           "file": "html/insurance-hub.html",
-          "line": 396,
+          "line": 415,
           "quote": "if (age > 35 && !policies.some(p => p.type === 'critical'))"
         }
       ],
@@ -332,12 +332,12 @@
       "sources": [
         {
           "file": "html/learn-insurance.html",
-          "line": 534,
+          "line": 535,
           "quote": "No Room Rent Cap"
         },
         {
           "file": "html/learn-insurance.html",
-          "line": 535,
+          "line": 536,
           "quote": "If your policy has a cap (e.g., 1% of sum insured), and you take a better room, the company will cut your entire bill proportionally."
         }
       ],
@@ -355,12 +355,12 @@
       "sources": [
         {
           "file": "html/learn-insurance.html",
-          "line": 538,
+          "line": 539,
           "quote": "No Co-Pay"
         },
         {
           "file": "html/learn-insurance.html",
-          "line": 539,
+          "line": 540,
           "quote": "Co-pay means you pay a percentage of every bill."
         }
       ],
@@ -378,7 +378,7 @@
       "sources": [
         {
           "file": "html/learn-insurance.html",
-          "line": 518,
+          "line": 519,
           "quote": "Insurance is not an investment."
         }
       ],
@@ -396,12 +396,12 @@
       "sources": [
         {
           "file": "html/learn-insurance.html",
-          "line": 577,
+          "line": 578,
           "quote": "High (e.g. Earphones)"
         },
         {
           "file": "html/learn-insurance.html",
-          "line": 582,
+          "line": 583,
           "quote": "Low (e.g. Death)"
         }
       ],
