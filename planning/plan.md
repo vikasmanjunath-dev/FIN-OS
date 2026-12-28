@@ -4,7 +4,7 @@ As of 2026-12-23. Owns order + dates. Task status: `tracker.md`. SML research pl
 ## Milestones
 | M | Window | Goal (tasks) | Exit criteria | Founder h P50/P90 | Agent h | Risks | Demo |
 |---|---|---|---|---|---|---|---|
-| M0 Stop exposure | 12-23→12-30 | T-001..008, T-009..012 | probe all 404; key rotated; tree committed | 5.5/7 | 16 | R-001,002,009 | probe output |
+| M0 Stop exposure | 12-23→01-06 (D-109) | T-001..008, T-009..012 | probe all 404; key rotated; tree committed | 5.5/7 | 16 | R-001,002,009 | probe output |
 | M1 Skeleton | 12-31→01-13 | T-101..107, 303, 304, T-108..117 | 6/6 RLS; sign-in+sync web+phone; 1 test action visible in WAMA query; CI full | 12.5/16 | 66 | R-010 | action → query |
 | M2 Beta-ready | 01-14→01-27 | T-201..211, T-212..230 | TH-01/02/03/07 closed; chat 401 without JWT; operator details live; restore drill pass | 12/17 | 107 | R-003,006 | beta build |
 | M3 Beta + harden | 01-28→02-10 | T-301, 302, 305..307, T-308..315 | 2 devices pass; 20 users; 0 open P0/P1; Hindi reviewed or labelled beta | 14/18 | 39 | R-005,007 | beta numbers |
@@ -50,8 +50,21 @@ Never two writers on one file set; `api/chat.js`, `ci.yml`, `.vercelignore` are 
 ## Release
 Rings: preview → owner → 20 beta → public (PWA + APK). Rollback: `blueprint.md` §10; roll back on data leak, sign-in failure >10%, or wrong money figure. Comms: changelog + beta group message (owner sends); public post only after K-2 passes; claims limited to the claims register.
 
+## Drift (2026-12-27)
+- [R] M0 exit (12-30) depends on owner tasks T-003/T-005; >3 days late → ADR + re-baseline per Rules.
+- [R] ≥4 sessions write this tree with nothing committed; commit is the first M0 action.
+
 ## Rules
 - **Ready:** files named, check command, deps done, owner set.
 - **Done:** check passes, test added for fixed defect, `tracker.md` row + changelog, docs updated if behaviour changed.
 - **Change control:** milestone slip >20% (≥3 days on 2-week M) → new ADR + re-baseline here. New scope needs equal scope removed. Buffer ≥20% of P90 kept.
 - If behind, cut in order: T-207, T-204, T-105 (phone counting), APK (ship web only).
+
+## Re-baseline (2026-12-28)
+- M0 exit 12-30 → 01-06 (D-109). M1 (12-31→01-13) runs alongside; release 02-17 unchanged, paid from the buffer.
+
+## Re-baseline (2026-12-27, release 2027-02-17 unchanged)
+- [F] FEATURES-101 batch landed early and sits outside M0–M5: it is scope growth. Rule "equal scope removed" → proposed cut for launch: batch 2 (F-102…125) ships after launch unless it fixes a defect. Owner may override.
+- [F] Order before beta: commit (R-014) → M0 owner tasks → page weight (R-013) → full gate → T-101/103.
+
+Open estimate 2026-12-28 [A: tracker Est column]: M0 8 h, M1 89 h, M2 118 h = 215 h (P90 +20% = 258 h). Owner actions excluded from agent throughput.
