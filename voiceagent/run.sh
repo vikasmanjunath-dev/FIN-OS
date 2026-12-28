@@ -133,7 +133,7 @@ start() {
   echo "$AGENT_PID" > "$SCRIPT_DIR/.agent.pid"
 
   info "Serving frontend on http://localhost:8080..."
-  python3 -m http.server 8080 --directory "$SCRIPT_DIR" &>/dev/null &
+  python3 -m http.server 8080 --bind 127.0.0.1 --directory "$SCRIPT_DIR" &>/dev/null &
   echo $! > "$SCRIPT_DIR/.server.pid"
 
   # Wait for agent to be ready (up to 30s)
