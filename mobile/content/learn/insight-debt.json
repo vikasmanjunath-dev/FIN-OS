@@ -7,7 +7,7 @@
   {
    "blocks": [
     {
-     "line": 147,
+     "line": 148,
      "t": "p",
      "text": "Debt is a tool. Like a knife, it can cut your food or cut your hand."
     }
@@ -17,7 +17,7 @@
   {
    "blocks": [
     {
-     "line": 154,
+     "line": 155,
      "t": "p",
      "text": "Debt that puts money IN your pocket later."
     },
@@ -27,17 +27,17 @@
       "Business Loan: Expands revenue.",
       "Home Loan (Rental): Tenant pays the EMI."
      ],
-     "line": 156,
+     "line": 157,
      "t": "ul"
     }
    ],
    "heading": "✅ Good Debt (Leverage)",
-   "line": 153
+   "line": 154
   },
   {
    "blocks": [
     {
-     "line": 163,
+     "line": 164,
      "t": "p",
      "text": "Debt that takes money OUT for things that lose value."
     },
@@ -47,17 +47,17 @@
       "Credit Card EMI: Credit-card and loan rates vary by issuer and agreement. Check the current terms and total borrowing cost.",
       "Personal Loan: Funding a wedding to impress others."
      ],
-     "line": 165,
+     "line": 166,
      "t": "ul"
     },
     {
-     "line": 171,
+     "line": 172,
      "t": "p",
      "text": "🧮 See your own debt payoff plan in the Debt Optimizer →"
     }
    ],
    "heading": "❌ Bad Debt (Chains)",
-   "line": 162
+   "line": 163
   }
  ],
  "source": "html/insight-debt.html",
