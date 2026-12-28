@@ -666,6 +666,7 @@
     P.finished = true;
     state.seen[P.reel.id] = { at: new Date().toISOString(), correct: !!correct && !skipped };
     store.set(KEY_SEEN, state.seen);
+    if (window.FinosReelMissed) window.FinosReelMissed.record(P.reel.id, correct, skipped);
     if (!state.days.includes(state.today)) { state.days.push(state.today); state.days = state.days.slice(-120); store.set(KEY_DAYS, state.days); }
     bumpStat('fin');
     renderStatus(); renderStop();
@@ -738,7 +739,7 @@
     else if (a === 'unsave') { state.saved = state.saved.filter((x) => x !== id); store.set(KEY_SAVED, state.saved); }
     else if (a === 'clear') {
       if (!clearArmed) { clearArmed = true; return renderMoves(); }
-      [KEY_SEEN, KEY_DAYS, KEY_EPISODE, KEY_STATS, KEY_SAVED, KEY_PLEDGES].forEach((k) => { try { window.localStorage.removeItem(k); } catch (err) { /* fine */ } });
+      [KEY_SEEN, KEY_DAYS, KEY_EPISODE, KEY_STATS, KEY_SAVED, KEY_PLEDGES, PREFIX + 'missed'].forEach((k) => { try { window.localStorage.removeItem(k); } catch (err) { /* fine */ } });
       state.seen = {}; state.days = []; state.saved = []; state.pledges = []; state.stats = { v: 1, days: {} }; clearArmed = false;
       renderMoves(); renderStatus(); renderStop(); state.players.forEach((P) => { P.finished = false; if (P.phase === 'end') P.renderPanel(); });
       const msg = document.createElement('p'); msg.className = 'rl-note'; msg.setAttribute('role', 'status'); msg.textContent = S().cleared; $('#rl-moves').appendChild(msg); return;
@@ -889,7 +890,7 @@
   }
 
   // Pure helpers, exposed for tests/reels-web.test.js (it draws every picture and feeds hostile storage values through these).
-  window.FinosReelsPage = { propSvg, mitraSvg, personSvg, cleanSeen, cleanDays, cleanStats, cleanSaved, cleanPledges, cleanEpisode, streakNow, loadLists, composeEpisode, state, setLang: (l) => { lang = l; } };
+  window.FinosReelsPage = { open: playExtra, propSvg, mitraSvg, personSvg, cleanSeen, cleanDays, cleanStats, cleanSaved, cleanPledges, cleanEpisode, streakNow, loadLists, composeEpisode, state, setLang: (l) => { lang = l; } };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })();
