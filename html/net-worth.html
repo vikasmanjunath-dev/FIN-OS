@@ -29,13 +29,27 @@
   <script src="../js/finos-context.js?v=4" defer></script>
   <script src="../js/finos-store.js"></script>
   <script src="../js/finos-format.js"></script>
-  <script src="../js/finos-import.js"></script>
+  <script>
+  // The statement importer (20 KB) loads on first use. Until then this stand-in answers; the real script replaces it.
+  window.FinosImport = window.FinosImport || {
+    openDialog: function () {
+      if (this.loading) return;
+      var stub = this, s = document.createElement('script');
+      stub.loading = true;
+      s.src = '../js/finos-import.js';
+      s.onload = function () { window.FinosImport.openDialog(); };
+      s.onerror = function () { stub.loading = false; s.remove(); alert('Could not load the importer. Check your connection and try again.'); };
+      document.head.appendChild(s);
+    }
+  };
+  </script>
   <script src="../js/finos-net-worth.js?v=2" defer></script>
 <style>/* Scripts add to this page after it appears. Keep what they push around unseen until then; the animation
    reveals it anyway if a script fails. */
 body:not([data-filled]) :is(#nw-tabs ~ *) { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
 @keyframes finos-reveal { to { visibility: visible; } }</style>
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
 <a class="finos-skip-link" href="#main">Skip to content</a>
