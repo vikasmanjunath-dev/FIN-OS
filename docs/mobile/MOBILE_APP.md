@@ -6,7 +6,7 @@ React Native companion to the FIN·OS website. Lives in [`mobile/`](../mobile). 
 > **Status (Oct 11 2026):** runs end-to-end against the local `arya-ai` backend. Cloud login, holdings sync and
 > tracker sync are built and tested against the website's own code and a local mock Supabase, but have **never
 > run against the real project** (it is reachable again, but the `holdings` and `tracker_snapshot` tables had not been
-> created when last checked). No iOS/Android build has been produced — see [Known gaps](#known-gaps).
+> created when last checked). No iOS/Android build has been produced — see [Known gaps](#5-known-gaps).
 >
 > **Oct 15 2026 integration:** the Learn section, PULSE feed with Arya memory and life events, insurance hub, mutual-fund
 > search, market research, six planners, onboarding, feedback, crash notes, the new erase flow and the release pack were merged
@@ -45,7 +45,7 @@ npx expo start --web --port 8082    # or: npm run ios / android
 - Port 8081 is used by another Expo project on this machine, hence 8082. In Claude Code, `preview_start finos-mobile-web`
   (defined in `Finos/.claude/launch.json`) does the same.
 - There is no Xcode on this Mac, so the iOS simulator is unavailable; use Expo web or Expo Go on a phone.
-- **Backend:** start `arya-ai` (port 7475) with `Initial Deployment/arya-ai/start.sh`. Without it the app still opens;
+- **Backend:** start `arya-ai` (port 7475) with `Initial Deployment/services/arya-ai/start.sh`. Without it the app still opens;
   Markets shows demo index values and Arya chat falls back to an error message. Local Ollama only has `qwen3:8b`.
 
 ### Backend host resolution (`constants/endpoints.ts`)
