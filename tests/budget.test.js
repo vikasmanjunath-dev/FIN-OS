@@ -140,3 +140,98 @@ test('pace is flagged unreliable in the first week (no "1426%" projections)', ()
   assert.strictEqual(early.state, 'warn');                              // still a warning — 92% is real — just not a projection
   assert.strictEqual(B.status([TX('need_food', 9200, 2)], { 'Food & Dining': 10000 }, NOW).rows[0].pace, true);
 });
+
+test('rollover: opt-in, surplus raises next month, overspend eats it, re-reading never adds twice', () => {
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
+  globalThis.FinosStore = undefined;
+  const eff = (txns, y, m) => B.effectiveLimits(B.normalizeAll(txns), new Date(y, m, 5));
+  const march = [({ amount: 6000, category: 'need_food', date: '2026-03-10' })], april = [...march, ({ amount: 13000, category: 'need_food', date: '2026-04-10' })];
+  B.setLimit('Food & Dining', 10000);
+  assert.deepStrictEqual(eff(march, 2026, 3), { limits: { 'Food & Dining': 10000 }, carry: {} });      // off: unchanged
+  B.setRollover('Food & Dining', true, new Date(2026, 2, 2));
+  assert.strictEqual(eff(march, 2026, 3).limits['Food & Dining'], 14000);                              // March left 4000
+  assert.strictEqual(eff(march, 2026, 3).limits['Food & Dining'], 14000);                              // same again
+  assert.strictEqual(eff(april, 2026, 4).carry['Food & Dining'], 1000);                                // April overspent by 3000
+  assert.strictEqual(eff(march, 2026, 4).carry['Food & Dining'], 4000);                                // a month with nothing logged adds nothing
+  assert.strictEqual(eff([], 2026, 3).limits['Food & Dining'], 10000);
+  B.setLimits({ 'Food & Dining': 8000 });
+  assert.ok(B.getRollover()['Food & Dining'], 'opt-in survives a re-save');
+  B.setLimit('Food & Dining', 0);
+  assert.deepStrictEqual(B.getRollover(), {});
+  delete globalThis.localStorage;
+});
+
+test('split bill: parts count in their own categories; bad or stale parts leave the bill whole', () => {
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
+  globalThis.FinosStore = undefined;
+  store.finos_transactions = JSON.stringify([{ id: 'b1', amount: 1000, category: 'want_shopping', label: 'amazon', date: '2026-10-03' }]);
+  assert.strictEqual(B.setSplits('b1', [{ category: 'Groceries', amount: 600 }, { category: 'Health', amount: 300 }]), false);   // does not add up
+  assert.strictEqual(B.setSplits('b1', [{ category: 'Groceries', amount: 600 }, { category: 'Health', amount: 400 }]), true);
+  const spend = () => B.monthSpend(B.transactions(), '2026-10');
+  assert.deepStrictEqual(spend().byCat, { Groceries: 600, Health: 400 });
+  assert.strictEqual(spend().total, 1000);
+  assert.deepStrictEqual(B.status(B.transactions(), {}, NOW).rows.map((r) => r.category), ['Groceries', 'Health']);
+  assert.deepStrictEqual(B.normalizeAll(B.transactions()).map((t) => t.category), ['Groceries', 'Health'], 'normalizing again keeps the parts');
+  const raw = JSON.parse(store.finos_transactions); raw[0].amount = 900; store.finos_transactions = JSON.stringify(raw);
+  assert.strictEqual(B.transactions().length, 1, 'amount changed: the split no longer applies');
+  assert.strictEqual(B.setSplits('b1', null), true);
+  assert.ok(!JSON.parse(store.finos_transactions)[0].splits);
+  delete globalThis.localStorage;
+});
+
+test('merchant rule: next import files it there; whole words only; delete removes it', () => {
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
+  globalThis.FinosStore = undefined;
+  const S = require('../js/finos-statement-import.js');
+  assert.strictEqual(B.addRule('UPI/SWIGGY/12345', 'Groceries'), 'swiggy');
+  assert.strictEqual(S.categorize({ type: 'debit', desc: 'POS SWIGGY 998 BLR' }), 'Groceries');
+  assert.strictEqual(S.categorize({ type: 'debit', desc: 'SWIGGYCASH topup' }) === 'Groceries', false);
+  assert.strictEqual(S.categorize({ type: 'credit', desc: 'swiggy refund' }), 'Income');
+  assert.strictEqual(B.addRule('to 1', 'Groceries'), null, 'nothing left to match on');
+  B.removeRule('swiggy');
+  assert.strictEqual(S.categorize({ type: 'debit', desc: 'SWIGGY' }), 'Food & Dining');
+  delete globalThis.localStorage;
+});
+
+test('undo: brings back a delete, a change and an import without losing later entries; keeps ten', () => {
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
+  globalThis.FinosStore = undefined;
+  const ledger = () => JSON.parse(store.finos_transactions);
+  const e = (id, amount) => ({ id, amount, category: 'need_food', date: '2026-10-03' });
+  store.finos_transactions = JSON.stringify([e('a', 100), e('b', 200)]);
+  B.removeExpense('a');
+  store.finos_transactions = JSON.stringify([...ledger(), e('later', 5)]);             // logged elsewhere afterwards
+  assert.strictEqual(B.undo(), 'delete');
+  assert.deepStrictEqual(ledger().map((x) => x.id), ['a', 'b', 'later']);
+  B.setCategory('a', 'Health'); B.undo();
+  assert.strictEqual(ledger()[0].category, 'need_food');
+  const before = ledger(); B.remember(before, [...before, e('i1', 1), e('i2', 2)], 'statement import');
+  store.finos_transactions = JSON.stringify([...before, e('i1', 1), e('i2', 2)]); B.undo();
+  assert.deepStrictEqual(ledger().map((x) => x.id), ['a', 'b', 'later']);
+  for (let i = 0; i < 14; i++) B.setCategory('a', i % 2 ? 'Health' : 'Travel');
+  assert.strictEqual(B.history().length, 10);
+  assert.strictEqual(B.removeExpense('nope'), false);
+  delete globalThis.localStorage;
+});
+
+test('safe per day: what is left over the days still to go, today included; never negative', () => {
+  const row = (spent, day) => B.status([TX('need_food', spent, 1)], { 'Food & Dining': 3100 }, new Date(2026, 9, day)).rows[0];
+  assert.strictEqual(row(0.001, 1).perDay, 100);                  // 31 days, day 1
+  assert.strictEqual(row(2100, 31).perDay, 1000);                 // last day: all of what is left
+  assert.strictEqual(row(5000, 10).perDay, 0);
+  assert.strictEqual(B.status([TX('need_food', 50, 1)], {}, NOW).rows[0].perDay, null);
+  assert.strictEqual(B.status([], { Health: 2800 }, new Date(2027, 1, 1)).rows[0].perDay, 100);       // February
+});
+
+test('income average: complete months only, a logged month without income counts as zero', () => {
+  const inc = (amount, date) => ({ amount, type: 'credit', category: 'Salary', date });
+  const list = [inc(90000, '2026-09-01'), TX('need_food', 1, 1), inc(30000, '2026-07-05'), { amount: 100, category: 'need_food', date: '2026-08-02' }, inc(5000, '2026-10-01')];
+  assert.deepStrictEqual(B.incomeAverage(list, 3, NOW), { average: 40000, months: 3 });
+  assert.deepStrictEqual(B.incomeAverage(list, 6, NOW), { average: 40000, months: 3 });
+  assert.strictEqual(B.incomeAverage([], 3, NOW), null);
+  assert.strictEqual(B.sharesOf(40000).Housing, 10000);
+});
