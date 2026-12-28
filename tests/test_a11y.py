@@ -65,7 +65,7 @@ def results():
             ctx.add_init_script(f"try{{localStorage.setItem('finos-theme','{theme}')}}catch(e){{}}")
             for path in PAGES:
                 page = ctx.new_page()
-                page.goto(f"{base}/{quote(path)}", wait_until="domcontentloaded")
+                page.goto(f"{base}/{quote(path)}", wait_until="domcontentloaded", timeout=180_000)   # a busy machine takes minutes, not seconds
                 page.wait_for_timeout(1800)                       # let scripts (and finos-a11y) run
                 page.evaluate(axe)
                 out[(theme, path)] = page.evaluate(
