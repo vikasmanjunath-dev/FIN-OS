@@ -105,7 +105,7 @@ const s = StyleSheet.create({
   row: { flexDirection: 'row', gap: Spacing.sm, marginTop: Spacing.md },
   input: { flex: 1, minWidth: 0, minHeight: 48, borderRadius: Radii.lg, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.2)', color: '#fff', paddingHorizontal: Spacing.md, fontSize: 15 },
   send: { flexShrink: 0, minWidth: 64, minHeight: 48, borderRadius: Radii.lg, backgroundColor: Colors.cyan, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.md },
-  sendTxt: { color: '#000', fontSize: 15, fontWeight: '900' },
+  sendTxt: { color: Colors.bg, fontSize: 15, fontWeight: '900' },
   fine: { color: Colors.textDim, fontSize: 11, textAlign: 'center', marginTop: Spacing.sm },
   close: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   closeTxt: { color: Colors.textMuted, fontSize: 14, fontWeight: '700' },
