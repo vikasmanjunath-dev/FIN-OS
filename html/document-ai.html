@@ -3,7 +3,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
   <meta name="description" content="Upload a salary slip or bank statement — Document AI extracts the numbers and auto-fills your financial profile.">
@@ -511,6 +511,7 @@
   <link rel="stylesheet" href="../css/interactions.css">
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
 <div id="local-only-note" role="note" hidden style="padding:10px 16px;font-size:13px;text-align:center;border-bottom:1px solid var(--border-soft,#333);color:var(--text-primary,#eee);background:var(--bg-surface,#14182a)">This feature needs FIN-OS services running on your own computer. It will not connect from the public website.</div>
@@ -1043,7 +1044,7 @@ const TYPE_META = {
 };
 
 function renderReview(data) {
-  const meta = TYPE_META[data.doc_type] || { emoji:'📄', label: data.doc_type || 'Document' };
+  const meta = TYPE_META[data.doc_type] || { emoji:'📄', label: String(data.doc_type || 'Document').replace(/[<>&"']/g, '') };
 
   // Badge
   document.getElementById('reviewTypeBadge').textContent = `${meta.emoji} ${meta.label}`;
@@ -1251,7 +1252,7 @@ function renderHistory() {
   }
   empty.style.display = 'none';
   list.innerHTML = hist.slice(0, 5).map(entry => {
-    const meta = TYPE_META[entry.doc_type] || { emoji:'📄', label: entry.doc_type || 'Document' };
+    const meta = TYPE_META[entry.doc_type] || { emoji:'📄', label: String(entry.doc_type || 'Document').replace(/[<>&"']/g, '') };
     const d    = new Date(entry.date);
     const dateStr = isNaN(d) ? '—' : d.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
     return `
@@ -1503,5 +1504,6 @@ renderHistory();
 </script>
 <script src="../js/finos-widget.js?v=11"></script>
 <script src="../js/pwa-init.js"></script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
