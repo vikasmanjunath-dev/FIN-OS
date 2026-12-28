@@ -9,7 +9,7 @@
 // Cache version — bump this manually when deploying breaking CSS/JS changes.
 // Format: finos-YYYY-MM-DD-N (N = daily build counter).
 // The inject-sw-version.js build script can override this automatically.
-const CACHE_NAME = (typeof __CACHE_VERSION__ !== 'undefined') ? __CACHE_VERSION__ : 'finos-2026-12-25-1';
+const CACHE_NAME = (typeof __CACHE_VERSION__ !== 'undefined') ? __CACHE_VERSION__ : 'finos-2026-12-28-1';
 
 // Shared reminder-selection logic (pure; same file the page uses). importScripts() is only allowed during the
 // worker's initial evaluation, so it must be here and not inside the periodicsync handler. Failure is non-fatal.
@@ -20,6 +20,31 @@ const BADGE_URL = new URL('./assets/icons/icon-72.png',  self.registration.scope
 
 // Pre-cached static assets (relative to sw.js at root)
 const PRECACHE_ASSETS = [
+  // ── Added 27 Dec 2026: newer pages and their scripts, so they open offline ──
+  './html/lent.html',
+  './html/next-30-days.html',
+  './js/finos-lending.js',
+  './js/finos-cash30.js',
+  './js/finos-amount.js',
+  './js/finos-records.js',
+  './js/finos-save-warning.js',
+  './js/finos-fund-fee.js',
+  './js/finos-backup-compare.js',
+  './js/finos-shortcuts.js',
+  './js/reels-search.js',
+  './js/reels-missed.js',
+  './js/finos-calc-history.js',
+  './js/finos-working.js',
+  './js/finos-changed-bar.js',
+  './js/finos-email-hint.js',
+  './js/finos-plan-save.js',
+  './js/finos-subscriptions.js',
+  './js/finos-fd-tracker.js',
+  './js/finos-import.js',
+  './js/finos-deposit-tools.js',
+  './js/finos-budget.js',
+  './js/finos-today.js',
+  './js/finos-sample.js',
   // ── Key HTML pages ──────────────────────────────────────────────
   './html/home.html',
   './html/dashboard.html',
@@ -41,6 +66,8 @@ const PRECACHE_ASSETS = [
   './css/components.css',
   './css/animations.css',
   './css/theme.css',
+  './css/scoreboard.css',
+  './js/home-score.js',
   './css/reels.css',
   // ── Core JS ──────────────────────────────────────────────────────
   './js/ui.js',
@@ -145,6 +172,29 @@ const OFFLINE_HTML = `<!DOCTYPE html>
     <div class="dot"></div>
   </div>
   <button onclick="window.location.reload()">Try again</button>
+  <nav id="saved" aria-label="Pages saved on this device" hidden style="margin-top:24px;max-width:420px;width:100%;">
+    <p>These pages are saved on this device and open without internet:</p>
+    <ul style="list-style:none;padding:0;max-height:40vh;overflow:auto;"></ul>
+  </nav>
+  <script>
+  (async function () {
+    try {
+      var seen = {};
+      for (var name of await caches.keys()) for (var req of await (await caches.open(name)).keys()) {
+        var u = new URL(req.url);
+        if (u.origin === location.origin && /\\.html$/.test(u.pathname)) seen[u.pathname] = 1;
+      }
+      var box = document.getElementById('saved'), list = box.querySelector('ul');
+      Object.keys(seen).sort().forEach(function (path) {
+        var a = document.createElement('a'), li = document.createElement('li');
+        a.href = path; a.textContent = path.split('/').pop().replace('.html', '').replace(/[-_]/g, ' ');
+        a.style.cssText = 'display:block;min-height:44px;line-height:44px;color:inherit;text-transform:capitalize;';
+        li.appendChild(a); list.appendChild(li);
+      });
+      box.hidden = !list.children.length;
+    } catch (e) { /* no cache access: the page above is enough */ }
+  })();
+  </script>
 </body>
 </html>`;
 
