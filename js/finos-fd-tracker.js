@@ -206,8 +206,8 @@
   /* ── Context push ───────────────────────────────────────────────── */
   function pushContext() {
     const t = getTotals();
-    localStorage.setItem('finos_fd_value', t.currentValue.toString());
-    localStorage.setItem('finos_fd_principal', t.principal.toString());
+    try { localStorage.setItem('finos_fd_value', t.currentValue.toString()); } catch { /* storage full: pwa-init warns */ }
+    try { localStorage.setItem('finos_fd_principal', t.principal.toString()); } catch { /* storage full: pwa-init warns */ }
     if (window.FinosContext?.update) {
       window.FinosContext.update({ fdPortfolio: load(), fdTotals: t });
     }
@@ -216,6 +216,70 @@
   /* ══════════════════════════════════════════════════════════════════
      DASHBOARD RENDERER
   ══════════════════════════════════════════════════════════════════ */
+  // IDEA-015: only deposits that can be broken at short notice may count as emergency money.
+  const BREAKABLE = ['fd', 'rd'];
+  /** Total of marked deposits, and how many months of spending it covers (null without a spending figure). */
+  function emergencyCover(entries, monthlySpend) {
+    const total = entries.filter(e => e.emergency === true && BREAKABLE.includes(e.type))
+      .reduce((sum, e) => sum + (Number(e.metrics && e.metrics.currentValue) || 0), 0);
+    const spend = Number(monthlySpend);
+    return { total, months: total > 0 && Number.isFinite(spend) && spend > 0 ? total / spend : null };
+  }
+
+  function _toggleEmergency(id) {
+    const list = load();
+    const entry = list.find(e => e.id === id);
+    if (!entry) return;
+    entry.emergency = entry.emergency !== true;
+    save(list);
+    const el = document.getElementById('fd-dashboard');
+    if (el) renderDashboard(el);
+  }
+
+  function _emergencyLine(enriched) {
+    let spend = 0;
+    try { spend = Number(localStorage.getItem('finos_monthly_expense')); } catch (_) { /* storage blocked */ }
+    const cover = emergencyCover(enriched, spend);
+    if (!cover.total) return '';
+    const months = cover.months === null ? 'Add your monthly spending to see how many months this covers.' : `About ${cover.months.toFixed(1)} months of your monthly spending.`;
+    return `<p role="status" style="margin:0 0 16px;font-size:13px;color:var(--text-primary,#F5F7FA);"><strong>Deposits you marked for emergencies: ${INR(Math.round(cover.total))}.</strong> ${months} Breaking a deposit early can cost a penalty.</p>`;
+  }
+
+  // IDEA-020: which goal a deposit serves, with what is set aside for each.
+  function goalNames() {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem('finos_goals') || '[]'); } catch (_) { /* damaged goals: no choices */ }
+    return Array.isArray(list) ? [...new Set(list.map(g => (g && typeof g.name === 'string' ? g.name.trim() : '')).filter(Boolean))] : [];
+  }
+  function totalsByGoal(entries) {
+    const out = new Map();
+    entries.forEach(e => { if (typeof e.goal === 'string' && e.goal) out.set(e.goal, (out.get(e.goal) || 0) + (Number(e.metrics && e.metrics.currentValue) || 0)); });
+    return [...out].map(([goal, total]) => ({ goal, total }));
+  }
+  function _setGoal(id, name) {
+    const list = load();
+    const entry = list.find(e => e.id === id);
+    if (!entry) return;
+    if (name) entry.goal = String(name).slice(0, 80); else delete entry.goal;
+    save(list);
+    const el = document.getElementById('fd-dashboard');
+    if (el) renderDashboard(el);
+  }
+  function _goalSelect(entry) {
+    const names = goalNames();
+    if (entry.goal && !names.includes(entry.goal)) names.push(entry.goal);
+    if (!names.length) return '';
+    const id = String(entry.id).replace(/[^\w.:-]/g, '');
+    return `<label style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;color:var(--text-muted,#8892A4);">For goal
+      <select onchange="FinosFD._setGoal('${id}', this.value)" style="min-height:44px;max-width:100%;border-radius:10px;border:1px solid var(--border-medium);background:var(--bg-surface);color:var(--text-primary,#F5F7FA);padding:0 10px;">
+        <option value="">None</option>${names.map(n => `<option value="${esc(n)}"${n === entry.goal ? ' selected' : ''}>${esc(n)}</option>`).join('')}
+      </select></label>`;
+  }
+  function _goalLines(enriched) {
+    const rows = totalsByGoal(enriched);
+    return rows.length ? `<p style="margin:0 0 16px;font-size:13px;color:var(--text-primary,#F5F7FA);">Set aside by goal: ${rows.map(r => `${esc(r.goal)} ${INR(Math.round(r.total))}`).join(' · ')}</p>` : '';
+  }
+
   function renderDashboard(container) {
     if (!container) return;
     const portfolio = load();
@@ -248,6 +312,8 @@
         .fd-type-header { font-size:11px;font-weight:700;color:rgba(255,255,255,0.58);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;display:flex;align-items:center;gap:8px; }
         .fd-empty { text-align:center;padding:40px;color:#8892A4;font-size:13px; }
       </style>
+      ${_emergencyLine(enriched)}
+      ${_goalLines(enriched)}
 
       <!-- Summary pills -->
       <div class="fd-summary">
@@ -311,6 +377,24 @@
     }).join('');
   }
 
+  /* A calendar file for one maturity, with alerts 30 and 7 days before. The fixed UID means importing again updates it. */
+  function icsFor(entry, day) {
+    const text = (v) => String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/[\r\n]+/g, ' ');
+    const name = `${entry.label || entry.bank || String(entry.type || 'FD').toUpperCase()} matures`;
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FIN-OS//FD//EN', 'BEGIN:VEVENT', `UID:fd-${text(entry.id)}@finos`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
+      `DTSTART;VALUE=DATE:${day.replace(/-/g, '')}`, `SUMMARY:${text(name)}`,
+      ...[30, 7].flatMap((n) => ['BEGIN:VALARM', `TRIGGER:-P${n}D`, 'ACTION:DISPLAY', `DESCRIPTION:${text(name)} in ${n} days`, 'END:VALARM']), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  }
+  function _ics(id) {
+    const entry = load().find((e) => String(e.id).replace(/[^\w.:-]/g, '') === id);
+    if (!entry) return;
+    const d = new Date(calcEntry(entry).maturityDate), two = (n) => String(n).padStart(2, '0');
+    if (!Number.isFinite(d.getTime())) return;
+    const url = URL.createObjectURL(new Blob([icsFor(entry, `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`)], { type: 'text/calendar' }));
+    Object.assign(document.createElement('a'), { href: url, download: 'maturity.ics' }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function _fdCard(entry, inst) {
     const m       = entry.metrics;
     const days    = daysUntil(m.maturityDate);
@@ -341,9 +425,11 @@
               ${entry.nominee ? ` &nbsp;·&nbsp; Nominee: ${esc(entry.nominee)}` : ''}
             </div>
           </div>
-          <button class="fd-del-btn" onclick="FinosFD._deleteEntry('${entry.id}')">×</button>
+          <button class="fd-del-btn" onclick="FinosFD._deleteEntry('${String(entry.id).replace(/[^\w.:-]/g, '')}')">×</button>
         </div>
 
+        ${_goalSelect(entry)}
+        ${BREAKABLE.includes(entry.type) ? `<button type="button" aria-pressed="${entry.emergency === true}" onclick="FinosFD._toggleEmergency('${String(entry.id).replace(/[^\w.:-]/g, '')}')" style="min-height:44px;margin-bottom:12px;padding:0 14px;border-radius:10px;border:1px solid var(--border-medium);background:transparent;color:var(--text-primary,#F5F7FA);font-weight:700;cursor:pointer;">${entry.emergency === true ? '✓ Counted as emergency money' : 'Count as emergency money'}</button>` : ''}
         <div class="fd-card-grid">
           <div>
             <div class="fd-metric-label">${principalLabel}</div>
@@ -365,6 +451,7 @@
             <div class="fd-metric-label">Matures</div>
             <div class="fd-metric-value" style="color:${urgency};">${fmtDate(m.maturityDate)}</div>
             <div style="font-size:10px;color:${urgency};">${days <= 0 ? 'Matured' : days + ' days'}</div>
+            ${days > 0 ? `<button type="button" class="fd-ics" style="min-height:44px;padding:4px 10px;margin-top:4px;border-radius:8px;border:1px solid var(--border-soft,rgba(128,128,128,.4));background:transparent;color:inherit;font-size:11px;cursor:pointer;" onclick="FinosFD._ics('${String(entry.id).replace(/[^\w.:-]/g, '')}')">Add to calendar</button>` : ''}
           </div>
         </div>
 
@@ -378,6 +465,8 @@
   /* ══════════════════════════════════════════════════════════════════
      MATURITY CALENDAR
   ══════════════════════════════════════════════════════════════════ */
+  const isoDay = d => { if (typeof d === 'string') return d.slice(0, 10); const x = new Date(d); return Number.isNaN(x.getTime()) ? '' : new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+
   function renderMaturityCalendar(container) {
     if (!container) return;
     const portfolio = load();
@@ -393,7 +482,11 @@
       .filter(x => new Date(x.maturityDate) <= horizon)
       .sort((a, b) => new Date(a.maturityDate) - new Date(b.maturityDate));
 
+    const bars = window.FinosDepositTools ? window.FinosDepositTools.monthBars(upcoming.map(x => ({ date: isoDay(x.maturityDate), value: x.maturityValue }))) : [];
     container.innerHTML = `
+      ${bars.length ? `<div role="list" aria-label="Money maturing by month" style="margin-bottom:18px;">${bars.map(b => `
+        <div role="listitem" style="display:grid;grid-template-columns:minmax(90px,130px) 1fr auto;gap:10px;align-items:center;margin-bottom:6px;font-size:12px;">
+          <span>${b.label}</span><span aria-hidden="true" style="height:12px;border-radius:6px;background:#00D4FF;width:${Math.max(2, Math.round(b.share * 100))}%;"></span><b>${INR(b.total)}</b></div>`).join('')}</div>` : ''}
       <p style="font-size:13px;color:#8892A4;margin-bottom:16px;">
         Investments maturing within the next 24 months — plan your reinvestment strategy.
       </p>
@@ -462,7 +555,7 @@
 
         <div id="fd-principal-row" style="margin-bottom:14px;">
           <label id="fd-principal-label" style="${_lbl}">Principal Amount (₹)</label>
-          <input id="fd-principal" type="number" min="1000" step="1000" placeholder="100000" style="${_inp}">
+          <input id="fd-principal" data-amount type="text" placeholder="100000" style="${_inp}">
         </div>
 
         <div id="fd-rate-row" style="margin-bottom:14px;">
@@ -544,7 +637,9 @@
     const type       = document.getElementById('fd-type')?.value;
     const label      = document.getElementById('fd-label')?.value?.trim();
     const bank       = document.getElementById('fd-bank')?.value?.trim();
-    const principal  = parseFloat(document.getElementById('fd-principal')?.value || '0');
+    // parsed here too: parseFloat would read "5,00,000" as 5 if the change event had not tidied the box yet
+    const typed = document.getElementById('fd-principal')?.value || '0';
+    const principal = window.FinosAmount ? (window.FinosAmount.parse(typed) || 0) : parseFloat(typed);
     const rate       = parseFloat(document.getElementById('fd-rate')?.value || '0');
     const startDate  = document.getElementById('fd-start')?.value;
     const termMonths = parseInt(document.getElementById('fd-term')?.value || '0', 10);
@@ -613,6 +708,11 @@
     _onTypeChange,
     _save,
     _deleteEntry,
+    _toggleEmergency,
+    _setGoal,
+    _totalsByGoal: totalsByGoal,
+    _emergencyCover: emergencyCover,
+    _ics,
     _calcEntry: calcEntry,
   };
 
