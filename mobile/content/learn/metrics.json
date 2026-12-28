@@ -7,12 +7,12 @@
   {
    "blocks": [
     {
-     "line": 380,
+     "line": 381,
      "t": "p",
      "text": "// SYSTEM ACCESS: LEVEL 100"
     },
     {
-     "line": 383,
+     "line": 384,
      "t": "p",
      "text": "The complete diagnostic toolkit. Every metric used by institutional investors, decoded."
     }
@@ -22,577 +22,577 @@
   {
    "blocks": [
     {
-     "line": 402,
+     "line": 403,
      "t": "p",
      "text": "// Top Line"
     },
     {
-     "line": 403,
+     "line": 404,
      "t": "p",
      "text": "The raw money a company receives from selling goods. It is the fuel. No revenue = No business."
     },
     {
      "kind": "note",
-     "line": 405,
+     "line": 406,
      "t": "callout",
      "text": "Desi Logic\nThe \"Galla\" (Cashbox). A Kirana shop earning ₹1 Lakh vs ₹5 Lakh. More sales = More activity.",
      "title": ""
     }
    ],
    "heading": "Revenue (Sales)",
-   "line": 401
+   "line": 402
   },
   {
    "blocks": [
     {
-     "line": 413,
+     "line": 414,
      "t": "p",
      "text": "// Core Profit"
     },
     {
-     "line": 414,
+     "line": 415,
      "t": "p",
      "text": "Earnings Before Interest & Tax. Shows if the actual business model is profitable before paying bankers or government."
     },
     {
      "kind": "note",
-     "line": 416,
+     "line": 417,
      "t": "callout",
      "text": "Desi Logic\nRestaurant earnings minus vegetables & chef salary. If this is zero, shut the shop.",
      "title": ""
     }
    ],
    "heading": "Operating Income (EBIT)",
-   "line": 412
+   "line": 413
   },
   {
    "blocks": [
     {
-     "line": 424,
+     "line": 425,
      "t": "p",
      "text": "// Bottom Line"
     },
     {
-     "line": 425,
+     "line": 426,
      "t": "p",
      "text": "The final money left after paying EVERYONE (Staff, Govt, Bank). This is what shareholders own."
     },
     {
      "kind": "note",
-     "line": 427,
+     "line": 428,
      "t": "callout",
      "text": "Desi Logic\n\"Haath mein kitna aaya?\" Huge sales mean nothing if rent and interest eat everything.",
      "title": ""
     }
    ],
    "heading": "Net Profit (PAT)",
-   "line": 423
+   "line": 424
   },
   {
    "blocks": [
     {
-     "line": 435,
+     "line": 436,
      "t": "p",
      "text": "// Your Share"
     },
     {
-     "line": 436,
+     "line": 437,
      "t": "p",
      "text": "Total Profit divided by total number of shares. It tells you how much profit *your* one share earned."
     },
     {
      "kind": "note",
-     "line": 438,
+     "line": 439,
      "t": "callout",
      "text": "Desi Logic\nIf family profit is ₹100 and there are 4 brothers, EPS is ₹25. If EPS grows, you grow.",
      "title": ""
     }
    ],
    "heading": "EPS (Earning Per Share)",
-   "line": 434
+   "line": 435
   },
   {
    "blocks": [
     {
-     "line": 446,
+     "line": 447,
      "t": "p",
      "text": "// The Gold Standard"
     },
     {
-     "line": 447,
+     "line": 448,
      "t": "p",
      "text": "Measures profit relative to shareholders’ equity. Interpret it against the company’s history, business model, leverage, accounting, and sector; no single threshold is excellent or poor for every company."
     },
     {
      "kind": "note",
-     "line": 449,
+     "line": 450,
      "t": "callout",
      "text": "Desi Logic\nCompare returns on capital with the company’s cost of capital, reinvestment opportunities, risk, and sector economics. Deposit rates change and are not a universal hurdle rate for businesses.",
      "title": ""
     }
    ],
    "heading": "ROE (Return on Equity)",
-   "line": 445
+   "line": 446
   },
   {
    "blocks": [
     {
-     "line": 457,
+     "line": 458,
      "t": "p",
      "text": "// Total Efficiency"
     },
     {
-     "line": 458,
+     "line": 459,
      "t": "p",
      "text": "Return on Capital Employed. It considers both Equity AND Debt. Crucial for heavy industries (Factories, Telecom)."
     },
     {
      "kind": "note",
-     "line": 460,
+     "line": 461,
      "t": "callout",
      "text": "Desi Logic\nIf you borrow money at 10% interest but your business only earns 8% ROCE, you are destroying wealth.",
      "title": ""
     }
    ],
    "heading": "ROCE",
-   "line": 456
+   "line": 457
   },
   {
    "blocks": [
     {
-     "line": 468,
+     "line": 469,
      "t": "p",
      "text": "// Pricing Power"
     },
     {
-     "line": 469,
+     "line": 470,
      "t": "p",
      "text": "Percentage of revenue left after covering operating costs. High margin = Moat."
     },
     {
      "kind": "note",
-     "line": 471,
+     "line": 472,
      "t": "callout",
      "text": "Desi Logic\nA product sold for ₹20 with a ₹2 direct cost has a higher gross margin than one sold for ₹20 with an ₹18 direct cost. Margin alone does not show durability, business risk, or whether overheads are covered.",
      "title": ""
     }
    ],
    "heading": "Operating Margin",
-   "line": 467
+   "line": 468
   },
   {
    "blocks": [
     {
-     "line": 479,
+     "line": 480,
      "t": "p",
      "text": "// Sales Speed"
     },
     {
-     "line": 480,
+     "line": 481,
      "t": "p",
      "text": "How many times a company sells its stock in a year. Higher is better."
     },
     {
      "kind": "note",
-     "line": 482,
+     "line": 483,
      "t": "callout",
      "text": "Desi Logic\nFresh Samosas sold every hour vs Stale bread sitting for a week. Fast movement = Fresh Cash.",
      "title": ""
     }
    ],
    "heading": "Inventory Turnover",
-   "line": 478
+   "line": 479
   },
   {
    "blocks": [
     {
-     "line": 490,
+     "line": 491,
      "t": "p",
      "text": "// Collection Power"
     },
     {
-     "line": 491,
+     "line": 492,
      "t": "p",
      "text": "How many days it takes to collect money from customers. Rising days = Bad."
     },
     {
      "kind": "note",
-     "line": 493,
+     "line": 494,
      "t": "callout",
      "text": "Desi Logic\n\"Udhaari\". If customers pay after 90 days, your cash is stuck. If they pay in 0 days (Cash), you win.",
      "title": ""
     }
    ],
    "heading": "Receivable Days (DSO)",
-   "line": 489
+   "line": 490
   },
   {
    "blocks": [
     {
-     "line": 502,
+     "line": 503,
      "t": "p",
      "text": "// Leverage"
     },
     {
-     "line": 503,
+     "line": 504,
      "t": "p",
      "text": "Compares debt with shareholder equity. What is sustainable depends on cash-flow stability, collateral, sector, and debt terms; a ratio alone does not establish safety."
     },
     {
      "kind": "note",
-     "line": 505,
+     "line": 506,
      "t": "callout",
      "text": "Desi Logic\nA larger loan relative to property value leaves less equity as a buffer if prices fall. The outcome also depends on repayments, the borrower’s income, lender terms, and the size of any price change.",
      "title": ""
     }
    ],
    "heading": "Debt-to-Equity",
-   "line": 501
+   "line": 502
   },
   {
    "blocks": [
     {
-     "line": 513,
+     "line": 514,
      "t": "p",
      "text": "// Short Term Safety"
     },
     {
-     "line": 514,
+     "line": 515,
      "t": "p",
      "text": "Current Assets / Current Liabilities. Can the company pay bills due in 12 months?"
     },
     {
      "kind": "note",
-     "line": 516,
+     "line": 517,
      "t": "callout",
      "text": "Desi Logic\nPocket money vs Immediate Bills. You have ₹500, bill is ₹400 (Safe). Bill is ₹600 (Danger).",
      "title": ""
     }
    ],
    "heading": "Current Ratio",
-   "line": 512
+   "line": 513
   },
   {
    "blocks": [
     {
-     "line": 524,
+     "line": 525,
      "t": "p",
      "text": "// EMI Capacity"
     },
     {
-     "line": 525,
+     "line": 526,
      "t": "p",
      "text": "Operating profit divided by interest expense indicates capacity to service interest. Consider earnings stability, debt maturity, cash flow, and sector context rather than a universal cutoff."
     },
     {
      "kind": "note",
-     "line": 527,
+     "line": 528,
      "t": "callout",
      "text": "Desi Logic\nIf salary is ₹50k and EMI is ₹45k, you are dead. If EMI is ₹10k, you are alive.",
      "title": ""
     }
    ],
    "heading": "Interest Coverage",
-   "line": 523
+   "line": 524
   },
   {
    "blocks": [
     {
-     "line": 535,
+     "line": 536,
      "t": "p",
      "text": "// Real Money"
     },
     {
-     "line": 536,
+     "line": 537,
      "t": "p",
      "text": "Operating Cash Flow minus Capex (Factory maintenance). The cash actually available to owners."
     },
     {
      "kind": "note",
-     "line": 538,
+     "line": 539,
      "t": "callout",
      "text": "Desi Logic\nProfit on paper is vanity. Cash in bank is sanity.",
      "title": ""
     }
    ],
    "heading": "Free Cash Flow (FCF)",
-   "line": 534
+   "line": 535
   },
   {
    "blocks": [
     {
-     "line": 547,
+     "line": 548,
      "t": "p",
      "text": "// Popularity Meter"
     },
     {
-     "line": 548,
+     "line": 549,
      "t": "p",
      "text": "Price to Earnings. Price you pay for ₹1 of profit. High P/E = High Expectation."
     },
     {
      "kind": "note",
-     "line": 550,
+     "line": 551,
      "t": "callout",
      "text": "Desi Logic\nA low P/E means a lower price relative to current earnings, but it can also reflect weaker growth prospects or higher risk. Compare businesses and their outlook before calling a share a bargain.",
      "title": ""
     }
    ],
    "heading": "P/E Ratio",
-   "line": 546
+   "line": 547
   },
   {
    "blocks": [
     {
-     "line": 558,
+     "line": 559,
      "t": "p",
      "text": "// Scrap Value"
     },
     {
-     "line": 559,
+     "line": 560,
      "t": "p",
      "text": "Price to Book Value. Crucial for Banks & Finance companies. <1 means cheaper than assets."
     },
     {
      "kind": "note",
-     "line": 561,
+     "line": 562,
      "t": "callout",
      "text": "Desi Logic\nIf you close the shop and sell all furniture, what do you get? That is Book Value.",
      "title": ""
     }
    ],
    "heading": "P/B Ratio",
-   "line": 557
+   "line": 558
   },
   {
    "blocks": [
     {
-     "line": 569,
+     "line": 570,
      "t": "p",
      "text": "// Growth Adjusted"
     },
     {
-     "line": 570,
+     "line": 571,
      "t": "p",
      "text": "PEG compares a valuation multiple with an estimated growth rate. Results depend on the growth measure and forecast; the ratio cannot establish that a share is under- or overvalued by itself."
     },
     {
      "kind": "note",
-     "line": 572,
+     "line": 573,
      "t": "callout",
      "text": "Desi Logic\nPaying ₹1000 for a ticket is fine if it's a Flight (High Speed). Bad if it's a Bullock Cart (Low Speed).",
      "title": ""
     }
    ],
    "heading": "PEG Ratio",
-   "line": 568
+   "line": 569
   },
   {
    "blocks": [
     {
-     "line": 580,
+     "line": 581,
      "t": "p",
      "text": "// Rent Income"
     },
     {
-     "line": 581,
+     "line": 582,
      "t": "p",
      "text": "Dividend per share / Stock Price. The % return you get just by holding."
     },
     {
      "kind": "note",
-     "line": 583,
+     "line": 584,
      "t": "callout",
      "text": "Desi Logic\nLike rent from a house. Even if house price doesn't go up, you get monthly cash.",
      "title": ""
     }
    ],
    "heading": "Dividend Yield",
-   "line": 579
+   "line": 580
   },
   {
    "blocks": [
     {
-     "line": 591,
+     "line": 592,
      "t": "p",
      "text": "// Takeover Price"
     },
     {
-     "line": 592,
+     "line": 593,
      "t": "p",
      "text": "Enterprise Value / Earnings. Better than P/E for debt-heavy companies. It includes Debt in price."
     },
     {
      "kind": "note",
-     "line": 594,
+     "line": 595,
      "t": "callout",
      "text": "Desi Logic\nBuying a house for ₹50L looks cheap, until you realize it comes with a ₹2 Cr unpaid loan.",
      "title": ""
     }
    ],
    "heading": "EV / EBITDA",
-   "line": 590
+   "line": 591
   },
   {
    "blocks": [
     {
-     "line": 603,
+     "line": 604,
      "t": "p",
      "text": "// Skin in Game"
     },
     {
-     "line": 604,
+     "line": 605,
      "t": "p",
      "text": "Promoter ownership and changes in it need context. Consider pledges, dilution, governance, public float, and the company’s disclosures; high or rising ownership is not automatically good."
     },
     {
      "kind": "note",
-     "line": 606,
+     "line": 607,
      "t": "callout",
      "text": "Desi Logic\nWould you eat at a restaurant where the owner refuses to eat? Same logic.",
      "title": ""
     }
    ],
    "heading": "Promoter Holding",
-   "line": 602
+   "line": 603
   },
   {
    "blocks": [
     {
-     "line": 614,
+     "line": 615,
      "t": "p",
      "text": "// Danger Signal"
     },
     {
-     "line": 615,
+     "line": 616,
      "t": "p",
      "text": "% of promoter shares mortgaged to take loans. High pledging is a ticking time bomb."
     },
     {
      "kind": "note",
-     "line": 617,
+     "line": 618,
      "t": "callout",
      "text": "Desi Logic\nThe owner has mortgaged his own jewelry (shares) to survive. One crash, and he loses everything.",
      "title": ""
     }
    ],
    "heading": "Pledged Shares",
-   "line": 613
+   "line": 614
   },
   {
    "blocks": [
     {
-     "line": 625,
+     "line": 626,
      "t": "p",
      "text": "// Hidden Bombs"
     },
     {
-     "line": 626,
+     "line": 627,
      "t": "p",
      "text": "Potential debt not on balance sheet (e.g., pending court cases). If they lose, they pay."
     },
     {
      "kind": "note",
-     "line": 628,
+     "line": 629,
      "t": "callout",
      "text": "Desi Logic\nYou look rich, but you have a court case worth ₹10 Cr pending. You are risky.",
      "title": ""
     }
    ],
    "heading": "Contingent Liability",
-   "line": 624
+   "line": 625
   },
   {
    "blocks": [
     {
-     "line": 637,
+     "line": 638,
      "t": "p",
      "text": "// Fragility"
     },
     {
-     "line": 638,
+     "line": 639,
      "t": "p",
      "text": "Does 80% revenue come from 1 client? If yes, high risk."
     },
     {
      "kind": "note",
-     "line": 640,
+     "line": 641,
      "t": "callout",
      "text": "Desi Logic\nA tailor who stitches uniforms for only ONE school. If school changes tailor, he is finished.",
      "title": ""
     }
    ],
    "heading": "Client Concentration",
-   "line": 636
+   "line": 637
   },
   {
    "blocks": [
     {
-     "line": 648,
+     "line": 649,
      "t": "p",
      "text": "// Govt Mood"
     },
     {
-     "line": 649,
+     "line": 650,
      "t": "p",
      "text": "Can one law kill the business? (Alcohol, Mining, Gaming)."
     },
     {
      "kind": "note",
-     "line": 651,
+     "line": 652,
      "t": "callout",
      "text": "Desi Logic\nPlastic ban killed plastic bag factories overnight. Don't fight the Government.",
      "title": ""
     }
    ],
    "heading": "Regulatory Risk",
-   "line": 647
+   "line": 648
   },
   {
    "blocks": [
     {
-     "line": 659,
+     "line": 660,
      "t": "p",
      "text": "// Currency Swing"
     },
     {
-     "line": 660,
+     "line": 661,
      "t": "p",
      "text": "For a business with foreign-currency exposure, exchange-rate changes can materially affect revenue, costs, or reported earnings. The effect depends on the exposure, currency, timing, and any hedges."
     },
     {
      "kind": "note",
-     "line": 662,
+     "line": 663,
      "t": "callout",
      "text": "Desi Logic\nYou earn in Rupees but pay loan in Dollars. If Rupee falls, your loan amount increases automatically.",
      "title": ""
     }
    ],
    "heading": "Forex Risk",
-   "line": 658
+   "line": 659
   },
   {
    "blocks": [
     {
-     "line": 670,
+     "line": 671,
      "t": "p",
      "text": "// Context Before Verdict"
     },
     {
-     "line": 671,
+     "line": 672,
      "t": "p",
      "text": "A single ratio cannot describe a whole business. Compare profitability with cash generation, debt with repayment capacity, and valuation with growth and risk. Use the same definitions and periods when comparing companies."
     },
     {
      "kind": "note",
-     "line": 672,
+     "line": 673,
      "t": "callout",
      "text": "Desi Logic\nA high score in one subject does not tell you whether a student is ready to graduate. Look at the full report card, the trend, and the context.",
      "title": ""
     }
    ],
    "heading": "Read Metrics Together",
-   "line": 669
+   "line": 670
   }
  ],
  "source": "html/learn-metrics.html",
