@@ -104,7 +104,14 @@
       usefulness: use,
       pay: PAY.includes(raw.pay) ? raw.pay : '',
       note: String(raw.note == null ? '' : raw.note).trim().slice(0, 120),
+      ...(pricesOf(raw).length ? { prices: pricesOf(raw) } : {}),
     };
+  }
+  /* Earlier prices: what it cost and the day that stopped being the price. */
+  function pricesOf(raw) { return (Array.isArray(raw.prices) ? raw.prices : []).filter((p) => p && Number(p.amount) > 0 && parseISO(p.until)).map((p) => ({ amount: Number(p.amount), until: p.until })).slice(-12); }
+  function reprice(old, next, todayISO) {                    // keep the old figure when only the price changed
+    if (!old || old.cycle !== next.cycle || old.amount === next.amount) return Object.assign(next, old && old.prices ? { prices: old.prices } : {});
+    return Object.assign(next, { prices: pricesOf(old).concat({ amount: old.amount, until: todayISO }).slice(-12) });
   }
   const normalizeAll = (list) => (Array.isArray(list) ? list : []).map(normalize).filter(Boolean);
 
@@ -132,6 +139,18 @@
     if (sub.nextDate >= todayISO) return sub.nextDate;
     if (c.months === 0) return addDays(sub.nextDate, Math.ceil(daysBetween(sub.nextDate, todayISO) / 7) * 7);
     return addMonths(sub.nextDate, firstIndex(sub, todayISO) * c.months);
+  }
+
+  /** Bills that come less often than monthly: what to put aside each month so the next one is covered. Rolls on by itself. */
+  function setAside(subs, todayISO) {
+    const rows = (Array.isArray(subs) ? subs : []).filter((s) => s && s.status === 'active' && CYCLES[s.cycle] && CYCLES[s.cycle].months >= 3).map((s) => {
+      const due = nextRenewal(s, todayISO);
+      if (!due) return null;
+      const bill = annualCost(s) / CYCLES[s.cycle].perYear;
+      const months = Math.max(1, Math.round(daysBetween(todayISO, due) / 30.44));
+      return { name: s.name, bill: Math.round(bill), due, months, monthly: Math.ceil(bill / months) };
+    }).filter((r) => r && r.bill > 0).sort((a, b) => a.due.localeCompare(b.due));
+    return { rows, total: rows.reduce((sum, r) => sum + r.monthly, 0) };
   }
 
   /** Up to `max` renewals in [fromISO, toISO]. Always counted from the original anchor, so 31 Jan → 28 Feb → 31 Mar. */
@@ -267,7 +286,7 @@
     return rows.map((r) => r.map(esc).join(',')).join('\r\n');
   }
 
-  const api = { KEY, CYCLES, CATEGORIES, STATUSES, normalize, normalizeAll, annualCost, monthlyCost, nextRenewal, occurrences, summarize, calendarEvents, load, save, toCSV, localToday, addMonths, daysBetween };
+  const api = { KEY, CYCLES, CATEGORIES, STATUSES, normalize, normalizeAll, annualCost, monthlyCost, nextRenewal, setAside, reprice, occurrences, summarize, calendarEvents, load, save, toCSV, localToday, addMonths, daysBetween };
 
   /* ═══════════════════════════ browser UI ═══════════════════════════════ */
   if (typeof document === 'undefined') return api;
@@ -328,6 +347,7 @@
             <div class="sub-name">${esc(s.name)} ${pill}</div>
             <div class="sub-meta">${esc(cat.label)} · ${inr(s.amount)} ${CYCLES[s.cycle].label.toLowerCase()}${s.split > 1 ? ` · split ${s.split} ways = ${inr(s.amount / s.split)}` : ''}${s.usefulness ? ` · rated ${s.usefulness}/5` : ''}</div>
             ${s.note ? `<div class="sub-note">${esc(s.note)}</div>` : ''}
+            ${((was) => (!was || was.amount >= s.amount ? '' : `<div class="sub-note sub-rise" style="color:#FFB347;font-weight:700;">Price rose from ${inr(was.amount)} to ${inr(s.amount)} (changed ${esc(was.until)})</div>`))((s.prices || []).slice(-1)[0])}
           </div>
           <div class="sub-cost"><strong>${inr(annualCost(s))}</strong><span>/ year</span><small>${inr(monthlyCost(s))}/mo</small></div>
         </div>
@@ -363,6 +383,9 @@
 
         ${sum.trialsEnding.filter((t) => t.daysAway <= 7).map((t) => `<div class="sub-alert warn">⏰ <b>${esc(t.name)}</b> free trial converts to a paid plan ${when(t.daysAway)} — cancel now to avoid ${inr(t.annual)}/year.</div>`).join('')}
         ${sum.dueIn7 > 0 ? `<div class="sub-alert">💳 ${inr(sum.dueIn7)} will be charged in the next 7 days — keep the balance ready.</div>` : ''}
+
+        ${((plan) => (!plan.rows.length ? '' : `<div class="sub-alert" id="sub-aside"><b>Set aside ${inr(plan.total)} a month</b> for the bills that do not come monthly:
+          <ul style="margin:6px 0 0;padding-left:18px;">${plan.rows.map((r) => `<li>${esc(r.name)}: ${inr(r.monthly)} a month, ${inr(r.bill)} due ${esc(r.due)}</li>`).join('')}</ul></div>`))(setAside(subs, today))}
 
         <div class="sub-bar">
           <div class="sub-presets" aria-label="Quick add">${PRESETS.map(([n, c, cy], i) => `<button class="sub-chip" data-act="preset" data-i="${i}">+ ${esc(n)}</button>`).join('')}</div>
@@ -403,7 +426,7 @@
         const why = !raw.name.trim() ? 'Give it a name.' : !(Number(raw.amount) > 0) ? 'Enter the bill amount in rupees.' : !parseISO(raw.nextDate) ? 'Pick the next renewal date.' : 'Please check the details.';
         err.textContent = why; err.hidden = false; return;
       }
-      if (id === 'new') subs.push(clean); else subs = subs.map((s) => (s.id === id ? clean : s));
+      if (id === 'new') subs.push(clean); else subs = subs.map((s) => (s.id === id ? reprice(s, clean, localToday()) : s));
       persist(); editing = null; draw();
     }
 
