@@ -18,6 +18,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@expo-google-fonts/jetbrains-mono": "^0.4.1",
+    "@expo-google-fonts/manrope": "^0.4.3",
     "@expo/metro-runtime": "~57.0.18",
     "@expo/vector-icons": "^15.0.2",
     "@noble/ciphers": "^2.4.0",
