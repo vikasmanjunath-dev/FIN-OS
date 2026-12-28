@@ -7,27 +7,27 @@
   {
    "blocks": [
     {
-     "line": 150,
+     "line": 151,
      "t": "p",
      "text": "Why earning 8% increment means you are actually getting poorer."
     },
     {
-     "line": 154,
+     "line": 155,
      "t": "p",
      "text": "The Reality"
     },
     {
-     "line": 156,
+     "line": 157,
      "t": "p",
      "text": "CPI measures price changes across a defined consumer basket. Your personal inflation depends on your household’s spending mix and may differ from headline CPI."
     },
     {
-     "line": 160,
+     "line": 161,
      "t": "p",
      "text": "⚠️ Your household’s costs can rise at a different pace from headline CPI; track your own spending to estimate your personal inflation."
     },
     {
-     "line": 165,
+     "line": 166,
      "t": "p",
      "text": "The Solution"
     }
@@ -37,49 +37,49 @@
   {
    "blocks": [
     {
-     "line": 169,
+     "line": 170,
      "t": "p",
      "text": "Savings-account rates vary by bank and account. Use your current rate."
     },
     {
-     "line": 170,
+     "line": 171,
      "t": "p",
      "text": "Inflation varies by period and by household spending mix. Use a stated assumption in the calculator."
     },
     {
-     "line": 171,
+     "line": 172,
      "t": "p",
      "text": "Real return depends on the account rate, inflation period, taxes, and fees."
     }
    ],
    "heading": "❌ Saving in Bank",
-   "line": 168
+   "line": 169
   },
   {
    "blocks": [
     {
-     "line": 175,
+     "line": 176,
      "t": "p",
      "text": "Equity returns are uncertain. Use a clearly labelled assumption, not a promised index return."
     },
     {
-     "line": 176,
+     "line": 177,
      "t": "p",
      "text": "Inflation: use the same stated assumption"
     },
     {
-     "line": 177,
+     "line": 178,
      "t": "p",
      "text": "Investment outcomes vary, and a positive real return is not guaranteed."
     },
     {
-     "line": 180,
+     "line": 181,
      "t": "p",
      "text": "🧮 Run this with your own numbers →"
     }
    ],
    "heading": "✅ Investing in Assets",
-   "line": 174
+   "line": 175
   }
  ],
  "source": "html/insight-inflation.html",
