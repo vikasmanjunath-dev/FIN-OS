@@ -243,7 +243,7 @@ export function parseJournalFile(input: string, o: { batch: string; today: strin
     const ids: string[] = [];
     for (const n of names) {
       const key = n.toLowerCase();
-      if (!byName.has(key)) byName.set(key, { id: `${o.batch}_tag${byName.size}`, name: n.slice(0, 30), type: 'custom', color: '#00d4ff' });
+      if (!byName.has(key)) byName.set(key, { id: `${o.batch}_tag${byName.size}`, name: n.slice(0, 30), type: 'custom', color: '#B6FF3B' });
       ids.push(byName.get(key)!.id);
     }
     t.tags = [...new Set(ids)];
