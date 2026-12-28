@@ -151,5 +151,5 @@ const s = StyleSheet.create({
   hourTxtOn: { color: '#070A1A' },
   fine: { color: Colors.textDim, fontSize: 12, marginTop: Spacing.md },
   close: { minHeight: 48, borderRadius: Radii.lg, backgroundColor: Colors.cyan, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.md },
-  closeTxt: { color: '#000', fontSize: 15, fontWeight: '900' },
+  closeTxt: { color: Colors.bg, fontSize: 15, fontWeight: '900' },
 });
