@@ -5,6 +5,8 @@ import { Colors, Spacing, Radii } from '@/constants/theme';
 import { Tap } from '@/components/ui/Tap';
 
 /** The Arya tab strip, as on the website's Arya panel: Chat, Plan, Map, Life, Pulse, Cal, India, Agent. */
+import { Glyph } from '@/components/ui/Glyph';
+
 export const ARYA_TABS = [
   { id: 'chat', icon: '💬', label: 'Chat', route: '/(tabs)/arya' },
   { id: 'plan', icon: '🗺️', label: 'Plan', route: '/arya/plan' },
@@ -26,7 +28,7 @@ export function AryaTabs({ current }: { current: AryaTabId }) {
           return (
             <Tap key={t.id} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`Arya ${t.label}`}
               onPress={() => { if (!on) router.replace(t.route as any); }} style={[s.tab, on && s.tabOn]}>
-              <Text style={s.icon}>{t.icon}</Text>
+              <Glyph icon={t.icon} size={15} color={on ? Colors.cyan : Colors.textMuted} />
               <Text style={[s.label, on && s.labelOn]}>{t.label}</Text>
             </Tap>
           );
@@ -40,8 +42,7 @@ const s = StyleSheet.create({
   wrap: { marginBottom: Spacing.md },
   row: { gap: 6, paddingRight: Spacing.md },
   tab: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 7, paddingHorizontal: 11, borderRadius: Radii.full, borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.overlay },
-  tabOn: { borderColor: Colors.purple, backgroundColor: 'rgba(123,47,247,0.15)' },
-  icon: { fontSize: 13 },
+  tabOn: { borderColor: Colors.cyan, backgroundColor: 'rgba(182,255,59,0.14)' },
   label: { color: Colors.textMuted, fontSize: 12, fontWeight: '700' },
-  labelOn: { color: Colors.purpleInk },
+  labelOn: { color: Colors.cyan },
 });
