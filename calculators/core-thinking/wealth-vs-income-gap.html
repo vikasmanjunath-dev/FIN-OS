@@ -392,6 +392,8 @@ const returns = document.getElementById("returns");
 const returnsNum = document.getElementById("returnsNum");
 
 // Sync
+// a typed number never exceeds its slider's maximum (huge values overflowed to Infinity)
+document.addEventListener('input', (e) => { const s = e.target.type === 'number' && document.getElementById(e.target.id.replace(/Num$/, '')); if (s && s.type === 'range' && +e.target.value > +s.max) e.target.value = s.max; }, true);
 incomeA.oninput = () => incomeANum.value = incomeA.value;
 incomeANum.oninput = () => incomeA.value = incomeANum.value;
 savingsA.oninput = () => savingsANum.value = savingsA.value;
