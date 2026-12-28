@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { recordAction } from '@/lib/actions';
-import { type IndexedTxn, type Kind, normalizeAll, toRaw } from '@/lib/budget';
+import { type IndexedTxn, type Kind, normalizeRecords, toRaw, type SplitPart } from '@/lib/budget';
 import { toLedger, mergeLedger, undoBatch } from '@/lib/statementImport';
 import { asList, keepIfUnreadable } from '@/lib/safeStore';
 import { clearTrackerStorageStatus, setTrackerStorageStatus } from '@/lib/trackerStorageStatus';
@@ -50,7 +50,7 @@ export interface TxnInput { date: string; amount: number; kind: Kind; category: 
 const newId = () => `t_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 
 export async function loadTransactions(): Promise<IndexedTxn[]> {
-  try { return normalizeAll(await readRawStrict()); }
+  try { return normalizeRecords(await readRawStrict()); }
   catch { return []; } // status is set by readRawStrict; the screens render the shared storage notice instead of this empty fallback
 }
 
@@ -70,7 +70,7 @@ export function addTransactionsBatch(entries: (TxnInput & { id: string; source?:
   return exclusive(async () => {
     if (!entries.length) return 0;
     const raw = await readRawStrict();
-    const have = new Set(normalizeAll(raw).map(t => t.id));
+    const have = new Set(normalizeRecords(raw).map(t => t.id));
     let added = 0;
     for (const e of entries) {
       if (have.has(e.id)) continue;
@@ -86,20 +86,51 @@ export function addTransactionsBatch(entries: (TxnInput & { id: string; source?:
 export function updateTransaction(id: string, e: TxnInput): Promise<boolean> {
   return exclusive(async () => {
     const raw = await readRawStrict();
-    const hit = normalizeAll(raw).find(t => t.id === id);
+    const hit = normalizeRecords(raw).find(t => t.id === id);
     if (!hit) return false;
-    raw[hit.i] = toRaw({ id, ...e });
+    // a split made on the website stays while it still describes this bill
+    const keep = hit.parts && e.kind === 'expense' && e.amount === hit.amount ? { splits: (raw[hit.i] as any).splits } : {};
+    raw[hit.i] = { ...toRaw({ id, ...e }), ...keep };
     await writeRaw(raw);
     return true;
   });
 }
 
-export function removeTransaction(id: string): Promise<boolean> {
+/** The stored record that was taken out, and where it was, so a delete can be undone exactly. */
+export interface Removed { record: any; index: number }
+
+export function removeTransaction(id: string): Promise<Removed | null> {
   return exclusive(async () => {
     const raw = await readRawStrict();
-    const hit = normalizeAll(raw).find(t => t.id === id);
+    const hit = normalizeRecords(raw).find(t => t.id === id);
+    if (!hit) return null;
+    const [record] = raw.splice(hit.i, 1);
+    await writeRaw(raw);
+    return { record, index: hit.i };
+  });
+}
+
+/** Put a removed record back as it was, splits and website fields included. Doing it twice adds it once. */
+export function restoreTransaction({ record, index }: Removed): Promise<void> {
+  return exclusive(async () => {
+    const raw = await readRawStrict();
+    const id = normalizeRecords([record])[0]?.id;
+    if (normalizeRecords(raw).some(t => t.id === id)) return;
+    raw.splice(Math.min(index, raw.length), 0, record);
+    await writeRaw(raw);
+  });
+}
+
+/** Save or remove (null) a split on one expense, in the field the website reads. False if the bill is gone or the parts do not fit it. */
+export function setSplits(id: string, parts: SplitPart[] | null): Promise<boolean> {
+  return exclusive(async () => {
+    const raw = await readRawStrict();
+    const hit = normalizeRecords(raw).find(t => t.id === id);
     if (!hit) return false;
-    raw.splice(hit.i, 1);
+    const next: any = { ...(raw[hit.i] as object) };
+    if (parts) next.splits = parts; else delete next.splits;
+    if (parts && !normalizeRecords([next])[0]?.parts) return false;
+    raw[hit.i] = next;
     await writeRaw(raw);
     return true;
   });
