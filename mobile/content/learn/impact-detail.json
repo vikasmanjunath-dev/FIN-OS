@@ -10,7 +10,7 @@
  "notShown": [
   {
    "file": "html/impact.html",
-   "line": 195,
+   "line": 196,
    "quote": "aryaImpactStory()",
    "what": "A \"Show My Impact\" box that turns your own monthly amount, years and return into a story written by Arya.",
    "why": "The story part needs the website's AI. The sum itself is the SIP calculator on this phone (it uses the same formula)."
@@ -30,7 +30,7 @@
    "blocks": [
     {
      "file": "html/impact.html",
-     "line": 215,
+     "line": 216,
      "t": "p",
      "text": "vs waiting for \"more income\""
     },
@@ -82,13 +82,13 @@
     }
    ],
    "heading": "₹500 SIP for 30 years",
-   "line": 214
+   "line": 215
   },
   {
    "blocks": [
     {
      "file": "html/impact.html",
-     "line": 223,
+     "line": 224,
      "t": "p",
      "text": "vs financial flexibility"
     },
@@ -135,13 +135,13 @@
     }
    ],
    "heading": "Buying a costly home early",
-   "line": 222
+   "line": 223
   },
   {
    "blocks": [
     {
      "file": "html/impact.html",
-     "line": 231,
+     "line": 232,
      "t": "p",
      "text": "vs a simple portfolio"
     },
@@ -188,13 +188,13 @@
     }
    ],
    "heading": "Too many financial products",
-   "line": 230
+   "line": 231
   },
   {
    "blocks": [
     {
      "file": "html/impact.html",
-     "line": 239,
+     "line": 240,
      "t": "p",
      "text": "silent wealth killer"
     },
@@ -244,13 +244,13 @@
     }
    ],
    "heading": "Delaying investing by 5 years",
-   "line": 238
+   "line": 239
   },
   {
    "blocks": [
     {
      "file": "html/impact.html",
-     "line": 248,
+     "line": 249,
      "t": "p",
      "text": "safety vs real growth"
     },
@@ -300,13 +300,13 @@
     }
    ],
    "heading": "FD vs Market Investing",
-   "line": 247
+   "line": 248
   },
   {
    "blocks": [
     {
      "file": "html/impact.html",
-     "line": 257,
+     "line": 258,
      "t": "p",
      "text": "tradition vs compounding"
     },
@@ -352,13 +352,13 @@
     }
    ],
    "heading": "Gold vs Equity",
-   "line": 256
+   "line": 257
   },
   {
    "blocks": [
     {
      "file": "html/impact.html",
-     "line": 266,
+     "line": 267,
      "t": "p",
      "text": "protection vs wealth"
     },
@@ -404,13 +404,13 @@
     }
    ],
    "heading": "LIC as Investment?",
-   "line": 265
+   "line": 266
   },
   {
    "blocks": [
     {
      "file": "html/impact.html",
-     "line": 275,
+     "line": 276,
      "t": "p",
      "text": "lifestyle inflation trap"
     },
@@ -456,7 +456,7 @@
     }
    ],
    "heading": "Salary Increases but Wealth Doesn’t",
-   "line": 274
+   "line": 275
   }
  ],
  "source": "html/impact-detail.html",
