@@ -1,3 +1,4 @@
+import { timedFetch } from '@/lib/timedFetch';
 import 'react-native-url-polyfill/auto';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
@@ -39,6 +40,7 @@ export const sessionStorage = isServerRender || Platform.OS === 'web'
 /** null when no credentials are configured — the app then runs in guest/local-only mode. */
 export const supabase: SupabaseClient | null = isSupabaseConfigured
   ? createClient(URL, ANON, {
+      global: { fetch: timedFetch() },
       auth: {
         storage: isServerRender ? undefined : (sessionStorage as any),
         // PKCE only when Google sign-in is switched on: the redirect comes back as a one-time code, never as tokens in a link.
