@@ -24,7 +24,8 @@ export interface Txn {
 }
 
 /** A normalized transaction plus where it sits in the raw stored array (so edits keep foreign records intact). */
-export interface IndexedTxn extends Txn { i: number }
+export interface SplitPart { category: string; amount: number }
+export interface IndexedTxn extends Txn { i: number; parts?: SplitPart[] }
 
 export const SAVINGS_CATEGORY = 'Savings & Investments';
 export const INCOME_CATEGORY = 'Income';
@@ -114,18 +115,36 @@ export function normalize(raw: any): Txn | null {
   return {
     id: String(raw.id !== undefined ? raw.id : `${date}|${amount}|${label}`),
     date, amount, kind,
-    category: kind === 'expense' ? (pinned ?? canonicalCategory(catText)) : kind === 'saving' ? SAVINGS_CATEGORY : kind === 'transfer' ? TRANSFER_CATEGORY : INCOME_CATEGORY,
+    category: kind === 'expense' ? (pinned ?? ((CATEGORIES as readonly string[]).includes(raw.category) ? raw.category : canonicalCategory(catText))) : kind === 'saving' ? SAVINGS_CATEGORY : kind === 'transfer' ? TRANSFER_CATEGORY : INCOME_CATEGORY,
     label,
   };
 }
 
-export function normalizeAll(list: unknown): IndexedTxn[] {
+/** A split bill (made on the website): the parts count only while they are valid and still add up to the amount. */
+function splitsOf(raw: any, t: Txn): SplitPart[] | null {
+  const list = raw && raw.splits;
+  if (t.kind !== 'expense' || !Array.isArray(list) || list.length < 2) return null;
+  const parts = list.map((p: any) => ({ category: p && p.category, amount: num(p && p.amount) }));
+  if (!parts.every(p => (CATEGORIES as readonly string[]).includes(p.category) && p.amount > 0)) return null;
+  return Math.abs(parts.reduce((sum, p) => sum + p.amount, 0) - t.amount) < 0.01 ? parts : null;
+}
+
+/** One row per stored record, with its parts if it is split: what the list, editing and deleting work with. */
+export function normalizeRecords(list: unknown): IndexedTxn[] {
   const out: IndexedTxn[] = [];
   (Array.isArray(list) ? list : []).forEach((raw, i) => {
     const t = normalize(raw);
-    if (t) out.push({ ...t, i });
+    if (!t) return;
+    const parts = splitsOf(raw, t);
+    out.push(parts ? { ...t, parts, i } : { ...t, i });
   });
   return out;
+}
+
+/** As the website's normalizeAll: a split bill becomes one row per part. */
+export function normalizeAll(list: unknown): IndexedTxn[] {
+  return normalizeRecords(list).flatMap(({ parts, ...t }) =>
+    parts ? parts.map((p, n) => ({ ...t, ...p, id: `${t.id}#${n + 1}` })) : [t]);
 }
 
 /** Raw record to store for a transaction the user entered in the app. */
@@ -148,7 +167,8 @@ export function toRaw(t: { id: string; date: string; amount: number; kind: Kind;
 export function monthSpend(txns: Txn[], month: string) {
   const byCat: Record<string, number> = {};
   let total = 0;
-  for (const t of txns) {
+  const lines = txns.flatMap((t): Txn[] => (t as IndexedTxn)?.parts?.map(p => ({ ...t, ...p })) ?? [t]);   // a split bill counts under each category
+  for (const t of lines) {
     if (!t || t.kind !== 'expense' || !validCalendarDay(t.date) || monthOf(t.date) !== month || !Number.isFinite(t.amount) || !(t.amount > 0) || !(CATEGORIES as readonly string[]).includes(t.category)) continue;
     byCat[t.category] = (byCat[t.category] || 0) + t.amount;
     total += t.amount;
@@ -190,7 +210,7 @@ const daysIn = (y: number, m0: number) => new Date(y, m0 + 1, 0).getDate();
 export type BudgetState = 'ok' | 'warn' | 'over';
 export interface BudgetRow {
   category: string; spent: number; limit: number; pct: number | null; projected: number;
-  projectedPct: number | null; pace: boolean; state: BudgetState; left: number | null;
+  projectedPct: number | null; pace: boolean; state: BudgetState; left: number | null; perDay: number | null;
 }
 export interface BudgetStatus {
   month: string; day: number; daysInMonth: number; daysLeft: number; rows: BudgetRow[];
@@ -221,7 +241,7 @@ export function budgetStatus(txns: Txn[], limits: Record<string, number>, now = 
       if (spent >= limit) state = 'over';
       else if ((pct as number) >= 80 || (day >= 7 && (projectedPct as number) >= 110)) state = 'warn';
     }
-    return { category, spent, limit, pct, projected, projectedPct, pace: day >= 7, state, left: limit ? Math.max(0, limit - spent) : null };
+    return { category, spent, limit, pct, projected, projectedPct, pace: day >= 7, state, perDay: limit ? Math.floor(Math.max(0, limit - spent) / (dim - day + 1)) : null, left: limit ? Math.max(0, limit - spent) : null };
   }).sort((a, b) => (b.pct === null ? -1 : b.pct) - (a.pct === null ? -1 : a.pct) || b.spent - a.spent);
   const totalLimit = Object.values(lim).reduce((s, v) => s + (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 0), 0);
   return { month, day, daysInMonth: dim, daysLeft: dim - day, rows, total: { spent: Math.round(total), limit: totalLimit, pct: totalLimit ? Math.round((total / totalLimit) * 100) : null } };
@@ -234,6 +254,19 @@ const DEFAULT_SHARES: Record<string, number> = {
 const round500 = (n: number) => Math.max(500, Math.ceil(n / 500) * 500);
 
 /** Suggested monthly limits: 5% above your recent 3-month average, else typical shares of income. */
+/** Irregular income: the average over the last `n` complete months. A month with entries but no income counts as zero;
+ *  a month with nothing logged at all is left out. The same rule as the website's incomeAverage. */
+export function incomeAverage(txns: Txn[], n: number, now = new Date()): { average: number; months: number } | null {
+  const sums: number[] = [];
+  for (let i = 1; i <= n; i++) {
+    const m = new Date(now.getFullYear(), now.getMonth() - i, 1), key = `${m.getFullYear()}-${pad(m.getMonth() + 1)}`;
+    const inMonth = txns.filter(x => monthOf(x.date) === key);
+    if (inMonth.length) sums.push(inMonth.reduce((s, x) => s + (x.kind === 'income' ? x.amount : 0), 0));
+  }
+  const total = sums.reduce((s, v) => s + v, 0);
+  return total > 0 ? { average: Math.round(total / sums.length), months: sums.length } : null;
+}
+
 export function suggestLimits(txns: Txn[], income: number, now = new Date()): Record<string, number> {
   const months: string[] = [];
   for (let i = 1; i <= 3; i++) { const m = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(`${m.getFullYear()}-${pad(m.getMonth() + 1)}`); }
@@ -269,4 +302,14 @@ export function validateEntry(input: { amount: string; date: string; label: stri
   if (date > ymd(now)) return { ok: false, error: "Date can't be in the future." };
   if (+m[1] < 2000) return { ok: false, error: 'Date is too far in the past.' };
   return { ok: true, amount: Math.round(amount * 100) / 100, date, label: input.label.trim().slice(0, 60) };
+}
+
+/** Parts typed into the split form, checked by the website's rule: two or more known categories, each above zero, adding up to the bill. */
+export function checkSplits(total: number, rows: { category: string; amount: string }[]): { parts: SplitPart[] | null; left: number; error: string | null } {
+  const parts = rows.map(r => ({ category: r.category, amount: num(r.amount) }));
+  const left = Math.round((total - parts.reduce((s, p) => s + (p.amount > 0 ? p.amount : 0), 0)) * 100) / 100;
+  const error = parts.length < 2 ? 'Add at least two parts.'
+    : !parts.every(p => p.amount > 0 && (CATEGORIES as readonly string[]).includes(p.category)) ? 'Give every part an amount.'
+    : Math.abs(left) >= 0.01 ? 'The parts must add up to the bill.' : null;
+  return { parts: error ? null : parts, left, error };
 }
