@@ -90,7 +90,7 @@
     breakdown.forEach(a => { a.pct = totalAssets > 0 ? (a.value / totalAssets) * 100 : 0; });
 
     // Write computed net worth back → dashboard + context pick it up
-    localStorage.setItem('finos_net_worth', netWorth.toString());
+    try { localStorage.setItem('finos_net_worth', netWorth.toString()); } catch { /* storage full: pwa-init warns */ }
     // Write FIRE % — dashboard kpi-fire reads this key (was never written by any module before v1.1)
     // No recorded spend and no income: there is no FIRE figure to write (it used to assume ₹50,000 a month).
     const _mExp = gs('finos_monthly_expense') || gs('finos_aa_expense') || (gs('finos_monthly_income') * 0.6) || 0;
@@ -115,14 +115,28 @@
 
   /* ── Monthly snapshot ────────────────────────────────────────────── */
   const HISTORY_KEY = 'finos_networth_history';
+  /** What moved between two snapshots (IDEA-014), largest first. Loans count against net worth. null when either lacks a split. */
+  function partsChange(prev, cur) {
+    if (!prev || !cur || !prev.parts || !cur.parts) return null;
+    const names = {};
+    ASSETS.concat(LIABILITIES).forEach(a => { names[a.key] = a.label; });
+    return Object.keys(names)
+      .map(key => ({ label: names[key], change: (Number(cur.parts[key]) || 0) - (Number(prev.parts[key]) || 0) }))
+      .filter(r => Math.round(r.change) !== 0)
+      .sort((a, b) => Math.abs(b.change) - Math.abs(a.change));
+  }
+
   function snapshotToday() {
-    const { netWorth } = compute();
+    const { netWorth, breakdown, liabilities } = compute();
+    const parts = {};
+    breakdown.forEach(a => { parts[a.key] = a.value; });
+    liabilities.forEach(l => { parts[l.key] = -l.value; });
     const now = new Date();
     const today  = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`; // local YYYY-MM
     const history = (Array.isArray(ls(HISTORY_KEY)) ? ls(HISTORY_KEY).filter(x => x && typeof x === 'object' && /^\d{4}-\d{2}/.test(x.month) && /^[\d-]+$/.test(x.month)) : []);
     const existing = history.findIndex(h => h.month === today);
-    if (existing >= 0) history[existing].value = netWorth;
-    else history.push({ month: today, value: netWorth });
+    if (existing >= 0) Object.assign(history[existing], { value: netWorth, parts });
+    else history.push({ month: today, value: netWorth, parts });
     const trimmed = history.slice(-24); // keep 24 months
     localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
     return trimmed;
@@ -441,18 +455,25 @@
     const prev   = history[history.length - 2];
     const change = latest.value - prev.value;
     const changeColor = change >= 0 ? '#22D3A6' : '#FF4444';
+    const moved = partsChange(prev, latest);
+    // labels are the fixed ASSETS/LIABILITIES names, never stored text
+    const movedHtml = moved === null
+      ? '<p style="font-size:12px;color:var(--text-secondary);">The split by type appears once two monthly snapshots have it.</p>'
+      : moved.length ? '<ul style="list-style:none;margin:12px 0 0;padding:0;font-size:12px;">' + moved.slice(0, 6).map(r =>
+          `<li style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;color:var(--text-primary);"><span>${r.label}</span><strong>${r.change > 0 ? '+' : '−'}${INR(Math.abs(r.change))}</strong></li>`).join('') + '</ul>' : '';
 
     container.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
         <div style="font-size:13px;font-weight:700;color:#F5F7FA;">Net Worth History (${history.length} months)</div>
         <div>
-          <span style="font-size:13px;font-weight:800;color:${changeColor};">${change>=0?'+':''}${INR(Math.abs(change))}</span>
+          <span style="font-size:13px;font-weight:800;color:${changeColor};">${change>=0?'+':'−'}${INR(Math.abs(change))}</span>
           <span style="font-size:11px;color:#8892A4;"> vs last month</span>
         </div>
       </div>
       <div style="display:flex;align-items:flex-end;gap:4px;height:120px;background:rgba(255,255,255,.02);border-radius:12px;padding:12px;overflow-x:auto;">
         ${bars}
       </div>
+      ${movedHtml}
       <div style="display:flex;justify-content:space-between;font-size:11px;color:#8892A4;margin-top:6px;">
         <span>${history[0].month}</span>
         <span>${INR(min)} – ${INR(max)}</span>
@@ -527,6 +548,7 @@
   const FinosNetWorth = {
     compute,
     snapshotToday,
+    partsChange,
     renderOverview,
     renderBreakdown,
     renderFireProgress,
