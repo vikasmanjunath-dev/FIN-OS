@@ -19,17 +19,25 @@
   a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--border-soft); border-radius: 8px; color: var(--text-primary); text-decoration: none; }
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="/css/scoreboard.css">
 </head>
 <body>
 <a class="finos-skip-link" href="#main">Skip to content</a>
 <main id="main">
   <h1>Page not found</h1>
   <p>The address may be mistyped, or the page has moved.</p>
+  <label for="nf-search">Search for a tool</label>
+  <input id="nf-search" type="search" autocomplete="off" placeholder="SIP, tax, budget" style="display:block;width:100%;min-height:48px;margin:8px 0;padding:0 14px;border-radius:12px;font:inherit;border:2px solid var(--border-medium);background:var(--bg-surface);color:var(--text-primary)">
+  <p id="nf-status" role="status"></p>
+  <ul id="nf-results"></ul>
+  <div id="nf-recent-wrap" hidden><h2>Pages you were on</h2><ul id="nf-recent"></ul></div>
   <ul>
     <li><a href="/html/home.html">Go to home</a></li>
     <li><a href="/html/tools.html">Find a tool</a></li>
     <li><a href="/html/calculators.html">Open calculators</a></li>
   </ul>
 </main>
+<script src="/js/finos-search-index.js"></script>
+<script src="/js/404.js"></script>
 </body>
 </html>
