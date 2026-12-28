@@ -16,7 +16,7 @@ if [ -f "$SCRIPT_DIR/.env" ]; then
 fi
 
 PORT="${ARYA_PORT:-7475}"
-HOST="${ARYA_HOST:-0.0.0.0}"
+HOST="${ARYA_HOST:-127.0.0.1}"
 
 # WeasyPrint (PDF reports) needs Pango, a Homebrew library — but Homebrew on
 # Apple Silicon doesn't put /opt/homebrew/lib on the default dynamic-linker
