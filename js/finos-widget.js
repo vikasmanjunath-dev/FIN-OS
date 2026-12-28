@@ -446,7 +446,7 @@
     el.innerHTML = `
       <span style="color:${typeColor};font-weight:700;">${typeLabel}</span>
       <span style="color:#c7f000;font-weight:700;margin:0 6px;">${_qlINR(entry.amount)}</span>
-      <span>· ${entry.category} · "${entry.description.slice(0,30)}"</span>`;
+      <span>· ${_qlEsc(entry.category)} · "${_qlEsc(entry.description.slice(0,30))}"</span>`;
   }
 
   function _qlSaveEntry(entry) {
@@ -454,7 +454,7 @@
       const txns = ((v)=>Array.isArray(v)?v:[])(JSON.parse(localStorage.getItem('finos_transactions')||'[]'));
       txns.push({
         id: Date.now(),
-        date: new Date().toISOString().slice(0, 10),
+        date: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10),
         amount: entry.amount,
         type: entry.type,
         category: entry.category,
@@ -462,6 +462,7 @@
         source: 'voice_journal',
       });
       localStorage.setItem('finos_transactions', JSON.stringify(txns));
+      window.FinosActions?.record('transaction');
 
       // Update totals
       if (entry.type === 'expense') {
@@ -469,6 +470,10 @@
         localStorage.setItem('finos_expense_total', prev + entry.amount);
       }
     } catch {}
+  }
+
+  function _qlEsc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);   // imported text is never markup
   }
 
   function _qlRenderHistory() {
@@ -481,7 +486,7 @@
       if (!txns.length) { el.innerHTML = ''; return; }
       el.innerHTML = txns.map(t => `
         <div class="ql-entry">
-          <span>${t.date.slice(5)} · ${t.category} · ${t.description.slice(0,22)}</span>
+          <span>${_qlEsc(String(t.date || '').slice(5))} · ${_qlEsc(t.category)} · ${_qlEsc(String(t.description || t.desc || '').slice(0,22))}</span>
           <span class="ql-entry-amount">${t.type === 'income' ? '+' : t.type === 'saving' ? '→' : '-'}${_qlINR(t.amount)}</span>
         </div>`).join('');
     } catch {}
@@ -503,7 +508,7 @@
     _qlSaveEntry(entry);
     input.value = '';
     const parsedEl = document.getElementById('finos-ql-parsed');
-    if (parsedEl) { parsedEl.style.display = 'block'; parsedEl.innerHTML = `<span style="color:#22d3a6;font-weight:700;">✓ Logged!</span> ${entry.type} of ${_qlINR(entry.amount)} in ${entry.category}`; }
+    if (parsedEl) { parsedEl.style.display = 'block'; parsedEl.innerHTML = `<span style="color:#22d3a6;font-weight:700;">✓ Logged!</span> ${entry.type} of ${_qlINR(entry.amount)} in ${_qlEsc(entry.category)}`; }
     _qlRenderHistory();
     setTimeout(() => { if (parsedEl) parsedEl.style.display = 'none'; }, 3000);
     // Refresh AI context so Arya sees the new transaction immediately
@@ -587,15 +592,18 @@
      The iframe (voiceagent/index.html) forwards it over WebSocket to agent.py.
      SECURITY: both parent and iframe are same-origin (localhost) so this is safe.
   ── */
-  function sendContextToIframe() {
+  async function sendContextToIframe() {
     const iframeEl = document.getElementById('finos-iframe');
     if (!iframeEl || !iframeEl.contentWindow) return;
     const ctx = window.FINOS_USER_CONTEXT;
     if (!ctx) return;
     try {
+      // The session token goes only to the voice agent's own origin, never to '*'.
+      const origin = new URL(iframeEl.src, location.href).origin;
+      const token = window.FinosAccessToken ? await window.FinosAccessToken().catch(() => null) : null;
       iframeEl.contentWindow.postMessage(
-        { type: 'finos_user_context', payload: ctx },
-        '*'    // same-origin localhost — wildcard is safe here
+        { type: 'finos_user_context', payload: ctx, access_token: token },
+        origin
       );
     } catch (e) {
       console.debug('[FIN-OS Widget] postMessage failed:', e.message);
@@ -608,14 +616,20 @@
   });
 
   /* Listen for messages from the iframe (context requests + navigation) */
+  // only our own voice iframe: any page holding a handle to this one can post a message
   window.addEventListener('message', function(e) {
+    const frame = document.getElementById('finos-iframe');
+    if (!frame || e.source !== frame.contentWindow || e.origin !== window.location.origin) return;
     if (e.data?.type === 'finos_request_context') {
       sendContextToIframe();
     }
-    // Navigation command from voice agent — close widget then route
+    // Navigation command from voice agent — close widget then route (this site only, never a javascript: URL)
     if (e.data?.type === 'finos_navigate' && e.data.url) {
+      let target;
+      try { target = new URL(String(e.data.url), window.location.href); } catch { return; }
+      if (target.origin !== window.location.origin || !/^https?:$/.test(target.protocol)) return;
       closeWidget();
-      setTimeout(() => { window.location.href = e.data.url; }, 240);
+      setTimeout(() => { window.location.href = target.href; }, 240);
     }
   });
 
@@ -731,7 +745,7 @@
     setTimeout(() => {
       // visibility-aware + non-overlapping when FinosAPI is there; plain timer otherwise
       if (window.FinosAPI && window.FinosAPI.poll) window.FinosAPI.poll(refreshAlertBadge, 5 * 60 * 1000, { immediate: true });
-      else { refreshAlertBadge(); setInterval(refreshAlertBadge, 5 * 60 * 1000); }
+      else { refreshAlertBadge(); setInterval(() => { if (!document.hidden) refreshAlertBadge(); }, 5 * 60 * 1000); }
     }, 3000);
   }
 
@@ -749,6 +763,13 @@
       }
     }
     return './js/';  // fallback
+  }
+
+  if (!window.FinosActions && !window.__finosActionsLoading) {
+    window.__finosActionsLoading = true;
+    const actScript = document.createElement('script');
+    actScript.src = _widgetBasePath() + 'finos-actions.js';
+    document.head.appendChild(actScript);
   }
 
   /* ── Auto-inject finos-context.js if not already loaded ─────────────────
