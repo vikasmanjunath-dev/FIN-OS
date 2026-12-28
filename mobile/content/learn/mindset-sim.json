@@ -10,21 +10,21 @@
  "notShown": [
   {
    "file": "html/mindset-sim.html",
-   "line": 625,
+   "line": 627,
    "quote": "const perfScore",
    "what": "Picking an option first, then seeing the outcome, with a score (\"Optimal Decision\", \"Costly Mistake\", \"Acceptable\").",
    "why": "The website hides the outcome until you choose and scores your choice. Here every scenario is plain reading."
   },
   {
    "file": "html/mindset-sim.html",
-   "line": 656,
+   "line": 658,
    "quote": "Arya debrief likh rahi hai",
    "what": "A short Hinglish debrief written by Arya (the website's AI) after you choose.",
    "why": "It needs the website's local AI service, which the phone does not use. The website falls back to the outcome text when that service is not running."
   },
   {
    "file": "html/mindset-sim.html",
-   "line": 708,
+   "line": 710,
    "quote": "finos_sim_scores",
    "what": "A saved score for each scenario (the website keeps them in its finos_sim_scores key).",
    "why": "Nothing is scored here, so nothing is saved about how you would have chosen."
@@ -49,7 +49,7 @@
   {
    "blocks": [
     {
-     "line": 281,
+     "line": 283,
      "t": "p",
      "text": "Immersive financial scenarios. Arya plays the market. You make the call."
     }
@@ -60,13 +60,13 @@
    "blocks": [
     {
      "level": 3,
-     "line": 344,
+     "line": 346,
      "t": "h",
      "text": "2008 — Lehman Collapse"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 345,
+     "line": 347,
      "rows": [
       [
        "Date on the page",
@@ -85,13 +85,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 344,
+     "line": 346,
      "t": "p",
      "text": "Nifty -52%. ₹5L portfolio down 45% in 6 weeks."
     },
     {
      "label": "The situation",
-     "line": 346,
+     "line": 348,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-2008-drawdown"
@@ -107,24 +107,24 @@
       "💪 Aur kharido — yeh buying opportunity hai"
      ],
      "label": "Options the page offers",
-     "line": 347,
+     "line": 349,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 347,
+     "line": 349,
      "t": "p",
      "text": "💪 Aur kharido — yeh buying opportunity hai"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 347,
+     "line": 349,
      "t": "p",
      "text": "🔴 Sab bech do — aur loss se bachna hai"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 349,
+     "line": 351,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-2008-gain"
@@ -134,7 +134,7 @@
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 350,
+     "line": 352,
      "t": "p",
      "text": "Jo bech gaye, wo sirf ₹2.1L ke saath baahar aaye — 58% permanent loss. Zyaatar market recover hone ke baad waapis nahi aa paaye (anchoring bias)."
     },
@@ -145,18 +145,18 @@
       "anchoring"
      ],
      "label": "Biases the page names",
-     "line": 351,
+     "line": 353,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 353,
+     "line": 355,
      "t": "h",
      "text": "2020 — COVID Crash"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 354,
+     "line": 356,
      "rows": [
       [
        "Date on the page",
@@ -175,13 +175,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 353,
+     "line": 355,
      "t": "p",
      "text": "Nifty -38% in 40 days. Fastest crash in history."
     },
     {
      "label": "The situation",
-     "line": 355,
+     "line": 357,
      "t": "p",
      "text": "Lockdown announce hua. Stock markets worldwide circuit breaker. Nifty 7,511 pe. Airlines, hotels, restaurants — sab band. Log bol rahe hain \"recession aayegi, 2-3 saal lagenge recover hone mein.\" Teri portfolio 36% down. Tu kya karega abhi?"
     },
@@ -193,24 +193,24 @@
       "💪 SIP double karo — massive dip hai"
      ],
      "label": "Options the page offers",
-     "line": 356,
+     "line": 358,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 356,
+     "line": 358,
      "t": "p",
      "text": "💪 SIP double karo — massive dip hai"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 356,
+     "line": 358,
      "t": "p",
      "text": "🔴 SIP band karo, sab bech do"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 358,
+     "line": 360,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-2020-sip"
@@ -220,7 +220,7 @@
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 359,
+     "line": 361,
      "t": "p",
      "text": "Jo March mein bech ke nikle, unhe average entry milti 11,000+ pe waapas ane ke liye — 40% higher. Most never re-entered and permanently missed the recovery."
     },
@@ -231,18 +231,18 @@
       "herd mentality"
      ],
      "label": "Biases the page names",
-     "line": 360,
+     "line": 362,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 362,
+     "line": 364,
      "t": "h",
      "text": "2000 — Dot-com Bust"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 363,
+     "line": 365,
      "rows": [
       [
        "Date on the page",
@@ -261,13 +261,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 362,
+     "line": 364,
      "t": "p",
      "text": "Tech stocks -80%. Sensex -55% over 2 years."
     },
     {
      "label": "The situation",
-     "line": 364,
+     "line": 366,
      "t": "p",
      "text": "\"Internet is the future\" — aur teri portfolio tech stocks se bhar gayi. Infosys 900x gayi. Ab crash shuru hua hai. IT index -20% in a week. Kuch log bol rahe hain bounce aayega. Kuch bol rahe hain bubble tha. Tera IT exposure 70% hai."
     },
@@ -279,30 +279,30 @@
       "💪 Aur IT kharido — discount pe milegi"
      ],
      "label": "Options the page offers",
-     "line": 365,
+     "line": 367,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 365,
+     "line": 367,
      "t": "p",
      "text": "🟡 Thoda diversify karo gradually"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 365,
+     "line": 367,
      "t": "p",
      "text": "💪 Aur IT kharido — discount pe milegi"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 367,
+     "line": 369,
      "t": "p",
      "text": "Quality stocks like Infosys/TCS ne 2003-2004 mein recover kiya. But diversifying during crash ke baad better risk-adjusted returns mile."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 368,
+     "line": 370,
      "t": "p",
      "text": "Panic selling ke baad most investors 2003 recovery miss kiya. However, some IT stocks took 7+ years to recover to 2000 highs."
     },
@@ -313,18 +313,18 @@
       "sunk cost"
      ],
      "label": "Biases the page names",
-     "line": 369,
+     "line": 371,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 371,
+     "line": 373,
      "t": "h",
      "text": "2024 Budget Shock"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 372,
+     "line": 374,
      "rows": [
       [
        "Date on the page",
@@ -343,7 +343,7 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 371,
+     "line": 373,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-2024-budget"
@@ -353,7 +353,7 @@
     },
     {
      "label": "The situation",
-     "line": 373,
+     "line": 375,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-2024-budget"
@@ -369,30 +369,30 @@
       "📊 Calculate actual impact and then decide"
      ],
      "label": "Options the page offers",
-     "line": 374,
+     "line": 376,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 374,
+     "line": 376,
      "t": "p",
      "text": "📊 Calculate actual impact and then decide"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 374,
+     "line": 376,
      "t": "p",
      "text": "🔴 Sab bech do pehle aur tax se bachao"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 376,
+     "line": 378,
      "t": "p",
      "text": "Nifty ne 45 days mein budget shock recover kiya. Tax change ka actual impact 2.5% extra tax on GAINS only — panic sellers ne bade returns miss kiye."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 377,
+     "line": 379,
      "t": "p",
      "text": "Budget day pe bechne walon ne market recovery miss kiya. Plus: selling mein STCG trigger hua jo new higher rate pe tha — double loss."
     },
@@ -403,18 +403,18 @@
       "news trading"
      ],
      "label": "Biases the page names",
-     "line": 378,
+     "line": 380,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 380,
+     "line": 382,
      "t": "h",
      "text": "Smallcap 40% Correction"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 381,
+     "line": 383,
      "rows": [
       [
        "Date on the page",
@@ -433,13 +433,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 380,
+     "line": 382,
      "t": "p",
      "text": "Small & midcap funds -40% while large cap flat."
     },
     {
      "label": "The situation",
-     "line": 382,
+     "line": 384,
      "t": "p",
      "text": "Smallcap index 40% down. Tera smallcap fund NAV ₹28 se ₹17 aa gayi. Large cap flat hai. SEBI ne recategorisation rule change kiya — kuch funds forced sellers bane. Kya yeh structural breakdown hai ya temporary?"
     },
@@ -451,30 +451,30 @@
       "💪 STP kar ke aur smallcap kharido"
      ],
      "label": "Options the page offers",
-     "line": 383,
+     "line": 385,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 383,
+     "line": 385,
      "t": "p",
      "text": "🟢 Hold and wait — small cap cycles hain"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 383,
+     "line": 385,
      "t": "p",
      "text": "🔴 Smallcap se niklo completely"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 385,
+     "line": 387,
      "t": "p",
      "text": "2020-2021 mein smallcap mania aayi — jo held kiya unhe 3-4x returns mile. But 2018-19 mein holding required real conviction in fundamentals."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 386,
+     "line": 388,
      "t": "p",
      "text": "Jo 2018-19 correction mein bech ke nikle, unhe 2020-2021 bull run miss hua. Average miss: 120% returns over 2 years."
     },
@@ -484,24 +484,24 @@
       "category switching"
      ],
      "label": "Biases the page names",
-     "line": 387,
+     "line": 389,
      "t": "ul"
     }
    ],
    "heading": "📉 Market Crashes",
-   "line": 288
+   "line": 290
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 391,
+     "line": 393,
      "t": "h",
      "text": "Bitcoin 2021 Mania"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 392,
+     "line": 394,
      "rows": [
       [
        "Date on the page",
@@ -520,13 +520,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 391,
+     "line": 393,
      "t": "p",
      "text": "BTC at ₹42L. \"It will hit 1 crore\" everywhere."
     },
     {
      "label": "The situation",
-     "line": 393,
+     "line": 395,
      "t": "p",
      "text": "Bitcoin ₹42 lakh pe hai. Tera colleague 5x return le chuka hai. Elon Musk tweet kar raha hai. \"Decentralised future is coming.\" Tu sochta hai ₹2L invest karta hoon. Chart dekha — straight line up. Kya yeh is the right time?"
     },
@@ -538,30 +538,30 @@
       "❌ Kuch nahi karo — apna plan stick karo"
      ],
      "label": "Options the page offers",
-     "line": 394,
+     "line": 396,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 394,
+     "line": 396,
      "t": "p",
      "text": "❌ Kuch nahi karo — apna plan stick karo"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 394,
+     "line": 396,
      "t": "p",
      "text": "🔴 All in — ₹5L Bitcoin mein daal do"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 396,
+     "line": 398,
      "t": "p",
      "text": "Nov 2021 ATH ke baad BTC ne 74% crash kiya. Jo ₹42L pe baith gaye, unhe 2022 mein ₹10L se bhi neeche dekha. 2024 mein ₹60L tak recovery aayi — but 2.5 saal ka psychological torture."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 397,
+     "line": 399,
      "t": "p",
      "text": "Jo early 2022 mein sold kiya and moved to index funds — better risk-adjusted returns mile. Time in market vs timing market."
     },
@@ -572,18 +572,18 @@
       "overconfidence"
      ],
      "label": "Biases the page names",
-     "line": 391,
+     "line": 393,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 400,
+     "line": 402,
      "t": "h",
      "text": "IPO Listing Mania"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 401,
+     "line": 403,
      "rows": [
       [
        "Date on the page",
@@ -602,7 +602,7 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 400,
+     "line": 402,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-zomato"
@@ -612,7 +612,7 @@
     },
     {
      "label": "The situation",
-     "line": 402,
+     "line": 404,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-zomato"
@@ -628,30 +628,30 @@
       "📊 Fundamentals check karo pehle (P/S ratio, profitability)"
      ],
      "label": "Options the page offers",
-     "line": 403,
+     "line": 405,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 403,
+     "line": 405,
      "t": "p",
      "text": "📊 Fundamentals check karo pehle (P/S ratio, profitability)"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 403,
+     "line": 405,
      "t": "p",
      "text": "🔴 Listing day pe hi ₹50K invest karo"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 405,
+     "line": 407,
      "t": "p",
      "text": "Zomato ₹128 pe buy karne walon ko 2022 mein ₹40 dekha — 69% loss. Fundamentally it was trading at 40x sales with no profitability path clear."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 406,
+     "line": 408,
      "t": "p",
      "text": "Jo listing day pe bech ke nikle with 68% gain (allottees) — brilliant. But secondary buyers had no margin of safety at listing premium."
     },
@@ -662,18 +662,18 @@
       "narrative bias"
      ],
      "label": "Biases the page names",
-     "line": 400,
+     "line": 402,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 409,
+     "line": 411,
      "t": "h",
      "text": "Friend's 'Sure Shot' Tip"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 410,
+     "line": 412,
      "rows": [
       [
        "Date on the page",
@@ -692,13 +692,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 409,
+     "line": 411,
      "t": "p",
      "text": "Your friend made 200% on a penny stock. \"Next one\" upcoming."
     },
     {
      "label": "The situation",
-     "line": 411,
+     "line": 413,
      "t": "p",
      "text": "Tera dost bolta hai: \"Yaar, mere paas insider info hai. XYZ pharma stock mein daalo — drug approval announcement aane wala hai. Abhi ₹8 pe hai, ₹80 jayegi. Maine ₹50K daale hain.\" WhatsApp group pe bhi sab bol rahe hain. Kya karega tu?"
     },
@@ -710,30 +710,30 @@
       "📊 Ask for proof: SEBI filing, annual report, management track record"
      ],
      "label": "Options the page offers",
-     "line": 412,
+     "line": 414,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 412,
+     "line": 414,
      "t": "p",
      "text": "🟢 Politely decline — no due diligence"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 412,
+     "line": 414,
      "t": "p",
      "text": "🔴 All in — ₹1L daal do, friend ne trust kiya"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 414,
+     "line": 416,
      "t": "p",
      "text": "Penny stocks tip stories almost always end badly — stock typically already pumped. \"Insider info\" is usually illegal, unverifiable, or planted. ₹8 stocks can go to ₹0.80 easily."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 415,
+     "line": 417,
      "t": "p",
      "text": "Not investing in unverified tips = 100% capital preserved. Opportunity cost: near zero for verified good alternatives."
     },
@@ -744,18 +744,18 @@
       "overconfidence"
      ],
      "label": "Biases the page names",
-     "line": 416,
+     "line": 418,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 418,
+     "line": 420,
      "t": "h",
      "text": "NFT Monkey FOMO"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 419,
+     "line": 421,
      "rows": [
       [
        "Date on the page",
@@ -774,13 +774,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 418,
+     "line": 420,
      "t": "p",
      "text": "JPEG se ₹50L? 2022 NFT mania."
     },
     {
      "label": "The situation",
-     "line": 420,
+     "line": 422,
      "t": "p",
      "text": "NFTs everywhere. Boring Ape Yacht Club — ₹50L per image. Influencers bol rahe hain \"digital real estate.\" Tu samajh nahi pa raha lekin sab invest kar rahe hain. ₹2L daalega NFT mein? \"Miss mat kar yeh opportunity.\""
     },
@@ -792,30 +792,30 @@
       "📊 Research karo — cash flows, utility, market depth"
      ],
      "label": "Options the page offers",
-     "line": 421,
+     "line": 423,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 421,
+     "line": 423,
      "t": "p",
      "text": "🟢 Samajh nahi aata toh nahi"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 421,
+     "line": 423,
      "t": "p",
      "text": "🔴 ₹2L ki NFT kharido"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 423,
+     "line": 425,
      "t": "p",
      "text": "NFT market ne 2022-2023 mein 95%+ value khoyi. Most NFTs went to literally zero — no buyers, no market. \"Digital art\" without utility = speculation pure."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 424,
+     "line": 426,
      "t": "p",
      "text": "Capital preservation beats FOMO every time when you don't understand the investment."
     },
@@ -826,18 +826,18 @@
       "herding"
      ],
      "label": "Biases the page names",
-     "line": 418,
+     "line": 420,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 427,
+     "line": 429,
      "t": "h",
      "text": "Gold at Record High"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 428,
+     "line": 430,
      "rows": [
       [
        "Date on the page",
@@ -856,13 +856,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 427,
+     "line": 429,
      "t": "p",
      "text": "Gold ₹70,000/10g. \"It will hit ₹1L\" by end of year."
     },
     {
      "label": "The situation",
-     "line": 429,
+     "line": 431,
      "t": "p",
      "text": "Gold ₹70,000 per 10g — all-time high. Jewellers bhare hain. Media reports \"safe haven demand.\" Tu sochta hai inflation hedge ke liye khareedna chahiye. Lekin yeh ATH pe hai. Should you buy?"
     },
@@ -874,24 +874,24 @@
       "💡 Rebalance: if gold >15% portfolio, trim it"
      ],
      "label": "Options the page offers",
-     "line": 430,
+     "line": 432,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 430,
+     "line": 432,
      "t": "p",
      "text": "🟡 SGB (Sovereign Gold Bond) with 2.5% interest"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 430,
+     "line": 432,
      "t": "p",
      "text": "🔴 All in gold now — ATH = momentum play"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 432,
+     "line": 434,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-sgb"
@@ -901,7 +901,7 @@
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 433,
+     "line": 435,
      "t": "p",
      "text": "Selling at ATH anticipating crash often wrong — gold can stay elevated longer than expected."
     },
@@ -911,24 +911,24 @@
       "anchoring"
      ],
      "label": "Biases the page names",
-     "line": 434,
+     "line": 436,
      "t": "ul"
     }
    ],
    "heading": "🚀 FOMO Traps",
-   "line": 289
+   "line": 291
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 438,
+     "line": 440,
      "t": "h",
      "text": "Sudden Job Loss"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 439,
+     "line": 441,
      "rows": [
       [
        "Date on the page",
@@ -947,13 +947,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 438,
+     "line": 440,
      "t": "p",
      "text": "Layoff. 3 months salary as severance. ₹2L portfolio, ₹50K monthly expenses."
     },
     {
      "label": "The situation",
-     "line": 440,
+     "line": 442,
      "t": "p",
      "text": "Layoff hua. HR ne 3 months ka severance diya — ₹1.5L. Emergency fund sirf ₹60K hai. Monthly expenses ₹50K. Portfolio mein ₹2L equity hai. Job search minimum 3-4 months lagegi. Tu kya karega?"
     },
@@ -965,30 +965,30 @@
       "💡 Part-time work + expense cuts, portfolio absolutely last resort"
      ],
      "label": "Options the page offers",
-     "line": 441,
+     "line": 443,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 441,
+     "line": 443,
      "t": "p",
      "text": "💡 Part-time work + expense cuts, portfolio absolutely last resort"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 441,
+     "line": 443,
      "t": "p",
      "text": "🔴 Sab portfolio immediately becho — security chahiye"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 443,
+     "line": 445,
      "t": "p",
      "text": "Cutting expenses to ₹30K + part-time income stretches runway to 6+ months. Portfolio compounds untouched. Post-job re-employment accelerates recovery dramatically."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 444,
+     "line": 446,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-jobloss-tax"
@@ -1003,18 +1003,18 @@
       "fear"
      ],
      "label": "Biases the page names",
-     "line": 445,
+     "line": 447,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 447,
+     "line": 449,
      "t": "h",
      "text": "Medical Emergency"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 448,
+     "line": 450,
      "rows": [
       [
        "Date on the page",
@@ -1033,13 +1033,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 447,
+     "line": 449,
      "t": "p",
      "text": "Parent hospitalised. ₹8L bill. Only ₹3L savings. No insurance."
     },
     {
      "label": "The situation",
-     "line": 449,
+     "line": 451,
      "t": "p",
      "text": "Ghar mein medical emergency. Bill ₹8L. Insurance nahi hai (just cancelled for \"saving money\"). Savings ₹3L. Portfolio mein ₹5L stocks hain — kuch profit mein, kuch loss mein. Tu kya karega?"
     },
@@ -1051,36 +1051,36 @@
       "💡 Sell losing stocks (STCG harvest) + take medical loan for rest"
      ],
      "label": "Options the page offers",
-     "line": 450,
+     "line": 452,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 450,
+     "line": 452,
      "t": "p",
      "text": "💡 Sell losing stocks (STCG harvest) + take medical loan for rest"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 450,
+     "line": 452,
      "t": "p",
      "text": "🔴 Sab portfolio becho immediately at any price"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 452,
+     "line": 454,
      "t": "p",
      "text": "Tax-loss harvesting while selling + medical loan is mathematically optimal. 14% loan < missed returns if quality stocks sold at temporary low."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 453,
+     "line": 455,
      "t": "p",
      "text": "Panic selling all at market price often means selling at temporary low PLUS triggering capital gains tax unnecessarily."
     },
     {
      "label": "Note added by the page",
-     "line": 455,
+     "line": 457,
      "t": "p",
      "text": "THIS IS WHY HEALTH INSURANCE IS NON-NEGOTIABLE. ₹15K/year health insurance > this entire scenario."
     },
@@ -1090,18 +1090,18 @@
       "loss aversion"
      ],
      "label": "Biases the page names",
-     "line": 453,
+     "line": 455,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 457,
+     "line": 459,
      "t": "h",
      "text": "Wedding Pressure"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 458,
+     "line": 460,
      "rows": [
       [
        "Date on the page",
@@ -1120,13 +1120,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 457,
+     "line": 459,
      "t": "p",
      "text": "₹15L wedding budget \"expected\". Savings only ₹5L."
     },
     {
      "label": "The situation",
-     "line": 459,
+     "line": 461,
      "t": "p",
      "text": "\"Log kya kahenge\" pressure. Teri shaadi mein ₹15L expected hai family ko. Tera savings ₹5L. Retirement SIP mein ₹8L jo 10+ saal se chal rahi hai. Kuch relatives bol rahe hain \"ek hi baar hoti hai shaadi — YOLO.\""
     },
@@ -1138,30 +1138,30 @@
       "💡 Destination wedding with 30 close people — ₹4L budget"
      ],
      "label": "Options the page offers",
-     "line": 460,
+     "line": 462,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 460,
+     "line": 462,
      "t": "p",
      "text": "💡 Destination wedding with 30 close people — ₹4L budget"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 460,
+     "line": 462,
      "t": "p",
      "text": "🔴 Retirement SIP withdraw karo + loan lo for full ₹15L wedding"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 462,
+     "line": 464,
      "t": "p",
      "text": "SIP withdrawal at ₹8L after 10 years means losing years of compounding. ₹8L in SIP at 12% CAGR for 10 more years = ₹24L. Wedding cost: 10 years of memories vs ₹16L opportunity cost."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 463,
+     "line": 465,
      "t": "p",
      "text": "₹15L spent on single day = ₹50L+ opportunity cost at retirement. A meaningful small wedding is a better financial decision and often equally memorable."
     },
@@ -1172,18 +1172,18 @@
       "present bias"
      ],
      "label": "Biases the page names",
-     "line": 464,
+     "line": 466,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 466,
+     "line": 468,
      "t": "h",
      "text": "EMI Upgrade Temptation"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 467,
+     "line": 469,
      "rows": [
       [
        "Date on the page",
@@ -1202,13 +1202,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 466,
+     "line": 468,
      "t": "p",
      "text": "New ₹18L car. Current salary ₹70K. ₹40K existing EMIs."
     },
     {
      "label": "The situation",
-     "line": 468,
+     "line": 470,
      "t": "p",
      "text": "Promotion mili. Salary ₹60K se ₹70K ho gayi. Showroom mein naya ₹18L car — \"life change ho jayegi.\" EMI ₹28,000/month hogi. Current EMIs (home loan) ₹40K. Total: ₹68K = 97% salary. Dealership bol raha hai \"easy finance available.\""
     },
@@ -1220,30 +1220,30 @@
       "💡 Public transport 2 more years, then buy with 50% cash"
      ],
      "label": "Options the page offers",
-     "line": 469,
+     "line": 471,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 469,
+     "line": 471,
      "t": "p",
      "text": "💡 Public transport 2 more years, then buy with 50% cash"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 469,
+     "line": 471,
      "t": "p",
      "text": "🔴 Buy now — EMI ho jayegi, salary hai"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 471,
+     "line": 473,
      "t": "p",
      "text": "97% salary in EMIs = zero financial buffer. One medical expense or job loss = default. Cars depreciate 15-20% annually. ₹18L car worth ₹9L in 4 years."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 472,
+     "line": 474,
      "t": "p",
      "text": "Second-hand car + savings invested: difference of ₹10L invested at 12% CAGR for 10 years = ₹31L."
     },
@@ -1254,18 +1254,18 @@
       "present bias"
      ],
      "label": "Biases the page names",
-     "line": 473,
+     "line": 475,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 475,
+     "line": 477,
      "t": "h",
      "text": "Friend Needs ₹2L Loan"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 476,
+     "line": 478,
      "rows": [
       [
        "Date on the page",
@@ -1284,13 +1284,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 475,
+     "line": 477,
      "t": "p",
      "text": "Close friend needs urgent ₹2L. Your entire emergency fund."
     },
     {
      "label": "The situation",
-     "line": 477,
+     "line": 479,
      "t": "p",
      "text": "Tera best friend ne phone kiya — \"Yaar mujhe ₹2L chahiye, 2 mahine mein wapas kar dunga. Business mein problem hai.\" Yeh tera poora emergency fund hai. Tu kya karega?"
     },
@@ -1302,30 +1302,30 @@
       "💡 Help find alternatives — NBFC loan, crowdfunding, family"
      ],
      "label": "Options the page offers",
-     "line": 478,
+     "line": 480,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 478,
+     "line": 480,
      "t": "p",
      "text": "🟢 Politely say no — explain your own financial situation"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 478,
+     "line": 480,
      "t": "p",
      "text": "🔴 De do — yaar hai, trust karte hain"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 480,
+     "line": 482,
      "t": "p",
      "text": "Friendships survive honest financial conversations better than they survive unpaid loans. Your emergency fund exists for YOUR emergencies."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 481,
+     "line": 483,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-friend-loans"
@@ -1340,24 +1340,24 @@
       "empathy trap"
      ],
      "label": "Biases the page names",
-     "line": 482,
+     "line": 484,
      "t": "ul"
     }
    ],
    "heading": "🏠 Life Crises",
-   "line": 290
+   "line": 292
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 486,
+     "line": 488,
      "t": "h",
      "text": "Pump & Dump Penny Stock"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 487,
+     "line": 489,
      "rows": [
       [
        "Date on the page",
@@ -1376,13 +1376,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 486,
+     "line": 488,
      "t": "p",
      "text": "WhatsApp group: \"Next multibagger — ₹2 se ₹100 jayegi.\""
     },
     {
      "label": "The situation",
-     "line": 488,
+     "line": 490,
      "t": "p",
      "text": "WhatsApp pe viral: \"XYZABC Ltd — promoters bada contract sign karne wale hain. Abhi ₹2 pe hai. ₹100 target. Limited seats.\" Group mein 500+ members hain, sab bol rahe hain \"maine daala.\" Stock kal se upper circuit lagna wali hai."
     },
@@ -1394,30 +1394,30 @@
       "❌ Block the group — yeh classic pump & dump hai"
      ],
      "label": "Options the page offers",
-     "line": 489,
+     "line": 491,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 489,
+     "line": 491,
      "t": "p",
      "text": "❌ Block the group — yeh classic pump & dump hai"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 489,
+     "line": 491,
      "t": "p",
      "text": "🔴 All in — ₹1L daal do"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 491,
+     "line": 493,
      "t": "p",
      "text": "Classic pump-and-dump: organizers already bought at ₹0.50. Retail buyers at ₹2-5. When they sell, price crashes to ₹0.10. Circuit down for weeks. 95% permanent loss."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 492,
+     "line": 494,
      "t": "p",
      "text": "Not investing = 100% capital preserved. These schemes specifically target retail investors who fear missing out."
     },
@@ -1428,18 +1428,18 @@
       "herd mentality"
      ],
      "label": "Biases the page names",
-     "line": 493,
+     "line": 495,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 495,
+     "line": 497,
      "t": "h",
      "text": "Broker's 'Hot Stock' Call"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 496,
+     "line": 498,
      "rows": [
       [
        "Date on the page",
@@ -1458,13 +1458,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 495,
+     "line": 497,
      "t": "p",
      "text": "Sub-broker recommends F&O position. Guaranteed 50% in 2 weeks."
     },
     {
      "label": "The situation",
-     "line": 497,
+     "line": 499,
      "t": "p",
      "text": "Tera sub-broker call karta hai: \"Sir, ek guaranteed trade hai — NIFTY 22,500 CE. 2 weeks mein ₹50K se ₹1.5L ho jayega. Sirf ₹50K chahiye, baaki mein leverage dunga.\" Professional laga, confident laga. Kya karega?"
     },
@@ -1476,30 +1476,30 @@
       "❌ Koi bhi \"guaranteed\" return ki baat kare — fraud hai, disconnect karo"
      ],
      "label": "Options the page offers",
-     "line": 498,
+     "line": 500,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 498,
+     "line": 500,
      "t": "p",
      "text": "❌ Koi bhi \"guaranteed\" return ki baat kare — fraud hai, disconnect karo"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 498,
+     "line": 500,
      "t": "p",
      "text": "🔴 \"Guaranteed\" hai — ₹3L invest karo"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 500,
+     "line": 502,
      "t": "p",
      "text": "SEBI regulations: no one can guarantee returns. F&O leverage losses can exceed capital. Many \"sub-brokers\" are unregistered and simply pocket the money."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 501,
+     "line": 503,
      "t": "p",
      "text": "Verified registered advisors (RIA number on SEBI website) + verified track record = minimum due diligence."
     },
@@ -1510,18 +1510,18 @@
       "overconfidence"
      ],
      "label": "Biases the page names",
-     "line": 502,
+     "line": 504,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 504,
+     "line": 506,
      "t": "h",
      "text": "LIC Endowment vs ELSS"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 505,
+     "line": 507,
      "rows": [
       [
        "Date on the page",
@@ -1540,13 +1540,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 504,
+     "line": 506,
      "t": "p",
      "text": "Agent pressures: \"Family ke liye karo, ₹5L return guaranteed.\""
     },
     {
      "label": "The situation",
-     "line": 506,
+     "line": 508,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-endowment"
@@ -1562,24 +1562,24 @@
       "📊 Calculate exact returns both ways before deciding"
      ],
      "label": "Options the page offers",
-     "line": 507,
+     "line": 509,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 507,
+     "line": 509,
      "t": "p",
      "text": "🟢 Term + ELSS — pure insurance + pure investment"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 507,
+     "line": 509,
      "t": "p",
      "text": "🔴 LIC endowment lo — relative ka trust hai"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 509,
+     "line": 511,
      "needsReview": true,
      "reviewReasons": [
       "mindsim-endowment"
@@ -1589,7 +1589,7 @@
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 510,
+     "line": 512,
      "t": "p",
      "text": "ELSS + term = mathematically superior in almost all scenarios for working-age investors."
     },
@@ -1600,24 +1600,24 @@
       "complexity aversion"
      ],
      "label": "Biases the page names",
-     "line": 511,
+     "line": 513,
      "t": "ul"
     }
    ],
    "heading": "⚠️ Manipulation",
-   "line": 291
+   "line": 293
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 515,
+     "line": 517,
      "t": "h",
      "text": "2016 Demonetization"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 516,
+     "line": 518,
      "rows": [
       [
        "Date on the page",
@@ -1636,13 +1636,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 515,
+     "line": 517,
      "t": "p",
      "text": "₹500 and ₹1000 notes invalid overnight. Cash economy shock."
     },
     {
      "label": "The situation",
-     "line": 517,
+     "line": 519,
      "t": "p",
      "text": "PM Modi announced: ₹500 and ₹1000 notes invalid midnight. Nifty futures circuit down. Real estate stocks crashed. Bank stocks fell. Tu sochta hai market collapse hoga. Kya equity portfolio bechna chahiye?"
     },
@@ -1654,30 +1654,30 @@
       "📊 Analyse which sectors win (banks, digital payments) vs lose (real estate, cash economy)"
      ],
      "label": "Options the page offers",
-     "line": 518,
+     "line": 520,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 518,
+     "line": 520,
      "t": "p",
      "text": "📊 Analyse which sectors win (banks, digital payments) vs lose (real estate, cash economy)"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 518,
+     "line": 520,
      "t": "p",
      "text": "🔴 Sab bech do — economy crash aayega"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 520,
+     "line": 522,
      "t": "p",
      "text": "Nifty ne 6 months mein pre-demonetization highs recover kiye. Digital payment stocks like Paytm (pre-IPO investors) saw massive gains. Sector rotation mattered more than panic."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 521,
+     "line": 523,
      "t": "p",
      "text": "Selling on demonetization night locked in temporary losses. Economy adjusted faster than expected."
     },
@@ -1688,18 +1688,18 @@
       "herd mentality"
      ],
      "label": "Biases the page names",
-     "line": 522,
+     "line": 524,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 524,
+     "line": 526,
      "t": "h",
      "text": "RBI Rate Hike Cycle"
     },
     {
      "illustration": "The portfolio sizes in these scenarios are hypothetical amounts chosen by the page, not anyone's record.",
-     "line": 525,
+     "line": 527,
      "rows": [
       [
        "Date on the page",
@@ -1718,13 +1718,13 @@
     },
     {
      "label": "Summary on the scenario card",
-     "line": 524,
+     "line": 526,
      "t": "p",
      "text": "RBI raises rates 6 times in 8 months. Bond market chaos."
     },
     {
      "label": "The situation",
-     "line": 526,
+     "line": 528,
      "t": "p",
      "text": "RBI ne repo rate 4% se 6.5% kar di. Teri long-duration debt fund NAV ne 8% diya. Equity flat hai. Long bond funds -12% in 1 year. Sab keh rahe hain \"bonds mein mat raho.\""
     },
@@ -1736,30 +1736,30 @@
       "📊 Duration match with investment horizon"
      ],
      "label": "Options the page offers",
-     "line": 527,
+     "line": 529,
      "t": "ol"
     },
     {
      "label": "The page marks this option as best",
-     "line": 527,
+     "line": 529,
      "t": "p",
      "text": "🟡 Short-duration funds mein shift karo"
     },
     {
      "label": "The page marks this option as worst",
-     "line": 527,
+     "line": 529,
      "t": "p",
      "text": "🔴 Debt funds immediately becho — loss cut karo"
     },
     {
      "label": "What the page says happened to those who held or took the best option",
-     "line": 529,
+     "line": 531,
      "t": "p",
      "text": "Short-duration debt funds provided stability while long-duration suffered. Smart shift preserved capital AND earned reasonable returns."
     },
     {
      "label": "What the page says happened to those who sold or took the worst option",
-     "line": 530,
+     "line": 532,
      "t": "p",
      "text": "Panic selling debt at rate-hike bottom locked in losses. Debt markets recovered as RBI paused hiking cycle."
     },
@@ -1769,12 +1769,12 @@
       "loss aversion"
      ],
      "label": "Biases the page names",
-     "line": 531,
+     "line": 533,
      "t": "ul"
     }
    ],
    "heading": "📰 Major Events",
-   "line": 292
+   "line": 294
   }
  ],
  "source": "html/mindset-sim.html",
