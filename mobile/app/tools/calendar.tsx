@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -67,7 +68,7 @@ export default function CalendarScreen() {
         </View>
         {picked && dayEvents.length > 0 && (
           <View style={s.detail}>
-            <Text style={s.detailTitle}>{`📅 ${fmt(picked, { weekday: 'long', day: 'numeric', month: 'long' })}`}</Text>
+            <IconText style={s.detailTitle} text={`📅 ${fmt(picked, { weekday: 'long', day: 'numeric', month: 'long' })}`} />
             {dayEvents.map((e, i) => <EventLine key={i} e={e} />)}
           </View>
         )}
@@ -141,7 +142,7 @@ const s = StyleSheet.create({
   dow: { width: `${100 / 7}%`, textAlign: 'center', fontSize: 10, color: Colors.textMuted, fontWeight: '700', paddingVertical: 4 },
   cell: { width: `${100 / 7}%`, height: 46, alignItems: 'center', justifyContent: 'center', borderRadius: 10 },
   today: { borderWidth: 1, borderColor: Colors.cyan },
-  picked: { backgroundColor: 'rgba(0,212,255,0.14)' },
+  picked: { backgroundColor: 'rgba(182,255,59,0.14)' },
   dayNum: { fontSize: 13, color: Colors.textPrimary },
   dots: { flexDirection: 'row', gap: 2, height: 6, marginTop: 2 },
   dot: { width: 5, height: 5, borderRadius: 3 },
