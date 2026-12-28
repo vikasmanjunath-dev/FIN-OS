@@ -4,8 +4,23 @@
 import { createElement } from 'react';
 import { Platform, Text, TextInput } from 'react-native';
 import { getLang, translate, noteMissing, useLang } from '@/lib/i18n';
+import { amountsHidden, useAmountsHidden } from '@/lib/hideAmounts';
+import { maskAmounts } from '@/lib/maskAmounts';
 
 let done = false;
+
+/** Cover the figures in a Text's own strings; nested elements cover themselves. */
+function hide(children: any): any {
+  if (typeof children === 'string') return maskAmounts(children);
+  if (!Array.isArray(children)) return children;
+  if (children.every(c => typeof c === 'string' || typeof c === 'number')) return maskAmounts(children.join(''));
+  return children.map(c => (typeof c === 'string' ? maskAmounts(c) : c));
+}
+const shown = (children: any) => {
+  const out = getLang() === 'en' ? children : tr(children);
+  return amountsHidden() ? hide(out) : out;
+};
+const plain = () => getLang() === 'en' && !amountsHidden();
 
 function tr(children: any): any {
   if (typeof children === 'string') { const out = translate(children); if (out === children) noteMissing(children); return out; }
@@ -29,7 +44,8 @@ function patchNative(name: 'Text' | 'TextInput', translateProps: (props: any) =>
     const Orig: any = RN[name];
     const Wrapped: any = (props: any) => {
       useLang();                                          // redraw when the language changes
-      if (getLang() === 'en' || props == null) return createElement(Orig, props);
+      useAmountsHidden();                                 // or when amounts are hidden or shown
+      if (plain() || props == null) return createElement(Orig, props);
       return createElement(Orig, translateProps(props));
     };
     Object.assign(Wrapped, Orig);                         // keep statics such as TextInput.State
@@ -43,16 +59,17 @@ export function installLanguagePatch() {
   done = true;
   const T: any = Text;
   if (Platform.OS !== 'web' && !(T && typeof T.render === 'function')) {
-    patchNative('Text', (p) => (p.children == null ? p : { ...p, children: tr(p.children) }));
-    patchNative('TextInput', (p) => (typeof p.placeholder !== 'string' ? p : { ...p, placeholder: translate(p.placeholder) }));
+    patchNative('Text', (p) => (p.children == null ? p : { ...p, children: shown(p.children) }));
+    patchNative('TextInput', (p) => (typeof p.placeholder !== 'string' || getLang() === 'en' ? p : { ...p, placeholder: translate(p.placeholder) }));
     return;
   }
   if (T && typeof T.render === 'function') {
     const orig = T.render;
     T.render = function (props: any, ref: any) {
       useLang();                                          // so every Text redraws when the language changes, with no screen reload
-      if (getLang() === 'en' || props == null || props.children == null) return orig.call(this, props, ref);
-      return orig.call(this, { ...props, children: tr(props.children) }, ref);
+      useAmountsHidden();
+      if (plain() || props == null || props.children == null) return orig.call(this, props, ref);
+      return orig.call(this, { ...props, children: shown(props.children) }, ref);
     };
   }
   const I: any = TextInput;
