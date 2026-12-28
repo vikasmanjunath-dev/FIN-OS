@@ -318,7 +318,10 @@ Format: Direct, no preamble, no "Sure!", use ₹ amounts. Lead with the insight,
   let _timer = null, _ctl = null, _lastSig = '', _offlineUntil = 0, _seq = 0;
   const _memo = new Map();             // signature → explanation text (bounded)
   const MEMO_MAX = 20;
-  const OFFLINE_MSG = 'Arya offline — Ollama start karo. Tab tak: apne numbers check karo aur inflation-adjusted value calculate karo (real value = nominal / 1.06^years).';
+  // Setup hints only help whoever runs the site on their own computer; everyone else gets plain words.
+  const OWN_MACHINE = /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test((typeof location !== 'undefined' && location.hostname) || '');
+  const OFFLINE_MSG = 'Arya is not available right now. The calculator works without it. To see a future amount in today\'s money at 6% inflation, divide it by 1.06 once for each year.'
+    + (OWN_MACHINE ? ' (Start Ollama to get explanations.)' : '');
 
   function _schedule(delay) {
     clearTimeout(_timer);
@@ -419,7 +422,7 @@ Format: 2 bullet points, each 1 sentence. Use exact ₹ numbers from calculation
         }));
         setTimeout(() => { try { ws.close(); } catch {} }, 20000);
       };
-      ws.onerror = () => alert('Voice agent offline — Ollama + voiceagent/agent.py start karo.');
+      ws.onerror = () => alert(OWN_MACHINE ? 'Voice agent offline. Start Ollama and voiceagent/agent.py.' : 'Voice is not available right now.');
     } catch { alert('WebSocket not available.'); }
   };
 
@@ -442,7 +445,8 @@ Format: 2 bullet points, each 1 sentence. Use exact ₹ numbers from calculation
       (() => {
         const el = document.getElementById('totalVal') || document.getElementById('result') || document.getElementById('emiVal');
         let node = el?.closest('div, section, .card') || null;
-        while (node && node.offsetWidth < 400 && node.parentElement) {
+        // stop below <body>: on a phone every box is narrower than 400px, and nothing can be added beside <html>
+        while (node && node.offsetWidth < 400 && node.parentElement && node.parentElement !== document.body) {
           node = node.parentElement.closest('div, section, .card') || node.parentElement;
         }
         return node;
@@ -532,3 +536,34 @@ Format: 2 bullet points, each 1 sentence. Use exact ₹ numbers from calculation
   }
 
 })();
+
+// Calculator history (IDEA-008) loads after the page, only on calculator pages.
+if (typeof window !== 'undefined' && window.document && /\/calculators\//.test(window.location.pathname)) {
+  const historyScript = window.document.createElement('script');
+  historyScript.src = '../../js/finos-calc-history.js';
+  // With nothing saved there is nothing to show yet, so wait for the first touch or key press (before any typing).
+  const saved = () => { try { return ['finos_calc_history', 'finos_monthly_income', 'finos_monthly_expense', 'finos_age'].some((k) => window.localStorage.getItem(k)); } catch (_) { return false; } };
+  const addHistory = () => { if (!historyScript.parentNode) window.document.body.appendChild(historyScript); };
+  const plan = () => {
+    if (saved()) addHistory();
+    else ['pointerdown', 'keydown', 'focusin'].forEach((type) => window.document.addEventListener(type, addHistory, { once: true, capture: true }));
+  };
+  if (window.document.readyState === 'complete') plan(); else window.addEventListener('load', plan);
+}
+
+/* The extras (link, saved sets, print, CSV, words, SIP range) load on first touch, or at once for a shared link. */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined' || !document.currentScript || !/\/calculators\//.test(location.pathname)) return;
+  const src = document.currentScript.src.replace('calc-explainer.js', 'calc-extras.js');
+  const events = ['pointerdown', 'keydown', 'focusin', 'touchstart', 'wheel', 'scroll'];
+  let done = false;
+  const load = () => {
+    if (done) return;
+    done = true;
+    events.forEach((e) => window.removeEventListener(e, load, true));
+    document.head.appendChild(Object.assign(document.createElement('script'), { src }));
+  };
+  if (location.hash.length > 1) load(); else events.forEach((e) => window.addEventListener(e, load, { capture: true, passive: true }));
+})();
+
