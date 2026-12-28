@@ -71,9 +71,11 @@
       let netTarget = Math.max(0, inflatedTarget - fromSavings * growth);
       if (netTarget < 0.5) netTarget = 0;   // a goal the savings fully fund: floating-point dust must not become a ₹500 SIP
       const sipNeeded = findSIP(netTarget, g.years, returnRate);
+      // The same due date and target, starting six months late; null when there is nothing to pay or no time left.
+      const sipLater = sipNeeded > 0 && g.years > 0.5 ? findSIP(netTarget, g.years - 0.5, returnRate) : null;
       byIndex[g._i] = {
         name: g.name, amount: g.amount, years: g.years, inflation: g.inflation,
-        inflatedTarget, fromSavings, netTarget, sipNeeded, pct80c: sipNeeded * 0.20,
+        inflatedTarget, fromSavings, netTarget, sipNeeded, returnRate, sipLater: Number.isFinite(sipLater) ? sipLater : null, pct80c: sipNeeded * 0.20,
       };
     });
     const processed = byIndex.filter(Boolean);
