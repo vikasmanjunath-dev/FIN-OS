@@ -1,5 +1,7 @@
+import { goBack } from '@/lib/goBack';
 import React, { useState, useCallback } from 'react';
-import { ScrollView, View, Text, StyleSheet, Alert, TextInput } from 'react-native';
+import { ScrollView, View, Text, StyleSheet, Alert, TextInput, Switch } from 'react-native';
+import { setHideAmounts, useAmountsHidden } from '@/lib/hideAmounts';
 import { TouchableOpacity } from '@/components/ui/Tap';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
@@ -38,6 +40,7 @@ export default function SettingsScreen() {
   const { syncing, syncError, lastSyncedAt, syncNow } = useHoldings();
   const trk = useTrackerSync();
   const lang = useLang();
+  const hidden = useAmountsHidden();
   useMode();                                          // redraws the selected button when the appearance changes
   const themeChoice = getThemeChoice();
   const [hostIP, setHostIP]       = useState('');
@@ -106,7 +109,7 @@ export default function SettingsScreen() {
     <ScrollView style={styles.root} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       {/* ── Header ── */}
       <View style={styles.header}>
-        <TouchableOpacity accessibilityRole="button" onPress={() => router.back()} hitSlop={12} style={styles.backSlot}>
+        <TouchableOpacity accessibilityRole="button" onPress={() => goBack()} hitSlop={12} style={styles.backSlot}>
           <Text style={styles.backBtn}>← Back</Text>
         </TouchableOpacity>
         <Text accessibilityRole="header" style={styles.headerTitle}>Settings</Text>
@@ -123,12 +126,21 @@ export default function SettingsScreen() {
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {LANGUAGES.map(l => (
                 <TouchableOpacity key={l.id} accessibilityRole="button" accessibilityState={{ selected: lang === l.id }}
-                  style={[styles.syncBtn, lang === l.id && { backgroundColor: 'rgba(0,212,255,0.18)', borderColor: Colors.cyan }]} onPress={() => setLang(l.id)}>
+                  style={[styles.syncBtn, lang === l.id && { backgroundColor: 'rgba(182,255,59,0.18)', borderColor: Colors.cyan }]} onPress={() => setLang(l.id)}>
                   <Text style={styles.syncBtnTxt}>{l.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
           }
+        />
+      </View>
+
+      {/* ── Privacy on screen ── */}
+      <View style={styles.card}>
+        <SettingRow
+          label="Hide amounts"
+          sub="Covers rupee figures on screen for use in public. Charts and typing boxes are not covered."
+          right={<Switch value={hidden} onValueChange={setHideAmounts} accessibilityLabel="Hide amounts" trackColor={{ false: Colors.borderHi, true: Colors.cyan + '80' }} thumbColor={hidden ? Colors.cyan : Colors.textMuted} />}
         />
       </View>
 
@@ -152,7 +164,7 @@ export default function SettingsScreen() {
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {([['system', 'Auto'], ['dark', 'Dark'], ['light', 'Light']] as [ThemeChoice, string][]).map(([id, label]) => (
                 <TouchableOpacity key={id} accessibilityRole="button" accessibilityState={{ selected: themeChoice === id }} accessibilityLabel={`Theme: ${label}`}
-                  style={[styles.syncBtn, themeChoice === id && { backgroundColor: 'rgba(0,212,255,0.18)', borderColor: Colors.cyan }]} onPress={() => setThemeChoice(id)}>
+                  style={[styles.syncBtn, themeChoice === id && { backgroundColor: 'rgba(182,255,59,0.18)', borderColor: Colors.cyan }]} onPress={() => setThemeChoice(id)}>
                   <Text style={styles.syncBtnTxt}>{label}</Text>
                 </TouchableOpacity>
               ))}
@@ -167,7 +179,7 @@ export default function SettingsScreen() {
           sub="Savings rate, net worth and Money Score, shown only when you have recorded them. Off by default, because the Home card already shows them. Turn it on here, and hide it again with the cross on Home."
           right={
             <TouchableOpacity accessibilityRole="switch" accessibilityState={{ checked: !stripHidden }} accessibilityLabel="Show the facts strip on Home"
-              style={[styles.syncBtn, !stripHidden && { backgroundColor: 'rgba(0,212,255,0.18)', borderColor: Colors.cyan }]} onPress={toggleStrip}>
+              style={[styles.syncBtn, !stripHidden && { backgroundColor: 'rgba(182,255,59,0.18)', borderColor: Colors.cyan }]} onPress={toggleStrip}>
               <Text style={styles.syncBtnTxt}>{stripHidden ? 'Off' : 'On'}</Text>
             </TouchableOpacity>
           }
@@ -182,7 +194,7 @@ export default function SettingsScreen() {
           sub="SIP debits, deposit maturities, insurance renewals, subscriptions, goal dates and tax deadlines from your Calendar. Scheduled on this device only: nothing is sent to a server."
           right={
             <TouchableOpacity accessibilityRole="switch" accessibilityState={{ checked: rem.enabled }} accessibilityLabel="Reminders"
-              style={[styles.syncBtn, rem.enabled && { backgroundColor: 'rgba(0,212,255,0.18)', borderColor: Colors.cyan }]} onPress={toggleReminders}>
+              style={[styles.syncBtn, rem.enabled && { backgroundColor: 'rgba(182,255,59,0.18)', borderColor: Colors.cyan }]} onPress={toggleReminders}>
               <Text style={styles.syncBtnTxt}>{rem.enabled ? 'On' : 'Off'}</Text>
             </TouchableOpacity>
           }
@@ -196,7 +208,7 @@ export default function SettingsScreen() {
                 <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap', maxWidth: 190, justifyContent: 'flex-end' }}>
                   {HOURS.map(h => (
                     <TouchableOpacity key={h} accessibilityRole="button" accessibilityState={{ selected: rem.hour === h }} accessibilityLabel={`${h}:00`}
-                      style={[styles.syncBtn, rem.hour === h && { backgroundColor: 'rgba(0,212,255,0.18)', borderColor: Colors.cyan }]} onPress={() => changeRem({ ...rem, hour: h })}>
+                      style={[styles.syncBtn, rem.hour === h && { backgroundColor: 'rgba(182,255,59,0.18)', borderColor: Colors.cyan }]} onPress={() => changeRem({ ...rem, hour: h })}>
                       <Text style={styles.syncBtnTxt}>{`${h}:00`}</Text>
                     </TouchableOpacity>
                   ))}
@@ -208,7 +220,7 @@ export default function SettingsScreen() {
               sub="Off: the notice says only what kind of thing is due and when. On: it names it and shows the amount."
               right={
                 <TouchableOpacity accessibilityRole="switch" accessibilityState={{ checked: rem.details }} accessibilityLabel="Show details on the lock screen"
-                  style={[styles.syncBtn, rem.details && { backgroundColor: 'rgba(0,212,255,0.18)', borderColor: Colors.cyan }]} onPress={() => changeRem({ ...rem, details: !rem.details })}>
+                  style={[styles.syncBtn, rem.details && { backgroundColor: 'rgba(182,255,59,0.18)', borderColor: Colors.cyan }]} onPress={() => changeRem({ ...rem, details: !rem.details })}>
                   <Text style={styles.syncBtnTxt}>{rem.details ? 'On' : 'Off'}</Text>
                 </TouchableOpacity>
               }
@@ -274,7 +286,7 @@ export default function SettingsScreen() {
               label="Sign out"
               sub="Your data stays on this device. It syncs again when you sign in."
               right={
-                <TouchableOpacity accessibilityRole="button" style={[styles.syncBtn, { borderColor: 'rgba(255,68,68,0.4)' }]} onPress={() => signOut()}>
+                <TouchableOpacity accessibilityRole="button" style={[styles.syncBtn, { borderColor: 'rgba(255,107,117,0.4)' }]} onPress={() => signOut()}>
                   <Text style={[styles.syncBtnTxt, { color: Colors.red }]}>Sign out</Text>
                 </TouchableOpacity>
               }
@@ -379,7 +391,7 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  syncBtn: { borderWidth: 1, borderColor: 'rgba(0,212,255,0.4)', borderRadius: Radii.full, paddingHorizontal: 14, paddingVertical: 7 },
+  syncBtn: { borderWidth: 1, borderColor: 'rgba(182,255,59,0.4)', borderRadius: Radii.full, paddingHorizontal: 14, paddingVertical: 7 },
   syncBtnTxt: { color: Colors.cyan, fontWeight: '700', fontSize: 12 },
   root: { flex: 1, backgroundColor: Colors.bg },
   content: { paddingBottom: 60 },
@@ -409,8 +421,8 @@ const styles = StyleSheet.create({
   aboutSub: { ...Typography.caption, marginTop: 2 },
   aboutVersion: { ...Typography.caption, color: Colors.textDim, marginTop: 2 },
 
-  saveBtn: { margin: Spacing.lg, backgroundColor: Colors.purple, borderRadius: Radii.lg, padding: Spacing.md + 2, alignItems: 'center' },
-  saveBtnText: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  dangerBtn: { marginHorizontal: Spacing.lg, borderWidth: 1, borderColor: 'rgba(255,68,68,0.3)', borderRadius: Radii.lg, padding: Spacing.md, alignItems: 'center' },
+  saveBtn: { margin: Spacing.lg, backgroundColor: Colors.cyan, borderRadius: Radii.lg, padding: Spacing.md + 2, alignItems: 'center' },
+  saveBtnText: { color: Colors.bg, fontSize: 15, fontWeight: '800' },
+  dangerBtn: { marginHorizontal: Spacing.lg, borderWidth: 1, borderColor: 'rgba(255,107,117,0.3)', borderRadius: Radii.lg, padding: Spacing.md, alignItems: 'center' },
   dangerBtnText: { color: Colors.red, fontSize: 13, fontWeight: '600' },
 });
