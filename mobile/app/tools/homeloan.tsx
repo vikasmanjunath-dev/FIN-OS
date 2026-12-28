@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -91,7 +92,7 @@ export default function HomeLoanScreen() {
       </Card>
 
       <Card>
-        <Text style={s.tipHead}>💡 Tax and prepayment notes</Text>
+        <IconText style={s.tipHead} text="💡 Tax and prepayment notes" />
         <Bullet>{`Year-1 deductions of ${inr(c.totalTaxDeduct)} are worth about ${inr(taxIfOld)} of tax at a 30% slab, and only under the old regime. In the new regime a self-occupied home loan gets no 24(b) or 80C relief.`}</Bullet>
         <Bullet>Banks may not charge a prepayment penalty on floating-rate home loans to individuals. Fixed-rate loans can carry one; check your agreement first.</Bullet>
         <Bullet>Interest is front-loaded: most of the early EMIs go to interest, so a prepayment in the first five years does the most.</Bullet>
