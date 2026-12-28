@@ -106,7 +106,12 @@
     const monthDelta = monthsBetween(sip.startDate, localISODate(today));
     const months = Number.isFinite(start.getTime()) && start <= today ? Math.max(1, monthDelta + 1) : 0;
     const monthly = Number(sip.monthlyAmount);
-    const invested = Number.isFinite(monthly) && monthly > 0 ? monthly * months : 0;
+    // Months the person marked as missed or paused are not money invested.
+    const monthKey = (m) => { const d = new Date(start); const dom = d.getDate(); d.setMonth(d.getMonth() + m); if (d.getDate() !== dom) d.setDate(0); return localISODate(d).slice(0, 7); };
+    const missed = new Set(Array.isArray(sip.missed) ? sip.missed : []);
+    const keys = Array.from({ length: months }, (_, m) => monthKey(m));
+    const paid = keys.filter((k) => !missed.has(k)).length;
+    const invested = Number.isFinite(monthly) && monthly > 0 ? monthly * paid : 0;
 
     // Historical purchase NAVs/units are not available from the current data
     // source. The estimate below deliberately makes that assumption explicit;
@@ -128,6 +133,7 @@
       const dom = d.getDate();
       d.setMonth(d.getMonth() + m);
       if (d.getDate() !== dom) d.setDate(0);   // 31 Aug + 6 months is 28 Feb, not 3 Mar
+      if (missed.has(keys[m])) continue;
       cfs.push({ amount: -monthly, date: localISODate(d) });
     }
     cfs.push({ amount: currentValue, date: localISODate(today) });
@@ -321,6 +327,7 @@
             </div>
           </div>
         </div>
+        ${_missedList(sip)}
 
         <!-- Progress bar: invested vs current -->
         <div class="bar-invested" title="${INR(m.currentValue)} of ${INR(m.invested)} invested">
@@ -499,6 +506,27 @@
     }, 600);
   }
 
+  function _missedList(sip) {
+    const off = new Set(Array.isArray(sip.missed) ? sip.missed : []);
+    const now = new Date(), from = String(sip.startDate || '').slice(0, 7);
+    const months = Array.from({ length: 24 }, (_, i) => new Date(now.getFullYear(), now.getMonth() - i, 1))
+      .map((d) => [`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, d.toLocaleDateString('en-IN', { month: 'short', year: '2-digit' })]).filter(([k]) => from && k >= from);
+    if (!months.length) return '';
+    const id = String(sip.id).replace(/[^\w.:-]/g, '');
+    return `<details class="sip-missed" style="margin-top:10px;font-size:12px;"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;">Missed or paused a month? (${off.size} marked)</summary>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 14px;">${months.map(([k, label]) => `<label style="display:flex;align-items:center;gap:6px;min-height:44px;margin:0;cursor:pointer;"><input type="checkbox" ${off.has(k) ? 'checked' : ''} style="width:18px;height:18px;" onchange="FinosSIPTracker._toggleMissed('${id}','${k}',this.checked)">${label}</label>`).join('')}</div></details>`;
+  }
+  function _toggleMissed(id, month, on) {
+    const portfolio = load();
+    const sip = portfolio.find((x) => String(x.id).replace(/[^\w.:-]/g, '') === id);
+    if (!sip) return;
+    const set = new Set(Array.isArray(sip.missed) ? sip.missed : []);
+    if (on) set.add(month); else set.delete(month);
+    sip.missed = [...set].sort();
+    save(portfolio);
+    FinosSIPTracker.renderPortfolio(document.getElementById('tab-my-sips'));
+  }
+
   function _deleteSIP(id) {
     if (!confirm('Remove this SIP from your tracker?')) return;
     const portfolio = load().filter(s => s.id !== id);
@@ -603,6 +631,7 @@
     _selectFund,
     _saveSIP,
     _deleteSIP,
+    _toggleMissed,
     _runFundSearch,
     _prefillAndOpenModal,
     _searchTimer,
