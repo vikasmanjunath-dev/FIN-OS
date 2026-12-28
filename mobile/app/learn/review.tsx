@@ -1,3 +1,4 @@
+import { goBack } from '@/lib/goBack';
 import React, { useCallback, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -49,7 +50,7 @@ export default function QuickReview() {
         <Card accent={Colors.teal}>
           <Text style={s.q}>{hi ? `${session.length} में से ${right} सही` : `${right} of ${session.length} right`}</Text>
           <Text style={Typography.body}>{hi ? 'सही जवाबों का अगला दोहराव दूर हो गया; छूटे हुए कल लौटेंगे।' : 'Right answers will come back later; missed ones return tomorrow.'}</Text>
-          <TouchableOpacity accessibilityRole="button" style={s.primary} onPress={() => router.back()}><Text style={s.primaryTxt}>{hi ? 'ठीक है' : 'Done'}</Text></TouchableOpacity>
+          <TouchableOpacity accessibilityRole="button" style={s.primary} onPress={() => goBack()}><Text style={s.primaryTxt}>{hi ? 'ठीक है' : 'Done'}</Text></TouchableOpacity>
         </Card>
       ) : r ? (
         <>
@@ -98,5 +99,5 @@ const s = StyleSheet.create({
   input: { minHeight: 48, borderRadius: Radii.md, borderWidth: 1, borderColor: Colors.border, color: Colors.textPrimary, paddingHorizontal: Spacing.md, paddingVertical: 10, marginTop: 6, fontSize: 15 },
   optTxt: { color: Colors.textPrimary, fontSize: 15, fontWeight: '700' },
   primary: { minHeight: 48, borderRadius: Radii.md, backgroundColor: Colors.cyan, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.md },
-  primaryTxt: { color: '#000', fontSize: 15, fontWeight: '900' },
+  primaryTxt: { color: Colors.bg, fontSize: 15, fontWeight: '900' },
 });
