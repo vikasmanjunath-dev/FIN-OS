@@ -79,14 +79,14 @@
       "text": "Build your financial foundation — principles, insurance, income vs wealth fundamentals."
      },
      {
-      "line": 534,
+      "line": 535,
       "text": "You cannot build wealth on a broken operating system. Unlearn the myths, rewrite your behavior, and master the immutable laws of money."
      }
     ],
     "entries": [
      {
       "href": "finance101.html",
-      "line": 551,
+      "line": 552,
       "target": {
        "id": "finance101",
        "match": "same",
@@ -98,7 +98,7 @@
      },
      {
       "href": "principles.html",
-      "line": 571,
+      "line": 572,
       "target": {
        "id": "principles",
        "match": "same",
@@ -110,7 +110,7 @@
      },
      {
       "href": "learn-insurance.html",
-      "line": 590,
+      "line": 591,
       "target": {
        "id": "insurance",
        "match": "same",
@@ -122,7 +122,7 @@
      },
      {
       "href": "markets.html",
-      "line": 603,
+      "line": 604,
       "target": {
        "label": "Markets",
        "match": "same",
@@ -135,7 +135,7 @@
      },
      {
       "href": "tax.html",
-      "line": 623,
+      "line": 624,
       "target": {
        "label": "Tax planner",
        "match": "close",
@@ -474,14 +474,14 @@
     "notCarried": [
      {
       "file": "html/investor-mindset.html",
-      "line": 1128,
+      "line": 1129,
       "quote": "Simulated sector momentum scores",
       "what": "A \"Simulated sector momentum scores\" panel and a narrative tracker that marks sectors HOT or AVOID.",
       "why": "Example values written into the page; not market readings."
      },
      {
       "file": "html/investor-mindset.html",
-      "line": 1039,
+      "line": 1040,
       "quote": "revenge trading drops 73%",
       "what": "A claim that \"revenge trading drops 73%\" when users see capital decline.",
       "why": "No source is given."
@@ -512,14 +512,14 @@
       "text": "Apex Cognitive Architectures — a deep dive into investor personality types and the decision framework that fits each one."
      },
      {
-      "line": 299,
+      "line": 300,
       "text": "Warren Buffett"
      }
     ],
     "notCarried": [
      {
       "file": "js/investor-profile.js",
-      "line": 36,
+      "line": 39,
       "quote": "Buffett in India is NOT buying flashy startups",
       "what": "\"Buffett in India is NOT buying flashy startups. He is buying HDFC Bank, Asian Paints, Nestle India.\"",
       "why": "An imagined translation presented in the present tense; not a statement of anyone's holdings."
@@ -647,7 +647,7 @@
     "entries": [
      {
       "href": "trading-simulator.html",
-      "line": 533,
+      "line": 535,
       "target": {
        "id": "trading-simulator",
        "match": "note",
@@ -659,7 +659,7 @@
      },
      {
       "href": "simulator-guide.html",
-      "line": 556,
+      "line": 558,
       "target": {
        "match": "none",
        "note": "Website only: the manual for the website's trading simulator.",
@@ -670,7 +670,7 @@
      },
      {
       "href": "trading-coach.html",
-      "line": 579,
+      "line": 581,
       "target": {
        "id": "trading-coach",
        "match": "note",
@@ -681,7 +681,7 @@
       "title": "EMOTION COACH"
      },
      {
-      "line": 602,
+      "line": 604,
       "target": {
        "match": "none",
        "note": "The \"behavioral fingerprint\" is built from sessions in the website's trading simulator. The phone has no simulator, so there is nothing to build it from.",
@@ -692,7 +692,7 @@
      },
      {
       "href": "trading-brain.html",
-      "line": 623,
+      "line": 625,
       "target": {
        "id": "trading-brain",
        "match": "note",
@@ -704,7 +704,7 @@
      },
      {
       "href": "investor-mindset.html",
-      "line": 638,
+      "line": 640,
       "target": {
        "id": "investor-mindset",
        "match": "note",
@@ -716,7 +716,7 @@
      },
      {
       "href": "mindset-sim.html",
-      "line": 653,
+      "line": 655,
       "target": {
        "id": "mindset-sim",
        "match": "same",
@@ -730,7 +730,7 @@
     "notCarried": [
      {
       "file": "html/simulator-landing.html",
-      "line": 479,
+      "line": 481,
       "quote": "NIFTY 50 <strong class=\"up\">▲ 24,213",
       "what": "A scrolling ticker with fixed prices (\"NIFTY 50 24,213\", \"RELIANCE 2,847\") and a default \"CALM WIN RATE\" of 74%.",
       "why": "They are typed into the page, not live data or anyone's record."
@@ -760,7 +760,7 @@
       "text": "FIN·OS — Your personalized financial roadmap, mindmap and life journey."
      },
      {
-      "line": 537,
+      "line": 538,
       "text": "Your Financial Roadmap"
      }
     ],
@@ -768,7 +768,7 @@
      {
       "extra": "For: Anyone with real goals and a number to hit. Exact rupees, not generic advice.",
       "href": "life-goals-planner.html",
-      "line": 604,
+      "line": 605,
       "target": {
        "label": "Life goals planner",
        "match": "same",
@@ -781,7 +781,7 @@
      },
      {
       "extra": "For: The person who wants to sleep peacefully while money grows.",
-      "line": 611,
+      "line": 612,
       "target": {
        "match": "none",
        "note": "The \"Investor GPS\" path is built inside the roadmap page by a website script from the profile stored there. The phone has no such screen.",
@@ -793,7 +793,7 @@
      {
       "extra": "For: The aspiring trader who needs discipline, not just tips.",
       "href": "trader-roadmap.html",
-      "line": 618,
+      "line": 619,
       "target": {
        "id": "trader-roadmap",
        "match": "note",
@@ -806,7 +806,7 @@
      {
       "extra": "For: \"My uncle lost money in the market, so I stay away.\"",
       "href": "fear-roadmap.html",
-      "line": 630,
+      "line": 631,
       "target": {
        "id": "fear-roadmap",
        "match": "note",
@@ -819,7 +819,7 @@
      {
       "extra": "For: Parents who say \"Property is real, Stocks are paper.\"",
       "href": "traditional-roadmap.html",
-      "line": 637,
+      "line": 638,
       "target": {
        "id": "traditional-roadmap",
        "match": "note",
@@ -832,7 +832,7 @@
      {
       "extra": "For: The high earner who feels empty. \"I earn, but I don't live.\"",
       "href": "life-wealth.html",
-      "line": 649,
+      "line": 650,
       "target": {
        "id": "life-wealth",
        "match": "same",
@@ -845,7 +845,7 @@
      {
       "extra": "For: When you want to trade to fix a bad mood.",
       "href": "mindset-sim.html",
-      "line": 661,
+      "line": 662,
       "target": {
        "id": "mindset-sim",
        "match": "same",
@@ -881,14 +881,14 @@
       "text": "Run a deep financial health scan — find leaks, blind spots and risks in your money system."
      },
      {
-      "line": 548,
+      "line": 549,
       "text": "Before we fix the system, we must map the system. Select a protocol to begin your analysis."
      }
     ],
     "entries": [
      {
       "href": "know-your-finances.html",
-      "line": 585,
+      "line": 586,
       "target": {
        "id": "know-your-finances",
        "match": "note",
@@ -900,7 +900,7 @@
      },
      {
       "href": "financial-being.html",
-      "line": 607,
+      "line": 608,
       "target": {
        "id": "financial-being",
        "match": "note",
@@ -912,7 +912,7 @@
      },
      {
       "href": "dna.html",
-      "line": 624,
+      "line": 625,
       "target": {
        "label": "Financial DNA",
        "match": "same",
@@ -925,7 +925,7 @@
      },
      {
       "href": "benchmarking.html",
-      "line": 629,
+      "line": 630,
       "target": {
        "label": "Benchmarks",
        "match": "same",
@@ -938,7 +938,7 @@
      },
      {
       "href": "investor-profile.html",
-      "line": 634,
+      "line": 635,
       "target": {
        "id": "investor-profile",
        "match": "note",
@@ -950,7 +950,7 @@
      },
      {
       "href": "system-leak.html",
-      "line": 639,
+      "line": 640,
       "target": {
        "label": "Future loss",
        "match": "close",
@@ -982,7 +982,7 @@
    "stub": {
     "about": [
      {
-      "line": 175,
+      "line": 177,
       "text": "Run real financial simulations on your actual data. See exactly what happens to your wealth, goals, and FIRE date — before you make any decision."
      }
     ],
@@ -1132,13 +1132,13 @@
       "text": "ESG and social impact investing — align your money with your values."
      },
      {
-      "line": 155,
+      "line": 156,
       "text": "Minor decisions today shape decades of outcomes."
      }
     ],
     "entries": [
      {
-      "line": 172,
+      "line": 173,
       "target": {
        "label": "SIP calculator",
        "match": "same",
@@ -1151,7 +1151,7 @@
      },
      {
       "key": "sip-500",
-      "line": 214,
+      "line": 215,
       "target": {
        "id": "impact-detail",
        "match": "same",
@@ -1163,7 +1163,7 @@
      },
      {
       "key": "home-early",
-      "line": 222,
+      "line": 223,
       "target": {
        "id": "impact-detail",
        "match": "same",
@@ -1175,7 +1175,7 @@
      },
      {
       "key": "simplicity",
-      "line": 230,
+      "line": 231,
       "target": {
        "id": "impact-detail",
        "match": "same",
@@ -1187,7 +1187,7 @@
      },
      {
       "key": "delay-5-years",
-      "line": 238,
+      "line": 239,
       "target": {
        "id": "impact-detail",
        "match": "same",
@@ -1199,7 +1199,7 @@
      },
      {
       "key": "fd-vs-market",
-      "line": 247,
+      "line": 248,
       "target": {
        "id": "impact-detail",
        "match": "same",
@@ -1211,7 +1211,7 @@
      },
      {
       "key": "gold-vs-equity",
-      "line": 256,
+      "line": 257,
       "target": {
        "id": "impact-detail",
        "match": "same",
@@ -1223,7 +1223,7 @@
      },
      {
       "key": "lic-myth",
-      "line": 265,
+      "line": 266,
       "target": {
        "id": "impact-detail",
        "match": "same",
@@ -1235,7 +1235,7 @@
      },
      {
       "key": "lifestyle-inflation",
-      "line": 274,
+      "line": 275,
       "target": {
        "id": "impact-detail",
        "match": "same",
@@ -1271,14 +1271,14 @@
       "text": "Your financial life on one chronological line — past milestones and the ones still ahead."
      },
      {
-      "line": 301,
+      "line": 302,
       "text": "Health score trajectory over time — milestones, dips & comebacks"
      }
     ],
     "notCarried": [
      {
       "file": "html/timeline.html",
-      "line": 364,
+      "line": 365,
       "quote": "function generateDemoData",
       "what": "Generated sample scores for the last 90 days (about 52 rising to 71) and milestones built from them.",
       "why": "The page invents them whenever it cannot get real history."
@@ -1309,22 +1309,22 @@
       "text": "The Diagnosis — a roadmap outcome for the fear-driven investor archetype, one of three persona paths from your Roadmap quiz."
      },
      {
-      "line": 407,
+      "line": 408,
       "text": "1. What is your instant reaction when you hear \"Stock Market\"?"
      },
      {
-      "line": 425,
+      "line": 426,
       "text": "2. Where is your money hiding right now?"
      },
      {
-      "line": 440,
+      "line": 441,
       "text": "3. What would make you sleep better?"
      }
     ],
     "notCarried": [
      {
       "file": "html/fear-roadmap.html",
-      "line": 576,
+      "line": 577,
       "quote": "Buy 1 share of an ETF",
       "what": "A step that tells the reader to buy one share of an ETF for about Rs 250 and to set up a Rs 500 SIP.",
       "why": "Specific amounts offered as a prescription to people who gave certain answers; not general lesson text."
@@ -1354,34 +1354,34 @@
       "text": "The Kamikaze — a roadmap outcome for the high-risk trader archetype, one of three persona paths from your Roadmap quiz."
      },
      {
-      "line": 384,
+      "line": 385,
       "text": "01 Income Dependency"
      },
      {
-      "line": 391,
+      "line": 392,
       "text": "02 Capital Source"
      },
      {
-      "line": 398,
+      "line": 399,
       "text": "03 Emotional Baseline"
      },
      {
-      "line": 405,
+      "line": 406,
       "text": "04 Market Hours"
      },
      {
-      "line": 412,
+      "line": 413,
       "text": "05 Current Process"
      },
      {
-      "line": 419,
+      "line": 420,
       "text": "06 Driver (Goal)"
      }
     ],
     "notCarried": [
      {
       "file": "html/trader-roadmap.html",
-      "line": 510,
+      "line": 511,
       "quote": "Close all active trading accounts",
       "what": "A persona, \"THE HOSTAGE\", that says \"Close all active trading accounts. Withdraw remaining funds immediately.\"",
       "why": "A strong instruction chosen by a few answers; it is not advice for everyone."
@@ -1411,25 +1411,25 @@
       "text": "You Are Not Wrong — a roadmap outcome for the safety-first saver archetype, one of three persona paths from your Roadmap quiz."
      },
      {
-      "line": 358,
+      "line": 359,
       "text": "Where is the majority of your wealth stored?"
      },
      {
-      "line": 380,
+      "line": 381,
       "text": "What are you most afraid of?"
      }
     ],
     "notCarried": [
      {
       "file": "html/traditional-roadmap.html",
-      "line": 521,
+      "line": 522,
       "quote": "better tax efficiency if held long term",
       "what": "\"Debt Funds give similar safety but better tax efficiency if held long term.\"",
       "why": "Out of date for units bought on or after 1 April 2023; see the debt lesson review."
      },
      {
       "file": "html/traditional-roadmap.html",
-      "line": 500,
+      "line": 501,
       "quote": "TODAY: ₹10 Lakhs",
       "what": "A bar showing Rs 10 lakh losing value to Rs 6 lakh over 10 years \"@ 6% Inflation\".",
       "why": "A fixed illustration; 6% for 10 years would leave about Rs 5.6 lakh, and 6% is the out-of-date inflation figure flagged in the Finance 101 review."
@@ -1519,7 +1519,7 @@
     "notCarried": [
      {
       "file": "html/trading-brain.html",
-      "line": 1530,
+      "line": 1531,
       "quote": "NSE PATTERN WIN RATES (5Y BACKTEST)",
       "what": "A table headed \"NSE PATTERN WIN RATES (5Y BACKTEST)\" and tags such as \"% WIN RATE NSE\".",
       "why": "No method, data source or date is given for these rates."
@@ -1549,7 +1549,7 @@
       "text": "FIN•OS God Mode X-Ray — Precision financial analysis for Indian professionals. Understand your cashflow, FIRE horizon, and net worth in minutes."
      },
      {
-      "line": 349,
+      "line": 350,
       "text": "God Mode X-Ray: Financial Input"
      }
     ],
@@ -1578,7 +1578,7 @@
       "text": "Holistic financial wellness — stress, behaviour and your life money score."
      },
      {
-      "line": 1004,
+      "line": 1006,
       "text": "To reflect your true financial soul, we need to know the person behind the wallet."
      }
     ],
@@ -1603,7 +1603,7 @@
    "stub": {
     "about": [
      {
-      "line": 17,
+      "line": 18,
       "text": "Redirecting to Simulator Hub…"
      }
     ],
@@ -1629,7 +1629,7 @@
    "stub": {
     "about": [
      {
-      "line": 17,
+      "line": 18,
       "text": "Redirecting to Simulator Hub…"
      }
     ],
@@ -1655,7 +1655,7 @@
    "stub": {
     "about": [
      {
-      "line": 29,
+      "line": 30,
       "text": "Redirecting to Mindset Simulator…"
      }
     ],
@@ -1681,7 +1681,7 @@
    "stub": {
     "about": [
      {
-      "line": 17,
+      "line": 18,
       "text": "Redirecting to Roadmap…"
      }
     ],
@@ -1707,7 +1707,7 @@
    "stub": {
     "about": [
      {
-      "line": 34,
+      "line": 35,
       "text": "Redirecting to Trading Simulator…"
      }
     ],
