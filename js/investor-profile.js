@@ -5,6 +5,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // Without the animation library the page still works: callbacks run at once and nothing is hidden.
+    const gsap = window.gsap || { to: (t, v) => { if (v && v.onComplete) v.onComplete(); }, fromTo: (t, a, v) => { if (v && v.onComplete) v.onComplete(); }, from: () => {}, set: () => {}, registerPlugin: () => {} };
+
     // --- 1. DATA DICTIONARY (1000x Detail) ---
     const profiles = {
         buffett: {
@@ -692,6 +695,7 @@ document.addEventListener("DOMContentLoaded", () => {
         diagramControls.innerHTML = "";
         const width = canvasContainer.clientWidth;
         const height = canvasContainer.clientHeight;
+        if (!window.d3) { canvasContainer.textContent = "The diagram could not load. Check your connection and reload."; return; }
         const svg = d3.select("#interactiveCanvas").append("svg").attr("width", width).attr("height", height).attr("class", "svg-diagram");
 
         if (id === "buffett") initBuffett(svg, width, height, profiles[id]);
