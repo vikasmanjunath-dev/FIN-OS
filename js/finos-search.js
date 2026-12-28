@@ -53,12 +53,18 @@
     return s;
   }
 
+  // Pinned calculators (IDEA-009) come first among the matches.
+  function isPinned(item) {
+    try { return JSON.parse(localStorage.getItem('finos_pinned_calcs') || '[]').some(h => String(item.url).endsWith(String(h).replace(/^\.\./, ''))) ? 1 : 0; }
+    catch (_) { return 0; }
+  }
+
   function search(q) {
     if (!q || q.trim().length < 1 || !INDEX) return [];
     return INDEX
       .map(item => ({ ...item, _score: score(item, q) }))
       .filter(x => x._score > 0)
-      .sort((a, b) => b._score - a._score)
+      .sort((a, b) => isPinned(b) - isPinned(a) || b._score - a._score)
       .slice(0, 8);
   }
 
@@ -668,11 +674,25 @@
       currentResults = [];
     });
 
+    function showShortcuts() {
+      if (window.finosShowShortcuts) { window.finosShowShortcuts(); return; }
+      const s = document.createElement('script');
+      s.src = (/\/(html|voiceagent|calculators)\//.test(location.pathname) ? '/' : './') + 'js/finos-shortcuts.js';
+      document.head.appendChild(s);
+    }
+
     // Global shortcut: press / to open search
     document.addEventListener('keydown', e => {
-      if (e.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
+      // Never steal a key from someone who is typing or choosing from a list.
+      const t = document.activeElement;
+      if (t && (['INPUT','TEXTAREA','SELECT'].includes(t.tagName) || t.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === '/') {
         e.preventDefault();
         isOpen ? closeSearch() : openSearch();
+      } else if (e.key === '?') {
+        e.preventDefault();
+        showShortcuts();
       }
     });
   });
