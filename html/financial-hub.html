@@ -3,7 +3,7 @@
 <head>
 <script>function _h(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}</script>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta charset="UTF-8">
   <meta name="description" content="FIN•OS Command Hub — your intelligent gateway to every financial tool.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1706,7 +1706,7 @@ const DOC={
     const fd=new FormData(); fd.append('file',file); fd.append('use_llm','true');
     try{
       this.status(`🔍 Analysing document…`,'loading',60);
-      const r=await fetch(DA_URL,{method:'POST',body:fd});
+      const r=await fetch(DA_URL,{method:'POST',body:fd,signal:AbortSignal.timeout(180000)});
       if(!r.ok) throw new Error('HTTP '+r.status);
       const data=await r.json();
       this.last=data;
@@ -1715,7 +1715,7 @@ const DOC={
       this.render(data);
     }catch(err){
       const isOffline=err.message.includes('fetch')||err.message.includes('Failed');
-      this.status(isOffline?'⚠️ Document AI server offline. Start it: <code style="background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px;">uvicorn server:app --port 8004</code> in the <code>services/document-ai/</code> folder.':'❌ '+err.message,'error',0);
+      this.status(isOffline?'⚠️ Document AI server offline. Start it: <code style="background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px;">uvicorn server:app --port 8004</code> in the <code>services/document-ai/</code> folder.':'❌ '+String(err.message).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),'error',0);
     }
   },
   status(html,type,prog=-1){
@@ -1761,6 +1761,8 @@ const DOC={
 <script src="../js/arya-lazy.js"></script>
   <script src="../js/interactions.js" defer></script>
 <script src="../js/pwa-init.js"></script>
-<script src="../js/finos-mobile.js" defer></script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
+<script>/* Print on white: the dark theme wastes ink and loses contrast on paper. */
+(function(){var d=document.documentElement,was=null;addEventListener('beforeprint',function(){was=d.getAttribute('data-theme');d.setAttribute('data-theme','light');});addEventListener('afterprint',function(){if(was===null)d.removeAttribute('data-theme');else d.setAttribute('data-theme',was);});})();</script>
 </body>
 </html>
