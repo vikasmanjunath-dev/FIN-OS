@@ -1,5 +1,7 @@
 # FIN-OS — Architecture
 
+> Checked 2026-12-28: these names appear nowhere in the source code (documentation files excluded): `finos_dna_result`, `finos_user_profile`. Treat the parts that cite them as out of date.
+
 > Version: 3.1 | Date: October 1, 2026 | Live: https://finos1.vercel.app — Phases 15–17 complete: RAG (6 phases, 508+ chunks), Arya AI backend (8-phase plan, port 7475), openwakeword, Supertrend, multi-model routing in arya-sidebar-panel.js. Corrected page/module counts and the Arya panel's tab count (now 8, not 7) Oct 1, 2026.
 
 ---
@@ -49,7 +51,7 @@ Browser  (finos1.vercel.app — HTTPS)
          │  ws://127.0.0.1:8765  (plain WebSocket — no SSL)
          ▼
   voiceagent/index.html  (loaded as iframe — same Vercel origin, original UI)
-    Navigation Engine     detectNavIntent() + navigateTo() + FINOS_PAGES[130+]
+    Navigation             not present (see below)
     WS client            ws://127.0.0.1:8765 (plain)
     Web Speech fallback  pumpSpeakQueue() + SpeechSynthesis API
          │
@@ -210,26 +212,7 @@ AudioContext playback in browser
 
 ## Navigation Engine (voiceagent/index.html)
 
-Added June 7, 2026. Intercepts navigation intent **before** the message is sent to Ollama.
-
-```
-User text / voice transcript
-  ↓
-detectNavIntent(text)
-  ├─ NAV_TRIGGER regex (English + Hindi/Hinglish trigger words)
-  └─ FINOS_PAGES[130+] keyword matching (longest-match wins)
-       ↓ match found
-navigateTo(page)
-  ├─ shows "📍 Navigating to [Label]..." bubble in chat
-  └─ after 200ms: postMessage { type:'finos_navigate', url, label }
-       ↓ received by finos-widget.js in parent
-closeWidget() → setTimeout(240ms) → window.location.href = url
-```
-
-`FINOS_PAGES` covers the site pages and calculators.
-Both `sendText()` (typed) and the `user_transcript` WebSocket message handler check `detectNavIntent()` and short-circuit if a match is found.
-
----
+As checked on 2026-12-28, the site widget still listens for a `finos_navigate` message (`js/finos-widget.js`), but no code sends one: the in-chat navigation engine described here earlier is not in the source.
 
 ## Widget Architecture (`js/finos-widget.js?v=10`)
 
