@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
@@ -77,6 +77,7 @@
   </style>
 
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body data-nav-section="settings.html">
 <div class="app">
@@ -207,6 +208,11 @@
         return '<label class="pv-consent" for="pv-c-' + esc(c.id) + '"><input type="checkbox" id="pv-c-' + esc(c.id) + '" data-id="' + esc(c.id) + '"' + (c.granted ? ' checked' : '') + '>' +
           '<span><b>' + esc(c.title) + '</b>' + esc(c.detail) + '<small>' + (c.at ? 'Last changed ' + esc(new Date(c.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })) : 'Off. You have never turned this on.') + '</small></span></label>';
       }).join('');
+      var log = P.consent.history(), box = document.getElementById('pv-history');
+      if (!box) { box = document.createElement('details'); box.id = 'pv-history'; document.getElementById('pv-consents').after(box); }
+      box.innerHTML = '<summary style="cursor:pointer;min-height:44px;line-height:44px;">History of your choices (' + log.length + ')</summary>' + (log.length ? '<ul>' + log.map(function (r) {
+        return '<li>' + esc(new Date(r.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })) + ': ' + esc(r.title) + ' turned ' + (r.granted ? 'on' : 'off') + '</li>';
+      }).join('') + '</ul>' : '<p>No changes recorded on this device.</p>');
     }
     function entity() {
       var e = P.ENTITY, row = function (k, v) { return '<dt>' + k + '</dt><dd>' + (v ? esc(v) : '<span class="pv-unset">Not set yet. To be added before launch.</span>') + '</dd>'; };
