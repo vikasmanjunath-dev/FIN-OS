@@ -16,7 +16,13 @@ from swing import swing_detailed_analytics
 from long import omni_max_analytics
 
 app = Flask(__name__)
+app.config['MAX_CONTENT_LENGTH'] = 1024 * 1024  # 413 for anything bigger
 CORS(app, origins=[r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?$"] + [o.strip() for o in os.getenv("MARKET_CORS", "https://finos1.vercel.app").split(",") if o.strip() not in ("", "*")])
+
+@app.route('/health', methods=['GET'])
+def health():
+    return {'status': 'ok', 'service': 'market-intelligence'}
+
 
 # --- 1. CLEANING ENGINES ---
 def ansi_to_html(text):
