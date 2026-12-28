@@ -1,3 +1,17 @@
+/* No Chart.js (CDN failed): a blank stand-in, so calculators still compute. */
+(function (w, d) {
+  if (!d || d.readyState !== 'loading' || w.Chart || !d.querySelector('script[src*="chart.umd"]:not([defer]):not([async])')) return;
+  const any = () => new Proxy(function () {}, { get: (t, k) => (k in t ? t[k] : (t[k] = any())) });
+  const C = w.Chart = function (c, cfg) {
+    this.data = (cfg && cfg.data) || { labels: [], datasets: [] };
+    this.options = (cfg && cfg.options) || {};
+    const box = c && (c.canvas || c).parentNode;
+    if (box && !box.querySelector('.finos-nochart')) box.appendChild(Object.assign(d.createElement('p'), { className: 'finos-nochart', style: 'max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;margin:0;padding:8px;', textContent: 'Chart could not load. Results are still calculated.' }));
+  };
+  C.prototype.update = C.prototype.destroy = C.prototype.resize = C.prototype.render = C.register = C.getChart = function () {};
+  C.defaults = any();
+})(typeof window !== 'undefined' ? window : globalThis, typeof document !== 'undefined' ? document : null);
+
 /**
  * FIN-OS accessibility helper — gives unlabeled form controls and dialogs an accessible name.   (v1.0)
  *
@@ -202,6 +216,20 @@
       if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
       if (!clean(el.getAttribute('aria-label'))) el.setAttribute('aria-label', 'Financial health score');
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+      n++;
+    });
+    // Any other click-only element. Skipped: native controls, event plumbing (backdrops) and wrappers that
+    // already hold a control, which would nest one button inside another.
+    (rootEl || root.document).querySelectorAll('[onclick]').forEach((el) => {
+      if (el.getAttribute('data-kbd') || !el.matches || el.matches('a[href],button,input,select,textarea,summary,label')) return;
+      if (el.hasAttribute('tabindex') || /stopPropagation|event\.target/.test(el.getAttribute('onclick') || '')) return;
+      if (el.querySelector('a[href],button,input,select,textarea,[tabindex]')) return;
+      // An element with no text and no label is a backdrop: a button with no name would only confuse.
+      if (!clean(el.textContent) && !clean(el.getAttribute('aria-label')) && !clean(el.getAttribute('title'))) return;
+      el.setAttribute('data-kbd', '1');
+      if (!el.hasAttribute('role') && !el.matches('li,tr,td,th')) el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('keydown', (e) => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.click(); } });
       n++;
     });
     return n;
