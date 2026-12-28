@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -13,7 +14,7 @@ export function PulseCardView({ card, reason }: { card: PulseCard & { reason?: s
   const why = reason ?? card.reason ?? null;
   return (
     <View>
-      {why ? <Text style={s.reason}>⭐ Recommended for you: {why}</Text> : null}
+      {why ? <IconText style={s.reason} text={`⭐ Recommended for you: ${why}`} /> : null}
       <Card accent={TONE[card.tone]}>
         <Text style={s.title}>{card.icon} {card.title}</Text>
         <Text style={s.headline}>{card.headline}</Text>
