@@ -1,5 +1,7 @@
 # FIN-OS Voice Agent — Technical Reference
 
+> Checked 2026-12-28: sections that described code no longer present are marked "Removed" below. Other mentions of those names are out of date.
+
 > Version: 1.5 | Date: June 10, 2026  
 > `voiceagent/agent.py` · WebSocket `:8765` (plain ws://) · UI `voiceagent/index.html`
 
@@ -130,44 +132,7 @@ The widget chip in `index.html` displays this URL.
 
 ## Navigation Engine (`index.html`)
 
-### FINOS_PAGES array
-
-`index.html` defines a `FINOS_PAGES` array containing 130+ entries. Each entry is:
-
-```javascript
-{ label: "Portfolio Analyser", url: "/html/portfolio-analyser.html", keywords: ["portfolio", "holdings", "stocks"] }
-```
-
-The array covers the site pages and calculators.
-
-### `detectNavIntent(text)`
-
-Called on every user message (both typed and voice) **before** the message is sent to the AI. Algorithm:
-
-1. Lowercases the input text.
-2. Tests against `NAV_TRIGGER` regex — a pattern covering Hindi and English trigger words:
-   - English: `go to`, `open`, `take me to`, `navigate to`, `show me`, `launch`
-   - Hindi/Hinglish: `chalo`, `kholo`, `dikhaao`, `le jao`
-3. If the trigger regex matches, scans `FINOS_PAGES` for the best keyword match in the remaining text.
-4. Returns the matching page entry, or `null` if no match.
-
-### `navigateTo(page)` flow
-
-When `detectNavIntent()` returns a match:
-
-1. A chat bubble is shown immediately: `"📍 Navigating to [Page Label]..."`
-2. After a 200ms delay, `navigateTo()` fires `window.parent.postMessage`:
-   ```javascript
-   { type: 'finos_navigate', url: '/html/portfolio-analyser.html', label: 'Portfolio Analyser' }
-   ```
-3. The message is received by `finos-widget.js` in the parent page (see Widget section below).
-4. The AI is **not** called for navigation intents — `sendText()` and the `user_transcript` handler both check `detectNavIntent()` first and short-circuit if it returns a match.
-
-### `CLOUD_MODE = false`
-
-`index.html` sets `CLOUD_MODE = false`. The variables `chatHistory`, `cloudSR`, and `isCloudPending` are declared but unused. `buildSystemPrompt()` and `sendCloud()` are present in the code but never called. All traffic goes to local Ollama via the WebSocket.
-
----
+Removed 2026-12-28: the navigation engine described here is not in the source.
 
 ## Profile Sync Deduplication (`_ctxSent` fix)
 
@@ -358,22 +323,7 @@ Age is **never** extracted from conversation text (too many false positives). It
 
 ## Intent Detection (Financial Knowledge Injection)
 
-`Brain._match_intent(text)` matches 10 intent rules. On match, topic-specific financial facts are appended to the system prompt, so the LLM gives more precise answers.
-
-| Intent | Keywords | Facts injected |
-|---|---|---|
-| `lic_trap` | LIC, policy, endowment, ULIP | LIC vs ELSS return comparison, term plan advice |
-| `fno_warning` | F&O, futures, options, expiry | SEBI 90% loss stat, margin risk |
-| `sip_strategy` | SIP, mutual fund, index fund | Step-up SIP, direct vs regular, 1% extra compounding |
-| `tax_planning` | tax, 80C, HRA, new regime | Old vs new regime, 80C waterfall, NPS 80CCD |
-| `emi_reality` | EMI, home loan, car loan | True cost calculation, 50% income rule |
-| `fire_path` | FIRE, financial independence, retire early | SWR 4%, corpus formula |
-| `real_estate` | buy house, property, flat | Rent vs buy math, true cost of ownership |
-| `ppf_nps` | PPF, NPS, EPF | Returns, tax treatment, lock-in |
-| `windfall` | bonus, inheritance, sold shares, lump sum | Waterfall: emergency → debt → PPF → NPS → index |
-| `beginner` | new to investing, first investment, where to start | 3-step starter path |
-
----
+Removed 2026-12-28: no intent matcher under the name given here exists in `voiceagent/agent.py`.
 
 ## Detail Mode
 
@@ -508,41 +458,7 @@ Change `OLLAMA_MODEL` in `voiceagent/.env` and run `ollama pull <model>`. For no
 
 ## ProactiveBriefingEngine — Mood & Month Semantics (Arya v2)
 
-`ProactiveBriefingEngine` in `agent.py` generates the daily dashboard brief. Critical month semantics (corrected June 8, 2026):
-
-### `detect_mood(user_ctx)` — month classification
-
-| Month | Classification | Rationale |
-|---|---|---|
-| January, February | `budget_season` (festive mood) | Union Budget presented Feb 1; Jan/Feb = anticipation season |
-| March | `year_end_crunch` (deadline urgency) | March 31 = fiscal year-end, ITR advance tax, LIC premium deadlines |
-| April | `new_year_start` (festive mood) | New financial year begins; goal-setting energy |
-| October, November | `festive` (festive mood) | Diwali, Navratri — gifting and investment season |
-| All others | `normal` | No special override |
-
-⚠️ **Common confusion:** February is `budget_season` (festive), NOT `year_end_crunch`. March 31 tax deadline applies to March only.
-
-### `SYSTEM_PROMPT` FESTIVE MODE text (corrected)
-
-```
-FESTIVE MODE (Budget Day Jan/Feb, Diwali Oct/Nov, new financial year April — NOT March, which is deadline urgency):
-```
-
-### `generate()` — avoid double `detect_mood()` call
-
-```python
-# CORRECT — mood computed once by caller and passed in
-mood = ProactiveBriefingEngine.detect_mood(user_ctx)
-brief = ProactiveBriefingEngine.generate(brain, user_ctx, anomalies, mood=mood)
-
-# WRONG — was computing mood twice (once in generate(), once in build_dashboard_brief())
-brief = ProactiveBriefingEngine.generate(brain, user_ctx, anomalies)
-mood  = ProactiveBriefingEngine.detect_mood(user_ctx)  # ← redundant second call
-```
-
-`generate()` accepts an optional `mood` parameter. If not supplied (e.g. in direct/test invocations), it computes mood internally as a fallback.
-
----
+Removed 2026-12-28: the mood functions described here are not in the source.
 
 ## Logs
 
