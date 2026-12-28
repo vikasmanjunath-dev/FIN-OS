@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring } from 'react-native-reanimated';
-import { Colors, Radii } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
 import { Spring } from '@/constants/motion';
 import { Tap } from '@/components/ui/Tap';
 import { Glass } from '@/components/ui/Glass';
@@ -24,7 +24,7 @@ function TabIcon({ icon, iconActive, label, focused }: { icon: IconName; iconAct
   return (
     <View style={styles.tabItem}>
       <Animated.View style={[styles.iconSlot, popStyle]}><Ionicons name={focused ? iconActive : icon} size={24} color={focused ? Colors.cyan : Colors.textMuted} /></Animated.View>
-      <Text numberOfLines={1} maxFontSizeMultiplier={1.15} style={[styles.tabLabel, focused && styles.tabLabelActive]}>{label}</Text>
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} maxFontSizeMultiplier={1.15} style={[styles.tabLabel, focused && styles.tabLabelActive]}>{label}</Text>
     </View>
   );
 }
@@ -34,12 +34,12 @@ function ReelsIcon({ focused, badge, streak }: { focused: boolean; badge: 'check
   return (
     <View style={styles.tabItem}>
       <View style={styles.iconSlot}>
-        <View style={[styles.reelsBtn, focused && styles.reelsBtnActive]}><Ionicons name="play" size={16} color={Colors.gold} /></View>
+        <Ionicons name={focused ? 'play-circle' : 'play-circle-outline'} size={26} color={focused ? Colors.cyan : Colors.textMuted} />
         <View style={[styles.reelsBadge, badge === 'check' && styles.reelsBadgeDone, badge === 'dot' && styles.reelsDot]}>
           {badge === 'check' ? <Ionicons name="checkmark" size={10} color="#000" /> : badge === 'streak' ? <Text style={styles.reelsBadgeTxt}>{streak > 99 ? '99+' : String(streak)}</Text> : null}
         </View>
       </View>
-      <Text numberOfLines={1} maxFontSizeMultiplier={1.15} style={[styles.tabLabel, focused && styles.tabLabelActive, focused && { color: Colors.gold }]}>Reels</Text>
+      <Text numberOfLines={1} maxFontSizeMultiplier={1.15} style={[styles.tabLabel, focused && styles.tabLabelActive, ]}>Reels</Text>
     </View>
   );
 }
@@ -87,11 +87,9 @@ export default function TabsLayout() {
           tabBarIcon: ({ focused }) => (
             <View style={styles.tabItem}>
               <View style={styles.iconSlot}>
-                <View style={[styles.aryaBtn, focused && styles.aryaBtnActive]}>
-                  <Ionicons name="sparkles" size={18} color={Colors.purpleInk} />
-                </View>
+                <Ionicons name={focused ? 'sparkles' : 'sparkles-outline'} size={24} color={focused ? Colors.cyan : Colors.textMuted} />
               </View>
-              <Text numberOfLines={1} maxFontSizeMultiplier={1.15} style={[styles.tabLabel, focused && styles.tabLabelActive, focused && { color: Colors.purpleInk }]}>Arya</Text>
+              <Text numberOfLines={1} maxFontSizeMultiplier={1.15} style={[styles.tabLabel, focused && styles.tabLabelActive, ]}>Arya</Text>
             </View>
           ),
         }}
@@ -106,8 +104,8 @@ const styles = StyleSheet.create({
   tabBar: {
     position: 'absolute', left: 0, right: 0, bottom: 0,
     backgroundColor: 'transparent',
-    borderTopColor: Colors.border,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: Colors.borderMed,
+    borderTopWidth: 2,
     paddingTop: 6,
   },
   tabBarItem: { minHeight: 52, justifyContent: 'center' },
@@ -115,19 +113,8 @@ const styles = StyleSheet.create({
   iconSlot: { height: 30, alignItems: 'center', justifyContent: 'center' },   // every tab's icon sits in the same 30 px slot, so the labels line up
   tabLabel: { fontSize: 11, lineHeight: 14, color: Colors.textMuted, fontWeight: '600' },
   tabLabelActive: { color: Colors.cyan, fontWeight: '800' },
-  reelsBtn: { width: 30, height: 30, borderRadius: Radii.full, backgroundColor: 'rgba(240,165,0,0.16)', borderWidth: 1.5, borderColor: 'rgba(240,165,0,0.5)', alignItems: 'center', justifyContent: 'center' },
-  reelsBtnActive: { backgroundColor: 'rgba(240,165,0,0.3)', borderColor: Colors.gold },
   reelsBadge: { position: 'absolute', top: -2, right: 2, minWidth: 16, height: 16, paddingHorizontal: 3, borderRadius: 8, backgroundColor: Colors.gold, alignItems: 'center', justifyContent: 'center' },
   reelsBadgeDone: { backgroundColor: Colors.teal },
   reelsDot: { minWidth: 10, height: 10, borderRadius: 5, paddingHorizontal: 0, top: 0, right: 6, backgroundColor: Colors.cyan },
-  reelsBadgeTxt: { color: '#000', fontSize: 10, fontWeight: '900', lineHeight: 12 },
-  aryaBtn: {
-    width: 30, height: 30, borderRadius: Radii.full,
-    backgroundColor: 'rgba(123,47,247,0.18)', borderWidth: 1.5, borderColor: 'rgba(123,47,247,0.5)',
-    alignItems: 'center', justifyContent: 'center',
-  },
-  aryaBtnActive: {
-    backgroundColor: 'rgba(123,47,247,0.32)', borderColor: Colors.purple,
-    shadowColor: Colors.purple, shadowOpacity: 0.5, shadowRadius: 8, shadowOffset: { width: 0, height: 0 }, elevation: 6,
-  },
+  reelsBadgeTxt: { color: Colors.bg, fontSize: 10, fontWeight: '900', lineHeight: 12 },
 });
