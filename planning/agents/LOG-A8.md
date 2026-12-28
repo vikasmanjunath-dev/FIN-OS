@@ -1,0 +1,14 @@
+- 2026-12-27 A8 started. Working in Finos/wt-labelling (branch sml/help-improve-draft: 47 sml commits main lacks; main has 6 it lacks). Results in that tree's sml/. No keep-alive cron created (owner did not ask this session).
+- T13 report: unreferenced by name: sml/tools/categoriser_e2e.js, sml/verifier/eval_real.py (look hand-run; not deleted). T15 card corrected, T16 sml/docs/BLOCKED_ASKS.md. T1 waits for a test run to end.
+- T9 retrieved text can no longer forge [SOURCE_n] or prompt headings (rag-engine/generation/prompt.py, 2 tests pass). T10 checked: no question text logged or printed; history expires 2h, cache 1h. Commit msg: 'rag: keep retrieved text from forging prompt markers'.
+- 2026-12-28 A8 PAUSED: planning/agents/STOP (27 Dec 22:28) pauses all but A1/A2. Open: 1,3,4,6,8,11,14. Nothing running.
+- 2026-12-28 A8 RESUMED: owner told this session 'resume A8'. STOP file left in place. One heavy command at a time.
+- T1 PASS (verify in wt-labelling: node 670/0 fail, py 99 pass 4 skip, checksums ok; 4 rag files skipped, libs missing). main's verify.sh already handles missing libs, so no edit.
+- T6 DONE already: sml/eval/golden (91 English items, harness.py); Hindi/Hinglish BLOCKED(reviewer). T8 covered: js/sml/numeric-check.js flags figures absent from retrieved sources (only for source-backed answers; cannot catch misattribution, recorded B11).
+- T3 58/60 (2 Hinglish regulation questions get the guard note). T4 done: FINDING 0.30 now false-alarms 6.67% (>5% gate), 0.35 = 4.85%; asked owner, not changed.
+- T14 fixed: README said default 0.4.1 (is 0.5.1); operating_points.py named the wrong embedding model; 0.5.1 card status (T15).
+- T11 DONE: categoriser 887KB, read+parse+build ~5ms (~41ms at 4x CPU slowdown), classify <=0.02ms, missing file -> false (localhost, download not counted).
+- T17 done (history filtered, 9 tests pass). T18 done (only build_prompt takes retrieved text) + Arya browser path quoted (quoteDoc, node 75/0 fail). T19 done (voice agent takes none). T20 BLOCKED(no fastapi here): propose query max_length 4000, top_k 1..20, route text max_length 10000.
+- T23 done (limit pinned in sml-numeric test). T24 done. T25 NOT DOING: importorskip would add a skip (rule: never skip); main's verify.sh already names them. T26 done (model card note). T22 done: web file built, 5/5 router tests run, fixtures unchanged.
+- T21 done: joblib vs pickle-free TF-IDF identical on 846 texts (max diff 2e-8), so the sklearn warning is harmless and the threshold change is on the embedding side. List done; open: T2 retrain (owner approval), T20 (no fastapi), threshold decision.
+- 2026-12-28 coordinator nudge: no new A8 tasks; open items need the owner (T2 retrain, threshold, T20). Asked owner about porting the quoted-source fixes into this tree. Nothing running.
