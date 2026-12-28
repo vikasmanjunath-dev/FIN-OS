@@ -1,3 +1,4 @@
+import { Glyph } from '@/components/ui/Glyph';
 import React from 'react';
 import { ScrollView, View, Text, StyleSheet, RefreshControl } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -19,7 +20,7 @@ function IndexCard({ quote, accent = Colors.cyan }: { quote: IndexQuote; accent?
   const up = (quote.changePct ?? 0) >= 0;
   const color = !known ? Colors.textMuted : up ? Colors.teal : Colors.red;
   return (
-    <LinearGradient colors={['#0D1117', '#111827']} style={[styles.indexCard, { borderColor: color + '30' }]}>
+    <LinearGradient colors={['#0B1531', '#121F43']} style={[styles.indexCard, { borderColor: color + '30' }]}>
       <View style={[styles.indexBar, { backgroundColor: color }]} />
       <Text style={styles.indexName}>{quote.name}</Text>
       <Text style={[styles.indexPrice, { color: accent }]}>
@@ -126,7 +127,7 @@ export default function MarketsScreen() {
 
       {/* ── Market Status ── */}
       <View style={styles.statusCard}>
-        <Text style={styles.statusDot}>{isMarketOpen() ? '🟢' : '🔴'}</Text>
+        <Glyph icon={isMarketOpen() ? '🟢' : '🔴'} size={9} color={isMarketOpen() ? Colors.teal : Colors.red} />
         <Text style={styles.statusText}>
           NSE is currently <Text style={{ color: isMarketOpen() ? Colors.teal : Colors.red, fontWeight: '700' }}>
             {isMarketOpen() ? 'OPEN' : 'CLOSED'}
@@ -191,6 +192,6 @@ const styles = StyleSheet.create({
   statusDot: { fontSize: 12 },
   statusText: { ...Typography.caption, flex: 1 },
 
-  errorBanner: { marginHorizontal: Spacing.lg, backgroundColor: 'rgba(240,165,0,0.08)', borderWidth: 1, borderColor: 'rgba(240,165,0,0.25)', borderRadius: Radii.md, padding: Spacing.sm, marginBottom: Spacing.md },
+  errorBanner: { marginHorizontal: Spacing.lg, backgroundColor: 'rgba(255,194,75,0.08)', borderWidth: 1, borderColor: 'rgba(255,194,75,0.25)', borderRadius: Radii.md, padding: Spacing.sm, marginBottom: Spacing.md },
   errorText: { ...Typography.caption, color: Colors.gold },
 });
