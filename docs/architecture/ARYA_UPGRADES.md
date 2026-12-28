@@ -1,5 +1,7 @@
 # Arya AI — Upgrade Reference
 
+> Checked 2026-12-28: these names appear nowhere in the source code (documentation files excluded): `finos_expense_log`. Treat the parts that cite them as out of date.
+
 > Document covers: v2.1 → v6.0  
 > Last updated: June 16, 2026  
 > Source file: `js/arya-sidebar-panel.js` · 5,722 lines
