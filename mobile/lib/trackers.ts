@@ -95,14 +95,14 @@ export interface LineItem {
 }
 
 export const ASSET_ITEMS: LineItem[] = [
-  { field: 'portfolio', key: 'finos_portfolio_value', label: 'Stocks & mutual funds', icon: '📈', color: '#00D4FF', editable: false, hint: 'From your Portfolio tab' },
+  { field: 'portfolio', key: 'finos_portfolio_value', label: 'Stocks & mutual funds', icon: '📈', color: '#B6FF3B', editable: false, hint: 'From your Portfolio tab' },
   { field: 'mfImport',  key: 'finos_mf_import_value', label: 'Mutual funds (imported)', icon: '📥', color: '#38BDF8', editable: false, hint: 'From the website' },
-  { field: 'sipValue',  key: 'finos_sip_value',       label: 'Mutual funds (SIP tracker)', icon: '🏦', color: '#22D3A6', editable: false, hint: 'From the website' },
+  { field: 'sipValue',  key: 'finos_sip_value',       label: 'Mutual funds (SIP tracker)', icon: '🏦', color: '#3DDC97', editable: false, hint: 'From the website' },
   { field: 'epf',       key: 'finos_epf_value',       label: 'EPF / provident fund', icon: '🏢', color: '#34D399', editable: false, hint: 'From your EPF tracker', route: '/tracker/epf' },
   { field: 'nps',       key: 'finos_nps_value',       label: 'NPS', icon: '🏛️', color: '#60A5FA', editable: false, hint: 'From your NPS tracker', route: '/tracker/nps' },
   { field: 'ppf',       key: 'finos_ppf_value',       label: 'PPF & small savings', icon: '📮', color: '#A3E635', editable: false, hint: 'From your PPF tracker', route: '/tracker/ppf' },
-  { field: 'fd',        key: 'finos_fd_value',        label: 'Fixed income (FD/PPF/NSC)', icon: '💰', color: '#7B2FF7', editable: true, route: '/tracker/fixed' },
-  { field: 'gold',      key: 'finos_gold_value',      label: 'Gold / SGB', icon: '🥇', color: '#F0A500', editable: true, route: '/tracker/gold' },
+  { field: 'fd',        key: 'finos_fd_value',        label: 'Fixed income (FD/PPF/NSC)', icon: '💰', color: '#4F7CFF', editable: true, route: '/tracker/fixed' },
+  { field: 'gold',      key: 'finos_gold_value',      label: 'Gold / SGB', icon: '🥇', color: '#FFC24B', editable: true, route: '/tracker/gold' },
   { field: 'property',  key: 'finos_property_value',  label: 'Real estate', icon: '🏠', color: '#34D399', editable: true },
   { field: 'crypto',    key: 'finos_crypto_value',    label: 'Crypto', icon: '₿', color: '#F97316', editable: true, route: '/tracker/crypto' },
   { field: 'cash',      key: 'finos_cash_value',      label: 'Savings / cash', icon: '🏧', color: '#60A5FA', editable: true },
@@ -110,10 +110,10 @@ export const ASSET_ITEMS: LineItem[] = [
 ];
 
 export const LIABILITY_ITEMS: LineItem[] = [
-  { field: 'homeLoan',       key: 'finos_home_loan',        label: 'Home loan', icon: '🏠', color: '#FF4444', editable: true },
+  { field: 'homeLoan',       key: 'finos_home_loan',        label: 'Home loan', icon: '🏠', color: '#FF6B75', editable: true },
   { field: 'carLoan',        key: 'finos_car_loan',         label: 'Car loan', icon: '🚗', color: '#FF6B6B', editable: true },
   { field: 'personalLoan',   key: 'finos_personal_loan',    label: 'Personal loan', icon: '👤', color: '#FF8C42', editable: true },
-  { field: 'creditCard',     key: 'finos_credit_card_debt', label: 'Credit card dues', icon: '💳', color: '#FF4444', editable: true },
+  { field: 'creditCard',     key: 'finos_credit_card_debt', label: 'Credit card dues', icon: '💳', color: '#FF6B75', editable: true },
   { field: 'otherLiability', key: 'finos_other_liability',  label: 'Other liabilities', icon: '📄', color: '#FF6B6B', editable: true },
 ];
 
