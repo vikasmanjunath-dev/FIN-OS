@@ -727,6 +727,7 @@ html {
    ========================= */
 @media print {
   .sidebar, .mob-topbar, .mob-backdrop { display: none !important; }
+  #finos-fab, #finos-qc-fab, #finos-ql-btn, #qft-fab, #arya-learn-fab, #finos-hs-trigger, #floatThemeBtn, #floatBackBtn, .finos-bottom-nav { display: none !important; }
   .main, .page { margin-left: 0 !important; width: 100% !important; padding: 0 !important; }
   .card { box-shadow: none !important; border: 1px solid #ccc !important; }
 }
