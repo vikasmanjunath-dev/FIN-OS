@@ -377,6 +377,8 @@ window.doResetPassword = async function () {
 
 window.doSignOut = async function () {
   if (!supaClient || !currentUser) { toast('Not signed in.', 'error'); return; }
+  // supabase-js ends every session by default (scope "global"), so ask first (IDEA-033).
+  if (!window.confirm('Sign out on all your devices? Your FIN•OS data stays on this device.')) return;
   const btn = document.getElementById('signOutBtn');
   if (btn) { btn.textContent = 'Signing out…'; btn.disabled = true; }
   try {
@@ -584,6 +586,25 @@ async function clearLocalAppData(options = {}) {
   return remove.length;
 }
 
+/* Loaded when needed, so they do not slow the page down. */
+const loadHelper = (name) => new Promise((resolve, reject) => {
+  const s = Object.assign(document.createElement('script'), { src: `../js/${name}.js`, onload: resolve, onerror: () => reject(new Error('Could not load that part of the page. Check your connection.')) });
+  document.head.appendChild(s);
+});
+window.addEventListener('load', () => loadHelper('finos-sync-status').catch(() => {}));
+
+window.exportReport = async function () {
+  try {
+    if (!window.FinosDataReport) await loadHelper('finos-data-report');
+    if (!window.FinosStore?.exportComplete || !window.FinosDataReport) throw new Error('FIN•OS export service is unavailable.');
+    const out = await window.FinosStore.exportComplete();
+    const day = new Date().toLocaleDateString('en-CA');
+    const url = URL.createObjectURL(new Blob([window.FinosDataReport.report(out.data, day)], { type: 'text/plain;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `finos-data-report-${day}.txt` });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) { toast(e.message || 'Could not prepare the report.', 'error'); }
+};
+
 window.exportData = async function () {
   let out;
   try {
@@ -598,6 +619,7 @@ window.exportData = async function () {
   const a = document.createElement('a');
   a.href = url;
   a.download = 'finos-export-' + new Date().toLocaleDateString('en-CA') + '.json';
+  try { localStorage.setItem('finos_last_backup', new Date().toLocaleDateString('en-CA')); } catch { /* reminder only */ }
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -769,6 +791,7 @@ window.exportEncryptedBackup = async function () {
     if (blob.size > MAX_BACKUP_BYTES) { toast('Encrypted backup exceeds the 50 MB restore limit.', 'warn', 6000); return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = 'finos-encrypted-backup-' + new Date().toLocaleDateString('en-CA') + '.json';
+    try { localStorage.setItem('finos_last_backup', new Date().toLocaleDateString('en-CA')); } catch { /* reminder only */ }
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast('Encrypted backup downloaded.', 'success');
   } catch (e) { toast(e.message, 'warn'); }
@@ -801,6 +824,11 @@ window.importData = function (input) {
     try {
       const parsed = JSON.parse(reader.result);
       if (parsed && parsed.encrypted) { toast('This backup is encrypted — use "Encrypted Backup → Restore".', 'warn'); return; }
+      // Show what is here and what is in the file before anything is written (IDEA-031).
+      if (window.FinosBackupCompare && window.FinosStore.exportAll && parsed) {
+        const rows = window.FinosBackupCompare.compare(window.FinosStore.exportAll().data, parsed.data || parsed);
+        if (!window.confirm(window.FinosBackupCompare.describe(rows))) { toast('Nothing was restored.', 'warn'); return; }
+      }
       const res = await window.FinosStore.importComplete(parsed);
       toast('Restored ' + res.imported + ' items (' + res.skipped + ' skipped).', 'success');
       if (res.imported) setTimeout(() => window.location.reload(), 900);
