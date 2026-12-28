@@ -344,7 +344,7 @@
 
         <div style="background:rgba(${provider.color === '#0066cc' ? '0,102,204' : '34,211,166'},.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px;margin-bottom:20px;font-size:12px;color:#a0aec0;line-height:1.6;">
           <strong style="color:#F5F7FA;">How to get API key:</strong><br>
-          1. Visit <a href="${provider.url}" target="_blank" style="color:${provider.color};">${provider.url}</a><br>
+          1. Visit <a href="${provider.url}" target="_blank" rel="noopener" style="color:${provider.color};">${provider.url}</a><br>
           2. Register as a Financial Information User (FIU)<br>
           3. Get approved (takes 2–5 business days)<br>
           4. Copy your Client ID here
