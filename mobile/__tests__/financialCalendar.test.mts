@@ -69,7 +69,7 @@ test('.ics: valid structure, CRLF lines, escaped text, all-day end is the next d
   assert.ok(!/[^\r]\n/.test(ics), 'every line ends in CRLF');
   assert.ok(ics.includes('DTSTAMP:20261014T083005Z'));
   assert.ok(ics.includes('DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101'));
-  assert.ok(ics.includes('SUMMARY:Tax-saving deadline\\, FY 26-27\; 80C'));
+  assert.ok(ics.includes('SUMMARY:Tax-saving deadline\\, FY 26-27\\; 80C'));
   assert.ok(ics.includes('DESCRIPTION:Tax deadline: Last date for 80C.\\nCheck it.'));
   const uids = [...ics.matchAll(/UID:(.*)\r\n/g)].map(m => m[1]);
   assert.equal(new Set(uids).size, 3);                                              // two identical entries still get distinct UIDs
@@ -118,4 +118,9 @@ test('storage: add, edit, remove, concurrent adds do not lose one', async () => 
   assert.equal((await loadCustomEvents()).length, 1);
   await AsyncStorage.setItem(CUSTOM_EVENTS_KEY, '{not json');
   assert.deepEqual(await loadCustomEvents(), []);
+});
+
+test('calendar text escapes semicolons, commas, backslashes and line breaks', async () => {
+  const { icsEscape } = await import('@/lib/financialCalendar');
+  assert.equal(icsEscape('a;b,c\\d\ne'), 'a\\;b\\,c\\\\d\\ne');
 });
