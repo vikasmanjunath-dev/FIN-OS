@@ -1,5 +1,7 @@
 # FIN-OS RAG — Security & Privacy Reference
 
+> Checked 2026-12-28: these names appear nowhere in the source code (documentation files excluded): `verify_jwt`, `delete_by_namespace`. Treat the parts that cite them as out of date.
+
 > Version: 1.3 | Date: June 20, 2026
 > **Status:** Namespace isolation (§2) is built and verified twice over — once manually in Phase 3/4, and now via a real, passing, self-cleaning pytest (`evaluation/test_namespace_isolation.py`, 3 tests, see [RAG_EVALUATION.md](RAG_EVALUATION.md) §6). PII scrubbing (§3) is built and verified, including a real false-positive bug found and fixed. Authentication (§4) is built (Phase 3), verified with real rejection tests against the live Supabase project. The faithfulness guard (new, §1) is built but has a measured domain-reliability gap — see [RAG_PHASES.md](RAG_PHASES.md) Phase 5. The threat-model row below for "outdated regulation" and "cloud fallback" describe **designs that were never built** — corrected from earlier drafts of this doc that implied otherwise.
 
