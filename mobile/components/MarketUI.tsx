@@ -100,7 +100,7 @@ export { formatAsOf, relativeTime };
 
 const s = StyleSheet.create({
   fresh: { ...Typography.caption, marginBottom: Spacing.md },
-  banner: { backgroundColor: 'rgba(240,165,0,0.08)', borderWidth: 1, borderColor: 'rgba(240,165,0,0.25)', borderRadius: Radii.md, padding: Spacing.sm, marginBottom: Spacing.md },
+  banner: { backgroundColor: 'rgba(255,194,75,0.08)', borderWidth: 1, borderColor: 'rgba(255,194,75,0.25)', borderRadius: Radii.md, padding: Spacing.sm, marginBottom: Spacing.md },
   bannerTxt: { ...Typography.caption, color: Colors.gold, fontWeight: '700' },
   bannerSub: { ...Typography.caption, color: Colors.gold, marginTop: 2 },
   kv: { flexDirection: 'row', alignItems: 'center', paddingVertical: Spacing.sm, borderBottomWidth: 1, borderBottomColor: Colors.border },
