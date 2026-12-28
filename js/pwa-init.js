@@ -1,3 +1,43 @@
+/* Save guard (IDEA-047): a full or blocked store must not lose data silently. The message itself loads only when a write fails. */
+(function () {
+  if (typeof window === 'undefined' || !window.Storage || window.__finosSaveGuard) return;
+  window.__finosSaveGuard = true;
+  // Error log, kept only for people who switched it on (feedback page); it leaves the device only in a file they download.
+  if (window.addEventListener) window.addEventListener('error', function (ev) {
+    try {
+      if (!ev.message || window.localStorage.getItem('finos_error_optin') !== '1') return;
+      var log = JSON.parse(window.localStorage.getItem('finos_error_log') || '[]');
+      var d = new Date(), day = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+      log.push({ day: day, page: location.pathname.replace(/^\//, ''), message: String(ev.message).replace(/\S+@\S+|https?:\S+/g, '').replace(/\d/g, '#').slice(0, 160) });
+      window.localStorage.setItem('finos_error_log', JSON.stringify(log.slice(-20)));
+    } catch (e) { /* the log is optional */ }
+  });
+  // Small features that cost nothing unless switched on: the sample-data bar and "Hide amounts".
+  try {
+    var add = function (name) {
+      var el = document.createElement('script');
+      el.src = (/\/(html|voiceagent|calculators)\//.test(location.pathname) ? '/' : './') + 'js/' + name + '.js';
+      (document.head || document.documentElement).appendChild(el);
+    };
+    if (window.localStorage.getItem('finos_sample') !== null && !window.FinosSample) add('finos-sample');
+    if (window.localStorage.getItem('finos_hide_amounts') === '1' || /settings/.test(location.pathname)) add('finos-hide-amounts');
+  } catch (e) { /* storage blocked: nothing to restore */ }
+  var original = window.Storage.prototype.setItem, asked = false;
+  window.Storage.prototype.setItem = function (key) {
+    try { return original.apply(this, arguments); }
+    catch (e) {
+      // app data only: feature probes and third-party keys fail quietly as before
+      if (!asked && this === window.localStorage && /^finos/i.test(String(key))) {
+        asked = true;
+        var s = document.createElement('script');
+        s.src = (/\/(html|voiceagent|calculators)\//.test(location.pathname) ? '/' : './') + 'js/finos-save-warning.js';
+        (document.head || document.documentElement).appendChild(s);
+      }
+      throw e;
+    }
+  };
+})();
+
 /**
  * FIN•OS PWA Init — Phase 2
  * Safe SW registration: never reloads the page mid-stream.
@@ -25,7 +65,7 @@ if ('serviceWorker' in navigator && !window._pwaInitDone) {
     /* ── DEV MODE: disable SW entirely ──────────────────────────────────── */
     if (isLocalhost) {
       if (sessionStorage.getItem('_pwa_dev_cleaned')) return;
-      sessionStorage.setItem('_pwa_dev_cleaned', '1');
+      try { sessionStorage.setItem('_pwa_dev_cleaned', '1'); } catch {}
 
       navigator.serviceWorker.getRegistrations()
         .then(function (regs) {
@@ -148,7 +188,7 @@ if (_finosJsBase) {
       _i18n.src = _finosJsBase + 'finos-i18n.js';
       _i18n.onload = function () { window.FinosI18n.init(); };
       document.head.appendChild(_i18n);
-    } else if (window.FinosI18n.lang && window.FinosI18n.lang() === 'en') {
+    } else if (window.FinosI18n && window.FinosI18n.lang && window.FinosI18n.lang() === 'en') {   // still loading: its own onload applies it
       window.FinosI18n.init();                            // a page that includes the engine itself (settings) still has to apply the saved language
     }
   }
@@ -230,5 +270,43 @@ if (_finosJsBase && window.top === window.self && !window._finosRemindersBooted)
   });
   window.addEventListener('online', function () {
     toast({ title: 'Back online', msg: 'Live data is available again.', type: 'success', duration: 3000 });
+  });
+})();
+
+// keep the phone's browser bar the same colour as the page in both themes
+(function () {
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta || !window.MutationObserver) return;
+  var dark = meta.getAttribute('content');
+  var sync = function () {
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    var bg = light && getComputedStyle(document.documentElement).getPropertyValue('--bg-main').trim();
+    meta.setAttribute('content', bg || dark);
+  };
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  sync();
+}());
+
+/* Pages visited this session, so the not-found page can offer a way back (IDEA-048). Never leaves the tab. */
+(function () {
+  try {
+    var u = location.pathname;
+    if (!/\/(html\/[^/]+\.html)$/.test(u)) return;
+    var list = JSON.parse(sessionStorage.getItem('finos_recent_pages') || '[]').filter(function (r) { return r.u !== u; });
+    list.unshift({ u: u, t: document.title.split(/\s[|—–-]\s/)[0] });
+    sessionStorage.setItem('finos_recent_pages', JSON.stringify(list.slice(0, 5)));
+  } catch (_) { /* storage blocked: the list is a convenience */ }
+})();
+
+// Changed in another tab (IDEA-046): the bar loads only when it happens.
+(function () {
+  if (typeof window === 'undefined' || !window.addEventListener) return;
+  var asked = false;
+  window.addEventListener('storage', function (e) {
+    if (asked || !/^finos_(transactions|goals|budgets|fd_portfolio|insurance_policies|subscriptions|networth_history)/.test(e.key || '')) return;
+    asked = true;
+    var s = document.createElement('script');
+    s.src = (/\/(html|voiceagent|calculators)\//.test(location.pathname) ? '/' : './') + 'js/finos-changed-bar.js';
+    (document.head || document.documentElement).appendChild(s);
   });
 })();
