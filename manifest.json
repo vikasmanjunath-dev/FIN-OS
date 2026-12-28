@@ -54,6 +54,10 @@
   ],
   "shortcuts": [
     {
+      "name": "Add expense",
+      "url": "./html/dashboard.html?add=expense"
+    },
+    {
       "name": "Command Center",
       "short_name": "Dashboard",
       "url": "./html/dashboard.html",
