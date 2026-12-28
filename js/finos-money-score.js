@@ -327,9 +327,23 @@
   /* ── history ──────────────────────────────────────────────────────────── */
   function appendHistory(hist, entry) {
     const list = (Array.isArray(hist) ? hist : []).filter((h) => h && h.date && h.date !== entry.date);
-    list.push({ date: entry.date, score: entry.score });
+    list.push(Object.assign({ date: entry.date, score: entry.score }, entry.points ? { points: entry.points } : {}));
     list.sort((a, b) => (a.date < b.date ? -1 : 1));
-    return list.slice(-24);
+    // the last 24 check-ins, plus the last one of each earlier month, so "since last month" still has something to compare with
+    return list.filter((h, i) => i >= list.length - 24 || list[i + 1].date.slice(0, 7) !== h.date.slice(0, 7)).slice(-36);
+  }
+  /** What moved each pillar since the last check-in of an earlier month. Whole numbers that add up to the change in the score. */
+  function changes(hist) {
+    const list = Array.isArray(hist) ? hist.filter((h) => h && h.date) : [];
+    const now = list[list.length - 1];
+    const was = now && list.filter((h) => h.points && h.date.slice(0, 7) < now.date.slice(0, 7)).pop();
+    if (!was || !now.points) return null;
+    const delta = now.score - was.score;
+    const rows = Object.keys(now.points).map((id) => { const exact = now.points[id] - (was.points[id] || 0); return { id, exact, delta: Math.floor(exact) }; });
+    let spare = delta - rows.reduce((s, r) => s + r.delta, 0);                        // largest remainders take the rounding
+    const step = Math.sign(spare);
+    rows.slice().sort((a, b) => step * ((b.exact - b.delta) - (a.exact - a.delta))).forEach((r) => { if (spare) { r.delta += step; spare -= step; } });
+    return { since: was.date, delta, rows: rows.filter((r) => r.delta).map(({ id, delta: d }) => ({ id, delta: d })).sort((a, b) => a.delta - b.delta) };
   }
   function trend(hist) {
     if (!Array.isArray(hist) || hist.length < 2) return null;
@@ -396,7 +410,7 @@
   const trT = (t) => tr(t.key, t.params);
 
 
-  const api = { KEY, HKEY, WEIGHTS, LABELS, TARGETS: T, BANDS, normalize, compute, deriveInputs, whatIf, leverRanges, applyWhatIf, benchmarkMultiple, appendHistory, trend, fmt, tr };
+  const api = { KEY, HKEY, WEIGHTS, LABELS, TARGETS: T, BANDS, normalize, compute, deriveInputs, whatIf, leverRanges, applyWhatIf, benchmarkMultiple, appendHistory, trend, changes, fmt, tr };
   if (typeof root.document === 'undefined') return api;
 
   /* ═════════════════════ browser part ═════════════════════ */
@@ -436,7 +450,7 @@
       at: new Date().toISOString(), v: VERSION,
     };
     wr(KEY, entry);
-    const hist = appendHistory(loadHistory(), { date: todayISO(), score: result.score });
+    const hist = appendHistory(loadHistory(), { date: todayISO(), score: result.score, points: Object.fromEntries(result.pillars.map((p) => [p.id, p.points])) });
     wr(HKEY, hist);
     seedSharedKeys(result.inputs);
     return { entry, hist };
@@ -592,13 +606,39 @@
 
   const points = (n) => (n === 1 ? tr('+1 point') : tr('+{n} points', { n }));
 
+  function changesHTML(hist) {
+    const head = '<h2 class="ms-h">' + esc(tr('What changed since last month')) + '</h2>';
+    const c = changes(hist);
+    if (!c) return head + '<p class="ms-fine">' + esc(tr('Nothing to compare yet. Check your score again next month.')) + '</p>';
+    if (!c.rows.length) return head + '<p class="ms-fine">' + esc(tr('No change since {date}', { date: c.since })) + '</p>';
+    return head + '<ul class="ms-changes">' + c.rows.map((x) => '<li style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;"><span>' + esc(tr(LABELS[x.id] || x.id)) + '</span><b style="color:' + (x.delta > 0 ? '#22D3A6' : '#FFB347') + '">' + (x.delta > 0 ? '+' : '−') + Math.abs(x.delta) + '</b></li>').join('') +
+      '</ul><p class="ms-fine">' + esc(tr('Points of your score, compared with {date}.', { date: c.since })) + '</p>';
+  }
+
+  // Which moves the person said they did (backlog 22); kept so each counts once.
+  const MOVES_KEY = 'finos_moves_done';
+  function movesDone() {
+    try { const v = JSON.parse(root.localStorage.getItem(MOVES_KEY)); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (_) { return {}; }
+  }
+  /** Flips a move between done and not done; returns the new state, or null if it could not be saved.
+   *  An undone move keeps an empty entry, so doing it again is not counted a second time. */
+  function toggleMove(id) {
+    const done = movesDone(), first = !Object.prototype.hasOwnProperty.call(done, id), now = !done[id];
+    if (!id) return null;
+    done[id] = now ? todayISO() : '';
+    try { root.localStorage.setItem(MOVES_KEY, JSON.stringify(done)); } catch (_) { return null; }
+    if (now && first && root.FinosActions) root.FinosActions.record('move');
+    return now;
+  }
+
   function resultHTML(r, hist) {
     const color = TONE[r.band.tone];
     const t = trend(hist);
     const tr_ = t ? '<span class="ms-trend ' + (t.delta > 0 ? 'up' : t.delta < 0 ? 'down' : '') + '">' + esc(t.delta > 0 ? tr('▲ +{n} since {date}', { n: t.delta, date: t.since }) : t.delta < 0 ? tr('▼ {n} since {date}', { n: t.delta, date: t.since }) : tr('No change since {date}', { date: t.since })) + '</span>' : '';
     const acts = r.actions.length
       ? r.actions.map((a, n) => '<li class="ms-action"><div class="ms-action-n">' + (n + 1) + '</div><div class="ms-action-b"><h3>' + esc(a.titleT ? trT(a.titleT) : a.title) + '</h3><p>' + esc(a.detailT ? trT(a.detailT) : a.detail) + '</p>' +
-          '<div class="ms-action-f"><a class="ms-btn" href="' + esc(a.href) + '">' + esc(tr('{cta} →', { cta: Tt(a.cta) })) + '</a><span class="ms-gain">' + esc(points(a.gain)) + '</span></div></div></li>').join('')
+          '<div class="ms-action-f"><a class="ms-btn" href="' + esc(a.href) + '">' + esc(tr('{cta} →', { cta: Tt(a.cta) })) + '</a><span class="ms-gain">' + esc(points(a.gain)) + '</span>' +
+          '<button type="button" class="ms-btn" data-move-done="' + esc(a.id) + '" aria-pressed="' + !!movesDone()[a.id] + '">' + esc(tr(movesDone()[a.id] ? 'Done ✓ (tap to undo)' : 'I did this')) + '</button>' + '</div></div></li>').join('')
       : '<li class="ms-action"><div class="ms-action-b"><h3>' + esc(tr('You are doing everything right')) + '</h3><p>' + esc(tr('No pillar has a meaningful gap. Keep the habits going and revisit this each quarter.')) + '</p></div></li>';
     return '<div class="ms-result">' +
       '<section class="ms-hero"><div class="ms-hero-ring">' + ringSVG(r.score, color) + '</div><div class="ms-hero-t">' +
@@ -606,7 +646,7 @@
       '<div class="ms-hero-btns"><button type="button" class="ms-btn primary" id="ms-share">' + esc(tr('Share my score')) + '</button><button type="button" class="ms-btn" id="ms-edit">' + esc(tr('Edit my answers')) + '</button></div>' +
       '<div class="ms-status" id="ms-status" role="status" aria-live="polite"></div></div></section>' +
       '<h2 class="ms-h">' + esc(tr('Your 3 best next moves')) + '</h2><ol class="ms-actions-list">' + acts + '</ol>' +
-      whatIfHTML(r) + '<h2 class="ms-h">' + esc(tr('How the score is built')) + '</h2><div class="ms-pillars">' +
+      changesHTML(hist) + whatIfHTML(r) + '<h2 class="ms-h">' + esc(tr('How the score is built')) + '</h2><div class="ms-pillars">' +
       r.pillars.map((p) => '<div class="ms-pillar"><div class="ms-pillar-h"><span>' + esc(tr(p.label)) + '</span><b>' + p.score + '<small>/100</small></b></div><div class="ms-bar" aria-hidden="true"><i style="width:' + p.score + '%;background:' + (p.score >= 60 ? '#22D3A6' : p.score >= 40 ? '#F59E0B' : '#EF4444') + '"></i></div><p>' + esc(p.detailT ? trT(p.detailT) : p.detail) + '</p><small>' + esc(tr('{w}% of your score', { w: p.weight })) + '</small></div>').join('') +
       '</div><div id="ms-feedback" class="ms-feedback"></div><p class="ms-fine">' + esc(tr('Saved on this device only. An educational estimate based on common rules of thumb. It is not investment advice.')) + '</p></div>';
   }
@@ -689,6 +729,14 @@
       if (root.FinosFeedback && root.FinosFeedback.mountPrompt) root.FinosFeedback.mountPrompt(el.querySelector('#ms-feedback'), { topic: 'money-score', question: 'Did your Money Score feel right?', page: 'html/money-score.html' });
       const h = el.querySelector('.ms-hero-s'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: false }); }
     }
+    el.addEventListener('click', (e) => {
+      const done = e.target && e.target.closest && e.target.closest('[data-move-done]');
+      if (!done) return;
+      const now = toggleMove(done.getAttribute('data-move-done'));
+      if (now === null) return;
+      done.setAttribute('aria-pressed', String(now));
+      done.textContent = tr(now ? 'Done ✓ (tap to undo)' : 'I did this');
+    });
     el.addEventListener('submit', (e) => {
       if (!e.target || e.target.id !== 'ms-form') return;
       e.preventDefault();
