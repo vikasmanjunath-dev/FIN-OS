@@ -33,8 +33,9 @@ window.FinosHomeLoan = (function () {
 
   /* ── EMI formula ───────────────────────────────────────────────── */
   function _emi(principal, annualRate, tenureYears) {
+    annualRate = Math.min(annualRate, 100);                   // a typed 1e12% overflows to NaN
     const r = annualRate / 100 / 12;
-    const n = tenureYears * 12;
+    const n = Math.min(tenureYears, 100) * 12;                 // pow() of a typed 1e12 months is NaN
     if (!(n > 0) || !(principal > 0)) return 0;          // a blank or zero box has no EMI (it used to be NaN / Infinity)
     if (r === 0) return Math.round(principal / n);
     return Math.round(principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1));
@@ -42,6 +43,8 @@ window.FinosHomeLoan = (function () {
 
   /* ── Amortisation schedule ─────────────────────────────────────── */
   function _amortise(principal, annualRate, tenureYears) {
+    annualRate = Math.min(annualRate, 100);                   // a typed 1e12% overflows to NaN
+    tenureYears = Math.min(Number(tenureYears) || 0, 100);   // the loop below runs once per year: a typed 1e12 froze the tab
     const r   = annualRate / 100 / 12;
     const emi = _emi(principal, annualRate, tenureYears);
     let balance = principal;
@@ -49,26 +52,30 @@ window.FinosHomeLoan = (function () {
     let totalInterest = 0, totalPrincipal = 0;
     const years = tenureYears;
 
+    let paid = 0;
     for (let y = 0; y < years; y++) {
       let yInt = 0, yPrin = 0;
       for (let m = 0; m < 12; m++) {
         if (balance <= 0) break;
         const intPart  = balance * r;
-        const prinPart = Math.min(emi - intPart, balance);
+        const prinPart = (y === years - 1 && m === 11) ? balance : Math.min(emi - intPart, balance);   // the last EMI clears the rounding
         yInt    += intPart;
         yPrin   += prinPart;
         balance -= prinPart;
+        paid++;
         totalInterest   += intPart;
         totalPrincipal  += prinPart;
       }
       yearly.push({ year: y + 1, interest: Math.round(yInt), principal: Math.round(yPrin), balance: Math.max(0, Math.round(balance)) });
       if (balance <= 0) break;
     }
-    return { emi, yearly, totalInterest: Math.round(totalInterest), totalPrincipal: Math.round(totalPrincipal) };
+    return { emi, yearly, months: paid, totalInterest: Math.round(totalInterest), totalPrincipal: Math.round(totalPrincipal) };
   }
 
   /* ── Prepayment impact ─────────────────────────────────────────── */
   function _prepayImpact(principal, annualRate, tenureYears, prepayAmount, prepayYear) {
+    annualRate = Math.min(annualRate, 100);                   // a typed 1e12% overflows to NaN
+    tenureYears = Math.min(Number(tenureYears) || 0, 100);   // the loop below runs once per year: a typed 1e12 froze the tab
     const r   = annualRate / 100 / 12;
     const emi = _emi(principal, annualRate, tenureYears);
     let balance    = principal;
@@ -78,7 +85,7 @@ window.FinosHomeLoan = (function () {
 
     while (balance > 0 && months < tenureYears * 12 + 120) {
       const intPart  = balance * r;
-      const prinPart = Math.min(emi - intPart, balance);
+      const prinPart = months >= tenureYears * 12 - 1 ? balance : Math.min(emi - intPart, balance);   // same last EMI
       totalInt  += intPart;
       balance   -= prinPart;
       months++;
@@ -87,8 +94,9 @@ window.FinosHomeLoan = (function () {
         prepaid  = true;
       }
     }
-    const savedMonths  = tenureYears * 12 - months;
-    const savedInterest= Math.round(Math.max(0, _amortise(principal, annualRate, tenureYears).totalInterest - totalInt));
+    const base         = _amortise(principal, annualRate, tenureYears);
+    const savedMonths  = base.months - months;   // against the same rounded EMI, not the nominal tenure
+    const savedInterest= Math.round(Math.max(0, base.totalInterest - totalInt));
     return { newTenureMonths: months, savedMonths, savedInterest, newTotalInt: Math.round(totalInt) };
   }
 
@@ -111,6 +119,7 @@ window.FinosHomeLoan = (function () {
 
   /* ── Core compute ──────────────────────────────────────────────── */
   function _compute(p) {
+    p = Object.assign({}, p, { interestRate: Math.min(p.interestRate, 100), tenureYears: Math.min(p.tenureYears, 100) });
     const sched = _amortise(p.loanAmount, p.interestRate, p.tenureYears);
     const emi   = sched.emi;
     const monthlyIncome = p.monthlyIncome || (p.grossIncome / 12);
