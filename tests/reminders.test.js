@@ -81,3 +81,15 @@ test('budget events: lead 0, once-per-key (never repeats the same level in the m
   const m = R.message({ ...e, daysAway: 0 });
   assert.strictEqual(m.title, 'Budget: Food & Dining budget 92% used');
 });
+
+test('lent money with a date is announced; settled, undated and damaged rows are not', () => {
+  const ev = R.lendingEvents([{ person: 'Ravi', kind: 'lent', amount: 5000, date: '2026-01-02' }, { person: 'A', amount: 1, date: '2026-01-02', settled: true },
+    { person: 'B', amount: 1, date: '' }, null]);
+  assert.deepStrictEqual(ev.map((e) => e.title), ['Ravi owes you ₹5,000']);
+  assert.strictEqual(R.message(R.select(ev, '2026-01-01', {})[0]).title, 'Money: Ravi owes you ₹5,000 — tomorrow');
+});
+
+test('no figure in a lending reminder while amounts are hidden', () => {
+  const [e] = R.lendingEvents([{ person: 'Ravi', kind: 'borrowed', amount: 5000, date: '2026-01-02' }], true);
+  assert.strictEqual(e.title, 'You owe Ravi money');
+});
