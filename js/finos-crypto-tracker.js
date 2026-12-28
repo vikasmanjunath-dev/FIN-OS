@@ -117,10 +117,10 @@
         <div class="ct-price-grid">
           ${coins.map(sym => `
             <div class="ct-price-item">
-              <label class="ct-price-sym">${sym}</label>
-              <input type="number" class="ct-price-inp" id="ct-px-${sym}"
-                value="${prices[sym] || ''}" placeholder="price in ₹"
-                oninput="FinosCryptoTracker._onPriceInput('${sym}', this.value)">
+              <label class="ct-price-sym">${esc(sym)}</label>
+              <input type="number" class="ct-price-inp" id="ct-px-${esc(sym)}"
+                value="${esc(prices[sym] || '')}" placeholder="price in ₹"
+                data-sym="${esc(sym)}" oninput="FinosCryptoTracker._onPriceInput(this.dataset.sym, this.value)">
             </div>`).join('')}
         </div>
       </div>`;
@@ -144,7 +144,7 @@
     const sum = summarize(holdings, prices);
     const totalCost = sum.totalCost, totalValue = sum.totalValue, totalGain = sum.totalGain, pnlPct = sum.pnlPct, taxLiab = sum.tax;
 
-    let html = sum.unpriced.length ? `<div class="ct-empty" role="status" style="margin-bottom:12px;">Enter a current price for ${sum.unpriced.join(', ')} above. Coins without a price are left out of the value and gain, not counted as a loss.</div>` : '';
+    let html = sum.unpriced.length ? `<div class="ct-empty" role="status" style="margin-bottom:12px;">Enter a current price for ${esc(sum.unpriced.join(', '))} above. Coins without a price are left out of the value and gain, not counted as a loss.</div>` : '';
     html += `
       <div class="ct-summary-strip">
         <div class="ct-sum-item ct-sum-total">
@@ -186,7 +186,7 @@
           <div class="ct-hc-right">
             <div class="ct-hc-val">${px ? INR(val) : '—'}</div>
             ${tds > 0 ? `<div class="ct-hc-tds">1% TDS if sold: ${INR(tds)}</div>` : ''}
-            <button class="ct-del-btn" onclick="FinosCryptoTracker._delete('${h.id}')">🗑</button>
+            <button class="ct-del-btn" onclick="FinosCryptoTracker._delete('${String(h.id).replace(/[^\w.:-]/g, '')}')">🗑</button>
           </div>
         </div>`;
     });
