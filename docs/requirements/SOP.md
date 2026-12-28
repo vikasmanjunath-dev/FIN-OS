@@ -1,5 +1,7 @@
 # FIN-OS — Standard Operating Procedures (SOP)
 
+> Checked 2026-12-28: these names appear nowhere in the source code (documentation files excluded): `FINOS_PAGES`. Treat the parts that cite them as out of date.
+
 **Owner:** Vikas Manjunath | **Version:** 1.3 | **Date:** June 7, 2026
 
 ---
@@ -30,7 +32,7 @@
 
 **Pre-deploy checklist:**
 - [ ] No `localhost` hardcoded in HTML/JS that will run on Vercel — voice agent URLs correctly use `127.0.0.1` (connects to user's local machine from browser)
-- [ ] No `SUPABASE_SERVICE_ROLE_KEY` in any browser-visible file
+- [ ] No `SUPABASE_SERVICE_KEY` in any browser-visible file
 - [ ] Calculator folder names lowercase (Vercel/Linux is case-sensitive)
 - [ ] Calculator filenames match entries in `js/calculators.js` exactly
 - [ ] Anti-FOUC inline `<script>` present as **first child of `<head>`** on all new HTML pages
