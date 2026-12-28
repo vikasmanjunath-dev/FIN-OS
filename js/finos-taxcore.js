@@ -53,6 +53,16 @@
     return Math.round(tax * (1 + CESS));
   }
 
+  /* The smallest total of old-regime deductions (beyond the standard one) at which the old regime costs no more than the new. */
+  function breakEvenDeduction(gross) {
+    const income = clamp(gross), target = taxNew(income - 75000);
+    const costs = (d) => taxOld(income - 50000 - d);
+    let lo = 0, hi = Math.round(Math.max(0, income - 50000));
+    if (costs(0) <= target) return 0;
+    while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); if (costs(mid) <= target) hi = mid; else lo = mid; }
+    return hi;
+  }
+
   function best(newTaxable, oldTaxable) {
     const n = taxNew(newTaxable);
     const o = taxOld(oldTaxable);
@@ -125,5 +135,5 @@
     };
   }
 
-  return { taxNew, taxOld, best, savingsPlan, STD_NEW: 75000, STD_OLD: 50000, NEW_REBATE_LIMIT, OLD_REBATE_LIMIT, CESS };
+  return { taxNew, taxOld, breakEvenDeduction, best, savingsPlan, STD_NEW: 75000, STD_OLD: 50000, NEW_REBATE_LIMIT, OLD_REBATE_LIMIT, CESS };
 });
