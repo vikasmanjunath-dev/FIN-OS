@@ -88,10 +88,10 @@ test('a Sukanya account and a post-office deposit use their real term, not the w
     { id: 'f', type: 'post_td', principal: 50000, rate: 7.0, startDate: '2026-01-10', termMonths: 36 },
   ];
   const ev = app.collectEvents({ fd: entries as any }, new Date(NOW), 12);
-  const suk = ev.find(e => e.title.startsWith('Sukanya'));
+  const suk = ev.find(e => e.title.startsWith('Sukanya') && e.title.endsWith('Matures'));
   assert.ok(suk, 'sukanya matures in the list');
   assert.equal(suk!.date.slice(0, 4), '2041');                 // opened 2020, matures 21 years later
-  const td = ev.find(e => e.title.toLowerCase().includes('post'));
+  const td = ev.find(e => e.title.toLowerCase().includes('post') && e.title.endsWith('Matures'));   // not the 30 / 7 day notices
   assert.ok(td, 'post-office deposit is listed');
   assert.equal(td!.date, '2029-01-10');                        // 36 months from 10 Jan 2026
 });
