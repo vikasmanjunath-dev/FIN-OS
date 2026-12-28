@@ -1,0 +1,38 @@
+# Audit of the documentation suite (2026-12-25)
+Status: [x] done, [ ] open.
+
+- [x] 1. Checker: fail when root is missing or has no files
+- [x] 2. Checker: survive unreadable (offloaded) files and report them
+- [x] 3. Checker: ignore links and IDs inside inline code
+- [x] 4. Checker: decode %20 and <> links
+- [x] 5. Checker: verify #anchors
+- [x] 6. Checker: catch duplicate ID in the same file
+- [x] 7. Checker: warn when git diff fails instead of silently passing
+- [x] 8. Checker: error when --map file is missing
+- [x] 9. Checker: built-in secret patterns
+- [x] 10. Checker: strict headers and IDs for suite (DOC-) files, advisory for legacy
+- [x] 11. Checker: accept numbered headings as ID definitions
+- [x] 12. Checker: duplicate DOC number is an error
+- [x] 13. Checker: tests for every rule above
+- [x] 14. Generator: keep in tools/ (was in temp folder)
+- [x] 15. Generator: parse routes with AST, include methods and router prefixes
+- [x] 16. Generator: parse env reads with AST, include helper wrappers
+- [x] 17. Generator: parse tables from SQL, skip comments
+- [x] 18. Generator: --check mode to detect drift
+- [x] 19. Generator: tests
+- [x] 20. Regenerate ROUTES, TABLES, ENV_SWITCHES
+- [x] 21. Vague ports table removed (ports were not reliably mappable)
+- [x] 22. Verify every backticked path in suite docs exists
+- [x] 23. Verify every named test exists
+- [x] 24. Re-measure STATE counts (done 2026-12-27)
+- [ ] 25. Check licence register against manifests
+- [x] 26. Check AGPL claim against installed metadata
+- [ ] 27. Recheck threat model rows against code
+- [x] 28. Recheck live exposure by header
+- [x] 29. Add suite index rows for docs added by other sessions
+- [x] 30. Run checker, fix all suite errors
+- [x] 31. Run new tests
+- [x] 32. Run static audit
+- [x] 33. Update DOC_MAP for tools and new docs
+- [x] 34. Record results in STATE and run report
+- [ ] 35. Independent review of diff (self, hunk by hunk)
