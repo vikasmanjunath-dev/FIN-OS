@@ -142,5 +142,5 @@ const s = StyleSheet.create({
   price: { fontSize: 32, fontWeight: '800', color: Colors.textPrimary },
   chg: { fontSize: 14, fontWeight: '700', marginTop: 2, marginBottom: Spacing.sm },
   btn: { backgroundColor: Colors.cyan, borderRadius: 12, paddingVertical: 12, alignItems: 'center', marginTop: Spacing.sm },
-  btnTxt: { color: '#000', fontWeight: '900', fontSize: 14 },
+  btnTxt: { color: Colors.bg, fontWeight: '900', fontSize: 14 },
 });
