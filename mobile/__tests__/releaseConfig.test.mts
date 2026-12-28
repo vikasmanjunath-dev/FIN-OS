@@ -87,7 +87,7 @@ test('icon, splash, adaptive icon and notification icon files exist and are the 
   // Expo SDK 54+ rejects a top-level `splash`: the expo-splash-screen plugin is the only place it is set, so two splash colours cannot exist.
   assert.equal((app as any).splash, undefined, 'a top-level splash would be a second, possibly different, splash definition');
   assert.equal(app.android.adaptiveIcon.backgroundColor, splashPlug[1].backgroundColor, 'the launch screen and the icon background must be the same colour');
-  assert.equal(plug[1].color, '#00D4FF');
+  assert.equal(plug[1].color, '#B6FF3B');
 });
 
 test('permissions as the stores will see them: dangerous ones are blocked explicitly, iOS asks for no capability beyond Face ID', () => {
