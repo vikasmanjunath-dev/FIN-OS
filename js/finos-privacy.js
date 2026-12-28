@@ -29,13 +29,13 @@
 
   const FLOWS = [
     { id: 'device', kind: 'device', hosts: [], title: 'Your FIN-OS data',
-      purpose: 'Everything you enter or import (income, expenses, goals, holdings, scores, notes) is kept in this browser\'s storage so the tools can work.',
+      purpose: 'Everything you enter or import (income, expenses, goals, holdings, scores, notes, money lent or borrowed, saved plans and, only if you tick it on the sign-in page, a masked copy of your email) is kept in this browser\'s storage so the tools can work.',
       sent: 'Nothing. It stays on this device until you export or delete it.', personal: true, optional: false,
       control: 'Export, encrypt with a passcode, back up or delete it from Settings → Data & Privacy.' },
 
     { id: 'account', kind: 'account', hosts: ['supabase.co'], title: 'Sign-in and account sync (Supabase)',
       purpose: 'Lets you sign in and keep a profile, transactions, holdings and goals on a server so they follow you across devices.',
-      sent: 'Your email and password (to sign in), and the profile, transaction, holding, goal and context records you choose to sync. If you switch on “Count my money actions”, also a weekly count of them.', personal: true, optional: true,
+      sent: 'Your email and password (to sign in). While you are signed in, FIN-OS also copies what it saves for you to your account: profile, transaction, holding, goal and context records, and other entries such as calculator numbers, saved scenarios, merchant rules and dividends. Your encrypted vault, consent choices, feedback log and saved chat sessions are not copied. If you switch on “Count my money actions”, also a weekly count of them.', personal: true, optional: true,
       control: 'Use FIN-OS without signing in and nothing is sent. You can delete your account from Settings.' },
 
     { id: 'ai', kind: 'local', hosts: ['localhost', '127.0.0.1', '[::1]'], title: 'AI features on your own computer',
@@ -145,9 +145,12 @@
       if (!known(id)) return false;
       const all = store.read();
       all[id] = { granted: granted === true, at: new Date().toISOString(), v: VERSION };
+      all._log = (Array.isArray(all._log) ? all._log : []).concat({ id, granted: granted === true, at: all[id].at }).slice(-50);
       return store.write(all);
     },
     all() { return PURPOSES.map((p) => { const r = store.read()[p.id]; return { id: p.id, title: p.title, detail: p.detail, granted: consent.get(p.id), at: r ? r.at : null }; }); },
+    /** Every change made on this device, newest first (last 50). */
+    history() { const log = store.read()._log; return (Array.isArray(log) ? log : []).filter((r) => r && known(r.id)).slice().reverse().map((r) => ({ title: PURPOSES.find((p) => p.id === r.id).title, granted: r.granted === true, at: r.at })); },
     withdrawAll() { PURPOSES.forEach((p) => consent.set(p.id, false)); return true; },
   };
 
