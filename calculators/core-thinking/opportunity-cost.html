@@ -384,8 +384,8 @@ const chart = new Chart(ctx, {
 // Calculate
 function calculate() {
   const amount = +spentNum.value;
-  const rate = +returnsNum.value / 100;
-  const time = +yearsNum.value;
+  const rate = Math.min(+returnsNum.value, 100) / 100;   // a typed 1e12 would print ₹∞
+  const time = Math.min(+yearsNum.value, 100);
 
   // Future value if invested
   const futureValue = Math.round(amount * Math.pow(1 + rate, time));
