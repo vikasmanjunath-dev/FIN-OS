@@ -382,3 +382,14 @@ test('whatIf: invalid answers are reported, not scored', () => {
   assert.strictEqual(M.whatIf({}, { cashAdd: 1 }).ok, false);
   assert.strictEqual(M.whatIf(null).ok, false);
 });
+
+test('changes: per-pillar deltas since an earlier month add up to the score change', () => {
+  let h = M.appendHistory([], { date: '2026-11-03', score: 50, points: { a: 10.4, b: 19.8, c: 19.8 } });
+  assert.strictEqual(M.changes(h), null);                                        // first month: nothing to compare
+  h = M.appendHistory(h, { date: '2026-12-02', score: 53, points: { a: 11.8, b: 21.2, c: 19.8 } });
+  const c = M.changes(h);
+  assert.deepStrictEqual([c.since, c.delta], ['2026-11-03', 3]);
+  assert.strictEqual(c.rows.reduce((s, r) => s + r.delta, 0), 3);
+  for (let d = 1; d <= 30; d++) h = M.appendHistory(h, { date: '2027-01-' + String(d).padStart(2, '0'), score: 53, points: { a: 1 } });
+  assert.ok(h.some((x) => x.date === '2026-12-02'), 'the last check-in of an earlier month is kept');
+});
