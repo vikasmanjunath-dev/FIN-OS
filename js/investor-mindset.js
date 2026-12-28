@@ -5,10 +5,14 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // Without the animation library the page still works: nothing is hidden waiting for it.
+    const noop = { to: () => {}, from: () => {}, fromTo: () => {}, set: () => {}, registerPlugin: () => {}, timeline: () => noop, utils: { toArray: () => [] } };
+    const gsap = window.gsap || noop, ScrollTrigger = window.ScrollTrigger || { defaults: () => {}, create: () => {}, refresh: () => {} };
+
     // --- 1. THREE.JS HERO BACKGROUND (Neural / Particle Network) ---
     const initThreeJS = () => {
         const canvas = document.getElementById('heroCanvas');
-        if (!canvas) return;
+        if (!canvas || !window.THREE) return;       // decoration only: skipped when the library cannot load
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
