@@ -1,5 +1,7 @@
 # FIN-OS Voice Agent — WebSocket Protocol
 
+> Checked 2026-12-28: sections that described code no longer present are marked "Removed" below. Other mentions of those names are out of date.
+
 > Version: 1.4 | Date: June 10, 2026  
 > `ws://127.0.0.1:8765` (plain WebSocket, local-only) · Server: `voiceagent/agent.py`
 
@@ -294,7 +296,7 @@ Sent when audio processing begins (after receiving `audio_chunk`). Browser stops
 
 #### `user_transcript`
 
-STT result from faster-whisper. Displayed in chat as a user bubble. Also checked by `detectNavIntent()` in `voiceagent/index.html` — if a navigation intent is detected, `navigateTo()` is called instead of sending the transcript to the AI.
+STT result from faster-whisper. Displayed in chat as a user bubble.
 
 ```json
 { "type": "user_transcript", "text": "What is my win rate this month?" }
@@ -470,67 +472,15 @@ The browser shows the "🧠 MEMORY RESTORED" banner and pre-populates the profil
 
 ### `error`
 
-Sent when a non-recoverable error occurs.
-
-```json
-{
-  "type": "error",
-  "message": "Ollama connection refused — is Ollama running?",
-  "code": "OLLAMA_DOWN"
-}
-```
-
-**Error codes:**
-- `OLLAMA_DOWN` — Ollama process not running or model not pulled
-- `STT_FAILED` — Whisper failed to process audio
-- `MEMORY_LOAD_FAILED` — Supabase read error on connect
-- `MEMORY_SAVE_FAILED` — Supabase write error on disconnect
-- `AUDIO_DECODE_FAILED` — TTS failed to generate audio
-
----
+Removed 2026-12-28: `voiceagent/agent.py` sends no `error` frame with these codes.
 
 ## NEW: `finos_navigate` — Navigation postMessage (voiceagent iframe → parent page)
 
-This is **not** a WebSocket message. It is a `window.postMessage` event sent by `voiceagent/index.html` to its parent frame (`finos-widget.js`) when a navigation intent is detected.
+Removed 2026-12-28: no code sends `finos_navigate`. `js/finos-widget.js` still listens for it.
 
-### Outgoing from `voiceagent/index.html`
+## Other frame types the agent sends
 
-Sent by `navigateTo(page)` inside `voiceagent/index.html` after showing the navigation bubble:
-
-```javascript
-window.parent.postMessage(
-    { type: 'finos_navigate', url: '/html/portfolio-analyser.html', label: 'Portfolio Analyser' },
-    '*'
-);
-```
-
-- `type` — always `'finos_navigate'`
-- `url` — relative URL from `FINOS_PAGES` array (e.g. `/html/portfolio-analyser.html`, `/calculators/sip-calculator/index.html`)
-- `label` — human-readable page name for logging / display
-
-The message is posted 200ms after the navigation bubble appears.
-
-### Received by `finos-widget.js` in the parent page
-
-`finos-widget.js` listens for this message:
-
-```javascript
-window.addEventListener('message', function(e) {
-    if (e.data && e.data.type === 'finos_navigate') {
-        closeWidget();
-        setTimeout(function() {
-            window.location.href = e.data.url;
-        }, 240);
-    }
-});
-```
-
-Flow:
-1. `closeWidget()` — hides the widget iframe immediately
-2. 240ms delay — allows the close animation to complete
-3. `window.location.href = e.data.url` — navigates the parent page to the new URL
-
----
+Found in `voiceagent/agent.py` on 2026-12-28 and not described above; payloads not documented here: `behavioral_analysis_result`, `calc_result`, `context_ack`, `dashboard_brief_result`, `detected_lang`, `memories`, `memory_restored`, `personalize_content_result`, `proactive_brief`, `tool_result`, `tts_lang_changed`, `wake_detected`, `wake_word_state`.
 
 ## Timing and Latency
 
