@@ -113,7 +113,7 @@ async function sha256(str) {
 
 /* ── REST helpers (no SDK needed) ───────────────────────────── */
 function base(path) {
-  return fetch(`${cfg().url}/rest/v1/${path}`, {
+  return fetch(`${cfg().url}/rest/v1/${path}`, { signal: AbortSignal.timeout(30000),
     headers: {
       'apikey':        cfg().key,
       'Authorization': `Bearer ${cfg().key}`,
@@ -124,7 +124,7 @@ function base(path) {
 }
 
 function rest(method, path, body) {
-  return fetch(`${cfg().url}/rest/v1/${path}`, {
+  return fetch(`${cfg().url}/rest/v1/${path}`, { signal: AbortSignal.timeout(30000),
     method,
     headers: {
       'apikey':        cfg().key,
@@ -156,7 +156,7 @@ async function pullKey(key) {
   try {
     const r = await fetch(
       `${cfg().url}/rest/v1/tb_data?vault_id=eq.${_vaultId}&key=eq.${key}&select=value`,
-      { headers: { 'apikey': cfg().key, 'Authorization': `Bearer ${cfg().key}` } }
+      { signal: AbortSignal.timeout(30000), headers: { 'apikey': cfg().key, 'Authorization': `Bearer ${cfg().key}` } }
     );
     if (!r.ok) return null;
     const rows = await r.json();
@@ -170,7 +170,7 @@ async function pullAll() {
   try {
     const r = await fetch(
       `${cfg().url}/rest/v1/tb_data?vault_id=eq.${_vaultId}&select=key,value,updated_at`,
-      { headers: { 'apikey': cfg().key, 'Authorization': `Bearer ${cfg().key}` } }
+      { signal: AbortSignal.timeout(30000), headers: { 'apikey': cfg().key, 'Authorization': `Bearer ${cfg().key}` } }
     );
     if (!r.ok) return null;
     return await r.json(); // [{key, value, updated_at}]
@@ -506,7 +506,7 @@ function buildLoginScreen() {
           </div>
           <div style="font-size:12px;color:var(--text3);margin-bottom:4px;line-height:1.6">
             Free Supabase project needed for sync. Takes 3 minutes.
-            <a href="https://supabase.com" target="_blank"
+            <a href="https://supabase.com" target="_blank" rel="noopener"
               style="color:#00ffa3;text-decoration:none">supabase.com →</a>
           </div>
 
@@ -519,7 +519,7 @@ function buildLoginScreen() {
             <div style="background:var(--bg4);border-radius:8px;padding:12px;
               margin-top:8px;font-size:11px;color:var(--text2);line-height:1.8">
               <strong style="color:var(--text)">1.</strong> Go to
-              <a href="https://supabase.com" target="_blank" style="color:#00ffa3">supabase.com</a>
+              <a href="https://supabase.com" target="_blank" rel="noopener" style="color:#00ffa3">supabase.com</a>
               → New project → choose any name<br>
               <strong style="color:var(--text)">2.</strong> Settings → API →
               copy <em>Project URL</em> and <em>anon/public key</em><br>
@@ -667,7 +667,7 @@ window._syncSaveConfig = async function () {
   if (btn) { btn.textContent = 'Testing…'; btn.disabled = true; }
 
   try {
-    const r = await fetch(`${url}/rest/v1/tb_data?limit=1`, {
+    const r = await fetch(`${url}/rest/v1/tb_data?limit=1`, { signal: AbortSignal.timeout(30000),
       headers: { 'apikey': key, 'Authorization': `Bearer ${key}` }
     });
     if (!r.ok && r.status !== 406) { // 406 = empty result, that's fine
@@ -740,9 +740,9 @@ async function _doConnect(phoneRaw) {
         // Best-effort delete old vault (non-critical if it fails)
         try {
           await fetch(`${cfg().url}/rest/v1/tb_data?vault_id=eq.${oldHash}`,
-            { method: 'DELETE', headers: { 'apikey': cfg().key, 'Authorization': `Bearer ${cfg().key}`, 'Prefer': 'return=minimal' } });
+            { signal: AbortSignal.timeout(30000), method: 'DELETE', headers: { 'apikey': cfg().key, 'Authorization': `Bearer ${cfg().key}`, 'Prefer': 'return=minimal' } });
           await fetch(`${cfg().url}/rest/v1/tb_vaults?vault_id=eq.${oldHash}`,
-            { method: 'DELETE', headers: { 'apikey': cfg().key, 'Authorization': `Bearer ${cfg().key}`, 'Prefer': 'return=minimal' } });
+            { signal: AbortSignal.timeout(30000), method: 'DELETE', headers: { 'apikey': cfg().key, 'Authorization': `Bearer ${cfg().key}`, 'Prefer': 'return=minimal' } });
         } catch { /* non-critical */ }
         toast('🔒 Vault upgraded to PBKDF2 security');
       }
