@@ -32,7 +32,7 @@
   {
    "blocks": [
     {
-     "line": 147,
+     "line": 148,
      "t": "p",
      "text": "Confusion creates fear. Clarity creates calm."
     }
@@ -43,7 +43,7 @@
    "blocks": [
     {
      "level": 3,
-     "line": 170,
+     "line": 171,
      "t": "h",
      "text": "Income"
     },
@@ -53,12 +53,12 @@
       "Bonus",
       "Side Hustle"
      ],
-     "line": 177,
+     "line": 178,
      "t": "ul"
     },
     {
      "level": 3,
-     "line": 189,
+     "line": 190,
      "t": "h",
      "text": "Expenses"
     },
@@ -68,121 +68,121 @@
       "Variable (Food)",
       "Invisible (Subs)"
      ],
-     "line": 191,
+     "line": 192,
      "t": "ul"
     }
    ],
    "heading": "Income vs Outflow",
-   "line": 170
+   "line": 171
   },
   {
    "blocks": [
     {
      "level": 4,
-     "line": 207,
+     "line": 208,
      "t": "h",
      "text": "✅ ASSETS (Friends)"
     },
     {
-     "line": 210,
+     "line": 211,
      "t": "p",
      "text": "Things that put money IN your pocket."
     },
     {
-     "line": 212,
+     "line": 213,
      "t": "p",
      "text": "📈 Equity 🏠 Real Estate (Rented) 🥇 Gold"
     },
     {
      "level": 4,
-     "line": 220,
+     "line": 221,
      "t": "h",
      "text": "❌ LIABILITIES (Enemies)"
     },
     {
-     "line": 223,
+     "line": 224,
      "t": "p",
      "text": "Things that take money OUT of your pocket."
     },
     {
-     "line": 225,
+     "line": 226,
      "t": "p",
      "text": "🚗 Car Loan 💳 Credit Card 📱 iPhone EMI"
     }
    ],
    "heading": "What You Own vs What You Owe",
-   "line": 202
+   "line": 203
   },
   {
    "blocks": [
     {
-     "line": 260,
+     "line": 261,
      "t": "p",
      "text": "Don't jump to Step 5 (Investing) before fixing Step 3 (Emergency Fund)."
     },
     {
      "level": 3,
-     "line": 267,
+     "line": 268,
      "t": "h",
      "text": "Income Clarity"
     },
     {
-     "line": 271,
+     "line": 272,
      "t": "p",
      "text": "Know exactly what hits your bank account vs what is \"CTC\"."
     },
     {
-     "line": 272,
+     "line": 273,
      "t": "p",
      "text": "Rule: You cannot manage what you do not measure."
     },
     {
      "level": 3,
-     "line": 279,
+     "line": 280,
      "t": "h",
      "text": "Expense Control"
     },
     {
-     "line": 283,
+     "line": 284,
      "t": "p",
      "text": "The Leak: \"Chalta Hai\" spending on weekends."
     },
     {
-     "line": 284,
+     "line": 285,
      "t": "p",
      "text": "The Fix: Track \"Needs\" vs \"Wants\" for 30 days. Kill 2 subscriptions you don't use."
     },
     {
      "kind": "fact",
-     "line": 285,
+     "line": 286,
      "t": "callout",
      "text": "Target: Save at least 20% of Income.",
      "title": ""
     },
     {
      "level": 3,
-     "line": 292,
+     "line": 293,
      "t": "h",
      "text": "Emergency Fund"
     },
     {
-     "line": 296,
+     "line": 297,
      "t": "p",
      "text": "Before buying stocks, keep 6 Months of Expenses in a Liquid Fund/FD."
     },
     {
-     "line": 297,
+     "line": 298,
      "t": "p",
      "text": "Why? So you don't sell your investments when life hits you."
     },
     {
      "level": 3,
-     "line": 304,
+     "line": 305,
      "t": "h",
      "text": "Insurance (Protection)"
     },
     {
-     "line": 308,
+     "line": 309,
      "needsReview": true,
      "reviewReasons": [
       "clarity-cover"
@@ -191,7 +191,7 @@
      "text": "Health: 5L Base + 20L Super Top-up."
     },
     {
-     "line": 309,
+     "line": 310,
      "needsReview": true,
      "reviewReasons": [
       "clarity-cover"
@@ -201,12 +201,12 @@
     },
     {
      "level": 3,
-     "line": 316,
+     "line": 317,
      "t": "h",
      "text": "Investing (Growth)"
     },
     {
-     "line": 320,
+     "line": 321,
      "t": "p",
      "text": "Now you are ready to beat inflation."
     },
@@ -216,28 +216,28 @@
       "Buy Gold (SGB).",
       "Explore Stocks."
      ],
-     "line": 322,
+     "line": 323,
      "t": "ul"
     }
    ],
    "heading": "Your Financial Order of Operations",
-   "line": 259
+   "line": 260
   },
   {
    "blocks": [
     {
-     "line": 334,
+     "line": 335,
      "t": "p",
      "text": "> Once you see your money clearly,"
     },
     {
-     "line": 335,
+     "line": 336,
      "t": "p",
      "text": "> Decisions stop being scary."
     }
    ],
    "heading": "System Message",
-   "line": 333
+   "line": 334
   }
  ],
  "source": "html/clarity.html",
