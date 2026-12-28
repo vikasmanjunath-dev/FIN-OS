@@ -91,7 +91,7 @@ export default function GoalOptimizerScreen() {
               <Big label="SIP NEEDED" value={inr(g.sipNeeded)} color={Colors.cyan} small />
             </View>
             <Bar pct={Math.min(100, g.progress)} color={g.onTrack ? Colors.teal : Colors.gold} />
-            <Text style={[Typography.caption, { marginTop: 6 }]}>{`${g.onTrack ? 'On track' : 'Behind where you would like to be'} · assumes ${(g.annualR * 100).toFixed(1)}% a year`}</Text>
+            <Text style={[Typography.caption, { marginTop: 6 }]}>{`${g.status.text} · assumes ${(g.annualR * 100).toFixed(1)}% a year`}</Text>
           </Card>
         );
       })}
