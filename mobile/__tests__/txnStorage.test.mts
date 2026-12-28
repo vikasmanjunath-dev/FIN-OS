@@ -55,3 +55,29 @@ test('two quick imports cannot lose each other (serialised read-modify-write)', 
   assert.equal(a.added + b.added, 10);
   assert.equal(JSON.parse((await AsyncStorage.getItem('finos_transactions'))!).length, 10);
 });
+
+test('a deleted entry can be put back exactly, website fields and position included', async () => {
+  const before = [
+    { id: 'a', date: '2026-09-01', amount: 900, type: 'expense', category: 'Food & Dining', splits: [{ category: 'Food & Dining', amount: 600 }, { category: 'Groceries', amount: 300 }] },
+    { id: 'b', date: '2026-09-02', amount: 50, type: 'expense', category: 'Transport', webOnly: 1 },
+  ];
+  await AsyncStorage.setItem('finos_transactions', JSON.stringify(before));
+  const gone = await txn.removeTransaction('a');
+  assert.ok(gone);
+  assert.equal(await txn.removeTransaction('a'), null);
+  await txn.restoreTransaction(gone!);
+  await txn.restoreTransaction(gone!);                                       // a double tap adds it once
+  assert.deepEqual(JSON.parse((await AsyncStorage.getItem('finos_transactions'))!), before);
+});
+
+test('a split is saved in the website field, refused when it does not add up, and can be removed', async () => {
+  await AsyncStorage.setItem('finos_transactions', JSON.stringify([{ id: 'a', date: '2026-09-01', amount: 900, type: 'expense', category: 'Food & Dining', webOnly: 1 }]));
+  const parts = [{ category: 'Food & Dining', amount: 600 }, { category: 'Groceries', amount: 300 }];
+  assert.equal(await txn.setSplits('a', [parts[0], { category: 'Groceries', amount: 100 }]), false);
+  assert.equal(await txn.setSplits('a', parts), true);
+  let raw = JSON.parse((await AsyncStorage.getItem('finos_transactions'))!);
+  assert.deepEqual([raw[0].splits, raw[0].webOnly], [parts, 1]);
+  assert.equal(await txn.setSplits('a', null), true);
+  raw = JSON.parse((await AsyncStorage.getItem('finos_transactions'))!);
+  assert.equal('splits' in raw[0], false);
+});
