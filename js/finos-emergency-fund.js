@@ -13,7 +13,7 @@ window.FinosEmergencyFund = (function () {
   'use strict';
 
   const gs  = k => parseFloat(localStorage.getItem(k)) || 0;
-  const ss  = (k, v) => localStorage.setItem(k, v);
+  const ss  = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage full: pwa-init warns */ } };
   const gss = k => localStorage.getItem(k) || '';
   const INR = v => '₹' + Math.abs(Math.round(v)).toLocaleString('en-IN');
 
