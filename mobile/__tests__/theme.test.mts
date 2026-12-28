@@ -2,15 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lightColor, lightStyle, contrast, LIGHT_BG, LIGHT_SURFACE } from '../lib/themeCore.ts';
-import { Colors } from '../constants/theme.ts';
+import { Brand, Colors } from '../constants/theme.ts';
 
 test('the palette tokens map to their light values', () => {
-  assert.equal(lightColor(Colors.bg), '#F4F6FA');
+  assert.equal(lightColor(Colors.bg), '#F6F8FD');
   assert.equal(lightColor(Colors.surface), '#FFFFFF');
-  assert.equal(lightColor(Colors.textPrimary), '#0F172A');
-  assert.equal(lightColor(Colors.cyan), '#075985');
-  assert.equal(lightColor(Colors.border), 'rgba(15,23,42,0.10)');
-  assert.equal(lightColor(Colors.overlay), 'rgba(15,23,42,0.04)');
+  assert.equal(lightColor(Colors.textPrimary), '#0B1530');
+  assert.equal(lightColor(Colors.cyan), '#3F6D00');
+  assert.equal(lightColor(Colors.border), 'rgba(15,23,42,0.11)');
+  assert.equal(lightColor(Colors.overlay), 'rgba(15,23,42,0.05)');
 });
 
 test('every text colour in the palette is readable on the light page and on a white card (WCAG AA, 4.5:1)', () => {
@@ -26,9 +26,9 @@ test('every text colour in the palette is readable on the light page and on a wh
 
 test('white overlays become dark overlays and keep their alpha; accents with alpha keep alpha and take the darker accent', () => {
   assert.equal(lightColor('rgba(255,255,255,0.08)'), 'rgba(15,23,42,0.08)');
-  assert.equal(lightColor('rgba(0,212,255,0.25)'), 'rgba(7,89,133,0.25)');
-  assert.equal(lightColor('rgba(240, 165, 0, 0.12)'), 'rgba(146,64,14,0.12)');
-  assert.equal(lightColor('#22D3A630'), 'rgba(6,95,70,0.188)');                 // colour + '30' (an eight-digit hex)
+  assert.equal(lightColor('rgba(182,255,59,0.25)'), 'rgba(63,109,0,0.25)');
+  assert.equal(lightColor('rgba(255, 194, 75, 0.12)'), 'rgba(138,75,0,0.12)');
+  assert.equal(lightColor('#3DDC9730'), 'rgba(6,96,70,0.188)');                 // colour + '30' (an eight-digit hex)
 });
 
 test('solid white stays (knobs, text on a fill); solid black text becomes white; scrims and shadows and transparent are untouched', () => {
@@ -50,8 +50,8 @@ test('unknown bright colours are darkened, unknown dark ones are left', () => {
 test('lightStyle maps only colour keys and returns the same object when nothing changes', () => {
   const s = { backgroundColor: Colors.surface, color: Colors.textPrimary, padding: 8, borderColor: Colors.border };
   const m = lightStyle(s);
-  assert.deepEqual(m, { backgroundColor: '#FFFFFF', color: '#0F172A', padding: 8, borderColor: 'rgba(15,23,42,0.10)' });
-  assert.equal(s.backgroundColor, '#0D1117');                                      // input not mutated
+  assert.deepEqual(m, { backgroundColor: '#FFFFFF', color: '#0B1530', padding: 8, borderColor: 'rgba(15,23,42,0.11)' });
+  assert.equal(s.backgroundColor, '#0B1531');                                      // input not mutated
   const plain = { padding: 4, color: '#334155' };
   assert.equal(lightStyle(plain), plain);
 });
@@ -78,4 +78,9 @@ test('accent text stays readable on its own 15% tint (the badges, chips and card
       assert.ok(contrast(light, tint) >= 4.5, `${a} -> ${light} on its tint over ${bg}: ${contrast(light, tint).toFixed(2)}`);
     }
   }
+});
+
+test('the lime score block is drawn the same in both themes, and its text is readable', () => {
+  for (const c of [Brand.lime, Brand.ink, Brand.edge, Brand.track]) assert.equal(lightColor(c), c);
+  assert.ok(contrast(Brand.ink, Brand.lime) >= 7);
 });
