@@ -189,6 +189,14 @@ Consequence: signed-out users lose cloud chat. Revisit: activation drop attribut
 | Merge during release | 1 | 2 | 4 | 2.2 |
 Owner chose continue over the higher score. Merge timing [A]: after 2027-02-17. Owner review hours come from the 16 h spare. Revisit: a release milestone slips >20% → park.
 
+**D-106 saved and server text is untrusted** (needed: storage, imports, replies reached innerHTML). Options: escape at every print · neutralise at the reader · framework rewrite. Pick: escape at print, plus neutralise at shared readers where one module prints in dozens of places (Arya panel, market pages). Consequence: `<>` show as look-alikes there. Guard: `tests/injection_sweep.py`. Revisit: with one shared render helper (T-619).
+
+**D-107 derived, not stored, for new money features** (F-001 carry, F-005 pace, F-008 change). Computed from history on read, so re-saves cannot double count. Cost: editing a limit also changes past carry. Revisit if history passes 12 months of use.
+
+**D-108 shareable inputs live after `#`** (F-011): never sent to a server; numbers only, bounded by field max.
+
+**D-109 M0 exit moves to 01-06** (owner, 2026-12-28; T-003/T-005 not yet done). Cost: the exposed files and public `profiles` rows stay readable up to a week longer. Revisit: 01-06, or at once if `/voiceagent/.finos_key.pem` or `profiles` shows misuse.
+
 ## Risks (P×I, 1–5)
 | ID | Risk | P×I | Mitigation | Owner | Trigger |
 |---|---|---|---|---|---|
@@ -203,7 +211,7 @@ Owner chose continue over the higher score. Merge timing [A]: after 2027-02-17. 
 | R-009 | uncommitted work lost (repo git calls take minutes [F]) | 3×4=12 | T-007; move repo off synced Desktop [A] | owner | now |
 | R-010 | Supabase free project paused | 3×3=9 | probe keeps watch | builder | probe fails |
 | R-011 | redesign branch `wt-design` competes with freeze, breaks UI tests late | 3×3=9 | D-105: separate worktree, merge after launch, review hours ≤16 h | owner | milestone slip >20% or early merge |
-| R-012 | [F] disk 99% full; iCloud eviction breaks tests and stalls git | 5×3=15 | free ≥30 GB or move repo off synced Desktop | owner | any read timeout |
+| R-012 | [F] disk was 99% full (35 GiB free 12-28); iCloud eviction breaks tests and stalls git | 5×3=15 | free ≥30 GB or move repo off synced Desktop | owner | any read timeout |
 
 ## Pre-mortem (dead by 2027-06)
 "No one returned": no weekly trigger → reminders exist; measure W4 (KR3.4). "Trust broke": leak/wrong tax → R-001/2/6. "Founder stalled": review queues → D-103, fallback T-305. Second-order: sign-in for chat lowers activation (D-104 revisit); freeze idles agents → they take test/defect tasks only.
@@ -223,3 +231,11 @@ Owner chose continue over the higher score. Merge timing [A]: after 2027-02-17. 
 Operator legal name (01-06) · counsel or self-publish with risk (01-06) · Vercel Hobby terms once revenue (03-31) · keep public relays in CSP (01-27).
 
 **Glossary:** RLS row-level security · WAMA weekly active money-action users · TH threat · PWA installable web app · SML small on-device models.
+
+### Risk additions (2026-12-27, from agents/BUGS.md and reviews)
+| ID | Risk | P×I | Mitigation | Owner | Trigger |
+|---|---|---|---|---|---|
+| R-015 | voice page and service share a folder; secrets served locally (A3-003) | 3×5=15 | split folders before any deploy | owner | deploy |
+| R-013 | page-weight budget exceeded (A3-018: dashboard 718/696 KB, sip 294/270) after 35+ features | 4×3=12 | lazy-load; do not raise budget | builder | gate run |
+| R-014 | ≥5 sessions on one uncommitted tree; a bad write is unrecoverable | 4×5=20 | commit now (owner) | owner | any conflict |
+| R-016 | [R] pre-mortem: tree lost or never committed; ~100 features unreviewed by any user; launch blocked on owner tasks while agents add scope | 4×5=20 | commit, then freeze features at M2 entry; 5 real users before 01-27 | owner | no commit by 01-06 |
