@@ -3,7 +3,7 @@
 <head>
 <script src="../js/finos-vault-boot.js"></script>
 <script>
-(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
+(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
   <meta charset="UTF-8" />
   <meta name="description" content="Technical Analysis: The Pulse — reading charts, patterns and momentum without the jargon.">
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../css/components.css?v=2">
   <link rel="stylesheet" href="../css/theme.css?v=2">
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script><script src="../js/finos-a11y.js"></script>
 
   <style>
     /* =========================
@@ -262,8 +262,8 @@
 <style>/* Scripts add to this page after it appears. Keep what they push around unseen until then; the animation
    reveals it anyway if a script fails. */
 body:not([data-filled]) :is(.content-wrapper) { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
-@keyframes finos-reveal { to { visibility: visible; } }</style>
-<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+@keyframes finos-reveal { to { visibility: visible; } }</style><link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 
 <body>
@@ -689,5 +689,6 @@ body:not([data-filled]) :is(.content-wrapper) { visibility: hidden; animation: f
   <script src="../js/interactions.js" defer></script>
 <script src="../js/finos-learn-nav.js"></script>
 <script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
