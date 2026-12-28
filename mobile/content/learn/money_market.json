@@ -7,12 +7,12 @@
   {
    "blocks": [
     {
-     "line": 166,
+     "line": 167,
      "t": "p",
      "text": "Where money sleeps at night. Safe, boring, and absolutely critical."
     },
     {
-     "line": 170,
+     "line": 171,
      "t": "p",
      "text": "LEVEL 01: NOOB"
     }
@@ -22,37 +22,37 @@
   {
    "blocks": [
     {
-     "line": 172,
+     "line": 173,
      "t": "p",
      "text": "You sold a house. You have ₹1 Crore. You need it in 6 months to buy a new house. Where do you put it?"
     },
     {
      "kind": "note",
-     "line": 176,
+     "line": 177,
      "t": "callout",
      "text": "Savings-account rates and inflation vary over time. Compare the actual rate, access terms, fees, and tax treatment.\n✅ Money Market?\nMoney-market products have different yields, credit risks, price risks, and redemption terms. Do not treat a fund as risk-free or assume immediate access.",
      "title": "❌ Savings Account?"
     },
     {
      "kind": "note",
-     "line": 181,
+     "line": 182,
      "t": "callout",
      "text": "If money is earmarked for a known expense, first match the instrument’s maturity and withdrawal terms to the date you need the cash. A higher expected yield may come with credit, price, or access risk that matters more than the headline rate.",
      "title": "🗓️ Match the Parking Period"
     },
     {
-     "line": 185,
+     "line": 186,
      "t": "p",
      "text": "LEVEL 02: MECHANIC"
     }
    ],
    "heading": "The \"Parking Lot\" Theory",
-   "line": 171
+   "line": 172
   },
   {
    "blocks": [
     {
-     "line": 187,
+     "line": 188,
      "t": "p",
      "text": "This market is where Banks, Governments, and Giants borrow cash for 1 to 364 days."
     },
@@ -62,67 +62,67 @@
       "CP (Commercial Paper): Companies issue commercial paper for short-term funding. The investor faces issuer credit and liquidity risk; access and minimum investment depend on the instrument and venue.",
       "CD (Certificate of Deposit): Banks issue certificates of deposit under instrument-specific terms. Check issuer, maturity, credit and liquidity risks; deposits and certificates of deposit are not identical products."
      ],
-     "line": 190,
+     "line": 191,
      "t": "ul"
     },
     {
      "kind": "note",
-     "line": 195,
+     "line": 196,
      "t": "callout",
      "text": "A T-bill is a short-term government borrowing instrument. Commercial paper and certificates of deposit are issued by companies and banks, so their credit and liquidity risks differ. Identify the issuer before treating two short-term products as equivalent.",
      "title": "🧾 Read the Borrower"
     },
     {
-     "line": 199,
+     "line": 200,
      "t": "p",
      "text": "LEVEL 03: PRO"
     }
    ],
    "heading": "The Toolbox (T-Bills & CPs)",
-   "line": 186
+   "line": 187
   },
   {
    "blocks": [
     {
-     "line": 201,
+     "line": 202,
      "t": "p",
      "text": "A liquid fund invests in short-term debt and money-market instruments under its mandate. Its NAV can fluctuate and returns are not guaranteed."
     },
     {
      "level": 3,
-     "line": 205,
+     "line": 206,
      "t": "h",
      "text": "Insta-Redemption"
     },
     {
-     "line": 206,
+     "line": 207,
      "t": "p",
      "text": "Redemption timing and any instant-access facility depend on the scheme, platform, cut-off time, limits, and settlement rules. A liquid fund is not a bank savings account and does not promise a higher return."
     },
     {
      "kind": "note",
-     "line": 210,
+     "line": 211,
      "t": "callout",
      "text": "Fund redemption timing, cut-off times, settlement, and instant-access limits depend on the scheme and service. A fund’s portfolio value can fluctuate, and a straight-looking historical chart does not make the investment a bank deposit.",
      "title": "💧 Liquidity Is a Condition"
     },
     {
      "kind": "tip",
-     "line": 216,
+     "line": 217,
      "t": "callout",
      "text": "Tax treatment depends on the product, holding period, and current tax law. Check the latest official guidance before investing; do not choose a fund on an assumed tax advantage alone.\nStrategy: Arbitrage funds carry market, execution, liquidity, and return risk. Their suitability depends on your time horizon, access needs, costs, and current tax treatment.",
      "title": "☠️ GOD MODE: Arbitrage Funds"
     },
     {
      "kind": "note",
-     "line": 220,
+     "line": 221,
      "t": "callout",
      "text": "Confirm the investment horizon, access rules, credit quality, interest-rate exposure, expense ratio, and tax treatment. Compare the after-tax outcome and the chance of delayed access, not just the advertised or recent yield.",
      "title": "✅ Cash Parking Check"
     }
    ],
    "heading": "Liquid Funds (The Savings Account Killer)",
-   "line": 200
+   "line": 201
   }
  ],
  "source": "html/learn-money-market.html",
