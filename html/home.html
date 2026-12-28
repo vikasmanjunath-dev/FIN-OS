@@ -4,7 +4,7 @@
 <head>
 <script src="../js/finos-vault-boot.js"></script>
 <script>
-(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
+(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
   
   <meta charset="UTF-8" />
@@ -43,8 +43,9 @@
 body:not([data-filled]) #home-nudges ~ * { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
 @keyframes finos-reveal { to { visibility: visible; } }</style>
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
-<body>
+<body data-score-hero>
 
 <div class="app">
 
@@ -337,6 +338,16 @@ body:not([data-filled]) #home-nudges ~ * { visibility: hidden; animation: finos-
         </div>
 
 <script src="../js/home-focus.js"></script>
+<script>
+// After first render: the score engine is large and the hero is the only thing on this page that needs it.
+document.addEventListener('DOMContentLoaded', function () {
+  setTimeout(function () {
+    ['../js/finos-money-score.js', '../js/home-score.js'].forEach(function (src) {
+      var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s);
+    });
+  }, 0);
+});
+</script>
 
     </section>
     
@@ -613,7 +624,7 @@ body:not([data-filled]) #home-nudges ~ * { visibility: hidden; animation: finos-
   <script src="../js/pwa-init.js"></script>
   <script src="../js/finos-widget.js?v=11"></script>
   <script src="../js/finos-search.js?v=6"></script>
-  <script src="../js/finos-mobile.js" defer></script>
+  <script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { var s = document.createElement('script'); s.src = '../js/finos-mobile.js'; document.body.appendChild(s); }, 0); });</script>
 
 <style id="home-light-theme">
 /* Card links — remove anchor underline but keep all card styles */
