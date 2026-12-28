@@ -177,3 +177,9 @@ tests/smoke_pages.py
 tests/static_audit.py
 design/
 wireframes/
+js/finos-a11y.js
+TRACKER.md
+PLAN.md
+LOG.md
+BUGS.md
+tests/ui-behaviour.test.js
