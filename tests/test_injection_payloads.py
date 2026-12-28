@@ -1,7 +1,9 @@
 """T-212, T-213: HTML in an imported file or in a goal / subscription name shows as text and never runs."""
 import json
 import os
+import re
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -93,12 +95,14 @@ def test_saved_agent_runs_are_text(site):                             # T-214: t
 
 
 def test_goal_name_in_the_panel_snapshot_is_text(site):                 # T-231
-    ctx, pg = open_page(site, "home.html", {"finos_goals": [{"name": BAD, "target": 500000, "saved": 1000, "deadline": "2027-06-01"}]},
-                        until="domcontentloaded")
+    ctx, pg = open_page(site, "home.html", {}, until="domcontentloaded")
     pg.wait_for_function("window.AryaSidebar || document.querySelector('.finos-fab')")
+    # the panel's goals come from the signed-in cloud profile, so hand it that shape directly
+    pg.evaluate("name => { window.FINOS_USER_CONTEXT = {financial: {goals: [{name, target: 500000, progress: 2}]}}; }", BAD)
     pg.evaluate("window.AryaSidebar ? AryaSidebar.open() : document.querySelector('.finos-fab').click()")
-    pg.wait_for_function("(document.querySelector('.asp-snap-goal-name') || {}).textContent?.includes('x-inj')")
+    pg.wait_for_function("document.querySelector('.asp-snap-goal-name')")
     assert_inert(pg)
+    assert "x-inj" in pg.locator(".asp-snap-goal-name").first.inner_text()
     ctx.close()
 
 
@@ -120,4 +124,33 @@ def test_gold_holding_names_are_text(site):                           # T-236
         until="domcontentloaded")
     pg.wait_for_function("document.body.textContent.includes('x-inj')")
     assert_inert(pg)
+    ctx.close()
+
+
+def test_no_stored_value_becomes_markup_in_any_panel_tab(site):  # noqa: F811
+    """Seed every storage key the panel reads with markup, open each tab, expect no element from it."""
+    source = (Path(__file__).resolve().parents[1] / "js/arya-sidebar-panel.js").read_text()
+    keys = sorted(set(re.findall(r"""(?:get|getItem|safeJson|getJSON)\(\s*['"]((?:finos|arya)_\w+)['"]""", source)))
+    fields = "name title text content goal answer category symbol ticker note description label type date ts id merchant action msg summary".split()
+    lists = r"goals$|debts|transactions|history|memor|watchlist|holdings|portfolio$|bills|subscriptions|reminders|alerts|log|chat|insurance|fds?$|sips?$|assets|liabil"
+    store = {}
+    for key in keys:
+        bad = f'<img src=x-inj data-k="{key}" onerror="window.__inj=1">'
+        record = dict.fromkeys(fields, bad) | {"amount": 1000, "value": 1000, "target": 5000, "saved": 100, "progress": 2}
+        store[key] = [record] if re.search(lists, key) else record if re.search(r"context|profile|net_worth|streak|cache|data", key) else bad
+    ctx, pg = open_page(site, "home.html", store, until="domcontentloaded")
+    pg.route(lambda url: ":11434/" in url or ":8767/" in url, lambda route: route.fulfill(status=502, body="busy"))
+    pg.wait_for_function("window.AryaSidebar || document.querySelector('.finos-fab')")
+    pg.evaluate("window.AryaSidebar ? AryaSidebar.open() : document.querySelector('.finos-fab').click()")
+    pg.wait_for_function("window.AryaSidebar && document.getElementById('arya-sp-input')")
+    pg.wait_for_timeout(7000)
+    found = "[...new Set([...document.querySelectorAll('img[src=\"x-inj\"]')].map(i => i.dataset.k + ' in ' + i.parentElement.className))]"
+    sinks = set(pg.evaluate(found))
+    tabs = pg.evaluate("(window.__tabs = [...document.querySelectorAll('[class*=asp-] [data-view], [class*=asp-] [data-tab], .asp-tab, .asp-nav-btn')]).length")
+    assert tabs >= 5, "the panel's tabs were not found"
+    for index in range(tabs):
+        pg.evaluate("i => window.__tabs[i].click()", index)
+        pg.wait_for_timeout(700)
+        sinks |= set(pg.evaluate(found))
+    assert not sinks, sorted(sinks)
     ctx.close()
