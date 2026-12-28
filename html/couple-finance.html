@@ -3,7 +3,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
   <meta name="description" content="Joint finances for couples — income split, shared expense rules, combined goals, and a joint FIRE number.">
@@ -239,6 +239,7 @@
   <link rel="stylesheet" href="../css/interactions.css">
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
 <div class="app">
@@ -594,12 +595,13 @@ function esc(s) {
 }
 
 async function init() {
-  const { data: { session } } = await sb.auth.getSession();
+  const session = sb ? (await sb.auth.getSession()).data.session : null;   // no sign-in library: act signed out
   if (!session) {
     // B12 fix: show setup panel (visible by default) with a login notice injected into it
     const loginNotice = document.createElement('p');
     loginNotice.style.cssText = 'color:#f04444;font-size:.85rem;margin-top:12px;';
-    loginNotice.textContent = 'Please log in to FIN•OS to link with your partner.';
+    loginNotice.textContent = sb ? 'Please log in to FIN•OS to link with your partner.'
+      : 'The sign-in service did not load. Check your connection and reload.';
     document.querySelector('.setup-panel')?.appendChild(loginNotice);
     return;
   }
@@ -1048,5 +1050,6 @@ init();
   FinosDialogKeys(el, function (m) { return m.classList.contains('open'); }, function () { closeModal(id); });
 });
 </script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
