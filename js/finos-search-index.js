@@ -213,9 +213,11 @@ window.FinosSearchIndex = [
     { title:"RBI & You", desc:"How one RBI rate decision moves your EMI, your FD returns, and the market — in that order.", url:"../html/insight-rbi.html", cat:"Pages", tags:["rbi","you","insight"] },
     { title:"SIP Power", desc:"An illustrative comparison of two monthly SIP timelines. See how contribution duration and an assumed return affect…", url:"../html/insight-sip.html", cat:"Pages", tags:["sip","power","insight"] },
     { title:"Select Analysis Protocol", desc:"Pick your analysis protocol — fundamental or technical — before diving into the full toolkit.", url:"../html/learn-analysis.html", cat:"Learning", tags:["select","analysis","protocol","learn"] },
+    { title:"Lent and Borrowed", desc:"Udhaar tracker: money you lent or borrowed, kept on this device.", url:"../html/lent.html", cat:"Pages", tags:["lent","and","borrowed"] },
     { title:"DEEP DIVE VISUALIZER", desc:"The full institutional dossier on any stock — Altman Z-Score, Ichimoku Cloud, gamma exposure, dark pool volume, and…", url:"../html/market-visualizer.html", cat:"Pages", tags:["deep","dive","visualizer","market"] },
     { title:"AI Mindset Simulator", desc:"Market crashes, FOMO traps, life crises — immersive financial scenarios where Arya plays the market and you make the…", url:"../html/mindset-sim.html", cat:"Pages", tags:["mindset","simulator","sim"] },
     { title:"Money AI — Arya", desc:"Arya, your Money AI — ask anything about tax, SIPs, or markets and get a straight, Indian-context answer.", url:"../html/money-ai.html", cat:"Pages", tags:["money","arya"] },
+    { title:"Next 30 Days", desc:"Upcoming bills, EMIs, salary, subscriptions and udhaar due in the next 30 days.", url:"../html/next-30-days.html", cat:"Pages", tags:["next","days"] },
     { title:"Options Intelligence", desc:"Work through a call or put options view step by step. Educational, not advice.", url:"../html/options-intelligence.html", cat:"Pages", tags:["options","intelligence"] },
     { title:"QuantEdge Terminal", desc:"Market regime detection — mean reversion vs momentum, with the quant signals behind the call.", url:"../html/quantedge.html", cat:"Pages", tags:["quantedge","terminal"] },
     { title:"Money Reels", desc:"Money Reels — three short animated money lessons a day in English and Hindi, with a quick try-it moment and a…", url:"../html/reels.html", cat:"Pages", tags:["money","reels"] },
@@ -227,6 +229,7 @@ window.FinosSearchIndex = [
     { title:"Trady — AI Trading Brain", desc:"Trady — Your AI Trading Brain & Companion. Pattern recognition, live signals, chart analysis, and Trady AI for NSE/BSE.", url:"../html/trading-brain.html", cat:"Pages", tags:["trady","trading","brain"] },
     { title:"Emotion-Aware Trading Coach", desc:"30 seconds, 3 questions, before you trade — a real-time emotional clearance check to catch fear, greed and…", url:"../html/trading-coach.html", cat:"Pages", tags:["emotion","aware","trading","coach"] },
     { title:"The Fortress", desc:"You Are Not Wrong — a roadmap outcome for the safety-first saver archetype, one of three persona paths from your…", url:"../html/traditional-roadmap.html", cat:"Pages", tags:["the","fortress","traditional","roadmap"] },
+    { title:"Fund Fee Cost", desc:"What a mutual fund expense ratio costs you in rupees, per year and over time.", url:"../calculators/investment & wealth/fundfees.html", cat:"Calculators", tags:["fund","fee","cost","fundfees","investment","wealth"] },
     { title:"AI SIP Optimizer", desc:"AI SIP Optimizer — FIN-OS calculator", url:"../calculators/investment & wealth/sip-optimizer.html", cat:"Calculators", tags:["sip","optimizer","investment","wealth"] },
     /* AUTO-INDEX:END */
 ];
