@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { useTrackers } from '@/hooks/useTrackers';
 import { TrackerScreen, Card, SectionLabel, Bar, Stat, MoneyField, inr } from '@/components/TrackerUI';
 import { Colors, Spacing, Radii, Typography, Btn } from '@/constants/theme';
-import { CATEGORIES, suggestLimits } from '@/lib/budget';
+import { CATEGORIES, incomeAverage, suggestLimits } from '@/lib/budget';
 
 const STATE_COLOR = { ok: Colors.teal, warn: Colors.gold, over: Colors.red } as const;
 
@@ -25,7 +25,8 @@ export default function BudgetScreen() {
     if (v > 0) next[cat] = Math.round(v); else delete next[cat];
     save({ budgetLimits: next });
   };
-  const suggested = suggestLimits(data.transactions, b.income);
+  // with no income set, the average of what was actually logged stands in (irregular earners)
+  const suggested = suggestLimits(data.transactions, b.income || incomeAverage(data.transactions, 6)?.average || 0);
   const missing = Object.entries(suggested).filter(([c]) => !(c in limits));
   const rateColor = b.savingsRate >= 25 ? Colors.teal : b.savingsRate >= 15 ? Colors.gold : Colors.red;
   const hasFlow = b.known;
@@ -156,10 +157,10 @@ export default function BudgetScreen() {
 }
 
 const st = StyleSheet.create({
-  logCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(0,212,255,0.06)', borderWidth: 1, borderColor: 'rgba(0,212,255,0.25)', borderRadius: Radii.lg, padding: Spacing.md, marginBottom: Spacing.md },
+  logCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(182,255,59,0.06)', borderWidth: 1, borderColor: 'rgba(182,255,59,0.25)', borderRadius: Radii.lg, padding: Spacing.md, marginBottom: Spacing.md },
   logTitle: { ...Typography.body, fontWeight: '700', marginBottom: 2 },
   t30: { fontSize: 26, fontWeight: '900', color: Colors.gold, marginVertical: 4 },
-  useBtn: { ...Btn.base, backgroundColor: 'rgba(0,212,255,0.08)', borderWidth: 1, borderColor: 'rgba(0,212,255,0.4)', marginTop: Spacing.md },
+  useBtn: { ...Btn.base, backgroundColor: 'rgba(182,255,59,0.08)', borderWidth: 1, borderColor: 'rgba(182,255,59,0.4)', marginTop: Spacing.md },
   useTxt: { ...Btn.text, color: Colors.cyan },
   addLabel: { ...Typography.label, marginBottom: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
