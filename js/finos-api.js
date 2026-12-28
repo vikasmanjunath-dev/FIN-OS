@@ -203,6 +203,7 @@
     if (!ah.Authorization) throw new FinosApiError('alerts: sign in to use this', { code: 'signed_out', service: 'alerts' });
     const i = Object.assign({}, init);
     i.headers = Object.assign({}, i.headers, ah);
+    if (!i.signal) i.signal = AbortSignal.timeout(30000);
     return fetch(b + path, i);
   }
 
@@ -234,7 +235,7 @@
   async function health() {
     const gw = gatewayBase();
     if (gw) {
-      try { const r = await fetch(gw + '/health'); return await r.json(); } catch (_) { return { status: 'down', services: [] }; }
+      try { const r = await fetch(gw + '/health', { signal: AbortSignal.timeout(5000) }); return await r.json(); } catch (_) { return { status: 'down', services: [] }; }
     }
     const results = await Promise.all(Object.keys(SERVICES).map(async (name) => {
       const b = base(name);
