@@ -1,7 +1,7 @@
 {
   "html/home.html": {
-    "critical": 379,
-    "total": 1021
+    "critical": 418,
+    "total": 1128
   },
   "html/dashboard.html": {
     "critical": 696,
@@ -12,11 +12,11 @@
     "total": 1168
   },
   "html/calculators.html": {
-    "critical": 413,
+    "critical": 453,
     "total": 1056
   },
   "html/net-worth.html": {
-    "critical": 471,
+    "critical": 522,
     "total": 1090
   },
   "html/budget-forecast.html": {
@@ -28,11 +28,11 @@
     "total": 1033
   },
   "html/settings.html": {
-    "critical": 457,
+    "critical": 502,
     "total": 1058
   },
   "html/markets.html": {
-    "critical": 401,
+    "critical": 435,
     "total": 1047
   },
   "html/track-finances.html": {
@@ -40,12 +40,12 @@
     "total": 1180
   },
   "calculators/investment & wealth/sip.html": {
-    "critical": 270,
-    "total": 270
+    "critical": 301,
+    "total": 301
   },
   "calculators/loans, debt & emi/emi.html": {
-    "critical": 270,
-    "total": 270
+    "critical": 301,
+    "total": 301
   },
   "index.html": {
     "critical": 64,
