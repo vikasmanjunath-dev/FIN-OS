@@ -56,9 +56,9 @@
 <style>/* Scripts add to this page after it appears. Keep what they push around unseen until then; the animation
    reveals it anyway if a script fails. */
 body:not([data-filled]) :is(main section) { visibility: hidden; animation: finos-reveal 0s 2s forwards; }
-@keyframes finos-reveal { to { visibility: visible; } }</style>
-<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+@keyframes finos-reveal { to { visibility: visible; } }</style><link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
 <div class="app">
@@ -193,6 +193,9 @@ body:not([data-filled]) :is(main section) { visibility: hidden; animation: finos
       <!-- Your Policies -->
       <section style="margin-bottom:28px;">
         <h2 style="font-size:.95rem;font-weight:800;margin-bottom:16px;">Your Policies</h2>
+        <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:var(--text-secondary);"><input type="checkbox" id="staleOnly" style="width:20px;height:20px;" onchange="document.getElementById('policiesGrid').classList.toggle('stale-only', this.checked)">Show only entries not checked for 90 days</label>
+        <style>.stale-only > :not(:has([data-stale])) { display: none !important; } .stale-only:not(:has([data-stale]))::after { content: "Nothing is older than 90 days."; font-size: 13px; color: var(--text-secondary); }</style>
+        <p id="nomineeGaps" role="status" style="font-size:13px;color:var(--text-secondary);" hidden></p>
         <div class="ins-grid" id="policiesGrid">
           <!-- Filled by JS -->
         </div>
@@ -221,11 +224,11 @@ body:not([data-filled]) :is(main section) { visibility: hidden; animation: finos
             </div>
             <div>
               <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">Sum Assured (₹)</label>
-              <input type="number" inputmode="decimal" class="ins-input" id="polSumAssured" placeholder="e.g. 5000000">
+              <input type="text" data-amount class="ins-input" id="polSumAssured" placeholder="e.g. 5000000">
             </div>
             <div>
               <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">Annual Premium (₹)</label>
-              <input type="number" inputmode="decimal" class="ins-input" id="polPremium" placeholder="e.g. 12000">
+              <input type="text" data-amount class="ins-input" id="polPremium" placeholder="e.g. 12000">
             </div>
             <div>
               <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">Renewal Date</label>
@@ -239,6 +242,14 @@ body:not([data-filled]) :is(main section) { visibility: hidden; animation: finos
           <div style="margin-bottom:12px;">
             <label style="font-size:11px;color:rgba(255,255,255,0.58);display:block;margin-bottom:4px;">Notes (optional)</label>
             <input type="text" class="ins-input" id="polNotes" placeholder="e.g. Family floater, covers spouse + 2 kids">
+          </div>
+          <div style="margin-bottom:12px;">
+            <label for="polNominee" style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Nominee (your own record, not a legal nomination)</label>
+            <input type="text" class="ins-input" id="polNominee" placeholder="Optional" maxlength="80">
+          </div>
+          <div style="margin-bottom:12px;">
+            <label for="polDocAt" style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:4px;">Where the document is kept (never write passwords here)</label>
+            <input type="text" class="ins-input" id="polDocAt" placeholder="e.g. Blue folder, home cupboard" maxlength="120">
           </div>
           <div style="display:flex;gap:10px;">
             <button onclick="savePolicy()" style="flex:1;background:rgba(34,211,166,.15);border:1px solid rgba(34,211,166,.4);border-radius:10px;padding:10px;color:#22d3a6;font-weight:700;font-size:13px;cursor:pointer;">Save Policy</button>
@@ -273,6 +284,8 @@ body:not([data-filled]) :is(main section) { visibility: hidden; animation: finos
 </div>
 
 <script src="../js/finos-widget.js?v=11"></script>
+<script src="../js/finos-records.js"></script>
+<script src="../js/finos-amount.js"></script>
 <script>
 const STORE_KEY = 'finos_insurance_policies';
 
@@ -422,7 +435,32 @@ function renderGapAnalysis(policies) {
 }
 
 /* ── Policies Grid ─── */
+// Age of an entry, with a one-tap "still correct" for old ones.
+function ageRow(p, i) {
+  const age = window.FinosRecords ? FinosRecords.ageDays(p) : null;
+  if (age === null) return '';
+  const stale = age > FinosRecords.STALE_DAYS;
+  return `<div class="ins-metric" ${stale ? 'data-stale' : ''}><span class="ins-metric-label">Last checked</span><span class="ins-metric-val">${age === 0 ? 'Today' : age + ' days ago'}</span></div>` +
+    (stale ? `<button type="button" onclick="confirmPolicy(${i})" style="min-height:44px;width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--border-medium);background:transparent;color:var(--text-primary);font-weight:700;cursor:pointer">Still correct</button>` : '');
+}
+
+function confirmPolicy(i) {
+  const policies = loadPolicies();
+  if (!policies[i]) return;
+  policies[i].checked_at = new Date().toISOString();
+  savePolicies(policies);
+  renderAll(policies);
+}
+
 function renderPolicies(policies) {
+  const gaps = document.getElementById('nomineeGaps');
+  if (gaps && window.FinosRecords) {
+    let deposits = [];
+    try { deposits = JSON.parse(localStorage.getItem('finos_fd_portfolio') || '[]'); } catch (_) { /* damaged: policies only */ }
+    const missing = FinosRecords.missingNominee(policies, deposits);
+    gaps.hidden = !missing.length;
+    gaps.textContent = missing.length ? 'No nominee recorded for: ' + missing.join(', ') : '';
+  }
   const el = document.getElementById('policiesGrid');
   if (!policies.length) {
     el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:rgba(255,255,255,0.58);">
@@ -454,6 +492,12 @@ function renderPolicies(policies) {
           <span class="ins-metric-label">Annual Premium</span>
           <span class="ins-metric-val">${policyAmount(p.annual_premium) ? INR(policyAmount(p.annual_premium)) : '—'}</span>
         </div>
+        <div class="ins-metric">
+          <span class="ins-metric-label">Nominee</span>
+          <span class="ins-metric-val">${p.nominee ? escH(p.nominee) : 'Not recorded'}</span>
+        </div>
+        ${ageRow(p, i)}
+        ${p.doc_location ? `<div class="ins-metric"><span class="ins-metric-label">Document kept</span><span class="ins-metric-val">${escH(p.doc_location)}</span></div>` : ''}
         ${days !== null ? `
         <div class="ins-metric">
           <span class="ins-metric-label">Renewal</span>
@@ -513,8 +557,10 @@ function closeAddPolicy() { document.getElementById('addPolicySection').style.di
 function savePolicy() {
   const sumRaw = document.getElementById('polSumAssured').value.trim();
   const premiumRaw = document.getElementById('polPremium').value.trim();
-  const sumAssured = sumRaw === '' ? NaN : Number(sumRaw);
-  const annualPremium = premiumRaw === '' ? 0 : Number(premiumRaw);
+  // parse here too: a tap on Save can arrive before the field's change event has tidied "5L" into digits
+  const toAmount = (raw) => { const n = window.FinosAmount ? FinosAmount.parse(raw) : Number(raw); return n === null ? NaN : n; };
+  const sumAssured = sumRaw === '' ? NaN : toAmount(sumRaw);
+  const annualPremium = premiumRaw === '' ? 0 : toAmount(premiumRaw);
   const renewalDate = document.getElementById('polRenewal').value;
   if (!Number.isFinite(sumAssured) || sumAssured <= 0 || sumAssured > Number.MAX_SAFE_INTEGER / 100) { alert('Enter a valid positive sum assured amount.'); return; }
   if (!Number.isFinite(annualPremium) || annualPremium < 0 || annualPremium > Number.MAX_SAFE_INTEGER / 100) { alert('Enter a valid non-negative annual premium.'); return; }
@@ -527,6 +573,8 @@ function savePolicy() {
     renewal_date:  renewalDate,
     policy_number: document.getElementById('polNumber').value.trim(),
     notes:         document.getElementById('polNotes').value.trim(),
+    nominee:       document.getElementById('polNominee').value.trim(),
+    doc_location:  document.getElementById('polDocAt').value.trim(),
     added_at:      new Date().toISOString()
   };
   if (!p.provider) { alert('Please enter insurance company name'); return; }
@@ -626,5 +674,6 @@ window.addEventListener('finos-context-ready', () => {
 <script src="../js/ui.js?v=5" defer></script>
 <script src="../js/pwa-init.js"></script>
 <script>document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { document.body.setAttribute('data-filled', ''); }, 0); });</script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 </html>
