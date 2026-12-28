@@ -99,7 +99,7 @@ const s = StyleSheet.create({
   delTxt: { color: Colors.red, fontWeight: '700', fontSize: 12 },
   input: { backgroundColor: Colors.bg, borderWidth: 1, borderColor: Colors.borderMed, borderRadius: Radii.md, color: Colors.textPrimary, padding: 10, fontSize: 14, marginVertical: Spacing.sm },
   btn: { backgroundColor: Colors.cyan, borderRadius: Radii.md, paddingVertical: 9, paddingHorizontal: 14, alignSelf: 'flex-start' },
-  btnTxt: { color: '#001018', fontWeight: '800', fontSize: 13 },
+  btnTxt: { color: Colors.bg, fontWeight: '800', fontSize: 13 },
   err: { color: Colors.red, fontSize: 12, marginTop: Spacing.sm },
   kind: { color: Colors.textDim, fontSize: 10, fontWeight: '800', letterSpacing: 0.6, marginBottom: 4 },
   body: { color: Colors.textMuted, fontSize: 13, lineHeight: 19, marginTop: 4 },
