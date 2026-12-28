@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   switch: { color: Colors.cyan, textAlign: 'center', fontSize: 13, fontWeight: '600', marginTop: Spacing.lg },
   guest: { marginTop: Spacing.xl, alignItems: 'center' },
   guestTxt: { color: Colors.textMuted, fontSize: 13 },
-  warn: { backgroundColor: 'rgba(240,165,0,0.08)', borderWidth: 1, borderColor: 'rgba(240,165,0,0.3)', borderRadius: Radii.lg, padding: Spacing.md },
+  warn: { backgroundColor: 'rgba(255,194,75,0.08)', borderWidth: 1, borderColor: 'rgba(255,194,75,0.3)', borderRadius: Radii.lg, padding: Spacing.md },
   warnTitle: { color: Colors.gold, fontWeight: '700', marginBottom: 4 },
   warnText: { ...Typography.caption, lineHeight: 18 },
 });
