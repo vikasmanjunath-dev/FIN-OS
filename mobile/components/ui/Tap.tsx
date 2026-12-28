@@ -6,6 +6,8 @@ import { Hit } from '@/constants/theme';
 import { Motion } from '@/constants/motion';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { installWebFocusRing } from '@/lib/webFocus';
+import { useDrawMode } from '@/lib/theme';
+import { lightStyle } from '@/lib/themeCore';
 
 installWebFocusRing();
 
@@ -40,6 +42,10 @@ export function Tap({ style, activeOpacity = 0.85, pressScale = Motion.press.sca
   const baseOpacity = typeof flat?.opacity === 'number' ? flat.opacity : 1;        // e.g. a disabled look set by the caller
   const baseTransform = Array.isArray(flat?.transform) ? flat!.transform : [];
 
+  // The animated pressable is built before the theme patch can reach it, so light mode is applied here.
+  const mode = useDrawMode();
+  const drawn = mode === 'light' && flat ? lightStyle(flat as any) : style;
+
   const anim = useAnimatedStyle(() => ({ opacity: baseOpacity * dim.value, transform: [...(baseTransform as any[]), { scale: scale.value }] }));
 
   const down = useCallback((e: any) => {
@@ -56,7 +62,7 @@ export function Tap({ style, activeOpacity = 0.85, pressScale = Motion.press.sca
   }, [reduce, onPressOut, scale, dim]);
 
   return (
-    <AnimatedPressable {...rest} disabled={disabled} hitSlop={hitSlop ?? Hit.slop} onPressIn={down} onPressOut={up} style={[style, anim]}>
+    <AnimatedPressable {...rest} disabled={disabled} hitSlop={hitSlop ?? Hit.slop} onPressIn={down} onPressOut={up} style={[drawn, anim]}>
       {children}
     </AnimatedPressable>
   );
