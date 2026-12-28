@@ -17986,8 +17986,10 @@ function restorePortfolioFromStorage() {
       return false;
     }
 
-    const restoredEQ = JSON.parse(savedEQ) || [];
-    const restoredMF = JSON.parse(savedMF) || [];
+    // Restored holdings are printed into HTML; drop the characters that could make markup (same as safeStr).
+    const _inert = (k, x) => (typeof x === 'string' ? x.replace(/[<>"]/g, '') : x);
+    const restoredEQ = JSON.parse(savedEQ, _inert) || [];
+    const restoredMF = JSON.parse(savedMF, _inert) || [];
     if(!restoredEQ.length && !restoredMF.length) return false;
 
     EQ = restoredEQ;
@@ -19436,7 +19438,7 @@ function aryaWatchlistPage() {
   let wlSyms = [];
   try {
     const wlRaw = localStorage.getItem('finos_watchlist_v1') || localStorage.getItem('portfolioai_watchlist') || '[]';
-    wlSyms = JSON.parse(wlRaw).filter(Boolean).slice(0,12);
+    wlSyms = JSON.parse(wlRaw, (k, x) => (typeof x === 'string' ? x.replace(/[<>"]/g, '') : x)).filter(Boolean).slice(0,12);
   } catch(e) {}
 
   // Enrich watchlist with any live data available
@@ -21918,7 +21920,7 @@ function scrAddAllToWatchlist(){
 const WL_KEY = 'pa_watchlist';
 
 function _wlGetRaw(){
-  try{ return JSON.parse(localStorage.getItem(WL_KEY)||'[]'); }
+  try{ return JSON.parse(localStorage.getItem(WL_KEY)||'[]', (k, x) => (typeof x === 'string' ? x.replace(/[<>"]/g, '') : x)); }
   catch(e){ return []; }
 }
 function _wlSetRaw(arr){
