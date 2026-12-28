@@ -250,7 +250,7 @@
   /* ── Auto-fill from existing data ───────────────────────────────── */
   function autoFill() {
     const ctx = window.FINOS_USER_CONTEXT;
-    const INCOME_MAP = { '0-25k': 15000 * 12, '25k-1L': 50000 * 12, '1L-2.5L': 175000 * 12, '2.5L+': 300000 * 12 };
+    const INCOME_MAP = { '0-25k': 15000 * 12, '25k-1L': 50000 * 12, '1L-2.5L': 150000 * 12, '2.5L+': 300000 * 12 };
     const income = (ctx?.budget_tracker?.income_monthly || 0) * 12 || INCOME_MAP[localStorage.getItem('finos_income') || ''] || 0;
 
     // PPF from FD tracker → 80C
