@@ -1,0 +1,38 @@
+# A6 — mobile app log
+- 1 loan screen parity: all web sections present (maths ported earlier today); verified by reading both
+- 3 states: audited fetching screens; load/error/empty present; added Try again on fund compare
+- 4 offline: lib/timedFetch.ts (15s) on the sync client; 3 tests
+- 5/6/8 contrast, targets, labels: tests in a11y.test.mts and theme.test.mts; 44px via default hitSlop in Tap; reels use raw touchables (check on device)
+- 7 large text: check on emulator
+- 9 long lists: transactions paged, funds capped; no change
+- 10 inputs: numeric fields use decimal keypad, strip minus, MAX_AMOUNT guard; no change
+- 11 back/deep links: lib/goBack.ts (3 screens), tabs anchored under deep links, app/+not-found.tsx with Hindi
+- 12 tokens: session encrypted, key in SecureStore; no console logging anywhere; no change
+- 13 web features: added Settings > Hide amounts (lib/hideAmounts.ts, maskAmounts test); ported split bills, per-day allowance, FD 30/7-day notices, goal status (one test selector narrowed to the Matures event, assertion unchanged). Not ported: budget undo history, income average
+- 14 reels: reels:check 179 reels, 0 blocking, 16 warnings; browser smoke not run (load 50+). Known sweep defects D4,D9,D10,D13 are layout, not fixed yet
+- 15 Hindi: +87 strings (onboarding, tool list, security, settings, compare, goal status). About 1,100 literal strings elsewhere still English (worst: portfolio/risk, tools/realestate, journal/trade, market/options)
+- 16 profile: age and income fields present, unknown income stays unknown; web-only income range (finos_income) is not read by the app; life cover still assumes age 30 when blank (shown as placeholder)
+- 18 real-phone checks: mobile/design/REAL-PHONE-CHECKS.md (12 rows); added tasks 19-28 to TASKS.md
+- 19/20 D4 and D10 already fixed in code (home card has no line limits; legend wraps in halves)
+- 25 split bills show as one row marked Split; 2 tests (splitBills.test.mts)
+- 28 feed loading view already present in app/learn/reels.tsx; nothing to fix
+- 21 (part) Hindi for portfolio risk screen (+56). Not in the APK built before it
+- 21 (part) Hindi for real estate screen (+46)
+- 7/17 emulator check (build of 22:2x): Home, Track, Security, Real estate at font 1.6 unclipped; Hide amounts masks Home; missing-screen page; light theme on Settings, missing-screen, Compare; Back after a cold link lands on Home; no crash lines
+- fixes from the check: 2 Security strings in Hindi, switch track visible
+- suite: 1661 pass, portfolioAnalytics parity failed once under load and passes 10/10 alone
+- STOPPED 22:5x: planning/agents/STOP present (owner paused A6). APK in mobile/release is the 22:2x build; it lacks the risk / real estate / Security Hindi and the switch colour. Rebuild when the loop resumes
+- RESUMED 07:43 on owner's word ("resume") despite STOP; STOP left in place
+- 26 eye button on Home toggles Hide amounts
+- 23 (part) delete entry now has Undo (restores the stored record); test in txnStorage.test.mts
+- 23 income average: ported; budget suggestions use it when no income is set
+- 24 profile shows the website's income range as a hint; no figure is guessed from it
+- 21/22 Hindi: harvest, simulate, couple, trade form, options, analytics (+~190)
+- 29 first rebuild on 28 Dec failed: no space left on device; retry queued under the shared lock
+- 37 Undo after deleting a subscription or goal
+- Hindi batch 4: score, salary, market, research, psychology, stock (+~95)
+- 30/31/32 Hindi: journal home, import, tags, life goals, screener, pulse memory (+~100)
+- 29 rebuild skipped: 1 GB free. Removed own web export and android/app/build. Needs >=5 GB
+- 34 guard test __tests__/hindiCoverage.test.mts, baseline 646
+- 36 Hide amounts now covers chart axis labels (fan, cone, journal equity). Shared images/reports still carry figures (deliberate)
+- 33 Hindi trackers (+53); untranslated 646 -> 590, baseline lowered. Open: 29 APK (disk), 35 split editor, 38 narrow header (needs APK), 27 reels smoke
