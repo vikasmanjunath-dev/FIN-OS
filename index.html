@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script>
-  (function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('finos-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!(navigator.deviceMemory&&navigator.deviceMemory<=2))document.documentElement.classList.add('intro');}catch(e){}})();
+  (function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('finos-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!(navigator.deviceMemory&&navigator.deviceMemory<=2))document.documentElement.classList.add('intro');}catch(e){}})();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,6 +38,7 @@
 {"@type":"Question","name":"Is it free to start?","acceptedAnswer":{"@type":"Answer","text":"Yes. Starting to build your financial OS is free."}},
 {"@type":"Question","name":"What is inside FIN-OS?","acceptedAnswer":{"@type":"Answer","text":"The app includes Learn, Diagnostics and Track Finances."}},
 {"@type":"Question","name":"How is my data handled?","acceptedAnswer":{"@type":"Answer","text":"Read the Privacy Policy and the Terms of Use for details."}}]}</script>
+  <link rel="stylesheet" href="css/scoreboard.css">
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro__in"><span class="intro__logo">FIN<i>•</i>OS</span><div class="intro__bar"><i></i></div><span class="intro__pct mono"><b id="introPct">0</b>%</span></div></div>
