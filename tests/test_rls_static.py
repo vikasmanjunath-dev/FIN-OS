@@ -34,3 +34,11 @@ def test_probe_verdicts():
     assert probe.verdict(404, None) == probe.verdict(500, None) == "UNKNOWN"
     assert probe.main(lambda *a: (200, 1)) == 1
     assert probe.main(lambda *a: (401, None)) == 0
+
+
+def test_probe_also_covers_tables_defined_elsewhere_and_skips_absent_ones(capsys):
+    extra = probe.elsewhere()
+    assert {"user_context", "financial_profiles", "agent_memories"} <= set(extra)
+    assert probe.main(get=lambda u, k, t: (404, None) if t in extra else (401, None)) == 0
+    assert probe.main(get=lambda u, k, t: (200, 2) if t == "user_context" else (401, None)) == 1
+    capsys.readouterr()
