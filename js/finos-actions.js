@@ -1,13 +1,5 @@
-/**
- * finos-actions.js: counts "money actions" (the North Star, planning/goals.md) per ISO week.
- * Only a type and a count are kept: never amounts, names or text. Counting is on-device;
- * nothing is sent unless the 'actions' consent is on and the person is signed in.
- *
- *   FinosActions.visit()                         → notes the first time the counter ran (so people with no action are counted too)
- *   FinosActions.record(type)                    → true if counted
- *   FinosActions.sync(client, hasConsent)        → upserts weekly counts to usage_weekly
- *   FinosActions.autoSync()                      → the same, by itself, on any page that has the sign-in SDK
- */
+/** Counts "money actions" (planning/goals.md) per ISO week: a type and a count only. Sent only with the 'actions'
+ *  consent and a signed-in person. visit(), record(type), sync(client, consent), autoSync(). */
 (function (root) {
   'use strict';
   const KEY = 'finos_actions';
@@ -43,7 +35,7 @@
     return true;
   }
 
-  /** The first run writes a zero row for that week; without it, activation would only ever see people who acted. */
+  /** A zero row on the first run, so activation also counts people who never act. */
   function ensureBorn(data, now) {
     if (Number(data.born) > 0) return false;
     data.born = now.getTime();
@@ -105,7 +97,7 @@
     } catch (e) { return { ok: false, reason: 'error' }; }
   }
 
-  /** The record FinosPrivacy.consent writes (that module is not on every page). v = FinosPrivacy.VERSION. */
+  /** FinosPrivacy's consent record (that module is not on every page). */
   function consented() {
     try {
       const r = JSON.parse(root.localStorage.getItem('finos_consents')).actions;
