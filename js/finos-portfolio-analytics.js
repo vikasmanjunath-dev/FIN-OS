@@ -21,6 +21,21 @@
   function escapeHTML(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   }
+  /* One name or one sector above 25% of the money. Index funds spread across companies, so they are left out of both. */
+  function concentration(items, limit = 0.25) {
+    const list = (Array.isArray(items) ? items : []).filter((i) => i && Number(i.value) > 0);
+    const total = list.reduce((s, i) => s + Number(i.value), 0);
+    const add = (map, k, v) => map.set(k, (map.get(k) || 0) + v);
+    const names = new Map(), sectors = new Map();
+    list.forEach((i) => {
+      if (i.sector === 'Index ETF') return;
+      add(names, i.symbol, Number(i.value));
+      if (i.sector && !['Other', 'Diversified'].includes(i.sector)) add(sectors, i.sector, Number(i.value));    // unknown is not a sector
+    });
+    const over = (map, kind) => [...map].filter(([, v]) => v / total > limit).map(([name, v]) => ({ kind, name, pct: Math.round((v / total) * 100) }));
+    return total > 0 ? [...over(names, 'holding'), ...over(sectors, 'sector')].sort((a, b) => b.pct - a.pct) : [];
+  }
+
   function holdingValue(h) {
     const explicit = finiteNumber(h && h.current_value);
     if (explicit !== null && explicit >= 0) return explicit;
@@ -401,7 +416,8 @@
     renderConvictionChecklist,
     computeXIRR,
     computeDrawdown,
-    computeFactorExposure
+    computeFactorExposure,
+    concentration
   };
 
 }(window));
