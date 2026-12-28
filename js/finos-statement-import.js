@@ -262,7 +262,8 @@
     if (row.type === 'credit') return 'Income';
     const cleaned = row.desc.replace(APP_NAMES, ' ');
     if (INVEST.test(row.desc)) return 'Savings & Investments';          // tested before payment-app names are removed: "Paytm Money" is a broker, "Paytm" is a wallet
-    return Bud && Bud.canonicalCategory ? Bud.canonicalCategory(cleaned) : 'Other';
+    const own = Bud && Bud.ruleFor ? Bud.ruleFor(cleaned) : null;       // the user's own "always file here" rule
+    return own || (Bud && Bud.canonicalCategory ? Bud.canonicalCategory(cleaned) : 'Other');
   }
 
   const descKey = (d) => String(d || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 30);
