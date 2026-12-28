@@ -81,7 +81,7 @@ const s = StyleSheet.create({
   status: { color: Colors.textMuted, fontSize: 13, marginTop: 4 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, marginTop: Spacing.sm },
   primary: { minHeight: 44, maxWidth: '100%', borderRadius: Radii.md, backgroundColor: Colors.cyan, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.md, paddingVertical: 8 },
-  primaryTxt: { color: '#000', fontSize: 14, fontWeight: '900', flexShrink: 1, textAlign: 'center' },
+  primaryTxt: { color: Colors.bg, fontSize: 14, fontWeight: '900', flexShrink: 1, textAlign: 'center' },
   ghost: { minHeight: 44, maxWidth: '100%', borderRadius: Radii.md, borderWidth: 1, borderColor: Colors.borderHi, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.md, paddingVertical: 8 },
   ghostTxt: { color: Colors.textPrimary, fontSize: 14, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
 });
