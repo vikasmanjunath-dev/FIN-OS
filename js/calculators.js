@@ -40,6 +40,7 @@ if (document.readyState === 'loading') {
       subtitle: "Grow money with clarity",
       folder: "calculators/investment & wealth",
       calculators: [
+        { name: "Fund Fee Cost", file: "fundfees.html" },
         { name: "SIP Calculator", file: "sip.html" },
         { name: "AI SIP Optimizer", file: "sip-optimizer.html" },
         { name: "Step-Up SIP", file: "stepup.html" },
@@ -239,6 +240,55 @@ if (document.readyState === 'loading') {
 
     container.appendChild(section);
   });
+
+  /* Pin up to 8 calculators (IDEA-009): they are listed first. Kept on this device. */
+  const PIN_KEY = 'finos_pinned_calcs', MAX_PINS = 8;
+  const readPins = () => {
+    try { const v = JSON.parse(localStorage.getItem(PIN_KEY) || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string').slice(0, MAX_PINS) : []; }
+    catch (_) { return []; }
+  };
+  const cards = new Map([...container.querySelectorAll('a.calc-card')].map(a => [a.getAttribute('href'), a]));
+  const pinned = document.createElement('div');
+  pinned.className = 'calc-category open calc-pinned';
+  pinned.innerHTML = '<div class="category-header"><h2>Pinned</h2></div><div class="category-content"></div>';
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  container.prepend(status, pinned);
+
+  function paint() {
+    const pins = readPins();
+    const list = pinned.querySelector('.category-content');
+    list.textContent = '';
+    pins.forEach(href => { const card = cards.get(href); if (card) list.appendChild(card.cloneNode(true)); });
+    pinned.hidden = !list.children.length;
+    container.querySelectorAll('.calc-pin').forEach(b => {
+      const on = pins.includes(b.dataset.href);
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? '★' : '☆';
+    });
+  }
+
+  cards.forEach((card, href) => {
+    const item = document.createElement('div');
+    item.className = 'calc-item';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'calc-pin';
+    button.dataset.href = href;
+    button.setAttribute('aria-label', 'Pin ' + card.textContent.trim());
+    card.replaceWith(item);
+    item.append(card, button);
+    button.addEventListener('click', () => {
+      let pins = readPins();
+      status.textContent = '';
+      if (pins.includes(href)) pins = pins.filter(x => x !== href);
+      else if (pins.length >= MAX_PINS) { status.textContent = 'You can pin up to 8. Unpin one first.'; status.scrollIntoView({ block: 'nearest' }); return; }
+      else pins.push(href);
+      try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); } catch (_) { status.textContent = 'Could not save the pin.'; }
+      paint();
+    });
+  });
+  paint();
 
 })();
 })();
