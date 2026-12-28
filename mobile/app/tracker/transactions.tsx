@@ -1,8 +1,10 @@
+import { IconText, Glyph } from '@/components/ui/Glyph';
 import React, { useMemo, useRef, useState } from 'react';
 import { View, Text, TextInput, StyleSheet, Alert, Platform, ScrollView } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
 import { useBigText, bigSeg } from '@/hooks/useBigText';
 import { useToast } from '@/components/ui/Toast';
+import { SplitEditor } from '@/components/SplitEditor';
 import { router } from 'expo-router';
 import { useTransactions } from '@/hooks/useTransactions';
 import { hapticWarning } from '@/lib/haptics';
@@ -36,7 +38,7 @@ const dayLabel = (iso: string, today: string, yesterday: string) =>
 export default function TransactionsScreen() {
   const toast = useToast();
   const big = useBigText();
-  const { txns, loaded, add, update, remove } = useTransactions();
+  const { txns, loaded, add, update, remove, restore, split } = useTransactions();
   const quick = useQuickLog(6);
   const { items: recurring, add: addRecurring } = useRecurring();
   const { data: td } = useTrackers();
@@ -119,7 +121,11 @@ export default function TransactionsScreen() {
   };
 
   const confirmDelete = (t: IndexedTxn) => {
-    const go = async () => { await remove(t.id); if (editing?.id === t.id) reset(); };
+    const go = async () => {
+      const gone = await remove(t.id);
+      if (editing?.id === t.id) reset();
+      if (gone) toast.show({ text: 'Entry deleted', tone: 'success', actionLabel: 'Undo', onAction: () => { restore(gone).catch(() => toast.show({ text: 'Could not put the entry back', tone: 'warning' })); } });
+    };
     const what = `${inr(t.amount)} ${t.label || t.category}`;
     if (Platform.OS === 'web') { if (window.confirm(`Delete ${what}?`)) go(); return; }
     Alert.alert('Delete entry', `Delete ${what}?`, [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: go }]);
@@ -193,7 +199,7 @@ export default function TransactionsScreen() {
               {CATEGORIES.map(c => (
                 <TouchableOpacity key={c} style={[s.chip, category === c && s.chipOn]} onPress={() => { setCategory(c); setCatTouched(true); }}
                   accessibilityRole="button" accessibilityState={{ selected: category === c }}>
-                  <Text style={[s.chipTxt, category === c && s.chipTxtOn]}>{CAT_ICON[c]} {c}</Text>
+                  <IconText style={[s.chipTxt, category === c && s.chipTxtOn]} text={`${CAT_ICON[c]} ${c}`} />
                 </TouchableOpacity>
               ))}
             </View>
@@ -223,6 +229,14 @@ export default function TransactionsScreen() {
         <TouchableOpacity style={[s.submit, { backgroundColor: editing ? Colors.cyan : k.color }, busy && { opacity: 0.6 }]} onPress={submit} disabled={busy} accessibilityRole="button">
           <Text style={s.submitTxt}>{editing ? 'Save changes' : k.verb}</Text>
         </TouchableOpacity>
+        {editing && editing.kind === 'expense' && kind === 'expense' && Number(amount) === editing.amount && (
+          <SplitEditor key={editing.id + (editing.parts?.length ?? 0)} total={editing.amount} category={editing.category} initial={editing.parts}
+            onSave={async parts => {
+              const ok = await split(editing.id, parts);
+              toast.show({ text: !ok ? 'That entry no longer exists' : parts ? 'Split saved' : 'Split removed', tone: ok ? 'success' : 'warning' });
+              if (ok) setEditing({ ...editing, parts: parts ?? undefined });
+            }} />
+        )}
         {editing && (
           <TouchableOpacity accessibilityRole="button" onPress={() => confirmDelete(editing)} style={{ paddingTop: Spacing.md, alignItems: 'center' }}>
             <Text style={s.delete}>Delete this entry</Text>
@@ -232,7 +246,7 @@ export default function TransactionsScreen() {
 
       <TouchableOpacity style={s.recLink} onPress={() => router.push('/tracker/recurring')} activeOpacity={0.8} accessibilityRole="button">
         <View style={{ flex: 1 }}>
-          <Text style={s.recTitle}>🔁 Recurring entries</Text>
+          <IconText style={s.recTitle} text="🔁 Recurring entries" />
           <Text style={Typography.caption}>
             {recurring.filter(r => r.active).length > 0
               ? `${recurring.filter(r => r.active).length} active — ${recurring.filter(r => r.active).slice(0, 2).map(r => `${r.label || r.category} (${describeSchedule(r).replace('Every month on the ', '').replace(' (or the last day)', '')})`).join(', ')}`
@@ -263,7 +277,7 @@ export default function TransactionsScreen() {
             {byCat.rows.slice(0, 6).map(([c, v]) => (
               <View key={c} style={{ marginTop: Spacing.sm }}>
                 <View style={s.catRow}>
-                  <Text style={s.catName}>{CAT_ICON[c] ?? '📦'} {c}</Text>
+                  <IconText style={s.catName} text={`${CAT_ICON[c] ?? '📦'} ${c}`} />
                   <Text style={s.catAmt}>{inr(v)}{limits[c] ? ` / ${inrShort(limits[c])}` : ''}</Text>
                 </View>
                 <Bar pct={limits[c] ? (v / limits[c]) * 100 : (v / byCat.total) * 100} color={limits[c] && v >= limits[c] ? Colors.red : Colors.gold} height={6} />
@@ -290,10 +304,10 @@ export default function TransactionsScreen() {
               return (
                 <TouchableOpacity key={`${t.id}-${t.i}`} style={[s.txnRow, idx < list.length - 1 && s.txnBorder]} onPress={() => startEdit(t)} onLongPress={() => confirmDelete(t)}
                   accessibilityRole="button" accessibilityLabel={`${t.kind} ${inr(t.amount)} ${t.label || t.category}. Tap to edit`}>
-                  <Text style={s.txnIcon}>{CAT_ICON[t.category] ?? '📦'}</Text>
+                  <Glyph icon={CAT_ICON[t.category] ?? '📦'} size={20} color={Colors.cyan} />
                   <View style={{ flex: 1 }}>
                     <Text style={s.txnLabel}>{t.label || t.category}</Text>
-                    <Text style={Typography.caption}>{t.category}</Text>
+                    <Text style={Typography.caption}>{t.parts ? `Split · ${t.parts.map(p => p.category).join(', ')}` : t.category}</Text>
                   </View>
                   <Text style={[s.txnAmt, { color }]}>{sign}{inr(t.amount)}</Text>
                 </TouchableOpacity>
@@ -316,11 +330,11 @@ export default function TransactionsScreen() {
 }
 
 const s = StyleSheet.create({
-  editBanner: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'rgba(0,212,255,0.08)', borderRadius: Radii.md, paddingHorizontal: Spacing.md, paddingVertical: 8, marginBottom: Spacing.md },
+  editBanner: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'rgba(182,255,59,0.08)', borderRadius: Radii.md, paddingHorizontal: Spacing.md, paddingVertical: 8, marginBottom: Spacing.md },
   editTxt: { color: Colors.cyan, fontWeight: '700', fontSize: 12 },
   cancel: { color: Colors.textMuted, fontWeight: '700', fontSize: 12 },
   seg: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: Colors.bg, borderRadius: Radii.md, padding: 3, borderWidth: 1, borderColor: Colors.border, gap: 3 },
-  segBtn: { minHeight: 44, justifyContent: 'center', flexGrow: 1, flexBasis: '22%', minWidth: 72, paddingHorizontal: 4, paddingVertical: 9, alignItems: 'center', borderRadius: Radii.sm, borderWidth: 1, borderColor: 'transparent' },
+  segBtn: { minHeight: 44, justifyContent: 'center', flexGrow: 1, flexBasis: '22%', minWidth: 64, paddingHorizontal: 2, paddingVertical: 9, alignItems: 'center', borderRadius: Radii.sm, borderWidth: 1, borderColor: 'transparent' },
   segTxt: { fontSize: 12, fontWeight: '600', color: Colors.textMuted },
   lbl: { ...Typography.label, marginTop: Spacing.md, marginBottom: 6 },
   amountWrap: { flexDirection: 'row', alignItems: 'center', backgroundColor: Colors.bg, borderWidth: 1, borderColor: Colors.borderMed, borderRadius: Radii.md, paddingHorizontal: Spacing.md },
@@ -329,7 +343,7 @@ const s = StyleSheet.create({
   input: { minHeight: 44, backgroundColor: Colors.bg, borderWidth: 1, borderColor: Colors.borderMed, borderRadius: Radii.md, paddingHorizontal: Spacing.md, paddingVertical: 10, color: Colors.textPrimary, fontSize: 14 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { minHeight: 44, justifyContent: 'center', borderWidth: 1, borderColor: Colors.borderMed, borderRadius: Radii.full, paddingHorizontal: 11, paddingVertical: 6, backgroundColor: Colors.bg },
-  chipOn: { borderColor: 'rgba(240,165,0,0.7)', backgroundColor: 'rgba(240,165,0,0.12)' },
+  chipOn: { borderColor: 'rgba(255,194,75,0.7)', backgroundColor: 'rgba(255,194,75,0.12)' },
   chipTxt: { fontSize: 11, color: Colors.textMuted, fontWeight: '600' },
   chipTxtOn: { color: Colors.gold, fontWeight: '800' },
   error: { color: Colors.red, fontSize: 12, marginTop: Spacing.md, lineHeight: 17 },
@@ -340,7 +354,7 @@ const s = StyleSheet.create({
   repeatRow: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: Spacing.md },
   repeatBox: { minHeight: 44, fontSize: 18, color: Colors.textMuted },
   repeatTxt: { ...Typography.caption, color: Colors.textPrimary, flex: 1 },
-  recLink: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(0,212,255,0.06)', borderWidth: 1, borderColor: 'rgba(0,212,255,0.25)', borderRadius: Radii.lg, padding: Spacing.md, marginBottom: Spacing.sm },
+  recLink: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(182,255,59,0.06)', borderWidth: 1, borderColor: 'rgba(182,255,59,0.25)', borderRadius: Radii.lg, padding: Spacing.md, marginBottom: Spacing.sm },
   recTitle: { ...Typography.body, fontWeight: '700', marginBottom: 2 },
   monthRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginVertical: Spacing.sm },
   arrow: { color: Colors.cyan, fontSize: 30, paddingHorizontal: Spacing.md, minHeight: 44, minWidth: 44, textAlign: 'center', lineHeight: 44 },
