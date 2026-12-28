@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script src="../js/finos-vault-boot.js"></script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<meta charset="UTF-8">
+<title>Next 30 Days • FIN-OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B0D12">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIN-OS">
+<meta property="og:title" content="Next 30 Days • FIN-OS">
+<meta property="og:description" content="Money already due in or out over the next 30 days.">
+<meta property="og:image" content="/assets/icons/icon-512.svg">
+<meta name="description" content="Upcoming bills, EMIs, salary, subscriptions and udhaar due in the next 30 days.">
+<script src="../js/finos-prefs.js?v=2"></script>
+<link rel="stylesheet" href="../css/design-tokens.css">
+<link rel="stylesheet" href="../css/base.css?v=2">
+<link rel="stylesheet" href="../css/theme.css?v=2">
+<link rel="stylesheet" href="../css/scoreboard.css">
+<style>
+  body { margin: 0; background: var(--bg-main); color: var(--text-primary); }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 96px; }
+  a.back { display: inline-flex; min-height: 44px; align-items: center; color: var(--text-secondary); }
+  label { display: block; margin: 12px 0 4px; font-weight: 700; }
+  [hidden] { display: none !important; }
+  input, select { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; border-radius: 12px; font: inherit; border: 2px solid var(--border-medium); background: var(--bg-surface); color: var(--text-primary); }
+  button { min-height: 44px; padding: 0 16px; border-radius: 12px; font: inherit; font-weight: 700; border: 2px solid var(--border-medium); background: transparent; color: var(--text-primary); cursor: pointer; }
+  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .card { padding: 14px; border-radius: 18px; background: var(--bg-surface); }
+  .card strong { display: block; font-size: 1.5rem; overflow-wrap: anywhere; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  li span { flex: 1 1 100%; overflow-wrap: anywhere; }
+  .done span { text-decoration: line-through; color: var(--text-secondary); }
+  li.low { border: 2px solid var(--accent-secondary, #4F7CFF); }
+  li b { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main id="main">
+  <a class="back" href="dashboard.html">← Back to Dashboard</a>
+  <h1>Next 30 Days</h1>
+  <p>Money already dated to come in or go out: salary, subscriptions, policy premiums, deposit maturities and what you lent or borrowed. Everyday spending is not included.</p>
+  <form id="nf" novalidate>
+    <label for="n-bal">Money in the bank today (₹, optional)</label><input id="n-bal" data-amount inputmode="decimal" placeholder="e.g. 40,000">
+    <label for="n-pay">Salary day of the month (1 to 31, optional)</label><input id="n-pay" type="number" min="1" max="31" inputmode="numeric">
+    <label for="n-emi" id="n-emi-label" hidden>EMI day of the month (1 to 31)</label><input id="n-emi" type="number" min="1" max="31" inputmode="numeric" hidden>
+  </form>
+  <div class="card" role="status" id="n-sum" style="margin:16px 0;"></div>
+  <p><button type="button" id="n-ics" hidden style="min-height:48px;">Save dates to my calendar (.ics)</button></p>
+  <ul id="n-list"></ul>
+</main>
+<script src="../js/finos-amount.js"></script>
+<script src="../js/finos-subscriptions.js"></script>
+<script src="../js/finos-fd-tracker.js"></script>
+<script src="../js/finos-lending.js"></script>
+<script src="../js/finos-cash30.js"></script>
+<script>
+(function () {
+  var C = window.FinosCash30, $ = function (id) { return document.getElementById(id); };
+  var money = function (n) { return (n < 0 ? '−₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN'); };
+  var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var json = function (k) { try { return JSON.parse(get(k)) || []; } catch (e) { return []; } };
+  function sources() {
+    var deposits = [];
+    try {
+      deposits = FinosFD.getPortfolio().map(function (e) {
+        var m = FinosFD._calcEntry(e);
+        return { label: e.label || e.type, maturityDate: m.maturityDate ? C.iso(new Date(m.maturityDate)) : '', maturityValue: m.maturityValue };
+      });
+    } catch (e) { /* damaged deposit data: leave it out */ }
+    var subs = window.FinosSubscriptions ? FinosSubscriptions.load() : [];
+    return { subs: subs, occurrences: window.FinosSubscriptions && FinosSubscriptions.occurrences, policies: json('finos_insurance_policies'),
+      lending: FinosLending.parse(get(FinosLending.KEY)), deposits: deposits };
+  }
+  function line(parent, tag, text) { var e = document.createElement(tag); e.textContent = text; parent.appendChild(e); return e; }
+  // Lines with names or amounts: translate the fixed words, keep the values. Repaints when the language loads.
+  function tr(key, v) { var s = window.FinosI18n ? window.FinosI18n.t(key) : key; return s.replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; }); }
+  window.addEventListener('finos:lang', function () { paint(); });
+  var emis = [['finos_home_loan_emi', 'Home loan EMI'], ['finos_car_loan_emi', 'Car loan EMI'], ['finos_personal_loan_emi', 'Personal loan EMI']]
+    .map(function (p) { return { label: p[1], amount: Number(get(p[0])) }; }).filter(function (e) { return e.amount > 0; });
+  $('n-emi').hidden = $('n-emi-label').hidden = !emis.length;
+  var shown = [];
+  $('n-ics').addEventListener('click', function () {
+    var a = document.createElement('a'), url = URL.createObjectURL(new Blob([C.toICS(shown)], { type: 'text/calendar' }));
+    a.href = url; a.download = 'finos-next-30-days.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+  function paint() {
+    var typed = $('n-bal').value.trim(), bal = typed ? FinosAmount.parse(typed) : null, pay = Number($('n-pay').value);
+    var input = sources();
+    input.from = C.iso(new Date()); input.words = tr; input.payDay = pay; input.emis = emis; input.emiDay = Number($('n-emi').value); input.income = Number(get('finos_monthly_income'));
+    var t = C.timeline(C.collect(input), bal === null ? 0 : bal), sum = $('n-sum'), list = $('n-list');
+    sum.textContent = ''; list.textContent = '';
+    shown = t.rows; $('n-ics').hidden = !shown.length;
+    var undated = input.lending.filter(function (e) { return !e.settled && !e.date; }).length;
+    if (undated) line(sum, 'p', tr('Money lent or borrowed with no date is not listed: {n}', { n: undated }));
+    if (!t.rows.length) { line(sum, 'p', 'Nothing dated in the next 30 days yet. Add renewals, deposits or lent money and they will show here.'); return; }
+    line(sum, 'span', bal === null ? 'Lowest point, counted from today' : 'Lowest balance');
+    line(sum, 'strong', money(t.low));
+    line(sum, 'p', t.lowAt < 0 ? 'Today is the lowest point.' : tr('On {date}, after {item}.', { date: t.rows[t.lowAt].date, item: t.rows[t.lowAt].label }));
+    if (pay && !(input.income > 0)) line(sum, 'p', 'Add your monthly income in your profile to count salary.');
+    t.rows.forEach(function (r, i) {
+      var li = document.createElement('li'); li.className = 'card' + (i === t.lowAt ? ' low' : '');
+      line(li, 'span', r.date + ' · ' + r.label);
+      line(li, 'b', (r.amount > 0 ? '+' : '') + money(r.amount));
+      line(li, 'b', tr(bal === null ? 'change {amount}' : 'balance {amount}', { amount: money(r.balance) }));
+      list.appendChild(li);
+    });
+  }
+  $('nf').addEventListener('input', paint);
+  $('nf').addEventListener('change', paint);
+  $('nf').addEventListener('submit', function (e) { e.preventDefault(); });
+  paint();
+})();
+</script>
+<script src="../js/pwa-init.js"></script>
+</body>
+</html>
