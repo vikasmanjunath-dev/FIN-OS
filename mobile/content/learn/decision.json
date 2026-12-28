@@ -16,7 +16,7 @@
   },
   {
    "file": "html/decision.html",
-   "line": 269,
+   "line": 270,
    "quote": "hedgefund.html",
    "what": "A link to another website page: \"Active trader? See the trading-desk version, with a live bias detector\".",
    "why": "That page is not on the phone."
@@ -33,7 +33,7 @@
   {
    "blocks": [
     {
-     "line": 148,
+     "line": 149,
      "t": "p",
      "text": "Fix the Processor, and the Output fixes itself."
     }
@@ -43,51 +43,51 @@
   {
    "blocks": [
     {
-     "line": 160,
+     "line": 161,
      "t": "p",
      "text": "They are Thinking errors."
     }
    ],
    "heading": "Most financial mistakes are not Math errors.",
-   "line": 159
+   "line": 160
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 170,
+     "line": 171,
      "t": "h",
      "text": "⚡ Fast Thinking"
     },
     {
-     "line": 171,
+     "line": 172,
      "t": "p",
      "text": "Emotional. Instant. Survival-based."
     },
     {
      "level": 3,
-     "line": 175,
+     "line": 176,
      "t": "h",
      "text": "🐢 Slow Thinking"
     },
     {
-     "line": 176,
+     "line": 177,
      "t": "p",
      "text": "Logical. Deliberate. Wealth-based."
     },
     {
      "level": 4,
-     "line": 182,
+     "line": 183,
      "t": "h",
      "text": "Scenario: Stock Market Crashes 10%"
     },
     {
-     "line": 186,
+     "line": 187,
      "t": "p",
      "text": "😱 Fast Brain: \"Sell everything! Run! The world is ending!\""
     },
     {
-     "line": 187,
+     "line": 188,
      "needsReview": true,
      "reviewReasons": [
       "decision-certain"
@@ -96,12 +96,12 @@
      "text": "Result: Permanent Loss"
     },
     {
-     "line": 191,
+     "line": 192,
      "t": "p",
      "text": "🧐 Slow Brain: \"Fundamentals are same. Price is cheap. Buy more?\""
     },
     {
-     "line": 192,
+     "line": 193,
      "needsReview": true,
      "reviewReasons": [
       "decision-certain"
@@ -111,18 +111,18 @@
     }
    ],
    "heading": "The Dual Processor",
-   "line": 166
+   "line": 167
   },
   {
    "blocks": [
     {
      "level": 3,
-     "line": 207,
+     "line": 208,
      "t": "h",
      "text": "Loss Aversion"
     },
     {
-     "line": 208,
+     "line": 209,
      "needsReview": true,
      "reviewReasons": [
       "decision-loss-2x"
@@ -132,67 +132,67 @@
     },
     {
      "kind": "note",
-     "line": 210,
+     "line": 211,
      "t": "callout",
      "text": "🇮🇳 Reality\nHolding a losing stock (Zomato/Paytm at IPO price) praying for \"Break Even\".",
      "title": ""
     },
     {
      "level": 3,
-     "line": 217,
+     "line": 218,
      "t": "h",
      "text": "Confirmation Bias"
     },
     {
-     "line": 218,
+     "line": 219,
      "t": "p",
      "text": "\"Seeking only what agrees with you.\""
     },
     {
      "kind": "note",
-     "line": 220,
+     "line": 221,
      "t": "callout",
      "text": "🇮🇳 Reality\nBuying a stock, then watching only YouTubers who say \"It will go to the moon!\"",
      "title": ""
     },
     {
      "level": 3,
-     "line": 227,
+     "line": 228,
      "t": "h",
      "text": "Anchoring"
     },
     {
-     "line": 228,
+     "line": 229,
      "t": "p",
      "text": "\"Getting stuck on the first number.\""
     },
     {
      "kind": "note",
-     "line": 230,
+     "line": 231,
      "t": "callout",
      "text": "🇮🇳 Reality\n\"I bought at ₹500. I will sell only at ₹500.\" (Even if it's worth ₹200 now).",
      "title": ""
     }
    ],
    "heading": "Detecting \"Bugs\" in Your Logic",
-   "line": 201
+   "line": 202
   },
   {
    "blocks": [
     {
      "level": 4,
-     "line": 247,
+     "line": 248,
      "t": "h",
      "text": "🎲 Probability Thinking"
     },
     {
-     "line": 252,
+     "line": 253,
      "t": "p",
      "text": "Don't ask \"Will this happen?\". Ask \"What are the odds?\""
     },
     {
      "level": 4,
-     "line": 257,
+     "line": 258,
      "t": "h",
      "text": "📝 The Pre-Decision Checklist"
     },
@@ -203,33 +203,33 @@
       "Can I afford to lose this?",
       "Will this matter in 5 years?"
      ],
-     "line": 260,
+     "line": 261,
      "t": "ul"
     },
     {
-     "line": 265,
+     "line": 266,
      "t": "p",
      "text": "If you can't tick all, STOP."
     }
    ],
    "heading": "Install: Better Thinking Tools",
-   "line": 241
+   "line": 242
   },
   {
    "blocks": [
     {
-     "line": 274,
+     "line": 275,
      "t": "p",
      "text": "> You don't need better predictions."
     },
     {
-     "line": 275,
+     "line": 276,
      "t": "p",
      "text": "> You need better thinking habits."
     }
    ],
    "heading": "System Message",
-   "line": 273
+   "line": 274
   }
  ],
  "source": "html/decision.html",
