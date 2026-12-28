@@ -1,0 +1,10 @@
+- 2026-12-27 A7 started (16 tasks from TASKS.md). Keep-alive cron not created.
+- T5 dialogs Escape/focus: already done (js/finos-dialog-keys.js on 3 pages, settings.js); no change
+- T14 404: already real page at /404.html; no change
+- T15 robots.txt added. BLOCKED sitemap.xml: what is the live site URL? default: no sitemap until told
+- T10 print: financial-report + financial-hub switch to light on beforeprint. commit msg: 'ui: print reports on white'
+- T4/T9: global :focus-visible and reduced-motion rules in css/base.css cover new work; no change
+- T10 also: floating buttons hidden in print (css/layout.css); report-load-failure message now prints
+- T2/T3 scroll scan 351 pages at 375+320: only voiceagent (571px wide) -> fixed, seen at 320. insight-sip/inflation 3px at 320 only with Chart CDN blocked, left. TradeJournal/{index,landing,test-nav} timed out, not checked. commit msg: 'ui: voice page fits a phone'
+- T11: bottom nav already SVG (someone else); quick-add category emoji remain, T6/T1 scan queued on test lock
+- 2026-12-28 A7 STOPPED per owner's STOP file: full pytest run on wt-port cut off at about 7% (2 failures seen, not looked at), my preview servers and tabs closed, node_modules links removed. Nothing committed.
