@@ -103,7 +103,7 @@ const s = StyleSheet.create({
   sampleTxt: { color: '#fff', fontSize: 18, lineHeight: 26, fontWeight: '800', textAlign: 'center' },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 8 },
   play: { minHeight: 44, minWidth: 64, borderRadius: Radii.md, backgroundColor: Colors.purple, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10 },
-  playTxt: { color: '#fff', fontWeight: '800', fontSize: 14 },
+  playTxt: { color: Colors.bg, fontWeight: '800', fontSize: 14 },
   stop: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
   stopTxt: { color: Colors.textMuted, fontWeight: '700' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
@@ -112,7 +112,7 @@ const s = StyleSheet.create({
   chipTxt: { color: Colors.textPrimary, fontWeight: '700', fontSize: 14 },
   chipTxtOn: { color: Colors.bg },
   voice: { flexDirection: 'row', alignItems: 'center', minHeight: 52, paddingVertical: 8, paddingHorizontal: 10, borderRadius: Radii.md, borderWidth: 1, borderColor: Colors.borderMed, marginTop: 8 },
-  voiceOn: { borderColor: Colors.teal, backgroundColor: 'rgba(34,211,166,0.08)' },
+  voiceOn: { borderColor: Colors.teal, backgroundColor: 'rgba(61,220,151,0.08)' },
   voiceName: { color: Colors.textPrimary, fontWeight: '700', fontSize: 14 },
   tick: { color: Colors.teal, fontWeight: '900', fontSize: 18, width: 24, textAlign: 'center' },
 });
