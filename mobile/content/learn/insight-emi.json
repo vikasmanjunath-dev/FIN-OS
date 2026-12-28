@@ -7,7 +7,7 @@
   {
    "blocks": [
     {
-     "line": 147,
+     "line": 148,
      "t": "p",
      "text": "Why you pay EMI for 5 years but your loan amount barely drops."
     }
@@ -17,38 +17,38 @@
   {
    "blocks": [
     {
-     "line": 153,
+     "line": 154,
      "t": "p",
      "text": "For a fully amortising loan, the interest and principal shares of each EMI depend on the rate, balance, and remaining term. Early payments often contain more interest, but there is no universal percentage."
     },
     {
-     "line": 157,
+     "line": 158,
      "t": "p",
      "text": "Illustrative interest"
     },
     {
-     "line": 158,
+     "line": 159,
      "t": "p",
      "text": "Illustrative principal"
     },
     {
-     "line": 161,
+     "line": 162,
      "t": "p",
      "text": "Illustration: ₹10 lakh loan, 9% annual rate, 20-year term"
     },
     {
-     "line": 164,
+     "line": 165,
      "t": "p",
      "text": "The Fix: Making an extra payment can reduce principal and may shorten the loan or lower future EMIs, depending on the lender’s rules and how the payment is applied. Use the calculator with your actual rate, balance, and payment schedule."
     },
     {
-     "line": 165,
+     "line": 166,
      "t": "p",
      "text": "🧮 Run your own prepayment numbers →"
     }
    ],
    "heading": "How EMI Changes Over Time",
-   "line": 152
+   "line": 153
   }
  ],
  "source": "html/insight-emi.html",
