@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
@@ -115,6 +115,7 @@
     }
   </style>
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body data-nav-section="track-finances.html">
 <div class="app">
@@ -163,6 +164,7 @@
   <main class="main sub-page">
     <div class="sub-main-wrap">
       <a href="track-finances.html" class="page-back-link">← Back to Track Finances</a>
+      <a href="lent.html" class="page-back-link" style="margin-left:16px;min-height:44px;display:inline-flex;align-items:center;">Lent and borrowed →</a>
       <div class="sub-page-header">
         <div class="sub-page-icon">🔁</div>
         <div>
