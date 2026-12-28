@@ -3,7 +3,7 @@ import { useFocusEffect } from 'expo-router';
 import { onTrackersPulled } from '@/lib/trackerSyncStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Subscription, summarize, localToday } from '@/lib/subscriptions';
-import { loadSubscriptions, addSubscription, updateSubscription, removeSubscription, SubscriptionInput } from '@/lib/subscriptionsStorage';
+import { loadSubscriptions, addSubscription, updateSubscription, removeSubscription, restoreSubscription, RemovedSubscription, SubscriptionInput } from '@/lib/subscriptionsStorage';
 
 export function useSubscriptions() {
   const [items, setItems] = useState<Subscription[]>([]);
@@ -24,5 +24,6 @@ export function useSubscriptions() {
   const add = useCallback(async (i: SubscriptionInput) => { const r = await addSubscription(i); await reload(); return r; }, [reload]);
   const update = useCallback(async (id: string, p: Partial<SubscriptionInput>) => { const ok = await updateSubscription(id, p); await reload(); return ok; }, [reload]);
   const remove = useCallback(async (id: string) => { const ok = await removeSubscription(id); await reload(); return ok; }, [reload]);
-  return { items, summary, loaded, add, update, remove, reload };
+  const restore = useCallback(async (r: RemovedSubscription) => { await restoreSubscription(r); await reload(); }, [reload]);
+  return { items, summary, loaded, add, update, remove, restore, reload };
 }
