@@ -7,7 +7,7 @@
   {
    "blocks": [
     {
-     "line": 148,
+     "line": 149,
      "t": "p",
      "text": "\"I will start investing when I earn more.\" — The most expensive lie."
     }
@@ -21,22 +21,22 @@
       "Start at 25: You invest ₹18 Lakhs -> You get about ₹1.75 crore, not guaranteed.",
       "Start at 35: You invest ₹12 Lakhs -> You get about ₹49 lakh, not guaranteed."
      ],
-     "line": 159,
+     "line": 160,
      "t": "ul"
     },
     {
-     "line": 162,
+     "line": 163,
      "t": "p",
      "text": "With these assumptions, starting ten years later gives a smaller projected corpus. The difference is an illustration, not a guaranteed loss."
     },
     {
-     "line": 165,
+     "line": 166,
      "t": "p",
      "text": "🧮 Plan your own SIP timeline →"
     }
    ],
    "heading": "Illustration (₹5,000 monthly SIP, assumed 12% annual return, monthly compounding; actual returns vary)",
-   "line": 157
+   "line": 158
   }
  ],
  "source": "html/insight-sip.html",
