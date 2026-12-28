@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
@@ -99,6 +99,7 @@
   </style>
 
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body data-nav-section="settings.html">
 <div class="app">
@@ -264,22 +265,24 @@
 
     function doImport() {
       if (!pending) return;
-      var merge = S.mergeLedger(read(KEY, []), pending.ledger);               // merge again now, so a change since the preview is respected
+      var prev = read(KEY, []), merge = S.mergeLedger(prev, pending.ledger);   // merge again now, so a change since the preview is respected
       if (!merge.added) { setStatus('Nothing new to import.'); return; }
       var log = read(BKEY, []); if (!Array.isArray(log)) log = [];
       log.push({ id: pending.batch, at: new Date().toISOString(), count: merge.added, from: pending.res.dateRange.from, to: pending.res.dateRange.to, format: pending.res.format });
       if (!write(KEY, merge.merged) || !write(BKEY, log.slice(-20))) { setStatus('Could not save to this browser (storage is full or blocked). Nothing was imported.'); return; }
+      if (window.FinosBudget) window.FinosBudget.remember(Array.isArray(prev) ? prev : [], merge.merged, 'statement import');
       if (window.FinosActions) window.FinosActions.record('import');
       done = { added: merge.added, from: pending.res.dateRange.from, to: pending.res.dateRange.to }; view = null; note = null;
       pending = null; $('si-file').value = ''; paintPreview(); batches(); setStatus('Imported.');
     }
 
     function undo(id) {
-      var keep = S.undoBatch(read(KEY, []), id), before = read(KEY, []).length;
+      var was = read(KEY, []), keep = S.undoBatch(was, id), before = was.length;
       var log = read(BKEY, []); if (!Array.isArray(log)) log = [];
       log = log.filter(function (b) { return b && b.id !== id; });
       if (!write(KEY, keep) || !write(BKEY, log)) { setStatus('Could not save that change. Nothing was undone.'); return; }
       var n = before - keep.length;
+      if (window.FinosBudget) window.FinosBudget.remember(was, keep, 'import removal');
       batches(); setStatus(n === 1 ? 'Undone. Removed 1 transaction.' : 'Undone. Removed {n} transactions.', { n: n });
     }
 
