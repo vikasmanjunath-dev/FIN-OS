@@ -76,6 +76,6 @@ const s = StyleSheet.create({
   ghost: { minHeight: 48, paddingVertical: 8, paddingHorizontal: Spacing.md, alignItems: 'center', justifyContent: 'center', borderRadius: Radii.lg, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.25)' },
   ghostTxt: { color: '#fff', fontSize: 15, fontWeight: '800', textAlign: 'center' },
   done: { minHeight: 48, paddingVertical: 8, paddingHorizontal: Spacing.md, alignItems: 'center', justifyContent: 'center', borderRadius: Radii.lg, backgroundColor: Colors.cyan },
-  doneTxt: { color: '#000', fontSize: 15, fontWeight: '900', textAlign: 'center' },
+  doneTxt: { color: Colors.bg, fontSize: 15, fontWeight: '900', textAlign: 'center' },
   disclaimer: { color: Colors.textDim, fontSize: 11, textAlign: 'center', marginTop: Spacing.lg },
 });
