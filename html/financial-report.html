@@ -3,7 +3,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
   <meta name="description" content="Your monthly financial health report in plain English — income, spend and savings, WhatsApp-shareable, print-ready.">
@@ -266,7 +266,7 @@
 
   /* ── Print styles ── */
   @media print {
-    .sidebar, .rep-actions, .demo-banner { display: none !important; }
+    .sidebar, .rep-actions { display: none !important; }
     .app { display: block; }
     .main { margin: 0; padding: 0; }
     .content-wrapper { max-width: 100%; padding: 0; }
@@ -315,6 +315,7 @@
   <link rel="stylesheet" href="../css/interactions.css">
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
 <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
 <div class="app">
@@ -748,5 +749,8 @@ loadReport();
 </script>
 <script src="../js/finos-widget.js?v=11"></script>
 <script src="../js/pwa-init.js"></script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
+<script>/* Print on white: the dark theme wastes ink and loses contrast on paper. */
+(function(){var d=document.documentElement,was=null;addEventListener('beforeprint',function(){was=d.getAttribute('data-theme');d.setAttribute('data-theme','light');});addEventListener('afterprint',function(){if(was===null)d.removeAttribute('data-theme');else d.setAttribute('data-theme',was);});})();</script>
 </body>
 </html>
