@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-  (function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
+<script src="../js/finos-vault-boot.js"></script><script>
+  (function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,6 +29,7 @@
 /* dark-only page: keep the shared float back button light-on-dark in light theme */
 html:root[data-theme="light"] #floatBackBtn { color: #f0f2f8 !important; background: #1e2230 !important; border-color: rgba(255,255,255,0.22) !important; }
 </style>
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body>
   <p>Redirecting to <a href="trading-simulator.html">Trading Simulator</a>…</p>
