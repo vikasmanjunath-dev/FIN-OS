@@ -60,7 +60,7 @@
       tabs: ['The Math', 'Calculator', 'How to Start'],
       href: 'insight-sip.html',
       ctaLabel: 'Open SIP Calculator',
-      ctaHref: '../calculators.html',
+      ctaHref: '../html/tools.html',
     },
     {
       id: 'fno',
@@ -111,7 +111,7 @@
       tabs: ['The Reality', 'Your FD vs Inflation', 'What Beats It'],
       href: 'insight-inflation.html',
       ctaLabel: 'Check Inflation Calculator',
-      ctaHref: '../calculators.html',
+      ctaHref: '../html/tools.html',
     },
     {
       id: 'debt',
@@ -128,7 +128,7 @@
       tabs: ['Good vs Bad', 'EMI Front-Loading', 'Pre-Pay Strategy'],
       href: 'insight-debt.html',
       ctaLabel: 'Go to EMI Calculator',
-      ctaHref: '../calculators.html',
+      ctaHref: '../html/tools.html',
     },
   ];
 
