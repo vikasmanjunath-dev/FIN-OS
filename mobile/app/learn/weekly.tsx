@@ -67,5 +67,5 @@ const s = StyleSheet.create({
   label: { color: Colors.textMuted, fontSize: 12, fontWeight: '800', letterSpacing: 0.6 },
   input: { minHeight: 48, borderRadius: Radii.md, borderWidth: 1, borderColor: Colors.border, color: Colors.textPrimary, paddingHorizontal: Spacing.md, paddingVertical: 10, marginTop: 6, fontSize: 15 },
   primary: { minHeight: 48, borderRadius: Radii.md, backgroundColor: Colors.cyan, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.md },
-  primaryTxt: { color: '#000', fontSize: 15, fontWeight: '900' },
+  primaryTxt: { color: Colors.bg, fontSize: 15, fontWeight: '900' },
 });
