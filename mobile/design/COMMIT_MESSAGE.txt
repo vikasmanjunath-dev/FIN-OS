@@ -1,0 +1,18 @@
+Restyle the mobile app: navy and lime "Scoreboard" look
+
+- New palette, radii and pressable buttons from shared tokens; light theme mapping updated
+- Manrope and JetBrains Mono (new: @expo-google-fonts/manrope, jetbrains-mono)
+- Home opens on a Money Score block with pillar bars and one button
+- Line icons instead of emoji in lists, tabs and the alert bell
+- App icon and splash recoloured; Hindi strings for the new labels
+- Fix: theme, touch targets and fonts now apply on phones, not only on web (RN 0.86)
+- Reels stay dark in light theme; button text readable on lime in light theme
+- Fix: light theme on phones for buttons, chips, Arya and tracker headers
+- Hindi for Arya, the SIP calculator and Money Score strings
+- Refresh website line references in learn and insurance content
+- Home-loan maths matches the website: last EMI clears rounding; months saved measured against the real schedule
+- Add Hide amounts, a missing-screen page and safe Back for deep links
+- Match website: split bills, per-day budget, deposit maturity notices, goal status
+- Time limit on sync requests; retry on fund compare; more Hindi
+- Home button to hide amounts; undo after deleting an entry
+- Budget suggestions use logged income when none is set; profile shows the website's income range
