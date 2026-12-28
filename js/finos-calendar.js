@@ -30,7 +30,9 @@
   function addYears(startDate, years) {
     const d = localDay(startDate);
     d.setFullYear(d.getFullYear() + Math.floor(years));
+    const dom = d.getDate();
     d.setMonth(d.getMonth() + Math.round((years % 1) * 12));
+    if (d.getDate() !== dom) d.setDate(0);   // 31 Aug + 6 months is 28 Feb, not 3 Mar
     return d;
   }
 
@@ -123,6 +125,11 @@
         sub:   principal > 0 ? INR(principal) + ' principal' : '',
         type:  entry.type === 'ppf' ? 'ppf' : 'fd',
         amount: principal,
+      });
+      if (entry.type !== 'ppf') [30, 7].forEach((n) => {                       // notice to decide: renew or move the money
+        const soon = new Date(matDate);
+        soon.setDate(soon.getDate() - n);
+        events.push({ date: isoDate(soon), title: `${label} matures in ${n} days`, sub: 'Decide whether to renew or move the money.', type: 'fd', amount: principal });
       });
     });
     return events;
