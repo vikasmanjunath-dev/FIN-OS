@@ -7,47 +7,47 @@
   {
    "blocks": [
     {
-     "line": 396,
+     "line": 397,
      "t": "p",
      "text": "The complete flight control deck. Every indicator in the world. // CALIBRATE YOUR INSTRUMENTS"
     },
     {
-     "line": 404,
+     "line": 405,
      "t": "p",
      "text": "🧭 Trend"
     },
     {
-     "line": 408,
+     "line": 409,
      "t": "p",
      "text": "🏎️ Momentum"
     },
     {
-     "line": 412,
+     "line": 413,
      "t": "p",
      "text": "📊 Volume"
     },
     {
-     "line": 416,
+     "line": 417,
      "t": "p",
      "text": "🧱 Support"
     },
     {
-     "line": 420,
+     "line": 421,
      "t": "p",
      "text": "🧩 Patterns"
     },
     {
-     "line": 424,
+     "line": 425,
      "t": "p",
      "text": "🌊 Volatility"
     },
     {
-     "line": 428,
+     "line": 429,
      "t": "p",
      "text": "🕯️ Action"
     },
     {
-     "line": 432,
+     "line": 433,
      "t": "p",
      "text": "⏳ Time"
     }
@@ -57,556 +57,556 @@
   {
    "blocks": [
     {
-     "line": 445,
+     "line": 446,
      "t": "p",
      "text": "Trend Lines 📏"
     },
     {
-     "line": 446,
+     "line": 447,
      "t": "p",
      "text": "Visual lines connecting highs or lows. They simplify chaos into a direction."
     },
     {
      "kind": "note",
-     "line": 448,
+     "line": 449,
      "t": "callout",
      "text": "Highway Logic\nUphill road = Effort required. Trend line shows the slope of the hill.",
      "title": ""
     },
     {
-     "line": 454,
+     "line": 455,
      "t": "p",
      "text": "Simple Moving Average (SMA) 〰️"
     },
     {
-     "line": 455,
+     "line": 456,
      "t": "p",
      "text": "The average price over X days. Smooths out daily noise to show the path."
     },
     {
      "kind": "note",
-     "line": 457,
+     "line": 458,
      "t": "callout",
      "text": "Crowd Logic\nA drunk man walks erratically (Price). His sober friend walks straight (SMA). Follow the friend.",
      "title": ""
     },
     {
-     "line": 463,
+     "line": 464,
      "t": "p",
      "text": "Exponential MA (EMA) ⚡"
     },
     {
-     "line": 464,
+     "line": 465,
      "t": "p",
      "text": "Gives more weight to recent prices. Reacts faster than SMA."
     },
     {
      "kind": "note",
-     "line": 466,
+     "line": 467,
      "t": "callout",
      "text": "News Logic\nToday's newspaper is more important than last month's. EMA cares about Today.",
      "title": ""
     },
     {
-     "line": 472,
+     "line": 473,
      "t": "p",
      "text": "ADX 💪"
     },
     {
-     "line": 473,
+     "line": 474,
      "t": "p",
      "text": "Average Directional Index. Measures the STRENGTH of a trend, not direction."
     },
     {
      "kind": "note",
-     "line": 475,
+     "line": 476,
      "t": "callout",
      "text": "Speedometer\nIt shows 100kmph. It doesn't care if you are going North or South, just that you are Fast.",
      "title": ""
     },
     {
-     "line": 481,
+     "line": 482,
      "t": "p",
      "text": "Ichimoku Cloud ☁️"
     },
     {
-     "line": 482,
+     "line": 483,
      "t": "p",
      "text": "Japanese \"One Glance\" chart. Shows support, resistance, and trend all at once."
     },
     {
      "kind": "note",
-     "line": 484,
+     "line": 485,
      "t": "callout",
      "text": "Weather Forecast\nIf Price is above the Cloud, it is a Sunny Day (Buy). Below Cloud = Rainy Day (Sell).",
      "title": ""
     },
     {
-     "line": 490,
+     "line": 491,
      "t": "p",
      "text": "Parabolic SAR ✨"
     },
     {
-     "line": 491,
+     "line": 492,
      "t": "p",
      "text": "Stop and Reverse. Dots below candle = Bullish. Dots above = Bearish."
     },
     {
      "kind": "note",
-     "line": 493,
+     "line": 494,
      "t": "callout",
      "text": "Chasing Dog\nThe dots chase the price. If price stops or turns, the dots catch up and flip signal.",
      "title": ""
     },
     {
-     "line": 499,
+     "line": 500,
      "t": "p",
      "text": "🧭 Trend Check"
     },
     {
-     "line": 499,
+     "line": 500,
      "t": "p",
      "text": "A moving average describes recent price history; it does not forecast the next move. Sideways markets can produce repeated false crossovers. Check the broader price structure and the time frame you are using."
     }
    ],
    "heading": "Trend Indicators",
-   "line": 440
+   "line": 441
   },
   {
    "blocks": [
     {
-     "line": 511,
+     "line": 512,
      "t": "p",
      "text": "RSI ⚡"
     },
     {
-     "line": 512,
+     "line": 513,
      "t": "p",
      "text": "Relative Strength Index. Speed of price change. Overbought (>70) vs Oversold (<30)."
     },
     {
-     "line": 515,
+     "line": 516,
      "t": "p",
      "text": "Simulation: The Biryani Limit"
     },
     {
-     "line": 517,
+     "line": 518,
      "t": "p",
      "text": "Status: BALANCED (Eat More)"
     },
     {
-     "line": 522,
+     "line": 523,
      "t": "p",
      "text": "MACD 🏎️"
     },
     {
-     "line": 523,
+     "line": 524,
      "t": "p",
      "text": "Moving Average Convergence Divergence. Detects trend reversals early."
     },
     {
      "kind": "note",
-     "line": 525,
+     "line": 526,
      "t": "callout",
      "text": "Gear Shift\nYou feel the engine rev (MACD) before the car actually speeds up.",
      "title": ""
     },
     {
-     "line": 531,
+     "line": 532,
      "t": "p",
      "text": "Stochastic Oscillator 🎢"
     },
     {
-     "line": 532,
+     "line": 533,
      "t": "p",
      "text": "Compares closing price to price range. Very sensitive."
     },
     {
      "kind": "note",
-     "line": 534,
+     "line": 535,
      "t": "callout",
      "text": "Rocket Fuel\nA rocket slows down at the top before falling. Stochastic spots that slowdown.",
      "title": ""
     },
     {
-     "line": 540,
+     "line": 541,
      "t": "p",
      "text": "CCI 🌡️"
     },
     {
-     "line": 541,
+     "line": 542,
      "t": "p",
      "text": "Commodity Channel Index. Measures deviation from statistical average."
     },
     {
      "kind": "note",
-     "line": 543,
+     "line": 544,
      "t": "callout",
      "text": "Fever Check\nNormal body temp is 37°C. If CCI hits +100, the market has a fever (Overheated).",
      "title": ""
     },
     {
-     "line": 549,
+     "line": 550,
      "t": "p",
      "text": "🧭 Momentum Check"
     },
     {
-     "line": 549,
+     "line": 550,
      "t": "p",
      "text": "An overbought reading can persist during a strong trend, and an oversold reading can persist during a decline. Treat thresholds as context and look for confirmation rather than assuming an automatic reversal."
     }
    ],
    "heading": "Momentum",
-   "line": 506
+   "line": 507
   },
   {
    "blocks": [
     {
-     "line": 561,
+     "line": 562,
      "t": "p",
      "text": "Volume Bars 📶"
     },
     {
-     "line": 562,
+     "line": 563,
      "t": "p",
      "text": "Shows participation. Price moving without volume is a trap."
     },
     {
-     "line": 569,
+     "line": 570,
      "t": "p",
      "text": "\"Clapping in a stadium. The sound is REAL. The move is trusted.\""
     },
     {
-     "line": 574,
+     "line": 575,
      "t": "p",
      "text": "VWAP ⚖️"
     },
     {
-     "line": 575,
+     "line": 576,
      "t": "p",
      "text": "Volume Weighted Average Price. Used by Institutions. The \"Fair Price\" of the day."
     },
     {
      "kind": "note",
-     "line": 577,
+     "line": 578,
      "t": "callout",
      "text": "Wholesale Rate\nTraders may use VWAP as an execution benchmark, but institutions do not only buy near it. VWAP is one reference for comparing execution with traded volume and price.",
      "title": ""
     },
     {
-     "line": 583,
+     "line": 584,
      "t": "p",
      "text": "On-Balance Volume (OBV) 💧"
     },
     {
-     "line": 584,
+     "line": 585,
      "t": "p",
      "text": "Cumulative volume flow. Helps spot smart money accumulation."
     },
     {
      "kind": "note",
-     "line": 586,
+     "line": 587,
      "t": "callout",
      "text": "Water Tank\nIf water (volume) keeps filling the tank, pressure (price) will eventually burst up.",
      "title": ""
     },
     {
-     "line": 592,
+     "line": 593,
      "t": "p",
      "text": "Money Flow Index (MFI) 💸"
     },
     {
-     "line": 593,
+     "line": 594,
      "t": "p",
      "text": "Like RSI, but includes Volume. Known as Volume-weighted RSI."
     },
     {
      "kind": "note",
-     "line": 595,
+     "line": 596,
      "t": "callout",
      "text": "Cash Count\nAre people putting money IN or taking money OUT? MFI tracks the cash.",
      "title": ""
     },
     {
-     "line": 601,
+     "line": 602,
      "t": "p",
      "text": "🧭 Volume Check"
     },
     {
-     "line": 601,
+     "line": 602,
      "t": "p",
      "text": "Volume is most useful relative to the instrument’s own history and trading session. Compare like periods and remember that reported volume does not reveal every participant’s intent."
     }
    ],
    "heading": "Volume",
-   "line": 556
+   "line": 557
   },
   {
    "blocks": [
     {
-     "line": 608,
+     "line": 609,
      "t": "p",
      "text": "Support & Resistance 🪜"
     },
     {
-     "line": 614,
+     "line": 615,
      "t": "p",
      "text": "Price floors (Support) and ceilings (Resistance) based on history."
     },
     {
      "kind": "note",
-     "line": 616,
+     "line": 617,
      "t": "callout",
      "text": "Psychology\nSupport = \"Cheap, Buy Now\". Resistance = \"Expensive, Sell Now\".",
      "title": ""
     },
     {
-     "line": 622,
+     "line": 623,
      "t": "p",
      "text": "Fibonacci Retracement 🌀"
     },
     {
-     "line": 623,
+     "line": 624,
      "t": "p",
      "text": "Commonly watched retracement levels include about 38%, 50%, and 62%. Traders use them as reference points; price does not have to reverse at any of these levels."
     },
     {
      "kind": "note",
-     "line": 625,
+     "line": 626,
      "t": "callout",
      "text": "Rubber Band\nA retracement is a partial move against a prior price move. A percentage level can help mark a chart, but it does not create a force that makes price reverse.",
      "title": ""
     },
     {
-     "line": 631,
+     "line": 632,
      "t": "p",
      "text": "Pivot Points 📍"
     },
     {
-     "line": 632,
+     "line": 633,
      "t": "p",
      "text": "Calculated levels based on yesterday's High, Low, and Close."
     },
     {
      "kind": "note",
-     "line": 634,
+     "line": 635,
      "t": "callout",
      "text": "Building Floors\nPrice moves from Floor 1 (R1) to Floor 2 (R2). Pivots are the concrete slabs.",
      "title": ""
     },
     {
-     "line": 640,
+     "line": 641,
      "t": "p",
      "text": "🧭 Support and Resistance Check"
     },
     {
-     "line": 640,
+     "line": 641,
      "t": "p",
      "text": "Mark zones rather than treating a single price as an exact barrier. A level that breaks can change role, but confirmation and risk planning matter more than the label."
     }
    ],
    "heading": "Support & Resistance",
-   "line": 608
+   "line": 609
   },
   {
    "blocks": [
     {
-     "line": 652,
+     "line": 653,
      "t": "p",
      "text": "Reversal Patterns ↩️"
     },
     {
-     "line": 653,
+     "line": 654,
      "t": "p",
      "text": "Head & Shoulders, Double Top. Signals a U-Turn in trend."
     },
     {
      "kind": "note",
-     "line": 655,
+     "line": 656,
      "t": "callout",
      "text": "U-Turn\nLike a car slowing down, turning wheels, and reversing.",
      "title": ""
     },
     {
-     "line": 661,
+     "line": 662,
      "t": "p",
      "text": "Continuation Patterns ⏯️"
     },
     {
-     "line": 662,
+     "line": 663,
      "t": "p",
      "text": "Flags, Pennants. Signals a pause before continuing same direction."
     },
     {
      "kind": "note",
-     "line": 664,
+     "line": 665,
      "t": "callout",
      "text": "Chai Break\nWorkers stop for 10 mins (Flag), then resume working (Trend continues).",
      "title": ""
     },
     {
-     "line": 670,
+     "line": 671,
      "t": "p",
      "text": "🧭 Pattern Check"
     },
     {
-     "line": 670,
+     "line": 671,
      "t": "p",
      "text": "Patterns are interpretations of past price action, not guarantees. Decide in advance what would invalidate the pattern and avoid selecting only examples that worked."
     }
    ],
    "heading": "Patterns",
-   "line": 647
+   "line": 648
   },
   {
    "blocks": [
     {
-     "line": 682,
+     "line": 683,
      "t": "p",
      "text": "Bollinger Bands 🌊"
     },
     {
-     "line": 683,
+     "line": 684,
      "t": "p",
      "text": "Bollinger Bands widen as recent volatility rises and narrow as it falls. Price can remain outside the bands for extended periods; a touch is not, by itself, a reversal signal."
     },
     {
      "kind": "note",
-     "line": 685,
+     "line": 686,
      "t": "callout",
      "text": "River Width\nNarrow river = Calm. Wide river = Flood. Don't swim during a flood.",
      "title": ""
     },
     {
-     "line": 691,
+     "line": 692,
      "t": "p",
      "text": "ATR 📏"
     },
     {
-     "line": 692,
+     "line": 693,
      "t": "p",
      "text": "Average True Range. Measures the average daily move size."
     },
     {
      "kind": "note",
-     "line": 694,
+     "line": 695,
      "t": "callout",
      "text": "Road Conditions\nHighway (High ATR) vs Gully (Low ATR). Determines your Stop Loss size.",
      "title": ""
     },
     {
-     "line": 700,
+     "line": 701,
      "t": "p",
      "text": "Donchian Channels 🛣️"
     },
     {
-     "line": 701,
+     "line": 702,
      "t": "p",
      "text": "Plots the Highest High and Lowest Low over X days. Breakout indicator."
     },
     {
      "kind": "note",
-     "line": 703,
+     "line": 704,
      "t": "callout",
      "text": "The Box\nPrice is trapped in a box. When it breaks the lid (Upper Channel), it flies.",
      "title": ""
     },
     {
-     "line": 709,
+     "line": 710,
      "t": "p",
      "text": "🧭 Volatility Check"
     },
     {
-     "line": 709,
+     "line": 710,
      "t": "p",
      "text": "Volatility measures the size of price movement, not its direction. A wider expected range can mean position sizing and stop placement need more room."
     }
    ],
    "heading": "Volatility",
-   "line": 677
+   "line": 678
   },
   {
    "blocks": [
     {
-     "line": 720,
+     "line": 721,
      "t": "p",
      "text": "Candlesticks 🕯️"
     },
     {
-     "line": 721,
+     "line": 722,
      "t": "p",
      "text": "Doji, Hammer, Engulfing. Visual representation of buyer/seller war."
     },
     {
      "kind": "note",
-     "line": 723,
+     "line": 724,
      "t": "callout",
      "text": "Boxing Match\nBig Green Candle = Knockout punch by Buyer. Small Candle = Just a jab.",
      "title": ""
     },
     {
-     "line": 729,
+     "line": 730,
      "t": "p",
      "text": "Market Structure 📈"
     },
     {
-     "line": 730,
+     "line": 731,
      "t": "p",
      "text": "Higher Highs (Uptrend) vs Lower Lows (Downtrend)."
     },
     {
      "kind": "note",
-     "line": 732,
+     "line": 733,
      "t": "callout",
      "text": "Staircase\nAs long as you are stepping UP, you are going to the roof.",
      "title": ""
     },
     {
-     "line": 738,
+     "line": 739,
      "t": "p",
      "text": "🧭 Price Action Check"
     },
     {
-     "line": 738,
+     "line": 739,
      "t": "p",
      "text": "A candle summarizes open, high, low, and close for one interval. The same candle can mean different things depending on where it appears and what happens next."
     }
    ],
    "heading": "Price Action",
-   "line": 715
+   "line": 716
   },
   {
    "blocks": [
     {
-     "line": 750,
+     "line": 751,
      "t": "p",
      "text": "Context Zoom 🔍"
     },
     {
-     "line": 751,
+     "line": 752,
      "t": "p",
      "text": "Monthly (Trend) > Daily (Setup) > 15-min (Entry)."
     },
     {
      "kind": "note",
-     "line": 753,
+     "line": 754,
      "t": "callout",
      "text": "Google Maps\nZoom Out = City View (Direction). Zoom In = Street View (Potholes). You need both.",
      "title": ""
     },
     {
-     "line": 759,
+     "line": 760,
      "t": "p",
      "text": "🧭 Time Frame Check"
     },
     {
-     "line": 759,
+     "line": 760,
      "t": "p",
      "text": "Signals can disagree across time frames. Choose the time frame that matches your decision horizon and avoid switching time frames only to find support for a preferred trade."
     }
    ],
    "heading": "Time Frames",
-   "line": 745
+   "line": 746
   }
  ],
  "source": "html/learn-indicators.html",
