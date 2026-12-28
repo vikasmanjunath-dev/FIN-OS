@@ -1,9 +1,12 @@
 # FIN-OS — Database Reference
 
+
 > Version: 1.2 | Date: June 5, 2026  
 > Supabase (Postgres) · Project: `oeapcyucnduhwpgxfknb`
 
 ---
+
+No SQL file in the repository creates `agent_memories`, although the voice agent uses it. [TABLES](TABLES.md) lists what the SQL files create.
 
 ## Overview
 
@@ -244,9 +247,7 @@ ADD COLUMN IF NOT EXISTS new_column_name data_type DEFAULT default_value;
 
 | Variable | Used by | Notes |
 |---|---|---|
-| `VITE_SUPABASE_URL` | React budget app | Public (browser-safe) |
-| `VITE_SUPABASE_ANON_KEY` | React budget app | Public (browser-safe) |
 | `SUPABASE_URL` | All Python backends | |
-| `SUPABASE_SERVICE_ROLE_KEY` | All Python backends | **Never in browser code** |
+| `SUPABASE_SERVICE_KEY` | All Python backends | **Never in browser code** |
 
 Browser pages use the `anon` key from `js/supabase-config.js`. The `anon` key has restricted access via RLS; the `service_role` key bypasses all RLS and must only exist in backend `.env` files.
