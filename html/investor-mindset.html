@@ -4,7 +4,7 @@
 <head>
 <script src="../js/finos-vault-boot.js"></script>
 <script>
-(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
+(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
     <meta charset="UTF-8">
   <meta name="description" content="Master the mental game of investing — biases, patience and conviction.">
@@ -20,7 +20,7 @@
     <!-- Tailwind CSS (CDN for rapid styling, can be replaced with Django Tailwind build) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
+        window.tailwind = window.tailwind || {}; tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -81,8 +81,8 @@ html:root[data-theme="light"] #floatBackBtn { color: #f0f2f8 !important; backgro
 <style>
 /* a11y-contrast 2026-12 */
 [data-theme="light"] .text-neonTeal { color: var(--ok-ink); }
-</style>
-<link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+</style><link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 
 <body class="bg-finosBg text-white antialiased font-sans flex overflow-hidden" data-nav-parent="diagnostics.html">
@@ -1288,6 +1288,7 @@ html:root[data-theme="light"] #floatBackBtn { color: #f0f2f8 !important; backgro
 <script src="../js/arya-pulse-rank.js"></script>
 <script src="../js/arya-lazy.js"></script>
 <script src="../js/sidebar.js"></script>
+<script>(function(){var m=window.matchMedia('(max-width: 768px)'),done=false;function load(){if(done||!m.matches)return;done=true;var s=document.createElement('script');s.src='../js/finos-mobile.js';document.body.appendChild(s);}if(m.addEventListener)m.addEventListener('change',load);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(load,0);});else load();})();</script>
 </body>
 
 </html>
