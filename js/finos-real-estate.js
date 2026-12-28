@@ -47,6 +47,7 @@
 
   function buyVsRent(input) {
     const p = Object.assign({}, DEFAULTS, input || {});
+    for (const key of ['loanRate', 'rentInc', 'maintInc', 'appreciation', 'investRet']) if (p[key] > 100) p[key] = 100;   // a typed 1e12 compounds to ₹∞
     const price = n(p.price), years = Math.max(1, Math.min(40, Math.round(n(p.years, 20))));
     const tenureM = Math.max(0, Math.round(n(p.tenure) * 12));
     const months = years * 12;
@@ -135,7 +136,8 @@
 
   function rentalYield(input) {
     const p = Object.assign({ price: 5000000, rent: 18000, costsYear: 40000, emi: 0, appreciation: 6, years: 10, equity: 13 }, input || {});
-    const price = n(p.price), years = n(p.years);
+    const price = n(p.price), years = Math.min(n(p.years), 100);   // uncapped, a typed 1e12 printed ₹∞
+    p.appreciation = Math.min(n(p.appreciation), 100); p.equity = Math.min(n(p.equity), 100);
     const grossYield = price > 0 ? n(p.rent) * 12 / price * 100 : 0;
     const netYield = price > 0 ? (n(p.rent) * 12 - n(p.costsYear)) / price * 100 : 0;
     const cashflow = n(p.rent) - n(p.emi) - n(p.costsYear) / 12;
