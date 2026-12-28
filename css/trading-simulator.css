@@ -56,7 +56,7 @@ body {
     font-family: var(--font-mono);
     font-size: 11px;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 .speed-btn:hover {
@@ -76,7 +76,7 @@ body {
     font-family: var(--font-mono);
     font-size: 10px;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.15s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
     border-radius: 6px;
 }
 
@@ -101,7 +101,7 @@ body {
     cursor: pointer;
     font-family: var(--font-sans);
     font-size: 11px;
-    transition: all 0.2s;
+    transition: all 0.2s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
     padding: 8px 0;
     margin-right: 12px;
 }
@@ -120,7 +120,7 @@ body {
     cursor: pointer;
     border: none;
     font-family: 'Space Grotesk', sans-serif;
-    transition: all 0.2s;
+    transition: all 0.2s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 /* Product type buttons */
@@ -130,7 +130,7 @@ body {
     color: #8b94a3;
     cursor: pointer;
     font-family: var(--font-mono);
-    transition: all 0.15s;
+    transition: all 0.15s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
     border-radius: 8px;
 }
 
@@ -173,7 +173,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.15s;
+    transition: all 0.15s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
     font-family: var(--font-mono);
     flex-shrink: 0;
     line-height: 1;
@@ -333,7 +333,7 @@ body {
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.2);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 .onboard-dot.active {
@@ -486,7 +486,7 @@ body.why-on .explain-text {
     border-radius: 8px;
     padding: 6px 4px;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.15s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
     font-family: var(--font-sans);
 }
 
@@ -601,7 +601,7 @@ body.safety-off #safetyToggle span {
     border-radius: 10px;
     padding: 8px 6px;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.15s; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
     width: 100%;
 }
 
@@ -669,7 +669,7 @@ body.safety-off #safetyToggle span {
     border-radius: 20px;
     border: 1px solid transparent;
     white-space: nowrap;
-    transition: all 0.4s ease;
+    transition: all 0.4s ease; transition-property: color, background-color, border-color, opacity, transform, box-shadow, filter, visibility, text-shadow, backdrop-filter;
 }
 
 .guide-step.active {
@@ -1054,3 +1054,17 @@ body.safety-off #safetyToggle span {
 
 /* This page keeps its dark canvas in light theme, so the shared float back button must stay light-on-dark here */
 html:root[data-theme="light"] #floatBackBtn { color: #f0f2f8 !important; background: #1e2230 !important; border-color: rgba(255,255,255,0.22) !important; }
+
+/* a11y-contrast 2026-12 */
+.guide-step, [data-theme="light"] .guide-step { color: var(--text-muted); }
+
+/* Phones and narrow windows: the terminal is laid out for a wide screen. Stack it and let the page
+   scroll, or the chart and order panel get no height at all. */
+@media (max-width: 900px) {
+  body { height: auto !important; min-height: 100svh; overflow-y: auto !important; }
+  body > header, body > #storyBanner, body > #xpBar, body > #guidedStrip, body > #missionBanner { flex-wrap: wrap; row-gap: 8px; }
+  body > div.flex.flex-1.overflow-hidden { flex: none; flex-direction: column; overflow: visible; }
+  body > div.flex.flex-1.overflow-hidden > * { width: 100%; flex: none; }
+  body > div.flex.flex-1.overflow-hidden > #main-content { height: 75svh; min-height: 480px; }
+}
+@media (max-width: 768px) { body > header { margin-top: 56px; } }  /* clear the fixed phone bar */
