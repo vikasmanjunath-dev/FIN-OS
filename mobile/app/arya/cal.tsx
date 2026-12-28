@@ -10,7 +10,7 @@ import { inr } from '@/lib/aryaFacts';
 import { Colors, Spacing, Radii } from '@/constants/theme';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 
-const LEVEL = ['rgba(255,255,255,0.07)', '#22D3A688', '#00D4FF88', '#F0A50088', '#FF6B3588', '#FF444488'];
+const LEVEL = ['rgba(255,255,255,0.07)', '#3DDC9788', '#B6FF3B88', '#FFC24B88', '#FF6B3588', '#FF6B7588'];
 const BASIS = { recorded: 'Each day is compared with your recorded monthly spending divided by 30.', 'own-average': 'You have not recorded monthly spending, so each day is compared with your own average over the days you logged.', none: 'Nothing is logged yet.' } as const;
 
 export default function AryaCal() {
