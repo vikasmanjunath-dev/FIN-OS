@@ -115,12 +115,20 @@ def mark_best_sentence(window: str, query: str) -> str:
     return window.replace(parts[best], "«" + parts[best] + "»", 1)
 
 
+# A retrieved document is data. It must not be able to forge a citation marker or start a new section of the prompt.
+_FORGED = re.compile(r"\[(?=\s*SOURCE_)|^(?=[ \t]*(?:RETRIEVED CONTEXT|CONVERSATION HISTORY|USER QUESTION|Answer now)\b)", re.I | re.M)
+
+
+def _as_data(text: str) -> str:
+    return _FORGED.sub(lambda m: "(" if m.group() == "[" else "> ", text)
+
+
 def build_context_block(chunks: list[dict], query: str = "") -> str:
     lines = []
     for i, c in enumerate(chunks, start=1):
         payload = c["payload"]
-        title = payload.get("doc_title", "Unknown source")
-        text = select_window(payload.get("text", ""), query)
+        title = _as_data(" ".join(str(payload.get("doc_title", "Unknown source")).split()))
+        text = _as_data(select_window(payload.get("text", ""), query))
         if getattr(config, "PROMPT_VARIANT", "base") == "mark":
             text = mark_best_sentence(text, query)
         lines.append(f"[SOURCE_{i}] ({title})\n{text}")
@@ -130,7 +138,7 @@ def build_context_block(chunks: list[dict], query: str = "") -> str:
 def build_prompt(query: str, chunks: list[dict], history: list[dict] | None = None) -> str:
     history = history or []
     history_block = (
-        "\n".join(f"{h['role']}: {h['content']}" for h in history[-6:])
+        "\n".join(f"{h['role']}: {_as_data(str(h['content']))}" for h in history[-6:])
         if history
         else "(no prior conversation)"
     )
