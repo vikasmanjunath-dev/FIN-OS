@@ -1,3 +1,4 @@
+import { Glyph, IconText } from '@/components/ui/Glyph';
 import React, { useMemo, useState } from 'react';
 import { View, Text, TextInput, Switch, StyleSheet, Alert, Platform, ScrollView } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -126,7 +127,7 @@ export default function RecurringScreen() {
             <View style={s.chips}>
               {CATEGORIES.map(c => (
                 <TouchableOpacity key={c} style={[s.chip, category === c && s.chipOn]} onPress={() => { setCategory(c); setCatTouched(true); }} accessibilityRole="button" accessibilityState={{ selected: category === c }}>
-                  <Text style={[s.chipTxt, category === c && s.chipTxtOn]}>{CAT_ICON[c]} {c}</Text>
+                  <IconText style={[s.chipTxt, category === c && s.chipTxtOn]} text={`${CAT_ICON[c]} ${c}`} />
                 </TouchableOpacity>
               ))}
             </View>
@@ -156,7 +157,7 @@ export default function RecurringScreen() {
         return (
           <Card key={r.id} style={!r.active ? { opacity: 0.55 } : undefined}>
             <TouchableOpacity style={s.row} onPress={() => startEdit(r)} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={`${r.label || r.category}, ${inr(r.amount)} per month. Tap to edit`}>
-              <Text style={s.icon}>{CAT_ICON[r.category] ?? '📦'}</Text>
+              <Glyph icon={CAT_ICON[r.category] ?? '📦'} size={20} color={Colors.cyan} />
               <View style={{ flex: 1 }}>
                 <Text style={s.name} numberOfLines={1}>{r.label || r.category}</Text>
                 <Text style={Typography.caption}>{describeSchedule(r)}</Text>
@@ -183,7 +184,7 @@ export default function RecurringScreen() {
 
 const s = StyleSheet.create({
   sum: { fontSize: 15, fontWeight: '800', marginTop: 2 },
-  editBanner: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'rgba(0,212,255,0.08)', borderRadius: Radii.md, paddingHorizontal: Spacing.md, paddingVertical: 8, marginBottom: Spacing.md },
+  editBanner: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'rgba(182,255,59,0.08)', borderRadius: Radii.md, paddingHorizontal: Spacing.md, paddingVertical: 8, marginBottom: Spacing.md },
   editTxt: { color: Colors.cyan, fontWeight: '700', fontSize: 12 },
   cancel: { color: Colors.textMuted, fontWeight: '700', fontSize: 12 },
   seg: { flexDirection: 'row', backgroundColor: Colors.bg, borderRadius: Radii.md, padding: 3, borderWidth: 1, borderColor: Colors.border, gap: 3 },
@@ -196,7 +197,7 @@ const s = StyleSheet.create({
   input: { minHeight: 44, backgroundColor: Colors.bg, borderWidth: 1, borderColor: Colors.borderMed, borderRadius: Radii.md, paddingHorizontal: Spacing.md, paddingVertical: 10, color: Colors.textPrimary, fontSize: 14 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { minHeight: 44, justifyContent: 'center', borderWidth: 1, borderColor: Colors.borderMed, borderRadius: Radii.full, paddingHorizontal: 11, paddingVertical: 6, backgroundColor: Colors.bg },
-  chipOn: { borderColor: 'rgba(240,165,0,0.7)', backgroundColor: 'rgba(240,165,0,0.12)' },
+  chipOn: { borderColor: 'rgba(255,194,75,0.7)', backgroundColor: 'rgba(255,194,75,0.12)' },
   chipTxt: { fontSize: 11, color: Colors.textMuted, fontWeight: '600' },
   chipTxtOn: { color: Colors.gold, fontWeight: '800' },
   error: { color: Colors.red, fontSize: 12, marginTop: Spacing.md, lineHeight: 17 },
