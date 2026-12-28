@@ -1,4 +1,6 @@
 # FIN-OS — Django Documentation
+
+> Checked 2026-12-28: there is no Django project in this repository (no `manage.py` or `wsgi.py`). Treat this document as historical or a proposal, not a description of the system.
 ## Functional Requirements Document (FRD) + Technical Requirements Document (TRD)
 
 **Owner:** Vikas Manjunath | **Version:** 1.0 | **Date:** July 15, 2026 | **Status:** Active
