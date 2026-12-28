@@ -77,7 +77,7 @@ const s = StyleSheet.create({
   taskTitle: { color: Colors.textPrimary, fontSize: 16, fontWeight: '800', marginTop: 2 },
   taskBody: { color: Colors.textPrimary, fontSize: 14, lineHeight: 20, marginTop: 4 },
   primary: { minHeight: 48, borderRadius: Radii.md, backgroundColor: Colors.cyan, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.md, paddingHorizontal: Spacing.md },
-  primaryTxt: { color: '#000', fontWeight: '900', fontSize: 15 },
+  primaryTxt: { color: Colors.bg, fontWeight: '900', fontSize: 15 },
   ghost: { minHeight: 44, borderRadius: Radii.md, borderWidth: 1, borderColor: Colors.cyan + '66', alignItems: 'center', justifyContent: 'center', marginTop: Spacing.sm, paddingHorizontal: Spacing.md },
   ghostTxt: { color: Colors.cyan, fontWeight: '800', fontSize: 14 },
   link: { minHeight: 44, justifyContent: 'center', marginTop: Spacing.xs },
