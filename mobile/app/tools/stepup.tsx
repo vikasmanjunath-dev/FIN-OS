@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useFocusEffect } from 'expo-router';
@@ -62,7 +63,7 @@ export default function StepupScreen() {
       <SectionLabel>{`IF YOU STEPPED UP BY… (${used.years} YEARS)`}</SectionLabel>
       <View style={s.scen}>
         {cards.map(c => (
-          <View key={c.pct} style={[s.sc, c.selected && { borderColor: Colors.teal, backgroundColor: 'rgba(34,211,166,0.08)' }]}>
+          <View key={c.pct} style={[s.sc, c.selected && { borderColor: Colors.teal, backgroundColor: 'rgba(61,220,151,0.08)' }]}>
             <Text style={[s.scPct, c.selected && { color: Colors.teal }]}>{`+${c.pct}%`}</Text>
             <Text style={s.scVal}>{inrShort(c.finalStep)}</Text>
             <Text style={Typography.caption}>{`vs ${inrShort(c.finalFlat)} flat`}</Text>
@@ -72,7 +73,7 @@ export default function StepupScreen() {
       </View>
 
       <Card>
-        <Text style={s.tipHead}>💡 The increment redirect rule</Text>
+        <IconText style={s.tipHead} text="💡 The increment redirect rule" />
         <Bullet>Every April, when your salary is revised, raise the SIP by at least 10%.</Bullet>
         <Bullet>{`${inr(used.baseSIP)}/mo at +${used.stepUpPct}% a year reaches ${inr(res.totalStepSIP)}/mo by year ${used.years}: gradual, and you rarely feel it.`}</Bullet>
         <Bullet>{`The extra ${inrShort(res.advantage)} in wealth costs only ${inrShort(res.stepInvested - res.flatInvested)} of extra principal; compounding does the rest.`}</Bullet>
