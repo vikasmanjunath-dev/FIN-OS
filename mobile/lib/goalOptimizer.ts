@@ -10,7 +10,7 @@ export const GOAL_RETURNS: Record<string, number> = { retirement: 0.10, educatio
 export interface GoalIn { id?: string; name?: string; goal?: string; type?: string; category?: string; target?: number; amount?: number; current?: number; progress?: number; target_date?: string | null }
 export interface GoalPlan extends GoalIn {
   id: string; monthsLeft: number; yearsLeft: number; targetInflated: number; progress: number; fundedAmt: number;
-  annualR: number; sipNeeded: number; priority: number; onTrack: boolean; targetDate: string | null;
+  annualR: number; sipNeeded: number; priority: number; onTrack: boolean; status: GoalStatus; targetDate: string | null;
 }
 export interface Conflict { a: string; b: string; diff: number; combined: number }
 export interface OptimizerResult {
@@ -64,6 +64,18 @@ function deadline(value: string | null | undefined, now: Date): { month: string 
   return { month: `${year}-${String(month).padStart(2, '0')}`, monthsLeft };
 }
 
+export interface GoalStatus { ok: boolean; tone: 'ok' | 'late' | 'none'; text: string }
+/** What the badge says, from recorded amounts only: the monthly amount on the goal against the one needed. */
+function goalStatus(g: any, target: number, inflated: number, funded: number, monthsLeft: number, sipNeeded: number): GoalStatus {
+  if (!(target > 0)) return { ok: false, tone: 'none', text: 'No target amount set' };
+  if (funded >= inflated) return { ok: true, tone: 'ok', text: 'Funded' };
+  if (monthsLeft <= 0) return { ok: false, tone: 'late', text: 'Date has passed' };
+  const monthly = Number(g.monthly_sip) || Number(g.sip) || Number(g.monthly) || 0;
+  if (!(monthly > 0)) return { ok: false, tone: 'none', text: 'No monthly amount recorded' };
+  if (monthly >= sipNeeded) return { ok: true, tone: 'ok', text: 'On track' };
+  return { ok: false, tone: 'late', text: `Behind by ₹${Math.ceil(sipNeeded - monthly).toLocaleString('en-IN')} a month` };
+}
+
 export function compute(goals: GoalIn[], ctx: { income: number; savingsRate: number }, now: Date = new Date()): OptimizerResult {
   const { income, savingsRate } = ctx;
   const availableSIP = Math.round((income * savingsRate) / 100);
@@ -78,9 +90,10 @@ export function compute(goals: GoalIn[], ctx: { income: number; savingsRate: num
     const annualR = goalReturn(g);
     const sipNeeded = sip(targetInflated, annualR, monthsLeft, fundedAmt);
     const priority = priorityScore(g, monthsLeft, sipNeeded, income);
-    const onTrack = progress >= Math.max(0, 100 - (monthsLeft / 120) * 100);
+    const status = goalStatus(g, targetToday, targetInflated, fundedAmt, monthsLeft, sipNeeded);
+    const onTrack = status.ok;
     return {
-      ...g, id: g.id || `g${i}`, monthsLeft, yearsLeft, targetInflated, progress, fundedAmt, annualR, sipNeeded, priority, onTrack,
+      ...g, id: g.id || `g${i}`, monthsLeft, yearsLeft, targetInflated, progress, fundedAmt, annualR, sipNeeded, priority, onTrack, status,
       targetDate: target.month,
     };
   }).sort((a, b) => b.priority - a.priority);
