@@ -8,7 +8,7 @@ export interface HomeLoanParams {
   grossIncome: number; monthlyIncome: number;
 }
 export interface YearRow { year: number; interest: number; principal: number; balance: number }
-export interface Schedule { emi: number; yearly: YearRow[]; totalInterest: number; totalPrincipal: number }
+export interface Schedule { emi: number; yearly: YearRow[]; months: number; totalInterest: number; totalPrincipal: number }
 export interface PrepayImpact { newTenureMonths: number; savedMonths: number; savedInterest: number; newTotalInt: number }
 export interface HomeLoanResult {
   emi: number; sched: Schedule;
@@ -36,20 +36,21 @@ export function amortise(principal: number, annualRate: number, tenureYears: num
   const e = emi(principal, annualRate, tenureYears);
   let balance = principal;
   const yearly: YearRow[] = [];
-  let totalInterest = 0, totalPrincipal = 0;
+  let totalInterest = 0, totalPrincipal = 0, paid = 0;
   for (let y = 0; y < tenureYears; y++) {
     let yInt = 0, yPrin = 0;
     for (let m = 0; m < 12; m++) {
       if (balance <= 0) break;
       const intPart = balance * r;
-      const prinPart = Math.min(e - intPart, balance);
+      const prinPart = (y === tenureYears - 1 && m === 11) ? balance : Math.min(e - intPart, balance);   // the last EMI clears the rounding
+      paid++;
       yInt += intPart; yPrin += prinPart; balance -= prinPart;
       totalInterest += intPart; totalPrincipal += prinPart;
     }
     yearly.push({ year: y + 1, interest: Math.round(yInt), principal: Math.round(yPrin), balance: Math.max(0, Math.round(balance)) });
     if (balance <= 0) break;
   }
-  return { emi: e, yearly, totalInterest: Math.round(totalInterest), totalPrincipal: Math.round(totalPrincipal) };
+  return { emi: e, yearly, months: paid, totalInterest: Math.round(totalInterest), totalPrincipal: Math.round(totalPrincipal) };
 }
 
 /** A lump sum paid at the end of `prepayYear`, with the EMI unchanged: shows how many months and how much interest it saves. */
@@ -59,14 +60,15 @@ export function prepayImpact(principal: number, annualRate: number, tenureYears:
   let balance = principal, months = 0, totalInt = 0, prepaid = false;
   while (balance > 0 && months < tenureYears * 12 + 120) {
     const intPart = balance * r;
-    const prinPart = Math.min(e - intPart, balance);
+    const prinPart = months >= tenureYears * 12 - 1 ? balance : Math.min(e - intPart, balance);   // same last EMI
     totalInt += intPart; balance -= prinPart; months++;
     if (!prepaid && months === prepayYear * 12) { balance = Math.max(0, balance - prepayAmount); prepaid = true; }
   }
+  const base = amortise(principal, annualRate, tenureYears);
   return {
     newTenureMonths: months,
-    savedMonths: tenureYears * 12 - months,
-    savedInterest: Math.round(Math.max(0, amortise(principal, annualRate, tenureYears).totalInterest - totalInt)),
+    savedMonths: base.months - months,          // against the same rounded EMI, not the nominal tenure
+    savedInterest: Math.round(Math.max(0, base.totalInterest - totalInt)),
     newTotalInt: Math.round(totalInt),
   };
 }
