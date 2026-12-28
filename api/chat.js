@@ -16,6 +16,7 @@ const MAX_MESSAGES      = 30;
 const MAX_MESSAGE_CHARS = 8000;
 const MAX_TOTAL_CHARS   = 24000;
 const MAX_TOKENS_CAP    = 1024;
+const UPSTREAM_WAIT_MS = 24000;   // the edge runtime gives up at 25 s and its error page has no CORS headers
 const MAX_BODY_BYTES    = 64 * 1024;
 const ROLES             = new Set(['system', 'user', 'assistant']);
 
@@ -114,8 +115,12 @@ export default async function handler(req) {
   if (v.error) return json({ error: v.error }, 400);
 
   let upstream;
+  // Bound the wait for the reply to start, not the reply itself: a long stream must not be cut off.
+  const patience = new AbortController();
+  const timer = setTimeout(() => patience.abort(), UPSTREAM_WAIT_MS);
   try {
     upstream = await fetch(OPENROUTER_URL, {
+      signal: patience.signal,
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${apiKey}`,
@@ -127,6 +132,8 @@ export default async function handler(req) {
     });
   } catch {
     return json({ error: 'Could not reach the AI provider' }, 502);
+  } finally {
+    clearTimeout(timer);
   }
 
   if (!upstream.ok) {
