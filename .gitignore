@@ -77,3 +77,13 @@ sml/docs/FIN-OS_SML_Architecture_Blueprint.pdf
 *.sqlite3
 *.pid
 voiceagent/chroma_db/
+
+# keys, local env variants, database dumps
+*.key
+.env.*
+!.env.example
+*.dump
+
+# Build output and backup archives
+News1/dist/
+mobile/design/archive/*.tar.gz
