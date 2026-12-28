@@ -38,7 +38,6 @@ logger = logging.getLogger("fin-os")
 OLLAMA_URL       = os.getenv("OLLAMA_URL",       "http://localhost:11434")
 OLLAMA_MODEL     = os.getenv("OLLAMA_MODEL",     "llama3.1")
 PORTFOLIO_MODEL  = os.getenv("PORTFOLIO_MODEL",  "llama3.1")
-ALLOWED_ORIGINS  = os.getenv("ALLOWED_ORIGINS",  "http://localhost:3000,http://localhost:5173,http://localhost:5500,http://127.0.0.1:5500,http://127.0.0.1:3000,http://127.0.0.1:5173").split(",")
 MAX_HISTORY      = int(os.getenv("MAX_HISTORY",   "8"))           # 20 → 8: less context = faster TTFT
 OLLAMA_TIMEOUT   = int(os.getenv("OLLAMA_TIMEOUT","120"))
 MAX_SESSIONS     = int(os.getenv("MAX_SESSIONS",  "1000"))
@@ -70,7 +69,9 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    # local pages, plus the deployed site (override with ALLOWED_ORIGINS, comma separated)
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?$",
+    allow_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", "https://finos1.vercel.app").split(",") if o.strip() not in ("", "*")],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -1530,4 +1531,4 @@ async def mind_coach_stream(request: Request, body: MindCoachRequest):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("brain:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run(app, host=os.getenv("CHATBOT_HOST", "127.0.0.1"), port=8000)
