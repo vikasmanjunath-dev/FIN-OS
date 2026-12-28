@@ -422,7 +422,7 @@
           To enable live Zerodha sync, you need a Kite Connect developer account and API credentials.
         </div>
         <ol style="font-size:13px;color:#a0aec0;padding-left:20px;margin-bottom:20px;line-height:2;">
-          <li>Visit <a href="https://developers.kite.trade/" target="_blank" style="color:#387ed1;">developers.kite.trade</a> → Create App</li>
+          <li>Visit <a href="https://developers.kite.trade/" target="_blank" rel="noopener" style="color:#387ed1;">developers.kite.trade</a> → Create App</li>
           <li>Set redirect_uri: <code style="background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;">http://localhost:7475/api/kite/callback</code></li>
           <li>Copy your <strong style="color:#F5F7FA;">API Key</strong> and <strong style="color:#F5F7FA;">API Secret</strong></li>
           <li>Add to <code style="background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;">services/arya-ai/.env</code>:<br>
