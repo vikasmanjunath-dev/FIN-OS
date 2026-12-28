@@ -773,7 +773,7 @@
     }));
 
     console.debug('[FIN-OS Context]', ctx._sync_phase, 'phase ready —',
-                  ctx.identity?.name || ctx.identity?.email || 'guest',
+                  ctx.identity?.name || ctx.identity?.email ? 'signed in' : 'guest',   // never the name or e-mail
                   '— module:', ctx._page_module);
   }
 
