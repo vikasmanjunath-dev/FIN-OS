@@ -183,6 +183,7 @@ let chart, candleSeries, volumeSeries, allCandles = [];
 
 function initChart() {
     const container = document.getElementById('tvChart');
+    if (!window.LightweightCharts) { container.textContent = 'The chart could not load. Check your connection and reload.'; return; }
     if (chart) { chart.remove(); }
 
     chart = LightweightCharts.createChart(container, {
@@ -350,6 +351,7 @@ function loadScenario(key, basePrice) {
     const scen = SCENARIOS[key];
     if (basePrice) scen.priceBase = basePrice;
     allCandles = generateCandles(key);
+    if (!candleSeries || !volumeSeries) return;   // the chart library did not load
     candleSeries.setData([]);
     volumeSeries.setData([]);
     showAIMentor('Scenario loaded: ' + scen.title + '. Press PLAY to begin. ' + scen.aiHint);
@@ -1774,3 +1776,10 @@ function onChartDragEnd(e) {
     onChartDragState = null;
     syncChartOverlays();
 }
+
+// Error state: the chart library comes from a CDN, so say so when it never arrived instead of "Analyzing…" forever.
+window.addEventListener('load', () => {
+    if (window.LightweightCharts) return;
+    const el = document.getElementById('chartInsightText');
+    if (el) el.textContent = 'Chart could not load. Check your connection, then reload.';
+});
