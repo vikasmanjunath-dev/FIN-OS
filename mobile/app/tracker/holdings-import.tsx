@@ -1,3 +1,4 @@
+import { ymd } from '@/lib/budget';
 import React, { useMemo, useState } from 'react';
 import { View, Text, TextInput, StyleSheet, Platform } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -20,7 +21,7 @@ export default function HoldingsImportScreen() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<{ added: number; updated: number; unchanged: number } | null>(null);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = ymd(new Date());
   const mapped = useMemo(() => (parsed ? toHoldings(parsed.rows, today) : null), [parsed, today]);
   const plan = useMemo(() => (mapped ? planImport(holdings, mapped.holdings) : null), [mapped, holdings]);
 
