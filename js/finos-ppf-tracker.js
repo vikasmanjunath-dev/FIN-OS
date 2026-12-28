@@ -21,7 +21,7 @@ window.FinosPPFTracker = (function () {
   'use strict';
 
   const gs  = k => parseFloat(localStorage.getItem(k)) || 0;
-  const ss  = (k, v) => localStorage.setItem(k, v);
+  const ss  = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage full: pwa-init warns */ } };
   const ls  = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const INR = v => '₹' + Math.abs(Math.round(v)).toLocaleString('en-IN');
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -159,6 +159,16 @@ window.FinosPPFTracker = (function () {
       </div>`;
     }).join('');
 
+    let nudge = '';
+    if (window.FinosDepositTools && accounts.some(a => a.type === 'PPF')) {
+      let raw = null; try { raw = localStorage.getItem('finos_ppf_rate'); } catch { /* blocked: default rate */ }
+      const rate = window.FinosDepositTools.rateOr(raw, INSTRUMENTS.PPF.rate);
+      const n = window.FinosDepositTools.ppfNudge(new Date(), rate);
+      if (n) nudge = `<div role="note" style="margin-bottom:16px;padding:12px 16px;border-radius:12px;border:1px solid rgba(34,211,166,.45);font-size:13px;line-height:1.8;">
+        Depositing into PPF? Do it by <b>${n.by}</b> so the money earns that month's interest. On ${INR(n.amount)} one month is about <b>${INR(n.monthInterest)}</b> at
+        <input type="number" aria-label="PPF interest rate, percent a year" min="0" max="20" step="0.05" value="${rate}" onchange="FinosPPFTracker._setRate(this.value)" style="width:76px;min-height:44px;margin:0 4px;padding:4px 8px;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;">% a year.</div>`;
+    }
+
     const acctCards = accounts.map(a => {
       const inst = INSTRUMENTS[a.type] || {};
       const term = accountTerm(a, inst);
@@ -217,6 +227,7 @@ window.FinosPPFTracker = (function () {
 [data-theme="light"] .ppf-stat-val,[data-theme="light"] .ppf-hero-val{color:#0B0D12;}
 </style>
 
+${nudge}
 <div class="ppf-hero">
   <div class="ppf-hero-lbl">Total Small Savings Corpus</div>
   <div class="ppf-hero-val">${INR(total)}</div>
@@ -439,7 +450,12 @@ ${rows}` : '<div style="color:rgba(255,255,255,0.58);font-size:13px;padding:16px
   }
 
   /* Public */
-  return { renderOverview, renderProjection, renderTax, _add, _delete, _recompute, _maturityValue, _ppfProjection, _remaining80c };
+  function _setRate(value) {
+    try { localStorage.setItem('finos_ppf_rate', String(value).trim()); } catch { /* storage full: pwa-init warns */ }
+    renderOverview(document.getElementById('ppf-panel-overview'));
+  }
+
+  return { _setRate, renderOverview, renderProjection, renderTax, _add, _delete, _recompute, _maturityValue, _ppfProjection, _remaining80c };
 })();
 
 /* Inline-handler functions. They used to sit in a <script> inside an innerHTML template, which the browser never executes, so
