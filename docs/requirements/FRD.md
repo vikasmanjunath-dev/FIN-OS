@@ -1,5 +1,7 @@
 # FIN-OS — Functional Requirements Document (FRD)
 
+> Checked 2026-12-28: these names appear nowhere in the source code (documentation files excluded): `SCREENER_UNIVERSE`. Treat the parts that cite them as out of date.
+
 **Owner:** Vikas Manjunath | **Version:** 1.4 | **Date:** June 8, 2026 | **Status:** Active
 
 ---
