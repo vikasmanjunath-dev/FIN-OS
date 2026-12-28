@@ -3,7 +3,7 @@
 <head>
 <script src="../js/finos-vault-boot.js"></script>
 <script>
-(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();
+(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script> 
   <meta charset="UTF-8">
   <meta name="description" content="The full institutional dossier on any stock — Altman Z-Score, Ichimoku Cloud, gamma exposure, dark pool volume, and 40+ more metrics in one report."> 
@@ -574,6 +574,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
   <script src="../js/supabase-config.js"></script>
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head> 
 <body>
 <h1 class="finos-sr-only">Market visualizer</h1> 
@@ -600,7 +601,13 @@
     <!-- Content will be dynamically injected based on mode --> 
   </main> 
  
-  <script> 
+  <script>
+  // Server text goes into this page's HTML, so angle brackets are swapped for look-alikes as it is parsed.
+  async function inertJSON(res) {
+    return JSON.parse(await res.text(), (k, v) => (typeof v === 'string' ? v.replace(/</g, '‹').replace(/>/g, '›') : v));
+  }
+</script>
+<script> 
     // Get URL parameters 
     const urlParams = new URLSearchParams(window.location.search); 
     const symbol = urlParams.get('symbol') || 'RELIANCE'; 
@@ -615,7 +622,7 @@
     async function loadAnalysis() { 
       try { 
         const response = await fetch(`http://127.0.0.1:5000/analyze?symbol=${encodeURIComponent(symbol)}&mode=${mode}`, { signal: AbortSignal.timeout(45000) }); 
-        const data = await response.json(); 
+        const data = await inertJSON(response); 
  
         if (data.status === 'success') { 
           document.getElementById('loadingOverlay').style.display = 'none'; 
