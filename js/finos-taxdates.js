@@ -53,14 +53,53 @@
     const b = to || iso(new Date().getFullYear() + 1, 12, 31);
     const out = [];
     for (let y = fyOf(a) - 1; y <= fyOf(b); y++) out.push(...forFY(y));   // y-1: its ITR/Form 16/belated dates fall in later years
+    const own = typeof localStorage === 'undefined' ? [] : installments(saved().tax, saved().tds);
+    if (own.length) out.forEach((e) => { const q = /^Advance Tax Q(\d)/.exec(e.title); if (q) e.sub = `₹${own[q[1] - 1].pay.toLocaleString('en-IN')} to pay by your estimate. ` + e.sub; });
     return out.filter((e) => e.date >= a && e.date <= b).sort((x, y) => x.date.localeCompare(y.date));
   }
 
   function next(from) {
-    const a = from || new Date().toISOString().slice(0, 10);
+    const a = from || new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
     const y = fyOf(a);
     return events(a, iso(y + 2, 12, 31))[0] || null;
   }
 
-  return { events, next, forFY, fyOf, fyLabel };
+  /* Cumulative advance tax from the person's own estimate: 15/45/75/100% of the tax left after TDS; none at ₹10,000 or less. */
+  function installments(annualTax, tds) {
+    const due = Math.max(0, (Number(annualTax) || 0) - (Number(tds) || 0));
+    if (!(due > 10000) || !Number.isFinite(due)) return [];
+    let paid = 0;
+    return [15, 45, 75, 100].map((pct) => { const total = Math.round(due * pct / 100), pay = total - paid; paid = total; return { pct, total, pay }; });
+  }
+
+  /* The card on the tax page. It saves the estimate, and the four due dates then carry their amounts. */
+  const KEY = 'finos_advance_tax';
+  function saved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (_) { return {}; } }
+  function card(host) {
+    const s = saved(), field = 'min-height:44px;width:160px;padding:8px 10px;border-radius:10px;border:1px solid var(--border-soft,rgba(128,128,128,.4));background:transparent;color:inherit;';
+    host.innerHTML = `<section style="margin:24px 0;padding:20px;border-radius:16px;border:1px solid var(--border-soft,rgba(128,128,128,.3));">
+      <h2 style="margin:0 0 6px;font-size:18px;">Advance tax: what to pay and when</h2>
+      <p style="margin:0 0 12px;font-size:13px;opacity:.8;">Enter your own estimate for this year. Saved on this device.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <label style="display:grid;gap:4px;font-size:13px;">Total tax for the year (₹)<input type="number" min="0" id="at-tax" style="${field}"></label>
+        <label style="display:grid;gap:4px;font-size:13px;">TDS already or to be deducted (₹)<input type="number" min="0" id="at-tds" style="${field}"></label>
+      </div><ul id="at-out" role="status" style="margin:12px 0 0;padding-left:18px;font-size:13.5px;line-height:1.8;"></ul></section>`;
+    const tax = host.querySelector('#at-tax'), tds = host.querySelector('#at-tds'), out = host.querySelector('#at-out');
+    tax.value = s.tax || ''; tds.value = s.tds || '';
+    const paint = () => {
+      const rows = installments(tax.value, tds.value), y = fyOf(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10));
+      const dates = [`15 Jun ${y}`, `15 Sep ${y}`, `15 Dec ${y}`, `15 Mar ${y + 1}`];
+      out.innerHTML = rows.length ? rows.map((r, i) => `<li>${dates[i]}: pay <b>₹${r.pay.toLocaleString('en-IN')}</b> (${r.pct}% of the total by then)</li>`).join('')
+        : tax.value ? '<li>No advance tax: ₹10,000 or less is left after TDS.</li>' : '';
+      try { localStorage.setItem(KEY, JSON.stringify({ tax: tax.value, tds: tds.value })); } catch (_) { /* storage full or blocked */ }
+    };
+    host.addEventListener('input', paint);
+    paint();
+  }
+  if (typeof document !== 'undefined') {
+    const mount = () => { const host = document.getElementById('advance-tax'); if (host) card(host); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  }
+
+  return { events, next, forFY, fyOf, fyLabel, installments };
 });
