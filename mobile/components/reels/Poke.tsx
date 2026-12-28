@@ -410,7 +410,7 @@ const s = StyleSheet.create({
   ends: { flexDirection: 'row', justifyContent: 'space-between', marginHorizontal: 52, marginTop: -2, marginBottom: Spacing.md },
   endTxt: { color: Colors.textDim, fontSize: 11 },
   primary: { minHeight: 52, borderRadius: Radii.lg, backgroundColor: Colors.cyan, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.md, marginTop: Spacing.md },
-  primaryTxt: { color: '#000', fontSize: 16, fontWeight: '900' },
+  primaryTxt: { color: Colors.bg, fontSize: 16, fontWeight: '900' },
   skip: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.xs },
   skipTxt: { color: Colors.textMuted, fontSize: 13, fontWeight: '700' },
   legend: { flexDirection: 'row', justifyContent: 'center', gap: Spacing.md, flexWrap: 'wrap', marginTop: Spacing.xs },
