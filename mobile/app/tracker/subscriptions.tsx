@@ -1,4 +1,6 @@
+import { Glyph } from '@/components/ui/Glyph';
 import React, { useState } from 'react';
+import { useToast } from '@/components/ui/Toast';
 import { View, Text, TextInput, StyleSheet, Alert, Platform } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
 import { useSubscriptions } from '@/hooks/useSubscriptions';
@@ -14,7 +16,8 @@ const STATUS_COLOR: Record<Status, string> = { active: Colors.teal, trial: Color
 const when = (d: number) => (d < 0 ? `${-d}d overdue` : d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`);
 
 export default function SubscriptionsScreen() {
-  const { items, summary, loaded, add, update, remove } = useSubscriptions();
+  const { items, summary, loaded, add, update, remove, restore } = useSubscriptions();
+  const toast = useToast();
   const today = localToday();
 
   const [name, setName] = useState('');
@@ -55,7 +58,11 @@ export default function SubscriptionsScreen() {
   };
 
   const confirmRemove = (s: Subscription) => {
-    const go = async () => { await remove(s.id); if (editing?.id === s.id) reset(); };
+    const go = async () => {
+      const gone = await remove(s.id);
+      if (editing?.id === s.id) reset();
+      if (gone) toast.show({ text: 'Subscription deleted', tone: 'success', actionLabel: 'Undo', onAction: () => { restore(gone).catch(() => toast.show({ text: 'Could not put the entry back', tone: 'warning' })); } });
+    };
     if (Platform.OS === 'web') { if (window.confirm(`Delete ${s.name}?`)) go(); return; }
     Alert.alert('Delete subscription', `Delete ${s.name}?`, [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: go }]);
   };
@@ -186,7 +193,7 @@ export default function SubscriptionsScreen() {
         return (
           <Card key={sub.id} accent={STATUS_COLOR[sub.status]}>
             <TouchableOpacity style={s.row} onPress={() => startEdit(sub)} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={`${sub.name}, ${sub.status}. Tap to edit`}>
-              <Text style={s.icon}>{cat?.icon ?? '📦'}</Text>
+              <Glyph icon={cat?.icon ?? '📦'} size={20} color={Colors.cyan} />
               <View style={{ flex: 1 }}>
                 <Text style={s.name}>{sub.name}</Text>
                 <Text style={Typography.caption}>
