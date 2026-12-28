@@ -1,3 +1,4 @@
+import { IconText } from '@/components/ui/Glyph';
 import React, { useState } from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -46,9 +47,9 @@ export function FeedbackPrompt({ topic, page, question = 'Was this useful?', onS
       )}
       <View style={s.rate}>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Yes, it was useful" accessibilityState={{ selected: rating === 'up' }}
-          style={[s.btn, rating === 'up' && s.btnOn]} onPress={() => setRating(r => (r === 'up' ? null : 'up'))}><Text style={[s.btnTxt, rating === 'up' && { color: Colors.bg }]}>👍 Yes</Text></TouchableOpacity>
+          style={[s.btn, rating === 'up' && s.btnOn]} onPress={() => setRating(r => (r === 'up' ? null : 'up'))}><IconText style={[s.btnTxt, rating === 'up' && { color: Colors.bg }]} text="👍 Yes" /></TouchableOpacity>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Not really useful" accessibilityState={{ selected: rating === 'down' }}
-          style={[s.btn, rating === 'down' && s.btnOn]} onPress={() => setRating(r => (r === 'down' ? null : 'down'))}><Text style={[s.btnTxt, rating === 'down' && { color: Colors.bg }]}>👎 Not really</Text></TouchableOpacity>
+          style={[s.btn, rating === 'down' && s.btnOn]} onPress={() => setRating(r => (r === 'down' ? null : 'down'))}><IconText style={[s.btnTxt, rating === 'down' && { color: Colors.bg }]} text="👎 Not really" /></TouchableOpacity>
       </View>
       <Text style={s.label}>Anything to add?</Text>
       <Text style={[Typography.caption, { marginBottom: 6, lineHeight: 16 }]}>Please leave out amounts and personal details. Numbers, e-mails and links are removed before saving. Names and addresses cannot be recognised, so leave them out.</Text>
@@ -65,7 +66,7 @@ const s = StyleSheet.create({
   q: { ...Typography.h3, marginBottom: Spacing.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: Spacing.md },
   chip: { borderWidth: 1, borderColor: Colors.border, borderRadius: Radii.full, paddingHorizontal: 12, paddingVertical: 7 },
-  chipOn: { borderColor: Colors.cyan, backgroundColor: 'rgba(0,212,255,0.12)' },
+  chipOn: { borderColor: Colors.cyan, backgroundColor: 'rgba(182,255,59,0.12)' },
   chipTxt: { color: Colors.textMuted, fontSize: 12, fontWeight: '700' },
   rate: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: Spacing.md },
   btn: { minHeight: 44, justifyContent: 'center', borderWidth: 1, borderColor: Colors.borderMed, borderRadius: Radii.md, paddingVertical: 10, paddingHorizontal: Spacing.md },
