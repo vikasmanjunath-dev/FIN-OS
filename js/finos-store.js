@@ -38,7 +38,7 @@
   // Keys owned by FIN-OS (what backup/restore touches). Everything else is left alone.
   const OWNED = /^(finos[_-]|FINOS_|trady_|tradebook_|theme$|qs_watchlist$)/;
   // Never exported/imported — secrets & transient session material.
-  const EXCLUDE = /^(finos_aa_key_|finos_kite_|finos_session|finos_token|finos_sb_|finos_user_id$|finos_user_email$|finos_email$|finos_phone$|supabase_user_id$|sb-)/i;
+  const EXCLUDE = /^(finos_aa_key_|finos_kite_|finos_session|finos_token|finos_sb_|finos_user_id$|finos_user_email$|finos_email$|finos_email_hint$|finos_phone$|supabase_user_id$|sb-)/i;
 
   /**
    * canonical key → legacy keys that old code still reads. set() writes all of them.
@@ -209,9 +209,10 @@
     const blob = new Blob([JSON.stringify(exportAll(), null, 2)], { type: 'application/json' });
     const a = root.document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `finos-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `finos-backup-${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}.json`;
     root.document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    try { getBackend().setItem('finos_last_backup', new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)); } catch (_) { /* reminder only */ }
   }
 
   function usage() {
