@@ -102,7 +102,7 @@ const s = StyleSheet.create({
   hz: { flexDirection: 'row', gap: Spacing.sm, marginVertical: Spacing.md },
   hzBox: { flex: 1, borderWidth: 1, borderColor: Colors.border, borderRadius: 12, padding: Spacing.sm },
   hzVal: { fontSize: 16, fontWeight: '900', color: Colors.textPrimary, marginVertical: 2 },
-  redirect: { padding: Spacing.md, borderRadius: 12, backgroundColor: 'rgba(34,211,166,0.10)', borderWidth: 1, borderColor: 'rgba(34,211,166,0.35)' },
+  redirect: { padding: Spacing.md, borderRadius: 12, backgroundColor: 'rgba(61,220,151,0.10)', borderWidth: 1, borderColor: 'rgba(61,220,151,0.35)' },
   catRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.sm, paddingVertical: 10, minHeight: 44 },
   box: { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: Colors.borderHi, alignItems: 'center', justifyContent: 'center' },
   boxOn: { backgroundColor: Colors.teal, borderColor: Colors.teal },
