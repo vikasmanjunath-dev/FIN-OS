@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
+import { Glyph } from '@/components/ui/Glyph';
 import { Colors, Radii, Spacing, Typography } from '@/constants/theme';
 
 /** One tool or tracker as a quiet list row: icon, name, one line of what it does or shows, a chevron. Replaces the loud two-column colour tiles
@@ -11,7 +12,7 @@ export function ToolRow({ label, value, sub, accent = Colors.cyan, icon, onPress
   const line = [value && value !== '—' ? value : null, sub].filter(Boolean).join(' · ');
   return (
     <TouchableOpacity activeOpacity={0.8} onPress={onPress} accessibilityRole="button" accessibilityLabel={line ? `${label}. ${line}` : label} style={s.row}>
-      <View style={[s.icon, { backgroundColor: accent + '22' }]}><Text style={s.iconTxt}>{icon ?? '•'}</Text></View>
+      <View style={[s.icon, { backgroundColor: accent + '22' }]}><Glyph icon={icon} color={accent} /></View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={s.label}>{label}</Text>
         {line ? <Text style={s.sub} numberOfLines={2}>{line}</Text> : null}
@@ -27,7 +28,7 @@ export function StatRow({ label, value, sub, accent = Colors.cyan, icon, onPress
 }) {
   return (
     <TouchableOpacity activeOpacity={0.8} onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label}: ${value}${sub ? `. ${sub}` : ''}`} style={s.row}>
-      <View style={[s.icon, { backgroundColor: accent + '22' }]}><Text style={s.iconTxt}>{icon ?? '•'}</Text></View>
+      <View style={[s.icon, { backgroundColor: accent + '22' }]}><Glyph icon={icon} color={accent} /></View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={s.label}>{label}</Text>
         {sub ? <Text style={s.sub} numberOfLines={2}>{sub}</Text> : null}
@@ -43,7 +44,6 @@ const s = StyleSheet.create({
   statLong: { fontSize: 12, fontWeight: '600', maxWidth: '27%' },
   row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, minHeight: 64, paddingVertical: Spacing.sm, paddingHorizontal: Spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   icon: { width: 40, height: 40, borderRadius: Radii.md, alignItems: 'center', justifyContent: 'center' },
-  iconTxt: { fontSize: 20 },
   label: { ...Typography.body, fontWeight: '700' },
   sub: { ...Typography.caption, marginTop: 2, lineHeight: 17 },
   chev: { color: Colors.textMuted, fontSize: 24, lineHeight: 26 },
