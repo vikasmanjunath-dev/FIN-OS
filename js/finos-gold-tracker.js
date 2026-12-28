@@ -98,6 +98,14 @@
   /* ── Generate unique ID ──────────────────────────────────────────── */
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
+  /* How old the typed price is; over 7 days it is called out. No price is ever fetched. */
+  function priceAge(at, now) {
+    if (!(at > 0)) return { stale: true, text: 'Date of this price not recorded: enter it again to date it.' };
+    const days = Math.max(0, Math.floor((now - at) / 86400000));
+    const day = new Date(at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    return { stale: days > 7, text: `Price as of ${day}${days > 7 ? `: ${days} days old, update it` : ''}` };
+  }
+
   /* ── Render: price bar ───────────────────────────────────────────── */
   function renderPriceBar(mount) {
     const pricePerG = gs('finos_gold_price_per_g') || '';
@@ -107,6 +115,7 @@
         <div style="flex:1;">
           <div class="gt-price-lbl">Gold price (MCX / market rate)</div>
           <div class="gt-price-sub">Enter today's price per gram — used to compute current value of all holdings</div>
+          ${pricePerG ? `<div class="gt-price-sub" id="gt-price-age" role="status" style="${priceAge(Number(gs('finos_gold_price_date')), Date.now()).stale ? 'color:#FFB347;font-weight:700;' : ''}">${priceAge(Number(gs('finos_gold_price_date')), Date.now()).text}</div>` : ''}
         </div>
         <div class="gt-price-input-wrap">
           <span class="gt-price-sym">₹</span>
@@ -179,34 +188,34 @@
   }
 
   function renderHoldingCard(h, pricePerG) {
-    const typeLabel = { physical: 'Physical Gold 🪙', sgb: 'Sovereign Gold Bond 📜', etf: 'Gold ETF 📈', goldmf: 'Gold Mutual Fund 💰' }[h.type] || h.type;
+    const typeLabel = { physical: 'Physical Gold 🪙', sgb: 'Sovereign Gold Bond 📜', etf: 'Gold ETF 📈', goldmf: 'Gold Mutual Fund 💰' }[h.type] || esc(String(h.type).replace(/[<>&"']/g, ''));
     const typeColor = { physical: '#FFB347', sgb: '#22D3A6', etf: '#4F7CFF', goldmf: '#9B5DE5' }[h.type] || '#fff';
 
     let valueStr = '', details = '';
     if (h.type === 'physical') {
       const val = calcPhysicalValue(h.grams || 0, pricePerG);
       valueStr = pricePerG ? INR(val) : 'Enter price';
-      details  = pricePerG ? `${h.grams}gm × ₹${pricePerG.toLocaleString('en-IN')}/gm` : `${h.grams}gm · enter today's gold price above to value it`;
+      details  = pricePerG ? `${esc(h.grams)}gm × ₹${pricePerG.toLocaleString('en-IN')}/gm` : `${esc(h.grams)}gm · enter today's gold price above to value it`;
     } else if (h.type === 'sgb') {
       const val    = calcSGBCurrentValue(h.units || 0, h.faceValue || 0, pricePerG);
       const coupon = calcSGBAnnualCoupon(h.units || 0, h.faceValue || 0);
       const maturity = addYears(h.issueDate, 8);
       const daysLeft = daysFrom(maturity);
       valueStr = pricePerG ? INR(val) : 'Enter price';
-      details  = `${h.units} units · Issue ₹${(h.faceValue || 0).toLocaleString('en-IN')}/gm · Coupon: ${INR(coupon)}/yr`;
+      details  = `${esc(h.units)} units · Issue ₹${(h.faceValue || 0).toLocaleString('en-IN')}/gm · Coupon: ${INR(coupon)}/yr`;
       if (maturity) details += ` · Estimated maturity ${dateStr(maturity)}${daysLeft < 365 ? ` <span style="color:#c7f000">(${Math.round(daysLeft/30)} mo)</span>` : ''}`;
       else details += ' · Enter original issue date to estimate maturity';
     } else if (h.type === 'etf') {
       const val = Math.round((h.units || 0) * (h.nav || 0));
       valueStr = INR(val);
-      details  = `${h.units} units × ₹${h.nav}/NAV`;
+      details  = `${esc(h.units)} units × ₹${esc(h.nav)}/NAV`;
     } else if (h.type === 'goldmf') {
       valueStr = INR(h.currentValue || 0);
       details  = esc(h.fundName || 'Gold Mutual Fund');
     }
 
     return `
-      <div class="gt-holding-card" data-id="${h.id}">
+      <div class="gt-holding-card" data-id="${String(h.id).replace(/[^\w.:-]/g, '')}">
         <div class="gt-hc-top">
           <div>
             <div class="gt-hc-type" style="color:${typeColor}">${typeLabel}</div>
@@ -215,7 +224,7 @@
           </div>
           <div class="gt-hc-right">
             <div class="gt-hc-val">${valueStr}</div>
-            <button class="gt-del-btn" data-id="${h.id}">🗑</button>
+            <button class="gt-del-btn" data-id="${String(h.id).replace(/[^\w.:-]/g, '')}">🗑</button>
           </div>
         </div>
       </div>`;
@@ -358,6 +367,9 @@
     const n = parseFloat(val) || 0;
     if (n > 0) {
       ss('finos_gold_price_per_g', n);
+      ss('finos_gold_price_date', Date.now());
+      const age = document.getElementById('gt-price-age');
+      if (age) age.textContent = priceAge(Date.now(), Date.now()).text;
       recomputeTotal();
       const mountEl = document.getElementById('gt-holdings-mount');
       if (mountEl) renderHoldings(mountEl);
@@ -408,7 +420,7 @@
         const gain         = currentVal - cost;
         html += `
           <div class="gt-tax-row">
-            <div class="gt-tax-series">${h.series || 'SGB'}</div>
+            <div class="gt-tax-series">${esc(h.series || 'SGB')}</div>
             <div class="gt-tax-detail">
               <span class="gt-tax-badge gt-tax-amber">Coupon ${INR(coupon)}/yr — taxable as interest income</span>
               ${maturity ? `<span class="gt-tax-badge ${daysToMat > 0 ? 'gt-tax-blue' : 'gt-tax-green'}">
