@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <script src="../js/finos-vault-boot.js"></script>
-<script>(function(){var t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
@@ -86,6 +86,7 @@
   </style>
 
 <link rel="icon" type="image/svg+xml" href="../assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="../css/scoreboard.css">
 </head>
 <body data-nav-section="settings.html">
 <div class="app">
@@ -149,6 +150,7 @@
       <h2 class="pv-h">Your saved feedback</h2>
       <p>Only you can see this, and you can delete any of it. Amounts, numbers, emails and links are removed from what you write before it is saved.</p>
       <ul class="pv-list" id="fb-list"></ul>
+      <label style="display:flex;gap:10px;align-items:center;min-height:44px;"><input type="checkbox" id="fb-errors" style="width:22px;height:22px;"><span>Keep a note of page errors on this device and put it in the downloaded file. Digits and links are removed.</span></label>
       <button type="button" class="pv-btn" id="fb-download">Download my feedback as a file</button>
       <button type="button" class="pv-btn" id="fb-clear">Delete all my feedback</button>
       <p class="pv-status" id="fb-status" role="status" aria-live="polite"></p>
@@ -223,6 +225,12 @@
     $('fb-list').addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('[data-del]'); if (!b) return;
       F.Log.remove(Number(b.dataset.del)); list(); status('Deleted.');
+    });
+    var keep = $('fb-errors');
+    try { keep.checked = localStorage.getItem('finos_error_optin') === '1'; } catch (e) { keep.disabled = true; }
+    keep.addEventListener('change', function () {
+      try { if (keep.checked) localStorage.setItem('finos_error_optin', '1'); else { localStorage.removeItem('finos_error_optin'); localStorage.removeItem('finos_error_log'); } status(keep.checked ? 'Errors will be noted on this device.' : 'Error notes switched off and deleted.'); }
+      catch (e) { keep.checked = !keep.checked; status('Could not save that choice. Nothing was changed.'); }
     });
     $('fb-download').addEventListener('click', function () { F.download(); status('Downloaded. The file holds only what is listed above, plus usage counts if you turned them on.'); });
     $('fb-clear').addEventListener('click', function () { F.Log.clear(); list(); status('All your saved feedback was deleted.'); });
