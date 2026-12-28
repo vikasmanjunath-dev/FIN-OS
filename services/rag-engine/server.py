@@ -8,6 +8,7 @@ Phase 2 (this revision): hybrid retrieval (dense+BM25 via RRF) + reranking +
 """
 from __future__ import annotations
 import os
+import re
 import json
 import tempfile
 import time
@@ -68,19 +69,62 @@ def _bearer_token(authorization: str | None) -> str | None:
         return None
     return authorization[7:].strip()
 
+class BodyLimit:
+    """413 for a request body over `limit` bytes, whether its length is declared or it arrives in chunks."""
+
+    def __init__(self, app, limit):
+        self.app, self.limit = app, limit
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        declared = dict(scope.get("headers") or []).get(b"content-length")
+        read, size = [], 0
+        if declared is None:
+            while True:
+                message = await receive()
+                read.append(message)
+                size += len(message.get("body", b""))
+                if size > self.limit or not message.get("more_body"):
+                    break
+        if size > self.limit or (declared or b"").isdigit() and int(declared) > self.limit:
+            await send({"type": "http.response.start", "status": 413, "headers": [(b"content-type", b"application/json")]})
+            return await send({"type": "http.response.body", "body": b'{"detail":"Request too large"}'})
+
+        async def again():
+            return read.pop(0) if read else await receive()
+
+        return await self.app(scope, again, send)
+
+
 app = FastAPI(title="FIN-OS RAG Engine", version="0.3.0-phase4")
+app.add_middleware(BodyLimit, limit=11 * 1024 * 1024)
 
 # Phase 4: arya-sidebar-panel.js calls this server directly from the browser
 # (FIN-OS pages served from Vercel or a local dev server, never this origin).
 # Mirrors the exact pattern already used by services/arya-ai/server.py (port 7475) —
 # dev-open, not a new security posture for this project.
+_ORIGINS = [o.strip() for o in os.getenv("RAG_CORS", "https://finos1.vercel.app").split(",") if o.strip() not in ("", "*")]
+_LOCAL_ORIGIN = r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?$"
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in os.getenv("RAG_CORS", "https://finos1.vercel.app").split(",") if o.strip() not in ("", "*")],
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?$",
+    allow_origins=_ORIGINS,
+    allow_origin_regex=_LOCAL_ORIGIN,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+def origin_may_write(method: str, origin: str | None) -> bool:
+    """CORS only hides replies: a page elsewhere can still send a bodyless POST, so refuse it by Origin."""
+    return method in ("GET", "HEAD", "OPTIONS") or not origin or origin in _ORIGINS or bool(re.fullmatch(_LOCAL_ORIGIN, origin))
+
+
+@app.middleware("http")
+async def _own_pages_only(request, call_next):
+    if not origin_may_write(request.method, request.headers.get("origin")):
+        return JSONResponse({"detail": "origin not allowed"}, status_code=403)
+    return await call_next(request)
 
 
 @app.on_event("startup")
@@ -188,6 +232,9 @@ def ingest_finos_pages():
     return {"job_id": job.id, "status": "queued"}
 
 
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024   # same limit as document-ai
+
+
 @app.post("/api/upload")
 async def upload_endpoint(
     file: UploadFile = File(...),
@@ -214,7 +261,10 @@ async def upload_endpoint(
     if suffix not in (".pdf", ".txt", ".md", ".html", ".htm"):
         raise HTTPException(status_code=400, detail=f"unsupported file type: {suffix or '(none)'}")
 
-    raw_bytes = await file.read()
+    # one byte past the limit is enough to know it is too big, without reading the rest into memory
+    raw_bytes = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(raw_bytes) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="File too large. Maximum size is 10 MB.")
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(raw_bytes)
         tmp_path = Path(tmp.name)
