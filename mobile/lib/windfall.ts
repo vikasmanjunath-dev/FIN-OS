@@ -35,14 +35,14 @@ export function allocate(amount: number, c: WindfallContext): Allocation {
   const { c80cGap, creditDebt, personalLoan, homeLoanOut } = c;
 
   const steps: Omit<Step, 'allocated' | 'remaining'>[] = [
-    { id: 'ef', label: 'Emergency fund top-up', icon: '🛡️', color: '#22D3A6', reason: '6-month safety net first — liquid, before investing anywhere', amount: Math.min(amount, efGap), vehicle: 'Liquid mutual fund or sweep FD (same-day redemption)', skip: efGap <= 0 },
+    { id: 'ef', label: 'Emergency fund top-up', icon: '🛡️', color: '#3DDC97', reason: '6-month safety net first — liquid, before investing anywhere', amount: Math.min(amount, efGap), vehicle: 'Liquid mutual fund or sweep FD (same-day redemption)', skip: efGap <= 0 },
     { id: 'ccdebt', label: 'Credit card debt', icon: '💳', color: '#FF6B6B', reason: '18–42% effective rate — paying it off is a guaranteed return', amount: Math.min(amount, creditDebt), vehicle: 'Pay the outstanding balance immediately', skip: creditDebt <= 0 },
     { id: 'pl', label: 'Personal loan closure', icon: '🏧', color: '#FFA07A', reason: '12–20% rate — paying off beats any debt-fund return', amount: Math.min(amount, personalLoan), vehicle: 'Foreclose the loan (check the prepayment penalty)', skip: personalLoan <= 0 },
     { id: 'c80c', label: '80C gap (ELSS / PPF)', icon: '📋', color: '#4F7CFF', reason: 'Fill the ₹1.5L 80C limit — worth 5–30% depending on slab (old regime only)', amount: Math.min(amount, c80cGap > 0 ? c80cGap : 150000), vehicle: 'ELSS (3-year lock-in, equity returns) or PPF (15 years, tax-free)', skip: c80cGap <= 0 },
-    { id: 'nps', label: 'NPS 80CCD(1B) extra', icon: '🏛️', color: '#22D3A6', reason: '₹50K extra deduction over the 80C limit (old regime only)', amount: 50000, vehicle: 'NPS Tier 1 — any pension fund manager', skip: false },
+    { id: 'nps', label: 'NPS 80CCD(1B) extra', icon: '🏛️', color: '#3DDC97', reason: '₹50K extra deduction over the 80C limit (old regime only)', amount: 50000, vehicle: 'NPS Tier 1 — any pension fund manager', skip: false },
     { id: 'homeloan', label: 'Home loan prepayment', icon: '🏠', color: '#FFB347', reason: `Guaranteed ${c.homeEmi > 0 ? '8–9%' : 'interest-rate'} return, no market risk, shortens the loan`, amount: Math.min(amount, homeLoanOut > 0 ? Math.min(homeLoanOut * 0.1, 500000) : 200000), vehicle: 'Pay to principal (tell the bank separately; it is not an EMI)', skip: homeLoanOut <= 0 },
     { id: 'goals', label: 'Goal acceleration', icon: '🎯', color: '#4F7CFF', reason: 'Top up under-funded goals (home, education, car)', amount: 0, vehicle: 'A dedicated goal SIP or lump sum based on the timeline', skip: false },
-    { id: 'wealth', label: 'Long-term wealth', icon: '📈', color: '#22D3A6', reason: 'Everything left — equity lump sum or SIP top-up for long-term compounding', amount: 0, vehicle: 'Equity index fund (Nifty 50 / flexi cap) or SGB', skip: false },
+    { id: 'wealth', label: 'Long-term wealth', icon: '📈', color: '#3DDC97', reason: 'Everything left — equity lump sum or SIP top-up for long-term compounding', amount: 0, vehicle: 'Equity index fund (Nifty 50 / flexi cap) or SGB', skip: false },
   ];
 
   let remaining = amount;
