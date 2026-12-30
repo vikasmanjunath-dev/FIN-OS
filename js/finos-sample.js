@@ -10,7 +10,9 @@
   const day = (now, back) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const spend = (now) => [['Sample: rent', 'Housing', 18000, 12], ['Sample: groceries', 'Groceries', 6200, 6], ['Sample: dinner out', 'Food & Dining', 1400, 3], ['Sample: metro card', 'Transport', 900, 2], ['Sample: internet', 'Bills & Utilities', 850, 1]]
     .map(([description, category, amount, back], i) => ({ id: `sample-${i}`, description, category, amount, type: 'expense', date: day(now, back) }));
-  const values = (now) => ({ finos_monthly_income: '80000', finos_monthly_expense: '45000', finos_emergency_fund: '150000', finos_sip_monthly: '10000', finos_age: '29', finos_transactions: JSON.stringify(spend(now)) });
+  const values = (now) => ({ finos_monthly_income: '80000', finos_monthly_expense: '45000', finos_emergency_fund: '150000', finos_sip_monthly: '10000', finos_age: '29',
+    finos_fd_portfolio: JSON.stringify([{ id: 'sample-fd', type: 'fd', label: 'Sample: bank FD', principal: 100000, rate: 7, startDate: day(now, 200), termMonths: 18 }]),
+    finos_dividends: JSON.stringify([{ id: 'sample-div', name: 'Sample: a company', date: day(now, 40), amount: 600, tds: 0, cost: 12000 }]), finos_transactions: JSON.stringify(spend(now)) });
   const signedIn = (store) => { for (let i = 0; i < store.length; i += 1) if (/^sb-.*-auth-token$/.test(store.key(i))) return true; return false; };
 
   const canLoad = (store) => !signedIn(store) && Object.keys(values(new Date())).concat(MARK).every((k) => store.getItem(k) === null);
@@ -29,8 +31,8 @@
     Object.entries(added).forEach(([k, v]) => {
       const now = store.getItem(k);
       if (now === v) { store.removeItem(k); removed += 1; return; }
-      if (k === 'finos_transactions' && now !== null) {
-        const mine = JSON.parse(now).filter((t) => !/^sample-\d+$/.test(t && t.id));
+      if (/^finos_(transactions|fd_portfolio|dividends)$/.test(k) && now !== null) {
+        const mine = JSON.parse(now).filter((t) => !/^sample-(\d+|fd|div)$/.test(t && t.id));
         if (mine.length) store.setItem(k, JSON.stringify(mine)); else store.removeItem(k);
         removed += 1;
       } else if (now !== null) kept += 1;
