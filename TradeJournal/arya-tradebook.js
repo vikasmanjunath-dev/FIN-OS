@@ -1959,7 +1959,8 @@ Keep the reply relevant to the latest user message above everything else, but us
   document.addEventListener('DOMContentLoaded', () => {
     injectWidget();
     renderTradebookMetrics();
-    if (!_isBrave) checkAryaHealth();
+    // Off the person's own computer, wait until they open the voice chat (it probes then).
+    if (!_isBrave && /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)?$/.test(location.hostname)) checkAryaHealth();
   });
 
   document.addEventListener('tb:navigate', () => {
