@@ -54,3 +54,5 @@
 - Hindi: calculator titles, blurbs, results; Home next step; untranslated screen strings 65
 - Hindi: calculator titles, blurbs, results; Home next step; untranslated screen strings 65
 - Hindi: all calculator labels and results; untranslated screen strings 65
+- emulator check of translated calculators OK; fixed list intro and group headings
+- Hindi: all calculator labels and results; untranslated screen strings 65
