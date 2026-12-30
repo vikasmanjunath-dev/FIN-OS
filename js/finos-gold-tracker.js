@@ -47,7 +47,7 @@
     if (!isoStr) return null;
     const d = new Date(isoStr);
     d.setFullYear(d.getFullYear() + yrs);
-    return d.toISOString().slice(0, 10);
+    return d.toLocaleDateString('sv-SE');
   }
 
   function daysFrom(isoStr) {
