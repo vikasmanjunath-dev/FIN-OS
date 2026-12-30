@@ -35,7 +35,7 @@
     return { order, featured, propensity: Math.round(propensity * 10000) / 10000, explored };
   }
 
-  const dayOf = (now) => new Date(Number.isFinite(now) ? now : Date.now()).toISOString().slice(0, 10);
+  const dayOf = (now) => new Date(Number.isFinite(now) ? now : Date.now()).toLocaleDateString('sv-SE');
   function cleanRow(r) {
     if (!r || typeof r !== 'object' || !Array.isArray(r.rule_order) || !ID_RE.test(String(r.featured))) return null;
     const ro = r.rule_order.filter((x) => typeof x === 'string' && ID_RE.test(x)).slice(0, 80);
