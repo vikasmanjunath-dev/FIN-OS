@@ -76,7 +76,7 @@ export function TrackerScreen({ title, subtitle, children, scrollRef }: { title:
           <Ionicons name="chevron-back" size={22} color={Colors.cyan} />
           <Text style={ui.back}>Back</Text>
         </TouchableOpacity>
-        <Animated.Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" numberOfLines={1} style={[ui.barTitle, { color: themed(Colors.textPrimary) }, inlineTitle]}>{title}</Animated.Text>
+        <Animated.Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" numberOfLines={1} style={[ui.barTitle, { color: themed(Colors.textPrimary) }, inlineTitle]}>{translate(title)}</Animated.Text>
         <View style={{ width: 72 }} />
         <Animated.View pointerEvents="none" style={[ui.hairline, { backgroundColor: themed('rgba(255,255,255,0.18)') }, hairline]} />
       </Glass>
