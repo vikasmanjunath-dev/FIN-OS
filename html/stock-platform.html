@@ -6,7 +6,7 @@
 (function(){var t='dark';try{t=localStorage.getItem('finos-theme')||localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
 </script>
   <meta charset="UTF-8" />
-  <meta name="description" content="Quantum Stock Engine — live NSE/BSE data, charting and order-flow in one platform.">
+  <meta name="description" content="Stock Platform — live NSE/BSE data, charting and order-flow in one platform.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B0D12">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-  <title>Quantum Stock Engine — NSE/BSE Live Platform | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Quantum Stock Engine — NSE/BSE Live Platform | FIN-OS"><meta property="og:description" content="Quantum Stock Engine — live NSE/BSE data, charting and order-flow in one platform."><meta property="og:image" content="../assets/og-image.png">
+  <title>Stock Platform — NSE/BSE Live Platform | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Stock Platform — NSE/BSE Live Platform | FIN-OS"><meta property="og:description" content="Stock Platform — live NSE/BSE data, charting and order-flow in one platform."><meta property="og:image" content="../assets/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -997,7 +997,7 @@ async function runScreener() {
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     data = await resp.json();
   } catch (err) {
-    status.textContent = `❌ Stock engine offline — start with: uvicorn app.main:app --reload --port 8000`;
+    status.textContent = '❌ The stock engine is not reachable right now. Please try again later.';
     btn.disabled = false;
     btn.textContent = '🔍 Screen';
     return;
@@ -1090,7 +1090,7 @@ async function runEarnings() {
   } catch (err) {
     btn.disabled = false;
     btn.textContent = '📊 Analyse';
-    alert(`Earnings fetch failed: ${err.message}\n\nMake sure the stock engine is running:\nuvicorn app.main:app --reload --port 8000`);
+    alert(`Earnings fetch failed: ${err.message}\n\nThe earnings service is not reachable right now. Please try again later.`);
     return;
   }
 
