@@ -22,7 +22,7 @@
   <!-- [NEW] SEO / Open Graph meta -->
   <meta name="description" content="FIN•OS God Mode X-Ray — Precision financial analysis for Indian professionals. Understand your cashflow, FIRE horizon, and net worth in minutes.">
   <meta name="robots" content="index, follow">
-  <meta property="og:title" content="FIN•OS | Financial X-Ray (God Mode Scan)">
+  <meta property="og:title" content="FIN•OS | Financial X-Ray (Full scan)">
   <meta property="og:description" content="Precision financial analysis for Indian professionals.">
   <meta property="og:type" content="website">
 
@@ -33,7 +33,7 @@
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
 
-  <title>Financial X-Ray (God Mode Scan) | FIN-OS</title>
+  <title>Financial X-Ray (Full scan) | FIN-OS</title>
 
   <!-- [FIX] Removed unused @supabase/supabase-js — not referenced anywhere in finances.js,
        was adding ~150 KB to page weight for no reason. -->
@@ -314,7 +314,7 @@ body:not([data-filled]) :is(#inputSection) { visibility: hidden; animation: fino
       <div id="loader" class="screen-center hidden" role="status" aria-live="polite" aria-label="Loading">
         <div class="data-stream" aria-hidden="true"></div>
         <div class="loader-text">
-          <h2 class="blink-text">INITIALIZING GOD MODE SCAN...</h2>
+          <h2 class="blink-text">Running full scan...</h2>
           <p id="loaderStatus" style="font-size:0.8rem; color: var(--text-muted); margin-top:10px;">
             Aggregating 16 Data Points...
           </p>
@@ -344,7 +344,7 @@ body:not([data-filled]) :is(#inputSection) { visibility: hidden; animation: fino
 
         <header class="wizard-header">
           <div class="glitch-wrapper" aria-hidden="true">
-            <h1 class="glitch-text" data-text="GOD MODE X-RAY">GOD MODE X-RAY</h1>
+            <h1 class="glitch-text" data-text="Full X-Ray">Full X-Ray</h1>
           </div>
           <!-- [FIX] Visible heading for accessibility (glitch h1 is aria-hidden) -->
           <p class="sr-only">God Mode X-Ray: Financial Input</p>
@@ -392,7 +392,7 @@ body:not([data-filled]) :is(#inputSection) { visibility: hidden; animation: fino
         <header class="report-hero">
           <div class="hero-left">
             <div class="live-badge" aria-hidden="true">● SYSTEM ONLINE</div>
-            <h2>NET REALITY PROTOCOL</h2>
+            <h2>Net reality check</h2>
             <p>Your exact financial architecture, decoded by QFT.</p>
           </div>
           <div class="hero-right">
@@ -474,7 +474,7 @@ body:not([data-filled]) :is(#inputSection) { visibility: hidden; animation: fino
         <!-- Verdict / Chat -->
         <div class="verdict-section">
           <div class="hologram-border">
-            <h3>FIN-OS: GOD MODE ANALYSIS</h3>
+            <h3>FIN-OS: Full analysis</h3>
 
             <!-- [FIX] aria-live="polite" — screen reader announces streamed tokens -->
             <div class="verdict-grid markdown-body" id="verdictGrid"
