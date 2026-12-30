@@ -311,7 +311,8 @@ function waitFor(fn,cb,ms){if(fn()){cb();return;}setTimeout(()=>waitFor(fn,cb,ms
 var _ctTabInited={};
 function ctSwitch(tab){
   ['holdings','tax'].forEach(t=>{
-    document.getElementById('ct-panel-'+t).classList.toggle('active',t===tab);
+    // the tracker renames the holdings panel when it draws into it
+    (document.getElementById('ct-panel-'+t)||document.getElementById('ct-'+t+'-mount')).classList.toggle('active',t===tab);
     document.getElementById('ct-tab-'+t).classList.toggle('active',t===tab);
   });
   if(!_ctTabInited[tab]){
