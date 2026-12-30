@@ -126,7 +126,7 @@
     } catch {
       // Offline demo
       const demoSeries = Array.from({ length: 30 }, (_, i) => ({
-        date:  new Date(Date.now() - (29 - i) * 86400000).toISOString().slice(0, 10),
+        date:  new Date(Date.now() - (29 - i) * 86400000).toLocaleDateString('sv-SE'),
         total: Math.round(52 + (i / 29) * 19 + (Math.random() - 0.5) * 4),
         tier:  'GOOD', trajectory: 'improving',
       }));
