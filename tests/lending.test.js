@@ -34,3 +34,10 @@ test('the list shows what to chase first', () => {
   const got = L.order([{ person: 'none' }, { person: 'done', date: '2026-01-01', settled: true }, { person: 'late', date: '2026-05-01' }, { person: 'soon', date: '2026-02-01' }]);
   assert.deepStrictEqual(got.map((e) => e.person), ['soon', 'late', 'none', 'done']);
 });
+
+test('a loan repaid in parts exports nothing left and the full sum repaid', () => {
+  const L = require('../js/finos-lending.js');
+  const done = L.repay(L.repay({ person: 'A', amount: 1000, kind: 'lent', date: '', settled: false }, 400), 600);
+  assert.strictEqual(done.paidOff, true);
+  assert.match(L.toCSV([done]), /"A","lent","0","1000","","yes"/);
+});
