@@ -651,7 +651,7 @@ Assess my true wealth trajectory with brutal honesty. Use these markdown headers
             <div id="${responseId}" class="qft-msg" style="margin-bottom:20px;">
                 ${renderMarkdown(md)}
                 <div style="margin-top:16px;padding:10px 14px;background:rgba(199,240,0,.04);border:1px solid rgba(199,240,0,.15);border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(199,240,0,.5);">
-                    ⚡ AI OFFLINE — showing computed analysis. For personalised AI narrative, run <code>cd chatbot && uvicorn brain:app --port 8000</code> locally.
+                    ⚡ AI OFFLINE — showing computed analysis. The AI summary is not available right now.
                 </div>
             </div>`);
         verdictBox.scrollTop = verdictBox.scrollHeight;
