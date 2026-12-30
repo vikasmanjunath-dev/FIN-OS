@@ -111,3 +111,19 @@ def test_damaged_saved_rows_never_blank_the_new_pages(env):  # noqa: F811
         assert expected in pg.inner_text("main")
         assert errors == []
         ctx.close()
+
+
+def test_lent_undo_delete_and_next_30_rows_link_back(env):  # noqa: F811
+    base, browser = env
+    seed = {"finos_lending": json.dumps([{"id": 1, "person": "Asha", "amount": 700, "kind": "lent", "date": day(3), "settled": False}])}
+    ctx, pg, errors = open_page(browser, base, "html/lent.html", seed)
+    pg.wait_for_load_state("load")
+    pg.get_by_role("button", name="Delete entry for Asha").click()
+    assert pg.locator("#l-list li").count() == 0
+    pg.get_by_role("button", name="Undo delete of Asha").click()
+    assert pg.locator("#l-list li").count() == 1
+    pg.goto(f"{base}/html/next-30-days.html")
+    pg.locator("#n-list a", has_text="Asha").click()
+    pg.wait_for_url("**/lent.html")
+    assert errors == []
+    ctx.close()
