@@ -1628,7 +1628,7 @@ function renderAnalyticsStats(trades) {
 
 function renderDayChart(trades) {
   const byDay = Array(7).fill(0).map(() => ({ pnl: 0, count: 0 }));
-  trades.forEach(t => { const d = new Date(t.date+'T00:00:00').getDay(); byDay[d].pnl += net(t); byDay[d].count++; });
+  trades.forEach(t => { const d = new Date(t.date+'T00:00:00').getDay(); if (!byDay[d]) return; byDay[d].pnl += net(t); byDay[d].count++; });
   const labels = DAYS;
   const data = byDay.map(d => d.pnl);
   mkChart('dayChart', {
@@ -1768,7 +1768,7 @@ function generateInsights(trades) {
 
   // Best day of week
   const byDay = Array(7).fill(0).map(()=>({pnl:0,count:0}));
-  trades.forEach(t => { const d = new Date(t.date+'T00:00:00').getDay(); byDay[d].pnl+=net(t); byDay[d].count++; });
+  trades.forEach(t => { const d = new Date(t.date+'T00:00:00').getDay(); if (!byDay[d]) return; byDay[d].pnl+=net(t); byDay[d].count++; });
   const bestDay = byDay.reduce((a,b,i)=>b.count>0&&b.pnl>a.pnl?{...b,i}:a,{pnl:-Infinity,i:0});
   const worstDay = byDay.reduce((a,b,i)=>b.count>0&&b.pnl<a.pnl?{...b,i}:a,{pnl:Infinity,i:0});
   if (bestDay.count > 2) insights.push({icon:'📅',title:`Best Day: ${DAYS[bestDay.i]}s`,body:`You make the most on ${DAYS[bestDay.i]}s (avg ${fmt(bestDay.pnl/bestDay.count)}/trade). Consider sizing up on your strongest day.`,color:'var(--green)',border:'rgba(0,255,163,0.15)'});
@@ -2230,6 +2230,7 @@ function saveTag() {
   toast('Tag created!');
 }
 function deleteTag(id) {
+  if (!confirm('Delete this tag? This cannot be undone.')) return;
   saveTags(getTags().filter(t=>t.id!==id));
   renderTagSystem();
   toast('Tag deleted','warn');
@@ -2533,6 +2534,7 @@ function editRule(id) {
   },50);
 }
 function deleteRule(id) {
+  if (!confirm('Delete this rule? This cannot be undone.')) return;
   saveRules(getRules().filter(r=>r.id!==id));
   renderRulesList();
   toast('Rule deleted','warn');
@@ -2744,7 +2746,8 @@ function exportITR3() {
 
 function exportAuditCSV() {
   const audit = JSON.parse(localStorage.getItem('tradebook_audit')||'[]');
-  const csv = ['Action,Symbol,Net,Timestamp',...audit.map(a=>`${a.action},${a.symbol||''},${a.net||''},${a.timestamp}`)].join('\n');
+  const csvCell = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && !(s.trim() && isFinite(s))) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };   // quoted, and never read as a spreadsheet formula
+  const csv = ['Action,Symbol,Net,Timestamp',...audit.map(a=>[a.action,a.symbol||'',a.net||'',a.timestamp].map(csvCell).join(','))].join('\n');
   const blob = new Blob([csv],{type:'text/csv'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tradebook_audit.csv';a.click();
 }
@@ -3043,6 +3046,8 @@ function importData(event) {
   reader.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
+      const isRow = (t) => t && typeof t === 'object' && !Array.isArray(t);
+      if (!Array.isArray(data?.trades) || !data.trades.every(isRow)) { toast('Invalid backup file','error'); return; }
       if (!confirm(`Import ${data.trades?.length||0} trades? This will replace all current data.`)) return;
       if (data.trades) {
         // Sanitize IDs to prevent XSS via crafted backup files
