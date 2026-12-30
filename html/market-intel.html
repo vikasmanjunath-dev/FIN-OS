@@ -359,7 +359,7 @@
           consoleDiv.innerHTML = `<span style="color:var(--neon-red)">ERROR: ${String(data.message).replace(/</g,'&lt;')}</span>`;
         }
       } catch(e) {
-        consoleDiv.innerHTML = `<span style="color:var(--neon-red)">CONNECTION FAILED: Ensure app.py is running on port 5000.</span>`;
+        consoleDiv.innerHTML = `<span style="color:var(--neon-red)">The analysis service is not reachable right now. Please try again later.</span>`;
       }
     }
 
@@ -426,10 +426,10 @@
               Arya AI · ${_lastSymbol} · ${_lastMode}
             </div>`;
         } else {
-          output.innerHTML = `<span style="color:var(--neon-red)">AI unavailable — start app.py on port 5000.</span>`;
+          output.innerHTML = `<span style="color:var(--neon-red)">The AI service is not available right now. Please try again later.</span>`;
         }
       } catch(e) {
-        output.innerHTML = `<span style="color:var(--neon-red)">⚠️ app.py not running on localhost:5000.</span>`;
+        output.innerHTML = `<span style="color:var(--neon-red)">⚠️ The analysis service is not reachable right now.</span>`;
       }
 
       btn.textContent = '🧠 EXPLAIN THIS ANALYSIS (AI)';
@@ -475,7 +475,7 @@
           <strong style="color:${c.dot};">${c.label}</strong>
           <span style="color:rgba(255,255,255,.6);">${data.text}</span>`;
       } catch(e) {
-        bar.innerHTML = `<span style="color:#ff2a6d;">⚠️ Sentiment service offline (start app.py)</span>`;
+        bar.innerHTML = `<span style="color:#ff2a6d;">⚠️ Sentiment is not available right now</span>`;
       }
     }
 
