@@ -27,3 +27,4 @@
 - 2026-12-29 A5 probe tests 3/3 after HEAD fix; claim on scripts/probe_exposure.sh released.
 - 2026-12-29 A5 (LAST 10%) login.html: dead Supabase showed only 'Failed to fetch' and reset claimed success; clear message on sign-in/up/reset/Google (browser check + node 18/18, pytest 22/22). commit: "fix: say when the sign-in service cannot be reached"
 - 2026-12-30 A5 (LAST 10%) 10 most-used pages at 375px with Supabase blocked: no overflow or raw errors; portfolio v10 'Chart is not defined' once (slow CDN), not repeated on reload. No change.
+- 2026-12-30 A5 (LAST 10%) Settings account actions say the server is unreachable instead of library text (browser check reset+delete, sign-out test 1/1; email change and sign-out messages not exercised); claim on js/settings.js released. commit: "fix: say when the server cannot be reached in Settings"
