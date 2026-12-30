@@ -27,8 +27,15 @@
     return true;
   }
 
+  /* "Keep the cloud copy": forget this device's replaced version of one key. The data itself is not touched. */
+  function dismiss(store, key) {
+    const meta = JSON.parse(store.getItem(META) || '{}');
+    meta.conflicts = ((meta && meta.conflicts) || []).filter((c) => !c || c.key !== key);
+    store.setItem(META, JSON.stringify(meta));
+  }
+
   const doc = root.document;
-  if (!doc) return { ago, replaced, restore };
+  if (!doc) return { ago, replaced, restore, dismiss };
   function render(message) {
     const box = doc.getElementById('sync-status');
     if (!box) return;
@@ -49,8 +56,14 @@
         try { ok = restore(root.localStorage, c.key); } catch (_) { ok = false; }
         render(ok ? 'Your version is back.' : 'Could not restore it: browser storage is full or blocked.');
       });
+      const theirs = row.appendChild(Object.assign(doc.createElement('button'), { type: 'button', className: 'btn-outline', textContent: 'Keep cloud copy' }));
+      theirs.style.minHeight = '44px';
+      theirs.addEventListener('click', () => {
+        if (!root.confirm("Keep the cloud copy? This device's older version is then discarded for good.")) return;
+        try { dismiss(root.localStorage, c.key); render('Kept the cloud copy.'); } catch (_) { render('Could not save that: browser storage is full or blocked.'); }
+      });
     });
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', () => render()); else render();
-  return { ago, replaced, restore };
+  return { ago, replaced, restore, dismiss };
 });
