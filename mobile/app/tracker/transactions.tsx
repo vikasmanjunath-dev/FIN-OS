@@ -1,3 +1,4 @@
+import { getLang } from '@/lib/i18n';
 import { IconText, Glyph } from '@/components/ui/Glyph';
 import React, { useMemo, useRef, useState } from 'react';
 import { View, Text, TextInput, StyleSheet, Alert, Platform, ScrollView } from 'react-native';
@@ -29,7 +30,7 @@ const KINDS: { kind: Kind; label: string; color: string; verb: string }[] = [
 ];
 
 
-const monthLabel = (m: string) => new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+const monthLabel = (m: string) => new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 1).toLocaleDateString(getLang() === 'hi' ? 'hi-IN' : 'en-IN', { month: 'long', year: 'numeric' });
 const shiftMonth = (m: string, by: number) => { const d = new Date(+m.slice(0, 4), +m.slice(5, 7) - 1 + by, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
 const dayLabel = (iso: string, today: string, yesterday: string) =>
   iso === today ? 'Today' : iso === yesterday ? 'Yesterday'
@@ -220,7 +221,9 @@ export default function TransactionsScreen() {
         {canRepeat && (
           <TouchableOpacity style={s.repeatRow} onPress={() => setRepeat(r => !r)} accessibilityRole="switch" accessibilityState={{ checked: repeat }}>
             <Text style={[s.repeatBox, repeat && { color: Colors.cyan }]}>{repeat ? '☑' : '☐'}</Text>
-            <Text style={s.repeatTxt}>Repeat every month on the {ordinal(+date.slice(8, 10))}{+date.slice(8, 10) > 28 ? ' (or last day)' : ''}</Text>
+            <Text style={s.repeatTxt}>{getLang() === 'hi'
+              ? `हर महीने ${+date.slice(8, 10)} तारीख़ को दोहराएँ${+date.slice(8, 10) > 28 ? ' (या आख़िरी दिन)' : ''}`
+              : `Repeat every month on the ${ordinal(+date.slice(8, 10))}${+date.slice(8, 10) > 28 ? ' (or last day)' : ''}`}</Text>
           </TouchableOpacity>
         )}
 
