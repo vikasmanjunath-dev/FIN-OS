@@ -118,7 +118,7 @@
        "type": "lesson"
       },
       "text": "Stop treating insurance as an investment. Deploy the anti-wipeout layer, calculate your true term cover, and transfer catastrophic risk away from your system.",
-      "title": "Shield Protocol"
+      "title": "Shield guide"
      },
      {
       "href": "markets.html",
@@ -130,7 +130,7 @@
        "route": "/markets",
        "type": "route"
       },
-      "text": "Once your foundation is secure, it is time to deploy capital. Enter the Global Markets Protocol to master Equity, Crypto, Debt, ETFs, and Derivatives.",
+      "text": "Once your foundation is secure, it is time to deploy capital. Enter the Global Markets guide to master Equity, Crypto, Debt, ETFs, and Derivatives.",
       "title": "The Global Markets"
      },
      {
@@ -300,8 +300,8 @@
    "order": 1,
    "reviewReasons": [],
    "source": "html/learn-fundamental.html",
-   "summary": "Fundamental Analysis: God Mode — reading a balance sheet, P&L and cash flow statement like an analyst.",
-   "title": "Fundamental Analysis: God Mode",
+   "summary": "Fundamental analysis — reading a balance sheet, P&L and cash flow statement like an analyst.",
+   "title": "Fundamental analysis",
    "tool": null,
    "words": 342
   },
@@ -361,7 +361,7 @@
    "reviewReasons": [],
    "source": "html/learn-analysis.html",
    "summary": "Pick your analysis protocol — fundamental or technical — before diving into the full toolkit.",
-   "title": "Select Analysis Protocol",
+   "title": "Choose an analysis",
    "tool": null,
    "words": 219
   },
@@ -375,10 +375,10 @@
    "order": 1,
    "reviewReasons": [],
    "source": "html/learn-insurance.html",
-   "summary": "Shield Protocol — health, term life, and critical illness cover explained before you shop for a policy.",
-   "title": "Shield Protocol (Insurance)",
+   "summary": "Shield guide — health, term life, and critical illness cover explained before you shop for a policy.",
+   "title": "Shield guide (Insurance)",
    "tool": "/tools/lifecover",
-   "words": 465
+   "words": 463
   },
   {
    "category": "insights",
@@ -594,7 +594,7 @@
    "summary": "Debug your own decision-making — loss aversion, confirmation bias, and anchoring, with tools to catch them before you act.",
    "title": "Decision Core",
    "tool": null,
-   "words": 207
+   "words": 206
   },
   {
    "category": "mindset",
@@ -611,7 +611,7 @@
    "summary": "FIN•OS Clarity — structured thinking to cut through financial confusion.",
    "title": "Clarity HUD",
    "tool": "/tracker/networth",
-   "words": 215
+   "words": 214
   },
   {
    "category": "mindset",
@@ -1391,7 +1391,7 @@
     "why": "A six-question quiz about a trader's income, capital, mood, time, process and goal. The answers pick one of five \"personas\" and a five-step plan. The text is written for those answers (for one of them it says to close all trading accounts and withdraw the money), so it is not general lesson text and is not copied here. The phone has no equivalent quiz."
    },
    "summary": "The Kamikaze — a roadmap outcome for the high-risk trader archetype, one of three persona paths from your Roadmap quiz.",
-   "title": "Trader GPS (God Mode)",
+   "title": "Trader GPS",
    "tool": null,
    "words": 0
   },
@@ -1558,7 +1558,7 @@
     "why": "The \"Financial X-Ray\": you type in many figures over six steps and a scan (with a chat box that uses the website's AI, called QFT on the page) works out cashflow, ratios, net worth and a FIRE horizon. The phone has no single equivalent; its closest parts are the Net worth tracker, the Money Score and the Retirement planner, which use what you have recorded instead of a long form."
    },
    "summary": "FIN•OS God Mode X-Ray — Precision financial analysis for Indian professionals. Understand your cashflow, FIRE horizon, and net worth in minutes.",
-   "title": "Financial X-Ray (God Mode Scan)",
+   "title": "Financial X-Ray (Full scan)",
    "tool": "/tracker/networth",
    "words": 0
   },
