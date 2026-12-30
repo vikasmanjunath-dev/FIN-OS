@@ -7,14 +7,20 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (root) {
   'use strict';
   const HREF = { tax: 'tax.html', insurance: 'insurance.html', sip: 'mf-intelligence.html', fd: 'fd-tracker.html', ppf: 'ppf-tracker.html', goal: 'life-goals-planner.html', budget: 'dashboard.html#finos-budget-strip', sub: 'subscription-tracker.html', backup: 'settings.html' };
-  const dueText = (n) => (n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
+  // The key is the whole English sentence; with no Hindi loaded it is shown as written.
+  const tr = (key, params = {}) => {
+    const i = root.FinosI18n;
+    const raw = i && i.lang && i.lang() !== 'en' && i.t ? i.t(key, key) : key;
+    return raw.replace(/\{(\w+)\}/g, (_, k) => params[k]);
+  };
+  const dueText = (n) => (n <= 0 ? tr('Due today') : n === 1 ? tr('Due tomorrow') : tr('Due in {n} days', { n }));
   const safeHref = (h) => (/^(?:\.\.\/)?[\w./-]+\.html(?:#[\w-]+)?$/.test(String(h)) ? String(h) : 'money-score.html');
 
   function pick(reminders, score) {
     const items = (Array.isArray(reminders) ? reminders : []).filter((r) => r && r.title).sort((a, b) => a.daysAway - b.daysAway)
-      .map((r) => ({ title: String(r.title), note: r.type === 'budget' || r.type === 'backup' ? String(r.sub || '') : `Due ${dueText(r.daysAway)}`, href: HREF[r.type] || 'dashboard.html' }));
+      .map((r) => ({ title: String(r.title), note: r.type === 'budget' || r.type === 'backup' ? String(r.sub || '') : dueText(r.daysAway), href: HREF[r.type] || 'dashboard.html' }));
     const top = score && score.top;
-    const move = top && top.title ? { title: String(top.title), note: top.gain > 0 ? `Could add ${top.gain} points to your Money Score` : 'From your Money Score', href: safeHref(top.href) } : null;
+    const move = top && top.title ? { title: String(top.title), note: top.gain > 0 ? tr('Could add {n} points to your Money Score', { n: top.gain }) : tr('From your Money Score'), href: safeHref(top.href) } : null;
     // one place is kept for the score's next move, so a busy week does not hide it
     return (move ? items.slice(0, 2).concat(move) : items.slice(0, 3));
   }
