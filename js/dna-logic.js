@@ -368,7 +368,7 @@ Reply ONLY with valid JSON.`.trim();
         const parsed = JSON.parse(raw);
         _renderDebrief(parsed);
     } catch (e) {
-        if (textEl) textEl.textContent = 'AI offline — Ollama start karo for behavioral analysis. Your scores show you\'re a ' + archetype + '.';
+        if (textEl) textEl.textContent = 'Behavioral analysis is unavailable right now. Your scores show you\'re a ' + archetype + '.';
     }
 }
 
