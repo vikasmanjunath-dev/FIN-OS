@@ -8,3 +8,14 @@
 - T2/T3 scroll scan 351 pages at 375+320: only voiceagent (571px wide) -> fixed, seen at 320. insight-sip/inflation 3px at 320 only with Chart CDN blocked, left. TradeJournal/{index,landing,test-nav} timed out, not checked. commit msg: 'ui: voice page fits a phone'
 - T11: bottom nav already SVG (someone else); quick-add category emoji remain, T6/T1 scan queued on test lock
 - 2026-12-28 A7 STOPPED per owner's STOP file: full pytest run on wt-port cut off at about 7% (2 failures seen, not looked at), my preview servers and tabs closed, node_modules links removed. Nothing committed.
+- 2026-12-29 A7 resumed (STOP lifted). Web contrast, icons and tokens work is in wt-port (uncommitted); full pytest + size budget running. 10 new tasks to be added once it is green.
+- 2026-12-29 A7 status (work is in wt-port, uncommitted; full test run in progress): 1,2,9,10,11,13,14 in place, waiting on that run. 3: 320px mostly checked, 200% zoom not. 4: focus styles present, not audited page by page. 5-8: not audited this round. 12: partly. 15: robots.txt copied to wt-port; sitemap blocked on the live site URL. 16: not done.
+- 2026-12-29 A7 full run on wt-port: pytest 906 pass/5 fail, web node 718/5, mobile 1658/3, tsc 0, audit 0, vibe gate pass. Failures match the pre-change tree (mobile 3 per earlier check).
+- 2026-12-29 A7 more: 200% zoom no sideways scroll (127 pages); core screenshots 390/1280 light+dark, defects fixed; every form field named; Escape closes dialogs that have Close/Cancel (tested on settings). wt-port, uncommitted. 7, 8 not audited.
+- 2026-12-29 PAGE PASS P-127..P-101 done on wt-port (new palette kept, not navy+lime): rebalancer/tracker loading boxes, 404 skip link, news, visualizer error, glitch titles, hedgefund header, sim coach card. 123-127 are redirects.
+- 2026-12-29 PAGE PASS P-100..P-81 done on wt-port: ~55 placeholder circle icons replaced, credit-score mobile layout, salary take-home with no salary, scenarios hype badge.
+- 2026-12-29 PAGE PASS P-80..P-61 done on wt-port: home-loan mobile columns, emergency fund 'complete' with no data, benchmarking endless placeholders, clarity endless 'calculating', investor pages contrast and hype copy.
+- 2026-12-29 PAGE PASS P-60..P-41 done on wt-port: DNA phone layout, chart label colours (43 lines), roadmap percent, hacker-style wording, system-leak blank first screen.
+- 2026-12-29 Most-used pages: home, dashboard, SIP, EMI, tax, portfolio checked; 7 calculators ignored saved theme (fixed), home skill claim softened.
+- 2026-12-30 system-leak: light theme showed wedding cost, monthly leak and unpaid balance white on white (fixed, seen on screenshot); calculator chart labels and theme icons; contrast and tax tests rerunning.
+- 2026-12-30 contrast check 2/2 pass, tax consistency 48/48 pass (earlier 34 fails = Chart not loaded); next goals page.
