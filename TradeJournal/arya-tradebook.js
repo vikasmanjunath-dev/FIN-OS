@@ -492,7 +492,7 @@
     const recentTrades = trades.slice(-5).reverse().map(t =>
       `${t.date || '—'} ${t.symbol || '—'} ${t.direction || ''} ${fmtSigned(tradeNet(t))} ${t.emotion || ''}`.trim()
     );
-    const today = new Date().toISOString().split('T')[0];
+    const today = new Date().toLocaleDateString('sv-SE');
     const todayPnl = trades.filter(t => t.date === today).reduce((sum, t) => sum + tradeNet(t), 0);
     const latestMood = moods[0]?.mood || '';
     const recentLossStreak = (() => {
@@ -595,7 +595,7 @@
     const revCnt      = allTrades.filter(t => t.isRevenge).length;
     const impCnt      = allTrades.filter(t => t.isImpulsive).length;
 
-    const today       = new Date().toISOString().split('T')[0];
+    const today       = new Date().toLocaleDateString('sv-SE');
     const todayPnl    = allTrades.filter(t => t.date === today).reduce((s, t) => s + tradeNet(t), 0);
     const totalTax    = allTrades.reduce((s, t) => s + (parseFloat(t.tax) || 0), 0);
 
