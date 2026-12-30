@@ -556,7 +556,7 @@ window.saveAllSettings = function () {
 };
 
 /* ─── DATA OPS ──────────────────────────────────────────────────── */
-const LOCAL_FINOS_DATA_KEY = /^(?:finos[_-]|FINOS_|trady_|tradebook_|trading_|theme$|qs_watchlist$|supabase_user_id$|financial_dna$|financeXray$|diagnostics$|dna_profile$)/i;
+const LOCAL_FINOS_DATA_KEY = /^(?:finos[_-]|FINOS_|trady_|tradebook_|trading_|theme$|qs_watchlist$|tb_|tc_history_|arya_|supabase_user_id$|financial_dna$|financeXray$|diagnostics$|dna_profile$)/i;
 const PREFERENCE_KEYS = new Set([SETTINGS_KEY, 'finos-theme', 'theme', 'finos_lang', 'supabase_user_id']);
 const LOCAL_DB_COLLECTIONS = ['transactions', 'journal', 'documents', 'snapshots'];
 const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
