@@ -1581,7 +1581,7 @@ function docaiHandleFile(file) {
     })
     .catch(err => {
       if (requestId !== docaiRequestSequence) return;
-      docaiShowStatus(`⚠️ ${err?.message || 'Could not reach Document AI. Start the service on port 8004 and try again.'}`, 'error');
+      docaiShowStatus(`⚠️ ${err?.message || 'Document reading is not available right now.'}`, 'error');
       console.error('[DocAI]', err);
     });
 }
