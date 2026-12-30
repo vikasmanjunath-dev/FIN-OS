@@ -27,12 +27,12 @@
     if (!(paid > 0)) return 'Add an amount above zero.';
     if (paid > entry.amount) return 'That is more than what is left.';
     const left = Math.round((entry.amount - paid) * 100) / 100;
-    return Object.assign({}, entry, { amount: left || entry.amount, repaid: Math.round(((entry.repaid || 0) + paid) * 100) / 100, settled: left === 0 });
+    return Object.assign({}, entry, { amount: left || entry.amount, repaid: Math.round(((entry.repaid || 0) + paid) * 100) / 100, settled: left === 0, paidOff: left === 0 });
   }
   /** Spreadsheet file. A name starting with = + - @ is prefixed so it cannot run as a formula. */
   function toCSV(list) {
     const cell = (v) => { let t = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`; return `"${t.replace(/"/g, '""')}"`; };
-    return [['Person', 'Type', 'Amount', 'Repaid so far', 'Date', 'Settled']].concat(list.map((e) => [e.person, e.kind, e.amount, e.repaid || 0, e.date, e.settled ? 'yes' : 'no']))
+    return [['Person', 'Type', 'Amount', 'Repaid so far', 'Date', 'Settled']].concat(list.map((e) => [e.person, e.kind, e.paidOff ? 0 : e.amount, e.repaid || 0, e.date, e.settled ? 'yes' : 'no']))
       .map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n';
   }
   /** What to chase first: open entries by due date (undated after), settled ones last. */
