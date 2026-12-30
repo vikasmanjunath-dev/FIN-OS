@@ -15,41 +15,68 @@
    "job": "Explain FIN-OS and start an account",
    "h1": "FIN-OS | Financial Operating System for India",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
-    "default"
+    "default",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
      "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "rank": 2,
+     "content": "FIN-OS mark, theme switch"
     },
     {
      "id": "Z2",
      "name": "hero",
      "rank": 1,
-     "content": "h1 claim, 1 line support, [[ Create account ]]"
+     "content": "h1 India doesn't have a money problem. It has a ..., 1 line, [[ Enter FIN-OS ]]"
     },
     {
      "id": "Z3",
-     "name": "proof",
-     "rank": 2,
-     "content": "What the product does, in sections"
+     "name": "leaks",
+     "rank": 3,
+     "content": "## The money you never see yourself losing: cards Inflation, EMIs, Delay"
     },
     {
      "id": "Z4",
+     "name": "why",
+     "rank": 4,
+     "content": "## Why most financial advice fails: Generic, Product-driven"
+    },
+    {
+     "id": "Z5",
+     "name": "try",
+     "rank": 5,
+     "content": "Calculator, 2 inputs, live result, [ Save my card ]"
+    },
+    {
+     "id": "Z6",
      "name": "footer",
-     "rank": 3,
-     "content": "Privacy, Terms, Download"
+     "rank": 6,
+     "content": "Privacy, Terms, Download app"
     }
    ],
    "terminal": true,
-   "primary": "Create account",
+   "primary": "Enter FIN-OS",
    "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-01-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "About 24 screens tall at 360px: repeat the primary after 'why' and at the end"
+    },
+    {
+     "id": "N-P-01-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Primary was 'Create account'; the live page's main action is 'Enter FIN-OS'"
+    }
+   ],
    "html": "P-01.html"
   },
   {
@@ -60,38 +87,54 @@
    "job": "Sign in or create an account",
    "h1": "STOP SCROLLING. START COMPOUNDING.",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "validation",
     "submitting",
-    "error"
+    "error",
+    "success",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "tabs",
+     "rank": 2,
+     "content": "| *Sign In* | Create Account |"
     },
     {
      "id": "Z2",
      "name": "form",
      "rank": 1,
-     "content": "h1 STOP SCROLLING. START COMPOUNDING., [Email: ____], [Password: ____], [[ Sign In ]], [ Create Account ]"
+     "content": "h1 Stop scrolling. Start compounding.; hint 'Last signed in as a•••@… [Forget]'; [Email: ____] [Password: ____](show); [x] Remember which email; _Forgot password_; [[ Sign In ]]; [ Continue with Google ]"
     },
     {
      "id": "Z3",
      "name": "brand",
-     "rank": 2,
-     "content": "Gully Cricket Protocol, The Spare Petrol Rule"
+     "rank": 3,
+     "content": "Money guide cards: Gully Cricket, Spare Petrol Rule"
     }
    ],
    "terminal": true,
    "primary": "Sign In",
    "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-02-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "At 360px the form must come before the brand story"
+    },
+    {
+     "id": "N-P-02-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Unavailable = sign-in service unreachable: say so and keep 'use without an account' possible"
+    }
+   ],
    "html": "P-02.html"
   },
   {
@@ -102,42 +145,46 @@
    "job": "Choose solo or partner planning",
    "h1": "Planning your money solo, or with a partner?",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
-    "error"
+    "error",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "progress",
+     "rank": 2,
+     "content": "Step n of N, [ Back ]"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Planning your money solo, or with a partner?. Choice cards"
+     "name": "question",
+     "rank": 1,
+     "content": "h1 one question per step (solo or with a partner ...), 1 control, [[ Continue ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "skip",
      "rank": 3,
-     "content": "Sections: Continue"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Continue setup ]], secondary: Continue"
+     "content": "_Skip for now_"
     }
    ],
    "terminal": true,
-   "primary": "Continue setup",
-   "primary_zone": "Z4",
+   "primary": "Continue",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-03-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "No Back or Skip was found on step 1; add both from step 2 and Skip on all"
+    }
+   ],
    "html": "P-03.html"
   },
   {
@@ -148,7 +195,7 @@
    "job": "Pick today's next money action",
    "h1": "Good night, Investor",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -156,37 +203,52 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "greeting",
+     "rank": 2,
+     "content": "h1 Good morning, <name>, search, alerts, theme"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Good night, Investor. Key figures first"
+     "name": "score",
+     "rank": 1,
+     "content": "## One number for your money, 1 line, [[ Get my score ]]; with a score: the number, change, next move"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "dna",
      "rank": 3,
-     "content": "Sections: Learn financial foundations, Improve decision thinking, Understand your money clearly, System Upgrade, Problems in Modern Society"
+     "content": "[ Build My DNA ] (secondary)"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Open learning path ]], secondary: Skip, Ask QFT"
+     "name": "learn",
+     "rank": 4,
+     "content": "Cards: Learn foundations, Improve decisions, Understand your money"
+    },
+    {
+     "id": "Z5",
+     "name": "reading",
+     "rank": 5,
+     "content": "The Time Arbitrage; Problems in Modern Society"
     }
    ],
    "terminal": true,
-   "primary": "Open learning path",
-   "primary_zone": "Z4",
+   "primary": "Get my score",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-04-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Two filled buttons compete (Get my score, Build My DNA): keep one filled"
+    }
+   ],
    "html": "P-04.html"
   },
   {
@@ -197,41 +259,56 @@
    "job": "Install the Android app",
    "h1": "FIN-OS for Android",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
-    "default"
+    "default",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "intro",
+     "rank": 2,
+     "content": "h1 FIN-OS for Android"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 FIN-OS for Android. What you get"
+     "name": "get",
+     "rank": 1,
+     "content": "## FIN-OS 1.4.1, size, [[ Download APK ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "install",
      "rank": 3,
-     "content": "Sections: FIN-OS 1.4.1, Install in 5 steps, What’s new in 1.4.1, Earlier: 1.4.0, What works today, Check the file is genuine"
+     "content": "Install in 5 steps"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Download APK ]], secondary: Download APK"
+     "name": "changes",
+     "rank": 4,
+     "content": "What's new; Earlier 1.4.0 (collapsed)"
+    },
+    {
+     "id": "Z5",
+     "name": "trust",
+     "rank": 5,
+     "content": "What works today; Check the file is genuine; Updating"
     }
    ],
    "terminal": true,
    "primary": "Download APK",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-05-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Unavailable = file link missing: replace the button with a sentence, never a dead link"
+    }
+   ],
    "html": "P-05.html"
   },
   {
@@ -242,27 +319,50 @@
    "job": "Understand where data goes",
    "h1": "Privacy & your data",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
-    "default"
+    "default",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
+     "name": "summary",
      "rank": 2,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "content": "h1 Privacy & your data; ## The short version"
     },
     {
      "id": "Z2",
-     "name": "text",
+     "name": "choices",
      "rank": 1,
-     "content": "h1 Privacy & your data. The short version, Where your data goes, Your FIN-OS data Stays on your device, On-device classifier file (from this site) Page files Optional, Fonts, charts and code libraries Page files, Decorative images Page files"
+     "content": "4 consent switches, each with what it sends; [[ Switch all off ]]"
+    },
+    {
+     "id": "Z3",
+     "name": "where",
+     "rank": 3,
+     "content": "## Where your data goes: one collapsible row per service (device, Supabase, local AI, classifier, fonts/CDN, markets)"
+    },
+    {
+     "id": "Z4",
+     "name": "footer",
+     "rank": 4,
+     "content": "Terms"
     }
    ],
    "terminal": true,
+   "primary": "Switch all off",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-06-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "About 14 screens tall at 360px: add jump links and collapse the service rows"
+    }
+   ],
    "html": "P-06.html"
   },
   {
@@ -273,7 +373,7 @@
    "job": "Read the rules of use",
    "h1": "Terms of use",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -282,18 +382,26 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 2,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 1,
+     "content": "h1 Terms of use, last updated date"
     },
     {
      "id": "Z2",
-     "name": "text",
-     "rank": 1,
-     "content": "h1 Terms of use. Using FIN-OS, What FIN-OS is, and is not, Accuracy, Your data, Availability and changes, Liability, governing law and contact"
+     "name": "clauses",
+     "rank": 2,
+     "content": "Using FIN-OS; What it is and is not; Accuracy; Your data; Availability; Liability and contact"
     }
    ],
    "terminal": true,
+   "annotations": [
+    {
+     "id": "N-P-07-01",
+     "type": "E",
+     "zone": "Z1",
+     "text": "Read-only page: no primary action"
+    }
+   ],
    "html": "P-07.html"
   },
   {
@@ -304,7 +412,7 @@
    "job": "Change account, look and complexity",
    "h1": "System Settings",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -312,37 +420,64 @@
     "validation",
     "success",
     "error",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "index",
+     "rank": 2,
+     "content": "h1 System Settings; jump list of 8 groups"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 System Settings. Grouped controls"
+     "name": "account",
+     "rank": 3,
+     "content": "Sign-in state, password, [ Sign Out ] (all devices, asks first)"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: ACCOUNT & SECURITY, APPEARANCE, COMPLEXITY MODE, AI SYSTEM, DISPLAY PREFERENCES, ACCESSIBILITY"
+     "name": "appearance",
+     "rank": 1,
+     "content": "Theme, accent swatches, complexity mode, [[ Save appearance choice ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Save appearance choice ]], secondary: Go to Home, Accent: Electric Blue"
+     "name": "assist",
+     "rank": 4,
+     "content": "AI system, display, language (Hindi beta), accessibility, notifications"
+    },
+    {
+     "id": "Z5",
+     "name": "data",
+     "rank": 5,
+     "content": "Export, encrypted backup, restore (shows counts first)"
+    },
+    {
+     "id": "Z6",
+     "name": "danger",
+     "rank": 6,
+     "content": "Clear local data, delete account: type DELETE"
     }
    ],
    "terminal": true,
    "primary": "Save appearance choice",
-   "primary_zone": "Z4",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-08-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "19 controls and about 14 screens at 360px: the jump list is required"
+    },
+    {
+     "id": "N-P-08-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Changes apply at once; say 'Saved' next to the control"
+    }
+   ],
    "html": "P-08.html"
   },
   {
@@ -353,7 +488,7 @@
    "job": "Record who you are for personalisation",
    "h1": "My Profile",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -363,37 +498,46 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 My Profile"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 My Profile. 10 inputs"
+     "name": "form",
+     "rank": 1,
+     "content": "## How do you feel about money? about 10 questions, grouped, [[ Build my financial DNA ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: How do you feel about money?"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Save my profile ]]"
+     "content": "DNA summary; empty: 'Answer to see your profile'"
     }
    ],
    "terminal": true,
-   "primary": "Save my profile",
-   "primary_zone": "Z4",
+   "primary": "Build my financial DNA",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-09-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Button reads 'BUILD MY FINANCIAL DNA' in capitals; use sentence case"
+    },
+    {
+     "id": "N-P-09-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "About 5 screens at 360px: keep the button reachable (sticky at the end of the form)"
+    }
+   ],
    "html": "P-09.html"
   },
   {
@@ -404,7 +548,7 @@
    "job": "Tell the team what worked",
    "h1": "Feedback",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -414,37 +558,46 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "tell",
+     "rank": 1,
+     "content": "h1 Feedback; [ Yes ] [ Not really ], [What happened: ____], [[ Save feedback ]]"
     },
     {
      "id": "Z2",
-     "name": "summary",
+     "name": "sharing",
      "rank": 2,
-     "content": "h1 Feedback. 2 inputs"
+     "content": "Consent switch: share with the team (off by default)"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "saved",
      "rank": 3,
-     "content": "Sections: Tell us, Sharing, Your saved feedback, Usage counts (optional)"
+     "content": "Your saved feedback; empty 'Nothing saved yet.'; [ Download ] [ Delete all ]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Save feedback ]], secondary: Yes, Not really"
+     "name": "usage",
+     "rank": 4,
+     "content": "Usage counts (optional); empty 'No counts yet.'; [ Clear counts ]"
     }
    ],
    "terminal": true,
    "primary": "Save feedback",
-   "primary_zone": "Z4",
+   "primary_zone": "Z1",
+   "annotations": [
+    {
+     "id": "N-P-10-01",
+     "type": "E",
+     "zone": "Z1",
+     "text": "Save, Download, Delete all and Clear are all filled: only Save should be; delete actions need a confirm"
+    }
+   ],
    "html": "P-10.html"
   },
   {
@@ -455,7 +608,7 @@
    "job": "Find a planning tool",
    "h1": "Tools",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -467,26 +620,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Tools, search"
     },
     {
      "id": "Z2",
-     "name": "intro",
-     "rank": 2,
-     "content": "h1 Tools"
+     "name": "groups",
+     "rank": 1,
+     "content": "[[ Command Hub ]] card first; then groups Planning, Tax, Investment analysis, Property & protection, Reports, Life: each a list of tool cards (name + 1 line)"
     },
     {
      "id": "Z3",
-     "name": "choices",
-     "rank": 1,
-     "content": "Cards: PLANNING & SIMULATION, TAX & COMPLIANCE, INVESTMENT ANALYSIS, PROPERTY & PROTECTION, REPORTS & DOCUMENTS, LIFE & RELATIONSHIPS, [[ Open a tool ]]"
+     "name": "quick",
+     "rank": 3,
+     "content": "Quick calculators chips"
     }
    ],
    "terminal": true,
-   "primary": "Open a tool",
-   "primary_zone": "Z3",
+   "primary": "Command Hub",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-11-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Emoji used as headings' only icon: replace with the icon set or drop"
+    },
+    {
+     "id": "N-P-11-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Every card looks equally important; lead with one"
+    }
+   ],
    "html": "P-11.html"
   },
   {
@@ -497,38 +664,53 @@
    "job": "Find a calculator",
    "h1": "Decisions Outcomes",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "no_results",
-    "error"
+    "error",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Decisions → Outcomes, 1 line"
     },
     {
      "id": "Z2",
-     "name": "intro",
-     "rank": 2,
-     "content": "h1 Decisions Outcomes"
+     "name": "search",
+     "rank": 1,
+     "content": "[Search calculators: ____] [[ Search calculators ]], favourites first"
     },
     {
      "id": "Z3",
-     "name": "choices",
-     "rank": 1,
-     "content": "Cards: Core Thinking, Investment & Wealth, Banking & Fixed Income, Loans, Debt & EMI, Tax & Salary, Retirement & Life, [[ Open a calculator ]]"
+     "name": "groups",
+     "rank": 3,
+     "content": "7 category sections, rows: name + (☆ favourite)"
     }
    ],
    "terminal": true,
-   "primary": "Open a calculator",
-   "primary_zone": "Z3",
+   "primary": "Search calculators",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-12-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "About 13 screens at 360px: category jump chips under search"
+    },
+    {
+     "id": "N-P-12-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Star buttons need a name per calculator and a 44px target"
+    }
+   ],
    "html": "P-12.html"
   },
   {
@@ -539,38 +721,53 @@
    "job": "Choose a foundation topic",
    "h1": "Foundation Matrix",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "no_results",
-    "error"
+    "error",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
-    },
-    {
-     "id": "Z2",
-     "name": "intro",
+     "name": "title",
      "rank": 2,
      "content": "h1 Foundation Matrix"
     },
     {
-     "id": "Z3",
-     "name": "choices",
+     "id": "Z2",
+     "name": "path",
      "rank": 1,
-     "content": "Cards: Personal Finance 101, Principles n Laws, Shield Protocol, The Global Markets, Tax Architecture, [[ Open Finance 101 ]]"
+     "content": "Ordered list: [[ Personal Finance 101 ]], Principles, Shield guide, Global markets, Tax; show done marks"
+    },
+    {
+     "id": "Z3",
+     "name": "more",
+     "rank": 3,
+     "content": "[ Access markets ] (secondary)"
     }
    ],
    "terminal": true,
-   "primary": "Open Finance 101",
-   "primary_zone": "Z3",
+   "primary": "Personal Finance 101",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-13-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Say which to read first; today five cards look equal"
+    },
+    {
+     "id": "N-P-13-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "'ACCESS MARKETS PROTOCOL ➔' is shouting and unclear: 'Explore markets'"
+    }
+   ],
    "html": "P-13.html"
   },
   {
@@ -581,7 +778,7 @@
    "job": "Begin with no prior knowledge",
    "h1": "The Origin",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -590,32 +787,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 The Origin, 1 line"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 The Origin, short intro"
+     "name": "chapters",
+     "rank": 3,
+     "content": "Chapters: Where to start, Money, Flow, Saving, Inflation, Investing, Stock market (jump list)"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: \"I Don't Know Where To Start\", What Is Money?, How Money Flows, Saving & Safety, Inflation, Investing"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Start Money Basics ]]"
+     "content": "[[ Map Your Financial Mind ]] at end"
     }
    ],
    "terminal": true,
-   "primary": "Start Money Basics",
-   "primary_zone": "Z4",
+   "primary": "Map Your Financial Mind",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-14-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "About 8 screens: add chapter progress and jump list"
+    }
+   ],
    "html": "P-14.html"
   },
   {
@@ -626,7 +825,7 @@
    "job": "Learn the money basics",
    "h1": "Personal Finance 101",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -635,32 +834,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Personal Finance 101"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Personal Finance 101, short intro"
+     "name": "body",
+     "rank": 3,
+     "content": "Reality check, What is money, Lie vs truth, Spending, Debt"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: The Reality Check, What is Money?, The Lie, The FIN-OS Truth, Spending: The Silent Killer, The \"Log Kya Kahenge\" Tax"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Read next lesson ]]"
+     "content": "[[ Go to Dashboard ]] ; _Next: Principles_"
     }
    ],
    "terminal": true,
-   "primary": "Read next lesson",
-   "primary_zone": "Z4",
+   "primary": "Go to Dashboard",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-15-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Add a next-lesson link; the dashboard is not the only way on"
+    }
+   ],
    "html": "P-15.html"
   },
   {
@@ -671,41 +872,44 @@
    "job": "Learn the rules behind decisions",
    "h1": "Principles n Laws",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
-    "default"
+    "default",
+    "no_results"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "tabs",
+     "rank": 2,
+     "content": "| *Principles* | Rules | (search field)"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Principles n Laws, short intro"
+     "name": "list",
+     "rank": 3,
+     "content": "Numbered groups: Core foundation, Psychology, ... each principle a short card"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: 01 Core Foundation, Effort Conversion, Finite Income, Cash Flow Supremacy, 02 Psychology of Money, Emotional Dominance"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Browse principles ]]"
+     "content": "[[ Next chapter ]]"
     }
    ],
    "terminal": true,
-   "primary": "Browse principles",
-   "primary_zone": "Z4",
+   "primary": "Next chapter",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-16-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Live page has no filled next action; 5 inputs: check each has a visible label"
+    }
+   ],
    "html": "P-16.html"
   },
   {
@@ -716,7 +920,7 @@
    "job": "Learn how to analyse a market",
    "h1": "Don't Learn the Market. Learn How to Look at It.",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -725,32 +929,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Don't Learn the Market. Learn How to Look"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Don't Learn the Market. Learn How to Look at It., short intro"
+     "name": "choose",
+     "rank": 1,
+     "content": "Two cards: [[ Fundamental Analysis ]], [ Technical Analysis ]"
     },
     {
      "id": "Z3",
-     "name": "body",
+     "name": "note",
      "rank": 3,
-     "content": "Sections: Fundamental Analysis, Technical Analysis, System Note: No Wrong Choice"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Initialize Fundamental View ]]"
+     "content": "No wrong choice, 1 line"
     }
    ],
    "terminal": true,
-   "primary": "Initialize Fundamental View",
-   "primary_zone": "Z4",
+   "primary": "Fundamental Analysis",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-17-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "The cards have no button styling on the live page: make each card a clear link"
+    }
+   ],
    "html": "P-17.html"
   },
   {
@@ -761,41 +967,62 @@
    "job": "Practise fundamental analysis",
    "h1": "FUNDAMENTAL DECODING",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
-    "default"
+    "default",
+    "loading"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Fundamental decoding"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 FUNDAMENTAL DECODING, short intro"
+     "name": "checks",
+     "rank": 3,
+     "content": "Dhanda check, Moat radar"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: The \"Dhanda\" Check, The \"Moat\" Radar, The \"Sabzi Mandi\" Simulator, Management Integrity, Red Flags, Green Flags"
+     "name": "try",
+     "rank": 4,
+     "content": "Simulator: [ Load: Pidilite ] [ Load: generic paper co. ], result"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "flags",
+     "rank": 5,
+     "content": "Red flags, Green flags, Follow the cash"
+    },
+    {
+     "id": "Z5",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "[[ Open Metric Armory ]]"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Open Metric Armory",
+   "primary_zone": "Z5",
+   "annotations": [
+    {
+     "id": "N-P-18-01",
+     "type": "E",
+     "zone": "Z5",
+     "text": "About 10 screens: jump list"
+    },
+    {
+     "id": "N-P-18-02",
+     "type": "E",
+     "zone": "Z5",
+     "text": "Named company as example: label it an example, not advice"
+    }
+   ],
    "html": "P-18.html"
   },
   {
@@ -806,7 +1033,7 @@
    "job": "Practise technical analysis",
    "h1": "DECODE THE CROWD.",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -815,32 +1042,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "tabs",
+     "rank": 2,
+     "content": "| *Technical* | Fundamental |"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 DECODE THE CROWD., short intro"
+     "name": "story",
+     "rank": 3,
+     "content": "Railway station analogy, Who, Traffic light logic, Momentum, Indecision, Fear, Chart as diary"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: You are at a Railway Station, The \"Who\" (Ignored), The Traffic Light Logic, Momentum, Indecision, Fear"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "[[ Open Toolkit ]]"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Open Toolkit",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-19-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "About 11 screens: jump list"
+    }
+   ],
    "html": "P-19.html"
   },
   {
@@ -851,7 +1080,7 @@
    "job": "Learn market indicators",
    "h1": "MARKET SENSORS",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -860,32 +1089,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Market sensors"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 MARKET SENSORS, short intro"
+     "name": "sim",
+     "rank": 1,
+     "content": "Toggle: Empty Hall | [[ Stadium ]], chart"
     },
     {
      "id": "Z3",
-     "name": "body",
+     "name": "groups",
      "rank": 3,
-     "content": "Sections: Trend Indicators, Momentum, Volume, Support & Resistance, Patterns, Volatility"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Trend, Momentum, Volume, Support & resistance, Patterns, Volatility, Price action"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Stadium",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-20-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "About 19 screens: group tabs or accordion instead of one scroll"
+    },
+    {
+     "id": "N-P-20-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "'Stadium' / 'Empty Hall' need a line saying what they change"
+    }
+   ],
    "html": "P-20.html"
   },
   {
@@ -896,41 +1133,50 @@
    "job": "Learn company metrics",
    "h1": "GOD MODE ARMORY",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
-    "default"
+    "default",
+    "no_results"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Toolkit (metric armory), [Search metrics]"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 GOD MODE ARMORY, short intro"
+     "name": "metrics",
+     "rank": 3,
+     "content": "Cards: name, plain meaning, formula, good/bad: revenue, EBIT, PAT, EPS, ROE, ROCE, margins ..."
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: Revenue (Sales), Operating Income (EBIT), Net Profit (PAT), EPS (Earning Per Share), ROE (Return on Equity), ROCE"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "[[ Back to learning ]]"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Back to learning",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-21-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "About 15 screens at 360px: search and group chips"
+    },
+    {
+     "id": "N-P-21-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "No action on the live page"
+    }
+   ],
    "html": "P-21.html"
   },
   {
@@ -941,7 +1187,7 @@
    "job": "Learn what a share is",
    "h1": "Equity Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -950,32 +1196,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Equity guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Equity Protocol, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Stock analogy, how the engine works, secondary market, valuation, market cap; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: What is a Stock? (The Desi Analogy) Arya se samjhao, How the Engine Works Arya se samjhao, Critical Truth: The Secondary Market, Valuation (The Expensive Shirt Logic) Arya se samjhao, Market Cap (Size Matters)"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-22-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-22-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-22.html"
   },
   {
@@ -986,7 +1240,7 @@
    "job": "Study equity in depth",
    "h1": "Equity Masterclass",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -995,32 +1249,46 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Equity, _Back to guide_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Equity Masterclass, short intro"
+     "name": "contents",
+     "rank": 3,
+     "content": "Numbered contents list (jump links)"
     },
     {
      "id": "Z3",
      "name": "body",
-     "rank": 3,
-     "content": "Sections: 1. What Is Equity? (The Truth), The Raju Momo Reality, 2. How the Indian Market Works, 3. Why Prices Move?, 4. Types of Equity (The Fleet), A. By Market Cap (Size)"
+     "rank": 4,
+     "content": "What, how the Indian market works, why prices move, types"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Return to Base ]] ; _Next topic_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
+   "primary": "Return to Base",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-23-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "'Return to Base' is unclear: 'Back to all topics'"
+    },
+    {
+     "id": "N-P-23-02",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Long numbered article: contents list needed at 360px"
+    }
+   ],
    "html": "P-23.html"
   },
   {
@@ -1031,7 +1299,7 @@
    "job": "Learn what a mutual fund is",
    "h1": "MF Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1040,32 +1308,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 MF guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 MF Protocol, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Bus driver analogy, what you own, NAV & units, active vs passive, compare like with like; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: The Bus Driver Analogy Arya se samjhao, What You Own, NAV & Units Arya se samjhao, Unit Example, Active vs Passive Arya se samjhao, The Harsh Truth (SPIVA Report)"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-24-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-24-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-24.html"
   },
   {
@@ -1076,7 +1352,7 @@
    "job": "Study mutual funds in depth",
    "h1": "Mutual Funds",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1085,32 +1361,46 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Mutual funds, _Back to guide_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Mutual Funds, short intro"
+     "name": "contents",
+     "rank": 3,
+     "content": "Numbered contents list (jump links)"
     },
     {
      "id": "Z3",
      "name": "body",
-     "rank": 3,
-     "content": "Sections: 1. What Is a Mutual Fund? (The Apartment Analogy), 2. Why Do They Exist?, 3. How It Works (Safety Check), 4. NAV Explained (Stop Being Fooled), 5. Types of Mutual Funds (Indian Context), A. Equity Funds (Stocks)"
+     "rank": 4,
+     "content": "What, why, safety, NAV, types (equity, debt)"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Return to Base ]] ; _Next topic_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
+   "primary": "Return to Base",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-25-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "'Return to Base' is unclear: 'Back to all topics'"
+    },
+    {
+     "id": "N-P-25-02",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Long numbered article: contents list needed at 360px"
+    }
+   ],
    "html": "P-25.html"
   },
   {
@@ -1121,7 +1411,7 @@
    "job": "Learn what an ETF is",
    "h1": "ETF Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1130,32 +1420,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 ETF guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 ETF Protocol, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Thali analogy, how it trades, authorised participant, metrics; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: The \"Indian Thali\" Analogy Arya se samjhao, How does it actually trade? Arya se samjhao, The Secret Keeper: Authorized Participants (APs), Critical Metrics (Don't Ignore) Arya se samjhao"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-26-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-26-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-26.html"
   },
   {
@@ -1166,7 +1464,7 @@
    "job": "Study ETFs in depth",
    "h1": "ETF Masterclass",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1175,32 +1473,46 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 ETF, _Back to guide_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 ETF Masterclass, short intro"
+     "name": "contents",
+     "rank": 3,
+     "content": "Numbered contents list (jump links)"
     },
     {
      "id": "Z3",
      "name": "body",
-     "rank": 3,
-     "content": "Sections: 1. What Is an ETF? (The Thali Analogy), 2. ETF vs Stock vs Mutual Fund, 3. How ETFs Work (The Fair Price Logic), 4. Types of ETFs (Know Your Options), 5. The Silent Wealth Killer: Costs, 6. ETF Risks (Yes, They Exist)"
+     "rank": 4,
+     "content": "What, vs stock/MF, pricing, types, costs, risks"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Return to Base ]] ; _Next topic_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
+   "primary": "Return to Base",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-27-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "'Return to Base' is unclear: 'Back to all topics'"
+    },
+    {
+     "id": "N-P-27-02",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Long numbered article: contents list needed at 360px"
+    }
+   ],
    "html": "P-27.html"
   },
   {
@@ -1211,7 +1523,7 @@
    "job": "Learn what debt investing is",
    "h1": "Debt Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1220,32 +1532,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Debt guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Debt Protocol, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Lending vs owning, Indian reality, what a bond is, checklist, yield teeter-totter, example; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: Lending vs Owning Arya se samjhao, The Indian Reality, Lender’s Trade-Off, What is a Bond? Arya se samjhao, Bond Checklist, The Yield Teeter-Totter Arya se samjhao"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-28-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-28-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-28.html"
   },
   {
@@ -1256,7 +1576,7 @@
    "job": "Study the debt market in depth",
    "h1": "Debt Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1265,32 +1585,46 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Debt market, _Back to guide_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Debt Protocol, short intro"
+     "name": "contents",
+     "rank": 3,
+     "content": "Numbered contents list (jump links)"
     },
     {
      "id": "Z3",
      "name": "body",
-     "rank": 3,
-     "content": "Sections: 1. What Is the Debt Market?, The \"Cousin Loan\" Analogy, 2. Debt vs Equity (Mindset Shift), 3. Why Does It Exist? (The Skeleton), 4. How the Indian Debt Market Works, 5. Types of Instruments (Indian Context)"
+     "rank": 4,
+     "content": "What, vs equity, why, how, instruments, interest rates"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Return to Base ]] ; _Next topic_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
+   "primary": "Return to Base",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-29-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "'Return to Base' is unclear: 'Back to all topics'"
+    },
+    {
+     "id": "N-P-29-02",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Long numbered article: contents list needed at 360px"
+    }
+   ],
    "html": "P-29.html"
   },
   {
@@ -1301,7 +1635,7 @@
    "job": "Learn the money market",
    "h1": "Money Market Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1310,32 +1644,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Money Market guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Money Market Protocol, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Parking lot theory, savings vs money market, parking period, T-bills & CPs, liquid funds; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: The \"Parking Lot\" Theory Arya se samjhao, Savings Account?, Money Market?, Match the Parking Period, The Toolbox (T-Bills & CPs) Arya se samjhao, Read the Borrower"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-30-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-30-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-30.html"
   },
   {
@@ -1346,7 +1688,7 @@
    "job": "Study the money market in depth",
    "h1": "Money Market",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1355,32 +1697,46 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Money market, _Back to guide_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Money Market, short intro"
+     "name": "contents",
+     "rank": 3,
+     "content": "Numbered contents list (jump links)"
     },
     {
      "id": "Z3",
      "name": "body",
-     "rank": 3,
-     "content": "Sections: 1. What Is the Money Market?, The Desi Logic, 2. Why Does It Exist? (The Lubrication), 3. Money Market vs Capital Market, 4. How It Works (The Indian System), 5. Key Instruments (What are you buying?)"
+     "rank": 4,
+     "content": "What, why, vs capital market, how, instruments, rates"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Return to Base ]] ; _Next topic_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
+   "primary": "Return to Base",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-31-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "'Return to Base' is unclear: 'Back to all topics'"
+    },
+    {
+     "id": "N-P-31-02",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Long numbered article: contents list needed at 360px"
+    }
+   ],
    "html": "P-31.html"
   },
   {
@@ -1391,7 +1747,7 @@
    "job": "Learn what moves a commodity",
    "h1": "Commodity Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1400,32 +1756,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Commodity guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Commodity Protocol, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Real assets, what moves them, jewellery trap, SGB; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: Real Assets Arya se samjhao, What Moves a Commodity?, The \"Jewelry\" Trap Arya se samjhao, Investment vs Ornament, Ownership Is Not the Same, SGB (Sovereign Gold Bond) Arya se samjhao"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-32-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-32-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-32.html"
   },
   {
@@ -1436,7 +1800,7 @@
    "job": "Study commodities in depth",
    "h1": "Commodities",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1445,32 +1809,46 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Commodities, _Back to guide_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Commodities, short intro"
+     "name": "contents",
+     "rank": 3,
+     "content": "Numbered contents list (jump links)"
     },
     {
      "id": "Z3",
      "name": "body",
-     "rank": 3,
-     "content": "Sections: 1. What Are Commodities?, The Desi Reality, 2. Why Markets Exist? (Shock Absorbers), 3. Commodities vs Equity, 4. How the Indian Market Works, 5. Major Categories (Indian Context)"
+     "rank": 4,
+     "content": "What, why, vs equity, how, categories, price drivers"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Return to Base ]] ; _Next topic_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
+   "primary": "Return to Base",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-33-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "'Return to Base' is unclear: 'Back to all topics'"
+    },
+    {
+     "id": "N-P-33-02",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Long numbered article: contents list needed at 360px"
+    }
+   ],
    "html": "P-33.html"
   },
   {
@@ -1481,7 +1859,7 @@
    "job": "Learn currency pairs",
    "h1": "Forex Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1490,32 +1868,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Forex guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Forex Protocol, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Pairs, USD/INR example, pips & leverage, exposure example, macro; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: It's Always a Pair Arya se samjhao, USD / INR example, Read the Pair, PIPs and Leverage Arya se samjhao, Leverage Magnifies Exposure, Exposure Example"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-34-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-34-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-34.html"
   },
   {
@@ -1526,7 +1912,7 @@
    "job": "Study forex in depth",
    "h1": "Forex Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1535,32 +1921,46 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Forex, _Back to guide_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Forex Protocol, short intro"
+     "name": "contents",
+     "rank": 3,
+     "content": "Numbered contents list (jump links)"
     },
     {
      "id": "Z3",
      "name": "body",
-     "rank": 3,
-     "content": "Sections: 1. What Is Forex? (The Exchange), The Dubai Trip Analogy, 2. Why Does It Exist?, 3. The Scale of Giants, 4. Currency Pairs Explained, 6. Legality in India (Don't Go to Jail)"
+     "rank": 4,
+     "content": "What, why, scale, pairs, legality in India"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Return to Base ]] ; _Next topic_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
+   "primary": "Return to Base",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-35-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "'Return to Base' is unclear: 'Back to all topics'"
+    },
+    {
+     "id": "N-P-35-02",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Long numbered article: contents list needed at 360px"
+    }
+   ],
    "html": "P-35.html"
   },
   {
@@ -1571,7 +1971,7 @@
    "job": "Learn how crypto works",
    "h1": "Crypto Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1580,32 +1980,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Crypto guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Crypto Protocol, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Shared ledger, Bitcoin vs Ethereum, tokenomics; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: The \"Shared Ledger\" Concept Arya se samjhao, Ledger Is Not the Whole Story, Bitcoin vs Ethereum (Gold vs Oil) Arya se samjhao, Bitcoin (BTC) Digital Gold, Ethereum (ETH) Digital Oil, Different Networks, Different Roles"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-36-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-36-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-36.html"
   },
   {
@@ -1616,7 +2024,7 @@
    "job": "Study crypto in depth",
    "h1": "Crypto Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1625,32 +2033,46 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Crypto, _Back to guide_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Crypto Protocol, short intro"
+     "name": "contents",
+     "rank": 3,
+     "content": "Numbered contents list (jump links)"
     },
     {
      "id": "Z3",
      "name": "body",
-     "rank": 3,
-     "content": "Sections: 1. What Is Crypto?, The Public Notebook Analogy, 2. Why Was It Created?, \"Trust is Broken.\", 3. What Is Blockchain?, 4. Types of Crypto Assets"
+     "rank": 4,
+     "content": "What, why, how, types, tax, risks"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Return to Base ]] ; _Next topic_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
+   "primary": "Return to Base",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-37-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "'Return to Base' is unclear: 'Back to all topics'"
+    },
+    {
+     "id": "N-P-37-02",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Long numbered article: contents list needed at 360px"
+    }
+   ],
    "html": "P-37.html"
   },
   {
@@ -1661,7 +2083,7 @@
    "job": "Learn futures and options",
    "h1": "F&O Protocol",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1670,32 +2092,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 F&O guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 F&O Protocol, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Real estate analogy, contract before view, call vs put, payoff at expiry, theta; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: The Real Estate Analogy Arya se samjhao, Buying a Flat vs Buying an Option, Contract Before View, Call (CE) vs Put (PE) Arya se samjhao, Payoff at Expiry, The Ice Cream Logic (Theta) Arya se samjhao"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-38-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-38-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-38.html"
   },
   {
@@ -1706,7 +2136,7 @@
    "job": "Study derivatives in depth",
    "h1": "Derivatives (F&O)",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1715,32 +2145,46 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Derivatives, _Back to guide_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Derivatives (F&O), short intro"
+     "name": "contents",
+     "rank": 3,
+     "content": "Numbered contents list (jump links)"
     },
     {
      "id": "Z3",
      "name": "body",
-     "rank": 3,
-     "content": "Sections: 1. What Are Derivatives?, The Desi Analogy, 2. Why Do They Exist?, 3. Futures vs Options, 4. Futures Contracts Explained, 5. Options (The Right, Not Obligation)"
+     "rank": 4,
+     "content": "What, why, futures vs options, futures, options, buyer vs seller"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "end",
      "rank": 1,
-     "content": "[[ Analyse this trade ]]"
+     "content": "[[ Return to Base ]] ; _Next topic_"
     }
    ],
    "terminal": true,
-   "primary": "Analyse this trade",
+   "primary": "Return to Base",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-39-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "'Return to Base' is unclear: 'Back to all topics'"
+    },
+    {
+     "id": "N-P-39-02",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Long numbered article: contents list needed at 360px"
+    }
+   ],
    "html": "P-39.html"
   },
   {
@@ -1751,7 +2195,7 @@
    "job": "Learn how cover works",
    "h1": "SHIELD PROTOCOL",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1760,32 +2204,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Insurance guide, _Back to hub_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 SHIELD PROTOCOL, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "## Risk transfer, read the contract, health traps, hospital bill, term cover; each heading with [ Arya se samjhao ]"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: What is Insurance? (Risk Transfer) Arya se samjhao, Read the Contract, Health Insurance: The \"Anti-Wipeout\" Layer Arya se samjhao, No Room Rent Cap, No Co-Pay, Compare the Hospital Bill"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Submit Answers ]]"
+     "content": "Checklist, then [[ Dive deeper ]] to the detail page"
     }
    ],
    "terminal": true,
-   "primary": "Submit Answers",
-   "primary_zone": "Z4",
+   "primary": "Dive deeper",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-40-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Guide template: same order on every topic"
+    },
+    {
+     "id": "N-P-40-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+    }
+   ],
    "html": "P-40.html"
   },
   {
@@ -1796,7 +2248,7 @@
    "job": "Find the kind of cover needed",
    "h1": "SHIELD SANCTUM",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1808,26 +2260,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Shield sanctum (insurance directory)"
     },
     {
      "id": "Z2",
-     "name": "intro",
-     "rank": 2,
-     "content": "h1 SHIELD SANCTUM"
+     "name": "list",
+     "rank": 1,
+     "content": "Cards: Health, Term life, Critical illness, Accident, Home, Liability ...: what it pays for, who needs it"
     },
     {
      "id": "Z3",
-     "name": "choices",
-     "rank": 1,
-     "content": "Cards: Base Hardware: Health Insurance, Pure Code: Term Life Insurance, System Buffer: Critical Illness, I/O Protection: Personal Accident, External Shield: Home & Property, Legal Firewall: Liability Insurance, [[ Compare cover types ]]"
+     "name": "next",
+     "rank": 3,
+     "content": "[[ Compare health cover ]]"
     }
    ],
    "terminal": true,
-   "primary": "Compare cover types",
-   "primary_zone": "Z3",
+   "primary": "Compare health cover",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-41-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Card titles are metaphors (Base Hardware, Pure Code): lead with the product name"
+    }
+   ],
    "html": "P-41.html"
   },
   {
@@ -1838,7 +2298,7 @@
    "job": "See how EMI interest is front loaded",
    "h1": "The Front-Loading Trap",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1847,32 +2307,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 The Front-Loading Trap, 1 line"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 The Front-Loading Trap, short intro"
+     "name": "point",
+     "rank": 3,
+     "content": "How EMI changes over time: chart, slider"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: How EMI Changes Over Time"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Move the EMI slider ]]"
+     "content": "[[ Open EMI calculator ]] ; _More insights_"
     }
    ],
    "terminal": true,
-   "primary": "Move the EMI slider",
-   "primary_zone": "Z4",
+   "primary": "Open EMI calculator",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-42-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Ends without a next step on the live page: add the matching calculator"
+    }
+   ],
    "html": "P-42.html"
   },
   {
@@ -1883,7 +2345,7 @@
    "job": "See the cost of waiting to invest",
    "h1": "The Cost of Waiting",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1892,32 +2354,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 The Cost of Waiting, 1 line"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 The Cost of Waiting, short intro"
+     "name": "point",
+     "rank": 3,
+     "content": "Illustration: ₹5,000 monthly SIP, start now vs later"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: text blocks"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Open SIP calculator ]] ; _More insights_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
-   "primary_zone": "Z4",
+   "primary": "Open SIP calculator",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-43-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Ends without a next step on the live page: add the matching calculator"
+    }
+   ],
    "html": "P-43.html"
   },
   {
@@ -1928,7 +2392,7 @@
    "job": "See how inflation erodes savings",
    "h1": "The Silent Assassin",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1937,32 +2401,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 The Silent Assassin, 1 line"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 The Silent Assassin, short intro"
+     "name": "point",
+     "rank": 3,
+     "content": "Saving in bank vs investing in assets"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: Saving in Bank, Investing in Assets"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Open inflation calculator ]] ; _More insights_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
-   "primary_zone": "Z4",
+   "primary": "Open inflation calculator",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-44-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Ends without a next step on the live page: add the matching calculator"
+    }
+   ],
    "html": "P-44.html"
   },
   {
@@ -1973,7 +2439,7 @@
    "job": "See what an RBI rate change moves",
    "h1": "The Puppet Master",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -1982,32 +2448,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 The Puppet Master, 1 line"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 The Puppet Master, short intro"
+     "name": "point",
+     "rank": 3,
+     "content": "RBI rate chain reaction diagram"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: The Chain Reaction"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ See what it means for your loan ]] ; _More insights_"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
-   "primary_zone": "Z4",
+   "primary": "See what it means for your loan",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-45-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Ends without a next step on the live page: add the matching calculator"
+    }
+   ],
    "html": "P-45.html"
   },
   {
@@ -2018,7 +2486,7 @@
    "job": "See how debt compounds",
    "h1": "Chains vs Leverage",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2027,38 +2495,32 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Chains vs leverage"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Chains vs Leverage, short intro"
+     "name": "point",
+     "rank": 3,
+     "content": "Two columns: good debt, bad debt, with examples"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: ✅ Good Debt (Leverage), ❌ Bad Debt (Chains)"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Ask Arya ]]"
+     "content": "[[ Open Debt Optimizer ]]"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
-   "primary_zone": "Z4",
+   "primary": "Open Debt Optimizer",
+   "primary_zone": "Z3",
    "annotations": [
     {
      "id": "N-P-46-01",
      "type": "E",
-     "zone": "Z2",
-     "text": "Read from page source; the page did not finish loading in the browser."
+     "zone": "Z3",
+     "text": "No next step on the live page"
     }
    ],
    "html": "P-46.html"
@@ -2071,7 +2533,7 @@
    "job": "See what a small change is worth",
    "h1": "Small Changes, Big Impact",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2081,37 +2543,33 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Small changes, big impact"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Small Changes, Big Impact. 3 inputs"
+     "name": "form",
+     "rank": 1,
+     "content": "4 inputs, [[ Show My Impact ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: Show My Impact"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Show My Impact ]], secondary: Show My Impact"
+     "content": "Gain over years; empty: fill the 4 fields"
     }
    ],
    "terminal": true,
    "primary": "Show My Impact",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [],
    "html": "P-47.html"
   },
   {
@@ -2122,7 +2580,7 @@
    "job": "Read the detail behind an impact",
    "h1": "Impact detail",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2134,38 +2592,32 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Impact detail"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Impact detail. Summary figures"
+     "name": "story",
+     "rank": 3,
+     "content": "Indian beginning, Time vs money, Pressure cooker, Reality check, Insight"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: A very Indian beginning, Time vs Money, Pressure Cooker Analogy, Reality Check, The real insight"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Ask Arya ]], secondary: 🌙"
+     "content": "[[ Show My Impact ]]"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
-   "primary_zone": "Z4",
+   "primary": "Show My Impact",
+   "primary_zone": "Z3",
    "annotations": [
     {
      "id": "N-P-48-01",
      "type": "E",
-     "zone": "Z2",
-     "text": "Read from page source; the page did not finish loading in the browser."
+     "zone": "Z3",
+     "text": "Ends with no action; return to the calculator"
     }
    ],
    "html": "P-48.html"
@@ -2178,41 +2630,45 @@
    "job": "Find where money leaks",
    "h1": "THE SYSTEM LEAK",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
-    "default"
+    "default",
+    "empty",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 The system leak"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 THE SYSTEM LEAK, short intro"
+     "name": "leaks",
+     "rank": 3,
+     "content": "Inflation, Lifestyle, Log kya kahenge, Behaviour, Convenience: one case study each, collapsed"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: Inflation - Why Cupboard Savings Destroy Indian Wealth, CASE STUDY: Sharma Ji Tragedy, Lifestyle Inflation - Salary Badhi, Zindagi Mehengi, CASE STUDY: IT Employee (Bangalore), LOG KYA KAHENGE, BEHAVIOURAL TRAP: The Father's Sacrifice"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "act",
      "rank": 1,
-     "content": "[[ Initialize deep scan ]]"
+     "content": "[[ Sync Future Loss ]] result from your data; empty: add expenses first"
     }
    ],
    "terminal": true,
-   "primary": "Initialize deep scan",
-   "primary_zone": "Z4",
+   "primary": "Sync Future Loss",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-49-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Long page: collapse case studies"
+    }
+   ],
    "html": "P-49.html"
   },
   {
@@ -2223,7 +2679,7 @@
    "job": "Weigh money against the rest of life",
    "h1": "Money is a Tool. Not a Master.",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2232,32 +2688,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Money is a tool. Not a master"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Money is a Tool. Not a Master., short intro"
+     "name": "story",
+     "rank": 3,
+     "content": "VIP care, will to live, 5-dimension wealth, live-later trap"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: VIP Care, The Will to Live, True Wealth is 5-Dimensional, The \"I'll Live Later\" Trap, The Hustle Begins, The Golden Handcuffs"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "race",
      "rank": 1,
-     "content": "[[ Reveal the imbalance ]]"
+     "content": "[[ Run the Race ]], [ Reveal the imbalance ]"
     }
    ],
    "terminal": true,
-   "primary": "Reveal the imbalance",
-   "primary_zone": "Z4",
+   "primary": "Run the Race",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-50-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "About 10 screens: chapter progress"
+    },
+    {
+     "id": "N-P-50-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Health/mortality content: keep tone calm"
+    }
+   ],
    "html": "P-50.html"
   },
   {
@@ -2268,7 +2732,7 @@
    "job": "Turn a money fear into steps",
    "h1": "Mindset Repair | FIN-OS",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2276,37 +2740,40 @@
     "validation",
     "submitting",
     "error",
-    "success"
+    "success",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 needed (none on page): Your repair path"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 fear-roadmap. One step at a time, progress"
+     "name": "form",
+     "rank": 1,
+     "content": "Inputs about the worry, [[ Generate repair path ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: GENERATE REPAIR PATH"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Generate repair path ]], secondary: GENERATE REPAIR PATH"
+     "content": "Ordered steps; empty before first run"
     }
    ],
    "terminal": true,
-   "primary": "Generate repair path",
-   "primary_zone": "Z4",
+   "primary": "Generate Repair Path",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-51-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "No h1 found"
+    }
+   ],
    "html": "P-51.html"
   },
   {
@@ -2317,7 +2784,7 @@
    "job": "Build a conservative plan",
    "h1": "The Fortress | FIN-OS",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2325,37 +2792,40 @@
     "validation",
     "submitting",
     "error",
-    "success"
+    "success",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 needed: Your roadmap"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 traditional-roadmap. One step at a time, progress"
+     "name": "form",
+     "rank": 1,
+     "content": "Goals inputs, [[ Construct roadmap ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: CONSTRUCT ROADMAP"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Construct roadmap ]], secondary: CONSTRUCT ROADMAP"
+     "content": "Ordered steps"
     }
    ],
    "terminal": true,
-   "primary": "Construct roadmap",
-   "primary_zone": "Z4",
+   "primary": "Construct Roadmap",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-52-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "No h1 found"
+    }
+   ],
    "html": "P-52.html"
   },
   {
@@ -2366,7 +2836,7 @@
    "job": "Build a trader's plan",
    "h1": "Trader GPS (God Mode) | FIN-OS",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2379,32 +2849,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 needed: Trader roadmap"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 trader-roadmap. One step at a time, progress"
+     "name": "risk",
+     "rank": 3,
+     "content": "Plain warning about trading losses"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: INITIALIZE SYSTEM"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "start",
      "rank": 1,
-     "content": "[[ Initialize system ]], secondary: INITIALIZE SYSTEM"
+     "content": "[[ Start the trader roadmap ]]"
     }
    ],
    "terminal": true,
-   "primary": "Initialize system",
-   "primary_zone": "Z4",
+   "primary": "Start the trader roadmap",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-53-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Button reads GET STARTED: say what starts"
+    },
+    {
+     "id": "N-P-53-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "No h1 found; put the loss warning before the action"
+    }
+   ],
    "html": "P-53.html"
   },
   {
@@ -2415,7 +2893,7 @@
    "job": "Read the personal investing roadmap",
    "h1": "Your Financial Roadmap",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2427,32 +2905,27 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Your financial roadmap"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Your Financial Roadmap. Summary figures"
+     "name": "views",
+     "rank": 1,
+     "content": "Tabs Roadmap | MindMap | Life journey | All paths"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "body",
      "rank": 3,
-     "content": "Sections: Investor's Financial Roadmap"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Ask Arya ]], secondary: Refresh, Ask Arya"
+     "content": "Current view, [[ Refresh ]]; empty: link to Money Score or profile"
     }
    ],
    "terminal": true,
-   "primary": "Ask Arya",
-   "primary_zone": "Z4",
+   "primary": "Refresh",
+   "primary_zone": "Z2",
+   "annotations": [],
    "html": "P-54.html"
   },
   {
@@ -2463,7 +2936,7 @@
    "job": "Test a money decision before acting",
    "h1": "Decision Core",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2476,32 +2949,33 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Decision core"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Decision Core. One step at a time, progress"
+     "name": "teach",
+     "rank": 3,
+     "content": "Fast vs slow thinking"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Most financial mistakes are not Math errors., The Dual Processor, Fast Thinking, Slow Thinking, Detecting \"Bugs\" in Your Logic, Loss Aversion"
+     "name": "check",
+     "rank": 4,
+     "content": "Bias checks (loss aversion, confirmation), 5 inputs"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Run the decision check ]]"
+     "content": "[[ Next: Clear your vision ]]"
     }
    ],
    "terminal": true,
-   "primary": "Run the decision check",
+   "primary": "Next: Clear Your Vision",
    "primary_zone": "Z4",
+   "annotations": [],
    "html": "P-55.html"
   },
   {
@@ -2512,7 +2986,7 @@
    "job": "Pick a self assessment",
    "h1": "Choose Your Uplink",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2524,26 +2998,28 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "greeting",
+     "rank": 2,
+     "content": "h1 should name the page (says Good morning, Investor)"
     },
     {
      "id": "Z2",
-     "name": "intro",
-     "rank": 2,
-     "content": "h1 Choose Your Uplink"
-    },
-    {
-     "id": "Z3",
-     "name": "choices",
+     "name": "choose",
      "rank": 1,
-     "content": "Cards: Financial X-Ray, Financial Being, [[ Choose a diagnostic ]]"
+     "content": "[[ Financial X-Ray ]], Financial Being, DNA Decoder, Benchmarking"
     }
    ],
    "terminal": true,
-   "primary": "Choose a diagnostic",
-   "primary_zone": "Z3",
+   "primary": "Financial X-Ray",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-56-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Shares the home greeting as h1; use Diagnostics"
+    }
+   ],
    "html": "P-56.html"
   },
   {
@@ -2554,7 +3030,7 @@
    "job": "Capture attitudes to money",
    "h1": "CALIBRATE THE MIRROR",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2567,32 +3043,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Calibrate the mirror, progress"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 CALIBRATE THE MIRROR. One step at a time, progress"
+     "name": "question",
+     "rank": 1,
+     "content": "One question, 4 option buttons A-D"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "nav",
      "rank": 3,
-     "content": "Sections: When you picture your ideal financial life, what does it look like?"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Answer and continue ]], secondary: A Complete freedom - work is optional, B Comfortable stability - no money stress"
+     "content": "[ Back ]"
     }
    ],
    "terminal": true,
-   "primary": "Answer and continue",
-   "primary_zone": "Z4",
+   "primary": "Choose an answer",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-57-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Options are equal choices: none filled"
+    },
+    {
+     "id": "N-P-57-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Back not found on the live page"
+    }
+   ],
    "html": "P-57.html"
   },
   {
@@ -2603,7 +3087,7 @@
    "job": "Walk through income, costs and debts",
    "h1": "GOD MODE X-RAY",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2616,32 +3100,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Full X-Ray, step 01/06"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 GOD MODE X-RAY. One step at a time, progress"
+     "name": "form",
+     "rank": 1,
+     "content": "4 inputs for the section"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "nav",
      "rank": 3,
-     "content": "Sections: 01/06: INCOME STREAMS"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Next Sector ]], secondary: PREVIOUS, NEXT SECTOR"
+     "content": "[ Previous ] [[ Next sector ]]"
     }
    ],
    "terminal": true,
    "primary": "Next Sector",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-58-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Keep entries when going back; offer save and resume"
+    }
+   ],
    "html": "P-58.html"
   },
   {
@@ -2652,7 +3138,7 @@
    "job": "Find a money personality",
    "h1": "INITIALIZE_DNA_SCAN",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2665,32 +3151,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Start DNA scan"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 INITIALIZE_DNA_SCAN. One step at a time, progress"
+     "name": "question",
+     "rank": 1,
+     "content": "One question, control, [[ Next ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: content"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Start the scan ]]"
+     "content": "DNA profile"
     }
    ],
    "terminal": true,
-   "primary": "Start the scan",
-   "primary_zone": "Z4",
+   "primary": "Next",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-59-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "No visible button on step 1: add one"
+    }
+   ],
    "html": "P-59.html"
   },
   {
@@ -2701,7 +3189,7 @@
    "job": "Score money health and see next moves",
    "h1": "Your Money Score",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2709,37 +3197,40 @@
     "validation",
     "submitting",
     "error",
-    "success"
+    "success",
+    "empty",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Your Money Score"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Your Money Score. One step at a time, progress"
+     "name": "form",
+     "rank": 1,
+     "content": "11 inputs grouped (income, debt, savings, cover, goals), [[ Get my Money Score ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: Get my Money Score"
+     "content": "Score, 6 pillars, next moves with done/undo, share card"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Get my Money Score ]], secondary: Get my Money Score"
+     "name": "empty",
+     "rank": 4,
+     "content": "Why each number is asked; nothing leaves the device"
     }
    ],
    "terminal": true,
    "primary": "Get my Money Score",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [],
    "html": "P-60.html"
   },
   {
@@ -2750,7 +3241,7 @@
    "job": "Learn how strong investors think",
    "h1": "Think Like The Smartest Money",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2759,32 +3250,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Think like the smartest money"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Think Like The Smartest Money, short intro"
+     "name": "quiz",
+     "rank": 1,
+     "content": "Horizon (short, mid, long), risk (low ...): option buttons"
     },
     {
      "id": "Z3",
-     "name": "body",
+     "name": "gallery",
      "rank": 3,
-     "content": "Sections: IDENTITY INIT, COGNITIVE OS, Architectures of Wealth, Warren Buffett, Jim Simons, George Soros"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Enter Investor Mode ]]"
+     "content": "Investor cards: Buffett, Simons, Soros, Burry"
     }
    ],
    "terminal": true,
-   "primary": "Enter Investor Mode",
-   "primary_zone": "Z4",
+   "primary": "Choose a horizon",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-61-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Options filled equally; selection state needed"
+    }
+   ],
    "html": "P-61.html"
   },
   {
@@ -2795,41 +3288,44 @@
    "job": "Study one investor's method",
    "h1": "Warren Buffett",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
-    "default"
+    "default",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Investor name, _Back_"
     },
     {
      "id": "Z2",
-     "name": "lede",
-     "rank": 2,
-     "content": "h1 Warren Buffett, short intro"
+     "name": "lessons",
+     "rank": 3,
+     "content": "Analogy, method, Indian example, mistakes"
     },
     {
      "id": "Z3",
-     "name": "body",
-     "rank": 3,
-     "content": "Sections: THE BEGINNER'S ANALOGY, Buying the Castle, not the Moat., The Indian Compounding Machine, CORE REALITY, PSYCHOLOGICAL KINK, DESI DECISION ENGINE"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "scenario",
      "rank": 1,
-     "content": "[[ Switch investor profile ]]"
+     "content": "Decision desk: situation + 2 to 3 options"
     }
    ],
    "terminal": true,
-   "primary": "Switch investor profile",
-   "primary_zone": "Z4",
+   "primary": "Answer the scenario",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-62-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Long page: jump list"
+    }
+   ],
    "html": "P-62.html"
   },
   {
@@ -2840,7 +3336,7 @@
    "job": "Choose how to bring in money data",
    "h1": "Track Every Dimension of Your Money",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2852,26 +3348,27 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Track every dimension of your money"
     },
     {
      "id": "Z2",
-     "name": "intro",
-     "rank": 2,
-     "content": "h1 Track Every Dimension of Your Money"
+     "name": "choose",
+     "rank": 1,
+     "content": "[[ Command Hub ]], Calculator suite, Portfolio X-Ray, Trade journal"
     },
     {
      "id": "Z3",
-     "name": "choices",
-     "rank": 1,
-     "content": "Cards: Smart Document Parser, [[ Import a statement ]]"
+     "name": "parser",
+     "rank": 3,
+     "content": "Smart document parser"
     }
    ],
    "terminal": true,
-   "primary": "Import a statement",
-   "primary_zone": "Z3",
+   "primary": "Command Hub",
+   "primary_zone": "Z2",
+   "annotations": [],
    "html": "P-63.html"
   },
   {
@@ -2882,7 +3379,7 @@
    "job": "Bring a bank statement in safely",
    "h1": "Import a bank statement",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2890,43 +3387,44 @@
     "validation",
     "submitting",
     "error",
-    "success"
+    "success",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Import a bank statement"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Import a bank statement. One step at a time, progress"
+     "name": "steps",
+     "rank": 3,
+     "content": "1. Get the file (how)"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: 1. Get the file, 2. Choose it, Your imports"
+     "name": "choose",
+     "rank": 1,
+     "content": "2. [[ Choose file ]] CSV, then preview with duplicates marked, [ Import ]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Import transactions ]], secondary: 🌙"
+     "name": "history",
+     "rank": 4,
+     "content": "Your imports, undo; empty: Nothing imported yet"
     }
    ],
    "terminal": true,
-   "primary": "Import transactions",
-   "primary_zone": "Z4",
+   "primary": "Choose file",
+   "primary_zone": "Z3",
    "annotations": [
     {
      "id": "N-P-64-01",
      "type": "E",
-     "zone": "Z2",
-     "text": "Read from page source; the page did not finish loading in the browser."
+     "zone": "Z3",
+     "text": "The file stays on the device: say it next to the picker"
     }
    ],
    "html": "P-64.html"
@@ -2939,7 +3437,7 @@
    "job": "Read figures out of a document",
    "h1": "Document Intelligence",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2949,37 +3447,41 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Document intelligence"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Document Intelligence. Several inputs"
+     "name": "upload",
+     "rank": 1,
+     "content": "File picker, what is sent and where, [[ Analyze document ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "recent",
      "rank": 3,
-     "content": "Sections: Recently Processed"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Analyze Document ]], secondary: Analyze Document"
+     "content": "Recently processed; empty state"
     }
    ],
    "terminal": true,
    "primary": "Analyze Document",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-65-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "State if the document leaves the device before upload"
+    }
+   ],
    "html": "P-65.html"
   },
   {
@@ -2990,7 +3492,7 @@
    "job": "Record income and spending",
    "h1": "MARKET PULSE",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -2998,43 +3500,39 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "unavailable",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Market pulse"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 MARKET PULSE. Summary strip"
+     "name": "tiles",
+     "rank": 3,
+     "content": "Nifty, Sensex, VIX, bull vs bear, each marked SAMPLE"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: NIFTY 50, 24,850.55, SENSEX, 81,400.20, GOD MODE: ANALYTICS, Volatility (VIX)"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "launch",
      "rank": 1,
-     "content": "[[ Add a transaction ]], secondary: 🌙"
+     "content": "[[ Launch tracker ]]"
     }
    ],
    "terminal": true,
-   "primary": "Add a transaction",
-   "primary_zone": "Z4",
+   "primary": "Launch Tracker",
+   "primary_zone": "Z3",
    "annotations": [
     {
      "id": "N-P-66-01",
      "type": "E",
-     "zone": "Z2",
-     "text": "Read from page source; the page did not finish loading in the browser."
+     "zone": "Z3",
+     "text": "Page says SAMPLE DATA, not live: keep that label beside every index value"
     }
    ],
    "html": "P-66.html"
@@ -3047,7 +3545,7 @@
    "job": "See the whole position at once",
    "h1": "Good morning , Investor",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3060,38 +3558,38 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "greeting",
+     "rank": 2,
+     "content": "h1 Good morning"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Good morning , Investor. Key figures first"
+     "name": "snapshot",
+     "rank": 3,
+     "content": "Financial snapshot; empty: add income and expenses"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Financial Snapshot, Today's Insights, Quick Actions"
+     "name": "today",
+     "rank": 4,
+     "content": "Today, insights"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "actions",
      "rank": 1,
-     "content": "[[ Add an entry ]], secondary: 🌙"
+     "content": "[[ Run a Health Check ]], Find your DNA, Learn, Explore tools"
     }
    ],
    "terminal": true,
-   "primary": "Add an entry",
+   "primary": "Run a Health Check",
    "primary_zone": "Z4",
    "annotations": [
     {
      "id": "N-P-67-01",
      "type": "E",
-     "zone": "Z2",
-     "text": "Read from page source; the page did not finish loading in the browser."
+     "zone": "Z4",
+     "text": "Overlaps Home: decide one of the two is the start page"
     }
    ],
    "html": "P-67.html"
@@ -3104,7 +3602,7 @@
    "job": "Compare income with outflow",
    "h1": "Clarity HUD",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3112,37 +3610,45 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "validation"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Clarity HUD"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Clarity HUD. Key figures first"
+     "name": "flow",
+     "rank": 3,
+     "content": "Income vs outflow, 2 inputs"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Income vs Outflow, Income, Expenses, What You Own vs What You Owe, The EMI Time Machine, Your Financial Order of Operations"
+     "name": "networth",
+     "rank": 4,
+     "content": "Own vs owe, EMI time machine"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "order",
+     "rank": 5,
+     "content": "Order of operations"
+    },
+    {
+     "id": "Z5",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Add an entry ]]"
+     "content": "[[ Next: Understand markets ]]"
     }
    ],
    "terminal": true,
-   "primary": "Add an entry",
-   "primary_zone": "Z4",
+   "primary": "Next: Understand Markets",
+   "primary_zone": "Z5",
+   "annotations": [],
    "html": "P-68.html"
   },
   {
@@ -3153,7 +3659,7 @@
    "job": "Reach every tracker and planner",
    "h1": "Financial Command Hub",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3161,37 +3667,52 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "validation"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Financial command hub"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Financial Command Hub. Key figures first"
+     "name": "modules",
+     "rank": 3,
+     "content": "Module tabs: Budget, Goals, Benchmark, Split"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Budget Forecast, Life Goals, Peer Benchmark, Split Estimator"
+     "name": "forecast",
+     "rank": 1,
+     "content": "Inputs, [[ Generate Forecast ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Open a tracker ]], secondary: Budget Forecast, Life Goals"
+     "name": "result",
+     "rank": 4,
+     "content": "12-month view; empty: add income and expenses"
     }
    ],
    "terminal": true,
-   "primary": "Open a tracker",
-   "primary_zone": "Z4",
+   "primary": "Generate Forecast",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-69-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "27 inputs on one page: show one module at a time"
+    },
+    {
+     "id": "N-P-69-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+    }
+   ],
    "html": "P-69.html"
   },
   {
@@ -3202,44 +3723,47 @@
    "job": "Read and share the health report",
    "h1": "Financial Health Report",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "empty",
-    "error"
+    "error",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Financial health report"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Financial Health Report. Summary figures"
+     "name": "body",
+     "rank": 3,
+     "content": "Summary, scores, sections; empty: what to add first"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Share, Print / PDF"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "actions",
      "rank": 1,
-     "content": "[[ Print the report ]], secondary: Share, Print / PDF"
+     "content": "[[ Print / PDF ]], [ Share ]"
     }
    ],
    "terminal": true,
-   "primary": "Print the report",
-   "primary_zone": "Z4",
+   "primary": "Print / PDF",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-70-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Share sends personal figures: preview what is shared"
+    }
+   ],
    "html": "P-70.html"
   },
   {
@@ -3250,44 +3774,47 @@
    "job": "See progress over time",
    "h1": "Your Financial Journey",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "empty",
-    "error"
+    "error",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Your financial journey"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Your Financial Journey. Summary figures"
+     "name": "chart",
+     "rank": 3,
+     "content": "Health score, last 90 days; empty: no history yet"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: HEALTH SCORE - LAST 90 DAYS"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Review score history ]]"
+     "content": "[[ Run a Health Check ]]"
     }
    ],
    "terminal": true,
-   "primary": "Review score history",
-   "primary_zone": "Z4",
+   "primary": "Run a Health Check",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-71-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "No action on the live page"
+    }
+   ],
    "html": "P-71.html"
   },
   {
@@ -3298,44 +3825,41 @@
    "job": "Compare with similar people",
    "h1": "How Do I Compare?",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "empty",
-    "error"
+    "error",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 How do I compare?"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 How Do I Compare?. Summary figures"
-    },
-    {
-     "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Refresh"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "compare",
      "rank": 1,
-     "content": "[[ Refresh comparison ]], secondary: Refresh"
+     "content": "Your figures vs peer group, source of peer data, [[ Refresh ]]"
     }
    ],
    "terminal": true,
-   "primary": "Refresh comparison",
-   "primary_zone": "Z4",
+   "primary": "Refresh",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-72-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Name the peer data source; if sample, say so"
+    }
+   ],
    "html": "P-72.html"
   },
   {
@@ -3346,7 +3870,7 @@
    "job": "See dates that need action",
    "h1": "Financial Calendar",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3359,32 +3883,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Financial calendar"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Financial Calendar. Key figures first"
+     "name": "view",
+     "rank": 1,
+     "content": "Tabs Month | Upcoming; month grid, < >"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "add",
      "rank": 3,
-     "content": "Sections: December 2026"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Show upcoming events ]], secondary: Month View, Upcoming Events"
+     "content": "[[ Add Event ]]; empty: nothing this month"
     }
    ],
    "terminal": true,
-   "primary": "Show upcoming events",
-   "primary_zone": "Z4",
+   "primary": "Add Event",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-73-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "No add action found: link to Next 30 days"
+    },
+    {
+     "id": "N-P-73-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "At 360px show the upcoming list first"
+    }
+   ],
    "html": "P-73.html"
   },
   {
@@ -3395,7 +3927,7 @@
    "job": "Total assets minus liabilities",
    "h1": "Net Worth",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3403,37 +3935,41 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Net worth, total"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Net Worth. Key figures first"
+     "name": "import",
+     "rank": 1,
+     "content": "[[ Import holdings (CSV) ]], [ Add asset ]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "tabs",
      "rank": 3,
-     "content": "Sections: Import holdings (CSV), Overview, Asset Breakdown, FIRE Progress, Growth Timeline"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Import holdings ]], secondary: Import holdings (CSV), Overview"
+     "content": "Overview, Breakdown, FIRE, Growth; empty: No assets tracked yet"
     }
    ],
    "terminal": true,
-   "primary": "Import holdings",
-   "primary_zone": "Z4",
+   "primary": "Import holdings (CSV)",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-74-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+    }
+   ],
    "html": "P-74.html"
   },
   {
@@ -3444,7 +3980,7 @@
    "job": "Forecast spending for the month",
    "h1": "AI Budget Forecaster",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3452,45 +3988,33 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 AI budget forecaster"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 AI Budget Forecaster. Key figures first"
+     "name": "budgets",
+     "rank": 3,
+     "content": "This month budgets, [ Suggest from spending ]"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: 🔮 Generate Forecast, 🌙"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "forecast",
      "rank": 1,
-     "content": "[[ Set a budget ]], secondary: 🔮 Generate Forecast, 🌙"
+     "content": "[[ Generate Forecast ]], result; empty: log a few expenses first"
     }
    ],
    "terminal": true,
-   "primary": "Set a budget",
-   "primary_zone": "Z4",
-   "annotations": [
-    {
-     "id": "N-P-75-01",
-     "type": "E",
-     "zone": "Z2",
-     "text": "Read from page source; the page did not finish loading in the browser."
-    }
-   ],
+   "primary": "Generate Forecast",
+   "primary_zone": "Z3",
+   "annotations": [],
    "html": "P-75.html"
   },
   {
@@ -3501,7 +4025,7 @@
    "job": "Check months of safety money",
    "h1": "Emergency Fund Tracker",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3509,37 +4033,46 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "validation"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Emergency fund tracker"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Emergency Fund Tracker. Key figures first"
+     "name": "status",
+     "rank": 3,
+     "content": "Months covered, gap, 3 inputs"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Overview, Build-Up Plan"
+     "name": "plan",
+     "rank": 1,
+     "content": "[[ Build-Up Plan ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Plan the build-up ]], secondary: Overview, Build-Up Plan"
+     "name": "links",
+     "rank": 4,
+     "content": "_Net worth_, _Budget_, _Health score_"
     }
    ],
    "terminal": true,
-   "primary": "Plan the build-up",
-   "primary_zone": "Z4",
+   "primary": "Build-Up Plan",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-76-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Cross-page links are filled like actions: make them links"
+    }
+   ],
    "html": "P-76.html"
   },
   {
@@ -3550,7 +4083,7 @@
    "job": "Order debts to repay",
    "h1": "Debt Optimizer",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3560,43 +4093,44 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Debt optimizer"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Debt Optimizer. Several inputs"
+     "name": "form",
+     "rank": 1,
+     "content": "Debts list (add row), extra payment, [[ Optimize My Debt Payoff ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: 🌙"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Add a loan ]], secondary: 🌙"
+     "content": "Order, months, interest saved; empty: add one debt"
     }
    ],
    "terminal": true,
-   "primary": "Add a loan",
-   "primary_zone": "Z4",
+   "primary": "Optimize My Debt Payoff",
+   "primary_zone": "Z2",
    "annotations": [
     {
      "id": "N-P-77-01",
      "type": "E",
      "zone": "Z2",
-     "text": "Read from page source; the page did not finish loading in the browser."
+     "text": "17 inputs: add debts one row at a time"
+    },
+    {
+     "id": "N-P-77-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Navigation links outrank the action today"
     }
    ],
    "html": "P-77.html"
@@ -3609,7 +4143,7 @@
    "job": "Plan a home loan and prepayment",
    "h1": "Home Loan EMI Planner",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3624,32 +4158,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Home loan EMI planner"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Home Loan EMI Planner. 5 inputs"
+     "name": "form",
+     "rank": 1,
+     "content": "5 inputs, [[ Calculate EMI ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: EMI Calculator, Prepayment Planner"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Calculate EMI ]], secondary: EMI Calculator, Prepayment Planner"
+     "content": "EMI, interest, schedule, prepayment tab"
     }
    ],
    "terminal": true,
    "primary": "Calculate EMI",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-78-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Result updates live: keep the figure above the fold"
+    }
+   ],
    "html": "P-78.html"
   },
   {
@@ -3660,7 +4196,7 @@
    "job": "Cost goals and the SIP they need",
    "h1": "Life Goals Planner",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3670,37 +4206,39 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Life goals planner"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Life Goals Planner. 10 inputs"
+     "name": "list",
+     "rank": 1,
+     "content": "Goals with progress; empty: add your first goal"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "add",
      "rank": 3,
-     "content": "Sections: Add Goal, Generate My Financial Roadmap"
+     "content": "[[ Add Goal ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Generate My Financial Plan ]], secondary: Add Goal, Generate My Financial Roadmap"
+     "name": "roadmap",
+     "rank": 4,
+     "content": "[ Generate my roadmap ]"
     }
    ],
    "terminal": true,
-   "primary": "Generate My Financial Plan",
-   "primary_zone": "Z4",
+   "primary": "Add Goal",
+   "primary_zone": "Z2",
+   "annotations": [],
    "html": "P-79.html"
   },
   {
@@ -3711,44 +4249,53 @@
    "job": "Rank goals and split savings",
    "h1": "Goal Optimizer",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "empty",
-    "error"
+    "error",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Goal optimizer"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Goal Optimizer. Summary figures"
+     "name": "views",
+     "rank": 1,
+     "content": "Tabs Priority | SIP plan | Timeline"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "body",
      "rank": 3,
-     "content": "Sections: Priority, SIP Plan, Timeline"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ View SIP plan ]], secondary: Priority, SIP Plan"
+     "content": "Current view; empty: add goals in Life goals"
     }
    ],
    "terminal": true,
-   "primary": "View SIP plan",
-   "primary_zone": "Z4",
+   "primary": "Priority",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-80-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "No way to add data here: link to Life goals"
+    },
+    {
+     "id": "N-P-80-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+    }
+   ],
    "html": "P-80.html"
   },
   {
@@ -3759,7 +4306,7 @@
    "job": "Size the retirement corpus",
    "h1": "Retirement Planner",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3774,32 +4321,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Retirement planner"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Retirement Planner. Several inputs"
+     "name": "inputs",
+     "rank": 3,
+     "content": "Age, spend, return, inflation"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Overview, Corpus Builder, Income Model, Success Odds"
+     "name": "tabs",
+     "rank": 4,
+     "content": "Overview, Corpus, Income, Odds"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "save",
      "rank": 1,
-     "content": "[[ Model my corpus ]], secondary: Overview, Corpus Builder"
+     "content": "[[ Save this plan ]], history"
     }
    ],
    "terminal": true,
-   "primary": "Model my corpus",
+   "primary": "Save this plan",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-81-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+    }
+   ],
    "html": "P-81.html"
   },
   {
@@ -3810,7 +4365,7 @@
    "job": "Project a rising SIP",
    "h1": "SIP Step-Up Planner",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3825,32 +4380,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 SIP step-up planner"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 SIP Step-Up Planner. 4 inputs"
+     "name": "form",
+     "rank": 1,
+     "content": "4 inputs, [[ Calculate ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: Calculator, Year-by-Year Growth"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Calculate step-up ]], secondary: Calculator, Year-by-Year Growth"
+     "content": "With vs without step-up, year table tab"
     }
    ],
    "terminal": true,
-   "primary": "Calculate step-up",
-   "primary_zone": "Z4",
+   "primary": "Calculate",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-82-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+    }
+   ],
    "html": "P-82.html"
   },
   {
@@ -3861,7 +4418,7 @@
    "job": "Test what-if changes",
    "h1": "What-If Scenario Simulator",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3871,37 +4428,46 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 What-if scenario simulator"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 What-If Scenario Simulator. 27 inputs"
+     "name": "pick",
+     "rank": 3,
+     "content": "Scenario list (chips)"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Run Scenario"
+     "name": "form",
+     "rank": 1,
+     "content": "Inputs for the chosen one, [[ Run Scenario ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Run Scenario ]], secondary: Run Scenario"
+     "name": "result",
+     "rank": 4,
+     "content": "Before vs after"
     }
    ],
    "terminal": true,
    "primary": "Run Scenario",
-   "primary_zone": "Z4",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-83-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "27 inputs and a Run button per card: show one scenario at a time"
+    }
+   ],
    "html": "P-83.html"
   },
   {
@@ -3912,7 +4478,7 @@
    "job": "Split a bonus sensibly",
    "h1": "Bonus & Windfall Allocator",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3927,32 +4493,27 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Bonus and windfall allocator"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Bonus & Windfall Allocator. 2 inputs"
+     "name": "form",
+     "rank": 1,
+     "content": "Amount, context, [[ Allocation Plan ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: Allocation Plan, Tax on Windfall"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Allocate windfall ]], secondary: Allocation Plan, Tax on Windfall"
+     "content": "Split by bucket, tax tab"
     }
    ],
    "terminal": true,
-   "primary": "Allocate windfall",
-   "primary_zone": "Z4",
+   "primary": "Allocation Plan",
+   "primary_zone": "Z2",
+   "annotations": [],
    "html": "P-84.html"
   },
   {
@@ -3963,7 +4524,7 @@
    "job": "Arrange salary for lower tax",
    "h1": "Salary CTC Optimizer",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -3973,37 +4534,46 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Salary CTC optimizer"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Salary CTC Optimizer. 9 inputs"
+     "name": "form",
+     "rank": 1,
+     "content": "CTC parts, 9 inputs"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "actions",
      "rank": 3,
-     "content": "Sections: CTC Breakup, HRA Analysis, Optimize"
+     "content": "[[ Optimize ]], tabs CTC breakup | HRA"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Optimize CTC ]], secondary: CTC Breakup, HRA Analysis"
+     "name": "result",
+     "rank": 4,
+     "content": "In-hand before vs after; FY label"
     }
    ],
    "terminal": true,
-   "primary": "Optimize CTC",
-   "primary_zone": "Z4",
+   "primary": "Optimize",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-85-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Show the financial year used"
+    }
+   ],
    "html": "P-85.html"
   },
   {
@@ -4014,7 +4584,7 @@
    "job": "Compare tax under both regimes",
    "h1": "TAX PROTOCOL",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4029,32 +4599,40 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Tax guide, FY"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 TAX PROTOCOL. 20 inputs"
+     "name": "lessons",
+     "rank": 3,
+     "content": "Direct and indirect, 5 heads, deep dives (collapsed)"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: First Principles: What is Tax?, The Structure: Two Engines of Taxation, 1. Direct Taxes, 2. Indirect Taxes, Who Controls Your Money?, Income Tax: The 5 Heads"
+     "name": "calc",
+     "rank": 1,
+     "content": "[[ Calculate ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Calculate tax ]], secondary: Calculate, Optimize My Tax - Get Full Savings Plan"
+     "name": "next",
+     "rank": 4,
+     "content": "[ Optimize my tax ]"
     }
    ],
    "terminal": true,
-   "primary": "Calculate tax",
-   "primary_zone": "Z4",
+   "primary": "Calculate",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-86-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Long guide: contents list and FY label"
+    }
+   ],
    "html": "P-86.html"
   },
   {
@@ -4065,44 +4643,53 @@
    "job": "Gather figures for filing",
    "h1": "ITR Filing Prep",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "empty",
-    "error"
+    "error",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 ITR filing prep, AY"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 ITR Filing Prep. Summary figures"
+     "name": "views",
+     "rank": 3,
+     "content": "Tabs Summary | Deductions | Regime comparison"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Summary, Deductions, Regime Comparison, Print / PDF"
+     "name": "actions",
+     "rank": 1,
+     "content": "[[ Print"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Compare regimes ]], secondary: Summary, Deductions"
+     "name": "PDF ]]; empty",
+     "rank": 4,
+     "content": "enter income first"
     }
    ],
    "terminal": true,
-   "primary": "Compare regimes",
-   "primary_zone": "Z4",
+   "primary": "Print / PDF",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-87-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Say it prepares figures and does not file"
+    }
+   ],
    "html": "P-87.html"
   },
   {
@@ -4113,7 +4700,7 @@
    "job": "Find losses and gains to harvest",
    "h1": "Tax Loss / Gain Harvesting",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4121,37 +4708,40 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "validation"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Tax loss / gain harvesting"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Tax Loss / Gain Harvesting. Summary strip"
+     "name": "views",
+     "rank": 3,
+     "content": "Tabs Overview | My positions"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Harvest Overview, My Positions"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "positions",
      "rank": 1,
-     "content": "[[ Add a position ]], secondary: Harvest Overview, My Positions"
+     "content": "[[ Add position ]], list; empty: add holdings or import"
     }
    ],
    "terminal": true,
-   "primary": "Add a position",
-   "primary_zone": "Z4",
+   "primary": "Add position",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-88-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "No add action found on the first tab"
+    }
+   ],
    "html": "P-88.html"
   },
   {
@@ -4162,7 +4752,7 @@
    "job": "Share a tax dossier with an advisor",
    "h1": "CA / Advisor Mode",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4172,37 +4762,52 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 CA / advisor mode"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 CA / Advisor Mode. 4 inputs"
+     "name": "access",
+     "rank": 3,
+     "content": "Who can see what, revoke"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Invite Advisor, Access Control, Tax Dossier, Notes, WhatsApp"
+     "name": "share",
+     "rank": 1,
+     "content": "[[ Invite Advisor ]], copy code, email, WhatsApp"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Invite Advisor ]], secondary: Invite Advisor, Access Control"
+     "name": "tabs",
+     "rank": 4,
+     "content": "Access, Tax dossier, Notes"
     }
    ],
    "terminal": true,
    "primary": "Invite Advisor",
-   "primary_zone": "Z4",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-89-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Sharing financial data: preview and confirm before sending"
+    },
+    {
+     "id": "N-P-89-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Say honestly if an invite gives access or only sends a message"
+    }
+   ],
    "html": "P-89.html"
   },
   {
@@ -4213,7 +4818,7 @@
    "job": "Track and improve credit score",
    "h1": "Credit Score Tracker",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4221,37 +4826,41 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Credit score tracker"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Credit Score Tracker. Key figures first"
+     "name": "dash",
+     "rank": 1,
+     "content": "Score entry, history, [[ Save score ]]; empty: add your latest score"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "tips",
      "rank": 3,
-     "content": "Sections: Score Dashboard, Improvement Tips"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Log my score ]], secondary: Score Dashboard, Improvement Tips"
+     "content": "Improvement tips tab"
     }
    ],
    "terminal": true,
-   "primary": "Log my score",
-   "primary_zone": "Z4",
+   "primary": "Save score",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-90-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Self-reported score: say it is not pulled from a bureau"
+    }
+   ],
    "html": "P-90.html"
   },
   {
@@ -4262,7 +4871,7 @@
    "job": "List policies and find gaps",
    "h1": "Insurance Intelligence Hub",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4270,37 +4879,47 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Insurance hub"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Insurance Intelligence Hub. Summary strip"
+     "name": "cover",
+     "rank": 3,
+     "content": "Coverage overview, gaps"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Coverage Overview, Coverage Gap Analysis, Your Policies, Premium Calendar"
+     "name": "policies",
+     "rank": 1,
+     "content": "Your policies, [[ Add Policy ]]; empty: add your first policy"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Add Policy ]], secondary: + Add Policy, Analyze"
+     "name": "calendar",
+     "rank": 4,
+     "content": "Premium calendar"
     }
    ],
    "terminal": true,
    "primary": "Add Policy",
-   "primary_zone": "Z4",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-91-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "10 inputs: open the form on demand"
+    }
+   ],
    "html": "P-91.html"
   },
   {
@@ -4311,7 +4930,7 @@
    "job": "Size the life cover needed",
    "h1": "Life Insurance Need Calculator",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4321,37 +4940,46 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 How much life cover"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Life Insurance Need Calculator. 8 inputs"
+     "name": "form",
+     "rank": 1,
+     "content": "8 inputs, [[ Calculate cover ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "result",
      "rank": 3,
-     "content": "Sections: Calculator, Coverage Analysis"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Calculate cover ]], secondary: Calculator, Coverage Analysis"
+     "content": "Cover needed, existing, gap; coverage tab"
     }
    ],
    "terminal": true,
    "primary": "Calculate cover",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-92-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "No action button: result needs a clear trigger or say it updates live"
+    },
+    {
+     "id": "N-P-92-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Tabs and cross-page links are filled like actions: one filled action only"
+    }
+   ],
    "html": "P-92.html"
   },
   {
@@ -4362,7 +4990,7 @@
    "job": "Project the EPF corpus",
    "h1": "EPF & PF Tracker",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4370,37 +4998,47 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 EPF and PF, total"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 EPF & PF Tracker. Key figures first"
+     "name": "holdings",
+     "rank": 1,
+     "content": "List with [[ Project my EPF ]]; empty: nothing added yet, add the first"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "views",
      "rank": 3,
-     "content": "Sections: Overview, Retirement Projection"
+     "content": "Tabs for Overview, Retirement projection"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Update EPF balance ]], secondary: Overview, Retirement Projection"
+     "name": "links",
+     "rank": 4,
+     "content": "_Net worth_, _Tax_"
     }
    ],
    "terminal": true,
-   "primary": "Update EPF balance",
-   "primary_zone": "Z4",
+   "primary": "Project my EPF",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-93-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Tabs and cross-page links are filled like actions: one filled action only"
+    }
+   ],
    "html": "P-93.html"
   },
   {
@@ -4411,7 +5049,7 @@
    "job": "Track PPF and small savings",
    "h1": "PPF & Small Savings",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4419,37 +5057,53 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 PPF and small savings, total"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 PPF & Small Savings. Summary strip"
+     "name": "holdings",
+     "rank": 1,
+     "content": "List with [[ Add Account ]]; empty: nothing added yet, add the first"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "views",
      "rank": 3,
-     "content": "Sections: Accounts, Projections, 80C & Tax, + Add Account"
+     "content": "Tabs for Accounts, Projections, 80C and tax"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Add an account ]], secondary: Accounts, Projections"
+     "name": "links",
+     "rank": 4,
+     "content": "_Net worth_, _Tax_"
     }
    ],
    "terminal": true,
-   "primary": "Add an account",
-   "primary_zone": "Z4",
+   "primary": "Add Account",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-94-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Tabs and cross-page links are filled like actions: one filled action only"
+    },
+    {
+     "id": "N-P-94-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Show the interest rate and its as-of quarter"
+    }
+   ],
    "html": "P-94.html"
   },
   {
@@ -4460,7 +5114,7 @@
    "job": "Track NPS and tax saved",
    "h1": "NPS Tracker",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4468,37 +5122,53 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 NPS, total"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 NPS Tracker. Key figures first"
+     "name": "holdings",
+     "rank": 1,
+     "content": "List with [[ Project my NPS ]]; empty: nothing added yet, add the first"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "views",
      "rank": 3,
-     "content": "Sections: Overview, Projection, Tax Savings"
+     "content": "Tabs for Overview, Projection, Tax savings"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Project pension ]], secondary: Overview, Projection"
+     "name": "links",
+     "rank": 4,
+     "content": "_Net worth_, _Tax_"
     }
    ],
    "terminal": true,
-   "primary": "Project pension",
-   "primary_zone": "Z4",
+   "primary": "Project my NPS",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-95-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Tabs and cross-page links are filled like actions: one filled action only"
+    },
+    {
+     "id": "N-P-95-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "16 inputs: group and collapse"
+    }
+   ],
    "html": "P-95.html"
   },
   {
@@ -4509,7 +5179,7 @@
    "job": "Track deposits and maturities",
    "h1": "Fixed Income Tracker",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4517,37 +5187,53 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Fixed income, total"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Fixed Income Tracker. Summary strip"
+     "name": "holdings",
+     "rank": 1,
+     "content": "List with [[ Add Investment ]]; empty: nothing added yet, add the first"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "views",
      "rank": 3,
-     "content": "Sections: Portfolio, Maturity Calendar, Current Rates, + Add Investment"
+     "content": "Tabs for Portfolio, Maturity calendar, Current rates"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Add a deposit ]], secondary: Portfolio, Maturity Calendar"
+     "name": "links",
+     "rank": 4,
+     "content": "_Net worth_, _Tax_"
     }
    ],
    "terminal": true,
-   "primary": "Add a deposit",
-   "primary_zone": "Z4",
+   "primary": "Add Investment",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-96-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Tabs and cross-page links are filled like actions: one filled action only"
+    },
+    {
+     "id": "N-P-96-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Current rates need an as-of date"
+    }
+   ],
    "html": "P-96.html"
   },
   {
@@ -4558,7 +5244,7 @@
    "job": "Track physical, SGB and ETF gold",
    "h1": "Gold Tracker",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4566,37 +5252,53 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Gold, total"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Gold Tracker. Summary strip"
+     "name": "holdings",
+     "rank": 1,
+     "content": "List with [[ Add Holding ]]; empty: nothing added yet, add the first"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "views",
      "rank": 3,
-     "content": "Sections: Physical, SGB, Gold ETF, Gold MF, + Add Holding"
+     "content": "Tabs for Physical, SGB, ETF, Fund"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Add gold holding ]], secondary: Physical, SGB"
+     "name": "links",
+     "rank": 4,
+     "content": "_Net worth_, _Tax_"
     }
    ],
    "terminal": true,
-   "primary": "Add gold holding",
-   "primary_zone": "Z4",
+   "primary": "Add Holding",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-97-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Tabs and cross-page links are filled like actions: one filled action only"
+    },
+    {
+     "id": "N-P-97-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Gold price needs source and time"
+    }
+   ],
    "html": "P-97.html"
   },
   {
@@ -4607,7 +5309,7 @@
    "job": "Track crypto and its tax",
    "h1": "Crypto Tracker",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4615,37 +5317,53 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Crypto, total"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Crypto Tracker. Summary strip"
+     "name": "holdings",
+     "rank": 1,
+     "content": "List with [[ Add Holding ]]; empty: nothing added yet, add the first"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "views",
      "rank": 3,
-     "content": "Sections: Holdings, Tax Impact, + Add Holding"
+     "content": "Tabs for Holdings, Tax impact"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Add Holding ]], secondary: Holdings, Tax Impact"
+     "name": "links",
+     "rank": 4,
+     "content": "_Net worth_, _Tax_"
     }
    ],
    "terminal": true,
    "primary": "Add Holding",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-98-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Tabs and cross-page links are filled like actions: one filled action only"
+    },
+    {
+     "id": "N-P-98-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Prices need source and time"
+    }
+   ],
    "html": "P-98.html"
   },
   {
@@ -4656,7 +5374,7 @@
    "job": "Review SIPs and fund overlap",
    "h1": "Mutual Fund Intelligence",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4664,37 +5382,46 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Mutual fund intelligence"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Mutual Fund Intelligence. Summary strip"
+     "name": "views",
+     "rank": 3,
+     "content": "Tabs My SIPs, Search, Overlap, Expense ratio, Calendar, Returns"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: My SIPs, Fund Search, Fund Overlap, Expense Ratio, SIP Calendar"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "sips",
      "rank": 1,
-     "content": "[[ Search funds ]], secondary: My SIPs, Fund Search"
+     "content": "List, [[ Add SIP ]]; empty: no SIPs yet"
     }
    ],
    "terminal": true,
-   "primary": "Search funds",
-   "primary_zone": "Z4",
+   "primary": "Add SIP",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-99-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Six tabs: scroll them, or group"
+    },
+    {
+     "id": "N-P-99-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Fund data needs source and date"
+    }
+   ],
    "html": "P-99.html"
   },
   {
@@ -4705,7 +5432,7 @@
    "job": "Track passive income",
    "h1": "Passive Income Tracker",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4713,37 +5440,41 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Passive income, monthly total"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Passive Income Tracker. Summary strip"
+     "name": "views",
+     "rank": 3,
+     "content": "Tabs Overview, Streams, Freedom"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Overview, Streams, Freedom Progress"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "log",
      "rank": 1,
-     "content": "[[ Add a stream ]], secondary: Overview, Streams"
+     "content": "Dividend log, [[ Add dividend ]]; empty: none yet"
     }
    ],
    "terminal": true,
-   "primary": "Add a stream",
-   "primary_zone": "Z4",
+   "primary": "Add dividend",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-100-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Tabs and cross-page links are filled like actions: one filled action only"
+    }
+   ],
    "html": "P-100.html"
   },
   {
@@ -4754,7 +5485,7 @@
    "job": "Find recurring charges",
    "h1": "Subscription Tracker",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4762,37 +5493,34 @@
     "loading",
     "empty",
     "no_results",
-    "error"
+    "error",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Subscriptions, monthly total"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Subscription Tracker. Summary strip"
+     "name": "list",
+     "rank": 1,
+     "content": "[[ Add subscription ]]; empty: quick-add chips (Netflix, Prime ...)"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "upcoming",
      "rank": 3,
-     "content": "Sections: No subscriptions yet"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Add subscription ]], secondary: + Netflix, + Prime Video"
+     "content": "Next renewals"
     }
    ],
    "terminal": true,
    "primary": "Add subscription",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [],
    "html": "P-101.html"
   },
   {
@@ -4803,7 +5531,7 @@
    "job": "Judge a property decision",
    "h1": "Real Estate Intelligence",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4813,37 +5541,46 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Real estate"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Real Estate Intelligence. 14 inputs"
+     "name": "views",
+     "rank": 3,
+     "content": "Tabs Buy vs rent, True cost, Yield, Insights"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Buy vs Rent, True Cost, Rental Yield, Insights, Calculate 20-Year Comparison"
+     "name": "form",
+     "rank": 1,
+     "content": "Inputs for this tab only, [[ Calculate 20-Year Comparison ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Compare buy and rent ]], secondary: Buy vs Rent, True Cost"
+     "name": "result",
+     "rank": 4,
+     "content": "Chart and totals, assumptions"
     }
    ],
    "terminal": true,
-   "primary": "Compare buy and rent",
-   "primary_zone": "Z4",
+   "primary": "Calculate 20-Year Comparison",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-102-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "28 inputs: show the active tab only, with defaults"
+    }
+   ],
    "html": "P-102.html"
   },
   {
@@ -4854,7 +5591,7 @@
    "job": "Plan money with a partner",
    "h1": "Couple & Family Finance",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4864,37 +5601,47 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Couple and family finance"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Couple & Family Finance. 1 inputs"
+     "name": "link",
+     "rank": 1,
+     "content": "What will be shared, [[ Generate Invite Code ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "accept",
      "rank": 3,
-     "content": "Sections: Link with your partner"
+     "content": "[Code: ____] [ Accept and link ]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Generate Invite Code ]], secondary: Generate Invite Code, Accept & Link"
+     "name": "after",
+     "rank": 4,
+     "content": "Shared view, [ Unlink ]"
     }
    ],
    "terminal": true,
    "primary": "Generate Invite Code",
-   "primary_zone": "Z4",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-103-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "State what the partner sees before linking; unlink must be visible"
+    }
+   ],
    "html": "P-103.html"
   },
   {
@@ -4905,7 +5652,7 @@
    "job": "Dissect an existing portfolio",
    "h1": "Portfolio Dissector Pro",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4915,37 +5662,53 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Portfolio X-ray"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Portfolio Dissector Pro. Several inputs"
+     "name": "load",
+     "rank": 1,
+     "content": "Drop file, [[ Select File ]], [ Connect broker ]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "analyse",
      "rank": 3,
-     "content": "Sections: Drop Portfolio File, Portfolio snapshot analytics"
+     "content": "[ Quick risk check ], [ Analyse with AI ] after a file is loaded"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Analyse Portfolio ]], secondary: Analyse Portfolio (AI), Quick Risk Check"
+     "name": "result",
+     "rank": 4,
+     "content": "Snapshot; empty: load a file"
     }
    ],
    "terminal": true,
-   "primary": "Analyse Portfolio",
-   "primary_zone": "Z4",
+   "primary": "Select File",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-104-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Four filled buttons today: one, the rest follow loading"
+    },
+    {
+     "id": "N-P-104-02",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Say what is sent for AI analysis"
+    }
+   ],
    "html": "P-104.html"
   },
   {
@@ -4956,7 +5719,7 @@
    "job": "Bring a portfolio back to target",
    "h1": "Portfolio Rebalancer",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -4966,37 +5729,46 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Portfolio rebalancer"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Portfolio Rebalancer. Several inputs"
+     "name": "views",
+     "rank": 1,
+     "content": "Tabs Overview, Targets, Action plan"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "body",
      "rank": 3,
-     "content": "Sections: Overview, Setup Targets, Action Plan"
+     "content": "[[ Set up targets ]] when empty; then drift and actions"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Set target mix ]], secondary: Overview, Setup Targets"
+     "name": "note",
+     "rank": 4,
+     "content": "Not advice"
     }
    ],
    "terminal": true,
-   "primary": "Set target mix",
-   "primary_zone": "Z4",
+   "primary": "Set up targets",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-105-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Tabs and cross-page links are filled like actions: one filled action only"
+    }
+   ],
    "html": "P-105.html"
   },
   {
@@ -5005,9 +5777,9 @@
    "archetype": "dashboard",
    "title": "markets",
    "job": "Scan today's markets",
-   "h1": "Global Markets Protocol",
+   "h1": "Global Markets guide",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -5020,38 +5792,32 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Global markets guide"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Global Markets Protocol. Key figures first"
+     "name": "list",
+     "rank": 1,
+     "content": "Topic cards, each one link [[ Enter Deep Dive ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "note",
      "rank": 3,
-     "content": "Sections: The Source Code, Why Markets Exist, Equity (Stocks), Ownership, Large Cap, Mid Cap"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Open market intel ]], secondary: 🌙, 🦁 Investor"
+     "content": "Why markets exist"
     }
    ],
    "terminal": true,
-   "primary": "Open market intel",
-   "primary_zone": "Z4",
+   "primary": "Enter Deep Dive",
+   "primary_zone": "Z2",
    "annotations": [
     {
      "id": "N-P-106-01",
      "type": "E",
      "zone": "Z2",
-     "text": "Read from page source; the page did not finish loading in the browser."
+     "text": "Many identical filled buttons: make whole cards links"
     }
    ],
    "html": "P-106.html"
@@ -5064,38 +5830,54 @@
    "job": "Pick an analysis view",
    "h1": "MARKET INTELLIGENCE",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "no_results",
-    "error"
+    "error",
+    "empty",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Market intelligence"
     },
     {
      "id": "Z2",
-     "name": "intro",
-     "rank": 2,
-     "content": "h1 MARKET INTELLIGENCE"
+     "name": "mode",
+     "rank": 3,
+     "content": "Technical, fundamental, intraday, swing, long term (tabs)"
     },
     {
      "id": "Z3",
-     "name": "choices",
+     "name": "scan",
      "rank": 1,
-     "content": "Cards: TECHNICAL ANALYSIS, FUNDAMENTAL ANALYSIS, INTRADAY INSIGHT, SWING ANALYSIS, LONG TERM INSIGHT, [[ Open technical view ]]"
+     "content": "[[ Initiate Scan ]]"
+    },
+    {
+     "id": "Z4",
+     "name": "result",
+     "rank": 4,
+     "content": "Findings with source, time or SAMPLE"
     }
    ],
    "terminal": true,
-   "primary": "Open technical view",
+   "primary": "Initiate Scan",
    "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-107-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Outputs look like signals: label source and that it is not advice"
+    }
+   ],
    "html": "P-107.html"
   },
   {
@@ -5106,44 +5888,53 @@
    "job": "Explore one analysis visually",
    "h1": "DEEP DIVE VISUALIZER | FIN-OS",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "empty",
-    "error"
+    "error",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Market visualizer, symbol and mode"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 market-visualizer. Summary figures"
+     "name": "loading",
+     "rank": 3,
+     "content": "Loading overlay while the analysis service answers"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: RETURN TO INTEL, EXIT"
+     "name": "result",
+     "rank": 4,
+     "content": "Charts and layers for the mode, with source and time"
     },
     {
      "id": "Z4",
-     "name": "action",
+     "name": "error",
      "rank": 1,
-     "content": "[[ Return to intel ]], secondary: RETURN TO INTEL, EXIT"
+     "content": "Service unreachable: 'Analysis is not available here', [[ Back to markets ]], [ Retry ]"
     }
    ],
    "terminal": true,
-   "primary": "Return to intel",
+   "primary": "Back to markets",
    "primary_zone": "Z4",
+   "annotations": [
+    {
+     "id": "N-P-108-01",
+     "type": "E",
+     "zone": "Z4",
+     "text": "Needs a local service on port 5000; today the error tells users to run app.py: use plain words"
+    }
+   ],
    "html": "P-108.html"
   },
   {
@@ -5154,38 +5945,49 @@
    "job": "Read market news",
    "h1": "GLOBAL INTEL MATRIX",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "no_results",
-    "error"
+    "error",
+    "empty",
+    "unavailable",
+    "partial"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Global news"
     },
     {
      "id": "Z2",
-     "name": "intro",
-     "rank": 2,
-     "content": "h1 GLOBAL INTEL MATRIX"
+     "name": "filter",
+     "rank": 3,
+     "content": "Topic chips"
     },
     {
      "id": "Z3",
-     "name": "choices",
+     "name": "feed",
      "rank": 1,
-     "content": "Cards: REFRESH, ALL SHARDS, CRYPTO, [[ Refresh headlines ]]"
+     "content": "Items with source and time, [[ Refresh ]]; empty: no items"
     }
    ],
    "terminal": true,
-   "primary": "Refresh headlines",
+   "primary": "Refresh",
    "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-109-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Jargon labels (Intel matrix, All shards): use plain words"
+    }
+   ],
    "html": "P-109.html"
   },
   {
@@ -5196,7 +5998,7 @@
    "job": "Watch a simulated trading floor",
    "h1": "Quantum Stock Engine",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -5204,37 +6006,40 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Stock engine (SAMPLE where not live)"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Quantum Stock Engine. Key figures first"
+     "name": "pick",
+     "rank": 1,
+     "content": "Symbol chips [[ Choose a symbol ]], watchlist"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "panels",
      "rank": 3,
-     "content": "Sections: The Architecture, animated, Live Trading Floor, Watchlist, AI Insights, Market Depth, Fundamentals"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Pick a stock ]], secondary: RELIANCE, TCS"
+     "content": "Trading floor, insights, depth, fundamentals, rules (collapsed)"
     }
    ],
    "terminal": true,
-   "primary": "Pick a stock",
-   "primary_zone": "Z4",
+   "primary": "Choose a symbol",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-110-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Long demo page: collapse panels; label simulated data"
+    }
+   ],
    "html": "P-110.html"
   },
   {
@@ -5245,44 +6050,47 @@
    "job": "Read quant signals and risk",
    "h1": "QUANTEDGE MATRIX",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "empty",
-    "error"
+    "error",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Quant edge"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 QUANTEDGE MATRIX. Summary figures"
+     "name": "views",
+     "rank": 1,
+     "content": "[[ Alpha Intelligence ]], Risk vulnerability"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "body",
      "rank": 3,
-     "content": "Sections: EDGE BIAS: NEUTRAL-BULL, MEAN REVERSION"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Read alpha view ]], secondary: Alpha Intelligence, Risk Vulnerability"
+     "content": "Metrics with plain meaning, data source"
     }
    ],
    "terminal": true,
-   "primary": "Read alpha view",
-   "primary_zone": "Z4",
+   "primary": "Alpha Intelligence",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-111-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Explain every metric; label sample data"
+    }
+   ],
    "html": "P-111.html"
   },
   {
@@ -5293,7 +6101,7 @@
    "job": "Work through an options view",
    "h1": "Options Intelligence",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -5301,37 +6109,46 @@
     "validation",
     "submitting",
     "error",
-    "success"
+    "success",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Options intelligence"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Options Intelligence. One step at a time, progress"
+     "name": "risk",
+     "rank": 3,
+     "content": "Loss warning first"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Next, Call Option, Put Option"
+     "name": "step",
+     "rank": 1,
+     "content": "Call or put, inputs for this step, [[ Next ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Choose call or put ]], secondary: Next, Call Option"
+     "name": "result",
+     "rank": 4,
+     "content": "Payoff and worst case"
     }
    ],
    "terminal": true,
-   "primary": "Choose call or put",
-   "primary_zone": "Z4",
+   "primary": "Next",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-112-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "21 inputs: keep the step flow, show worst case"
+    }
+   ],
    "html": "P-112.html"
   },
   {
@@ -5342,7 +6159,7 @@
    "job": "Score a trade against metrics",
    "h1": "DECISION ENGINE",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -5352,37 +6169,46 @@
     "submitting",
     "error",
     "success",
-    "denied"
+    "denied",
+    "empty"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Decision engine"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 DECISION ENGINE. 19 inputs"
+     "name": "check",
+     "rank": 1,
+     "content": "Trade inputs, [[ Check trade permission ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "library",
      "rank": 3,
-     "content": "Sections: THE COMPLETE METRICS LIBRARY, EXPECTANCY - The Foundation of All Trading, MAX DRAWDOWN - The Survival Metric, THE BRAIN LAYER, TRADE PERMISSION SYSTEM, FUTURE CONSEQUENCE SIMULATOR"
+     "content": "Metrics (expectancy, drawdown ...) collapsed"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Run the decision ]], secondary: OVERRIDE ANYWAY, SIMULATE NEW SESSION STATE"
+     "name": "sim",
+     "rank": 4,
+     "content": "Consequence simulator, bias detector"
     }
    ],
    "terminal": true,
-   "primary": "Run the decision",
-   "primary_zone": "Z4",
+   "primary": "Check trade permission",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-113-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Long page: the check comes first"
+    }
+   ],
    "html": "P-113.html"
   },
   {
@@ -5393,7 +6219,7 @@
    "job": "Review trading signals",
    "h1": "Trady - AI Trading Brain | FIN-OS",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -5401,37 +6227,47 @@
     "loading",
     "empty",
     "error",
-    "partial"
+    "partial",
+    "unavailable",
+    "validation"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 needed: Signal centre"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 trading-brain. Key figures first"
+     "name": "context",
+     "rank": 3,
+     "content": "Market context, with source and time"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Signal Intelligence Center"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "signals",
      "rank": 1,
-     "content": "[[ Review signal ]]"
+     "content": "List, [[ Add signal ]]; empty: No signals yet"
     }
    ],
    "terminal": true,
-   "primary": "Review signal",
-   "primary_zone": "Z4",
+   "primary": "Add signal",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-114-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "No h1; loading text can stay on screen: add timeout and retry"
+    },
+    {
+     "id": "N-P-114-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "19 inputs: open on demand"
+    }
+   ],
    "html": "P-114.html"
   },
   {
@@ -5442,43 +6278,52 @@
    "job": "Reflect on a trade's emotion",
    "h1": "Emotion-Aware Trading Coach",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "empty",
-    "error"
+    "error",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Trading coach"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Emotion-Aware Trading Coach. Message history"
+     "name": "checkin",
+     "rank": 1,
+     "content": "How did today go? 4 choices"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "coach",
      "rank": 3,
-     "content": "Sections: Profitable tha - plan pe execute kiya, Breakeven - koi bada gain/loss nahi, Loss hua - lekin stop hit kiya, process sahi tha, Bada loss - plan se bahar gaya, Calm & focused - market ko objectively dekh raha hoon"
+     "content": "Feedback and one next step"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Log a trade feeling ]], secondary: Profitable tha - plan pe execute kiya, Breakeven - koi bada gain/loss nahi"
+     "name": "history",
+     "rank": 4,
+     "content": "Past entries"
     }
    ],
    "terminal": true,
-   "primary": "Log a trade feeling",
-   "primary_zone": "Z4",
+   "primary": "Choose today's outcome",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-115-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Choices are equal: style as options, not actions"
+    }
+   ],
    "html": "P-115.html"
   },
   {
@@ -5489,43 +6334,53 @@
    "job": "Ask Arya a money question",
    "h1": "Arya - Your Money AI",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "empty",
-    "error"
+    "error",
+    "loading",
+    "unavailable"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Arya, your money AI"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Arya - Your Money AI. Message history"
+     "name": "history",
+     "rank": 3,
+     "content": "Greeting, suggested questions; empty state"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Namaste! Main Arya hoon."
+     "name": "chat",
+     "rank": 1,
+     "content": "[Message: ____] (mic) [[ Send ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Send question ]]"
+     "name": "note",
+     "rank": 4,
+     "content": "Not advice; what is sent"
     }
    ],
    "terminal": true,
-   "primary": "Send question",
-   "primary_zone": "Z4",
+   "primary": "Send",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-116-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Unavailable AI server: say so and keep text usable"
+    }
+   ],
    "html": "P-116.html"
   },
   {
@@ -5536,43 +6391,53 @@
    "job": "Learn from short money reels",
    "h1": "Money Reels",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
-    "error"
+    "error",
+    "empty",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Money reels, language"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Money Reels. Stage"
+     "name": "reel",
+     "rank": 1,
+     "content": "Card with progress; [ Previous ] [ Pause ] [[ Next reel ]]"
     },
     {
      "id": "Z3",
-     "name": "main",
+     "name": "actions",
      "rank": 3,
-     "content": "Sections: Choose: what Neha does with a raise, Is a “no-cost EMI” really free?, Drag it: ₹10 lakh left idle, That’s today’s 3."
+     "content": "Save, my moves, why shown"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Choose an answer ]], secondary: English, हनद"
+     "name": "done",
+     "rank": 4,
+     "content": "Today's 3 finished"
     }
    ],
    "terminal": true,
-   "primary": "Choose an answer",
-   "primary_zone": "Z4",
+   "primary": "Next reel",
+   "primary_zone": "Z2",
+   "annotations": [
+    {
+     "id": "N-P-117-01",
+     "type": "E",
+     "zone": "Z2",
+     "text": "Icon controls need names and 44px targets"
+    }
+   ],
    "html": "P-117.html"
   },
   {
@@ -5583,38 +6448,53 @@
    "job": "Choose a behaviour scenario",
    "h1": "AI Mindset Simulator",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
     "no_results",
-    "error"
+    "error",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Mindset simulator"
     },
     {
      "id": "Z2",
-     "name": "intro",
-     "rank": 2,
-     "content": "h1 AI Mindset Simulator"
+     "name": "filter",
+     "rank": 3,
+     "content": "Chips All, Crashes, FOMO, Crises, Manipulation, News"
     },
     {
      "id": "Z3",
-     "name": "choices",
+     "name": "list",
      "rank": 1,
-     "content": "Cards: All, Market Crashes, FOMO Traps, Life Crises, Manipulation, [[ Pick a scenario ]]"
+     "content": "Scenario cards, [[ Start a scenario ]]"
+    },
+    {
+     "id": "Z4",
+     "name": "result",
+     "rank": 4,
+     "content": "Choice, consequence, lesson"
     }
    ],
    "terminal": true,
-   "primary": "Pick a scenario",
+   "primary": "Start a scenario",
    "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-118-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Filter chips filled like actions"
+    }
+   ],
    "html": "P-118.html"
   },
   {
@@ -5625,7 +6505,7 @@
    "job": "Choose a simulator",
    "h1": "Simulator Hub | FIN-OS",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -5637,26 +6517,27 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Simulator hub"
     },
     {
      "id": "Z2",
-     "name": "intro",
-     "rank": 2,
-     "content": "h1 simulator-landing"
+     "name": "choose",
+     "rank": 1,
+     "content": "[[ Trading Simulator ]] card, Simulator guide card"
     },
     {
      "id": "Z3",
-     "name": "choices",
-     "rank": 1,
-     "content": "Cards: MIND ENGINE COACH Arya Voice coaching · Trading psychology, [[ Open mind coach ]]"
+     "name": "note",
+     "rank": 3,
+     "content": "Practice money only"
     }
    ],
    "terminal": true,
-   "primary": "Open mind coach",
-   "primary_zone": "Z3",
+   "primary": "Trading Simulator",
+   "primary_zone": "Z2",
+   "annotations": [],
    "html": "P-119.html"
   },
   {
@@ -5667,7 +6548,7 @@
    "job": "Learn the simulator controls",
    "h1": "Master The Cockpit",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -5677,32 +6558,34 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 Master the cockpit"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 Master The Cockpit. Contents list"
+     "name": "guide",
+     "rank": 3,
+     "content": "Top bar, command centre, live story, narrative, learning path, first trade"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: Top Control Bar, Your Command Center, Live Story, THE MARKET NARRATIVE, Learning Progression, LEVEL UP YOUR MINDSET"
-    },
-    {
-     "id": "Z4",
-     "name": "action",
+     "name": "next",
      "rank": 1,
-     "content": "[[ Open the simulator ]]"
+     "content": "[[ Start the simulator ]]"
     }
    ],
    "terminal": true,
-   "primary": "Open the simulator",
-   "primary_zone": "Z4",
+   "primary": "Start the simulator",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-120-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "No action on the live page: add one at the end"
+    }
+   ],
    "html": "P-120.html"
   },
   {
@@ -5713,43 +6596,60 @@
    "job": "Practise trading without money",
    "h1": "FIN-OS Trading Simulator",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
     "default",
     "loading",
-    "error"
+    "error",
+    "empty",
+    "validation",
+    "success"
    ],
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 4,
-     "content": "SHELL-01 side or top navigation, theme switch"
+     "name": "title",
+     "rank": 2,
+     "content": "h1 needed: Trading simulator (PRACTICE)"
     },
     {
      "id": "Z2",
-     "name": "summary",
-     "rank": 2,
-     "content": "h1 FIN-OS Trading Simulator. Stage"
+     "name": "chart",
+     "rank": 3,
+     "content": "Timeframes 1m to D, indicators"
     },
     {
      "id": "Z3",
-     "name": "main",
-     "rank": 3,
-     "content": "Sections: 1, 5, 10, PLAY, Reset Capital"
+     "name": "order",
+     "rank": 1,
+     "content": "Quantity, [ Sell ] [[ Place order ]]"
     },
     {
      "id": "Z4",
-     "name": "action",
-     "rank": 1,
-     "content": "[[ Place a practice trade ]], secondary: 1, 5"
+     "name": "book",
+     "rank": 4,
+     "content": "Orders; empty: No orders yet"
     }
    ],
    "terminal": true,
-   "primary": "Place a practice trade",
-   "primary_zone": "Z4",
+   "primary": "Place order",
+   "primary_zone": "Z3",
+   "annotations": [
+    {
+     "id": "N-P-121-01",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Desktop layout at 360px needs chart, then order, as tabs"
+    },
+    {
+     "id": "N-P-121-02",
+     "type": "E",
+     "zone": "Z3",
+     "text": "Practice label always visible"
+    }
+   ],
    "html": "P-121.html"
   },
   {
@@ -5760,7 +6660,7 @@
    "job": "Recover from a broken link",
    "h1": "404",
    "viewports": [
-    390,
+    360,
     1280
    ],
    "states": [
@@ -5769,32 +6669,26 @@
    "zones": [
     {
      "id": "Z1",
-     "name": "header",
-     "rank": 3,
-     "content": "SHELL-01 side or top navigation, theme switch"
-    },
-    {
-     "id": "Z2",
      "name": "message",
      "rank": 1,
      "content": "h1 Page not found, 1 line, [[ Go to home ]]"
     },
     {
-     "id": "Z3",
+     "id": "Z2",
      "name": "links",
      "rank": 2,
-     "content": "_Tools_, _Calculators_"
+     "content": "_Find a tool_, _Open calculators_"
     }
    ],
    "terminal": true,
    "primary": "Go to home",
-   "primary_zone": "Z2",
+   "primary_zone": "Z1",
    "annotations": [
     {
      "id": "N-P-122-01",
-     "type": "Q",
-     "zone": "Z2",
-     "text": "This page does not exist yet. Proposed so a broken link has a way back."
+     "type": "E",
+     "zone": "Z1",
+     "text": "Matches the live 404.html"
     }
    ],
    "html": "P-122.html"
