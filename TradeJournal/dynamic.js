@@ -256,7 +256,7 @@
       const now = new Date();
       const monday = new Date(now);
       monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-      const weekStr = monday.toISOString().split('T')[0];
+      const weekStr = monday.toLocaleDateString('sv-SE');
       const weekPnl = trades
         .filter(t => t.date >= weekStr)
         .reduce((s, t) => s + (parseFloat(t.net) || 0), 0);
@@ -515,7 +515,7 @@
   function checkDailyLossDisplay() {
     const s = getSettings();
     const limit = parseFloat(s.dailyLossLimit) || 0;
-    const today = new Date().toISOString().split('T')[0];
+    const today = new Date().toLocaleDateString('sv-SE');
     const todayPnl = getTrades()
       .filter(t => t.date === today)
       .reduce((sum, t) => sum + (parseFloat(t.net) || 0), 0);
@@ -742,7 +742,7 @@
     trades.forEach(t => {
       const d = new Date(t.date + 'T00:00:00');
       const monday = new Date(d); monday.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-      const k = monday.toISOString().split('T')[0];
+      const k = monday.toLocaleDateString('sv-SE');
       weekly[k] = (weekly[k] || 0) + (parseFloat(t.net) || 0);
     });
     const vals = Object.values(weekly).filter(v => v > 0);
