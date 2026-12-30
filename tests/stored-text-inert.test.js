@@ -52,3 +52,10 @@ for (const [file, needle] of [
   ['html/financial-hub.html', '<span class="msg-text">${_h(text)}</span>'],
   ['html/trading-brain.html', "replace(/[^A-Z0-9&.^=_-]/g,'')"],
 ]) test(`${file} keeps its escape`, () => assert.ok(read(file).includes(needle)));
+
+test('TradeBook rows missing a date or symbol, and junk rows, cannot blank the screens', () => {
+  class Storage { constructor(m) { this.m = m; } getItem(k) { return this.m[k] ?? null; } }
+  new Function('Storage', read('TradeJournal/inert-store.js'))(Storage);
+  const rows = JSON.parse(new Storage({ tradebook_trades: '[null,5,{"id":"1"},{"id":"2","date":"2026-01-02","symbol":"A","net":3}]' }).getItem('tradebook_trades'));
+  assert.deepStrictEqual(rows, [{ id: '1', date: '', symbol: '' }, { id: '2', date: '2026-01-02', symbol: 'A', net: 3 }]);
+});
