@@ -62,6 +62,10 @@ TradeJournal already has tags, charges, a daily loss limit, a heatmap, position 
 | Copy a reply | Arya panel | - | `F-052` |
 | Stop a reply and keep the partial text | Arya panel | Checked with a stand-in model | `F-053` |
 
+## Records and planning
+
+Lent and Borrowed (`html/lent.html`) and Next 30 Days (`html/next-30-days.html`) are described in [RECORDS_AND_NEXT30](RECORDS_AND_NEXT30.md).
+
 ## Privacy
 | Feature | Where | Limits | ID |
 | --- | --- | --- | --- |
