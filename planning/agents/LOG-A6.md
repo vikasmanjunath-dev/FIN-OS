@@ -36,3 +36,21 @@
 - 34 guard test __tests__/hindiCoverage.test.mts, baseline 646
 - 36 Hide amounts now covers chart axis labels (fan, cone, journal equity). Shared images/reports still carry figures (deliberate)
 - 33 Hindi trackers (+53); untranslated 646 -> 590, baseline lowered. Open: 29 APK (disk), 35 split editor, 38 narrow header (needs APK), 27 reels smoke
+- 48 overlap with wt-port written to mobile/design/MERGE-OVERLAP.md
+- 35 split editor checked on emulator (open, validation, cancel). Month name and repeat-last Hindi added
+- 40 Hindi: privacy, dates, report, feedback, login; untranslated now 487
+- 39,41,42 Hindi: market, funds detail, portfolio, repeat line; untranslated now 399
+- 43 Hindi: tracker, plan and tab screens; untranslated now 324
+- 43 Hindi batch 2; content refreshed from website; untranslated now 324
+- 43 Hindi batch 2; content refreshed; search index matches new lesson names; untranslated now 324
+- 43 Hindi batch 2; content refreshed; search index matches new lesson names; untranslated now 324
+- 43 Hindi batch 3 (tool screens); untranslated now 276
+- 46 sync keeps splits and undone deletes (test added). Note: id-less old records are unioned, so an edit can duplicate them (existing design)
+- 45 labels checked; 47 release notes in mobile/design/RELEASE-NOTES.md; full suite 1676 pass
+- Hindi batch 4 (shared screens); untranslated now 208
+- Hindi batch 5 (all remaining literal strings); untranslated now 65
+- Hindi done to 65 untranslated (from 590); 1676 pass; APK rebuilt; commit message updated
+- Hindi: calculator titles, blurbs, results; Home next step; untranslated screen strings 65
+- Hindi: calculator titles, blurbs, results; Home next step; untranslated screen strings 65
+- Hindi: calculator titles, blurbs, results; Home next step; untranslated screen strings 65
+- Hindi: all calculator labels and results; untranslated screen strings 65
