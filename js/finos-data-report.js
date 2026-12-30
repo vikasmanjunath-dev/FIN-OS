@@ -18,6 +18,14 @@
   const flat = (v) => (v && typeof v === 'object' ? Object.entries(v).map(([k, x]) => `${k}: ${x && typeof x === 'object' ? JSON.stringify(x) : x}`).join('; ') : String(v));
   const cut = (s) => (s.length > 300 ? `${s.slice(0, 300)}…` : s);
 
+  /* "finos_fd_portfolio" reads as "FD portfolio" */
+  const SHORT = /\b(fd|ppf|epf|nps|sip|mf|dna|fire|emi|ca)\b/gi;
+  const label = (key) => {
+    if (!/^finos[_-]/i.test(key)) return key;
+    const words = key.replace(/^finos[_-]/i, '').replace(/[_-]+/g, ' ').trim().replace(SHORT, (w) => w.toUpperCase());
+    return words ? words[0].toUpperCase() + words.slice(1) : key;
+  };
+
   function report(data, when) {
     const groups = new Map();
     Object.keys(data || {}).sort().forEach((key) => {
@@ -25,8 +33,8 @@
       let value = data[key];
       if (typeof value === 'string') { try { value = JSON.parse(value); } catch (_) { /* plain text */ } }
       const lines = Array.isArray(value)
-        ? [`${key} (${value.length} entries)`, ...value.slice(0, 50).map((x) => `  - ${cut(flat(x))}`), ...(value.length > 50 ? [`  … ${value.length - 50} more`] : [])]
-        : [`${key}: ${cut(flat(value))}`];
+        ? [`${label(key)} (${value.length} entries)`, ...value.slice(0, 50).map((x) => `  - ${cut(flat(x))}`), ...(value.length > 50 ? [`  … ${value.length - 50} more`] : [])]
+        : [`${label(key)}: ${cut(flat(value))}`];
       const g = groupOf(key);
       groups.set(g, (groups.get(g) || []).concat(lines));
     });
