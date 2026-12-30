@@ -86,7 +86,7 @@
   const LOG_KEY = 'finos_pulse_events';
   const MAX_EVENTS = 800, MAX_ORDER = 12;
   const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
-  function day(now) { return new Date(Number.isFinite(now) ? now : Date.now()).toISOString().slice(0, 10); }
+  function day(now) { return new Date(Number.isFinite(now) ? now : Date.now()).toLocaleDateString('sv-SE'); }
   function cleanEvent(e) {
     if (!e || typeof e !== 'object' || !DAY_RE.test(e.d)) return null;
     if (e.k === 'r' && Array.isArray(e.o)) return { k: 'r', d: e.d, o: e.o.filter((id) => typeof id === 'string' && ID_RE.test(id)).slice(0, MAX_ORDER) };
