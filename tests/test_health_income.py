@@ -147,3 +147,10 @@ def test_no_fixed_two_month_assumption_is_left_in_the_source():
     import re
     src = open(os.path.join(ROOT, "services", "alerts", "health_score.py"), encoding="utf-8").read()
     assert not re.search(r"sum\([^\n]*\) / 2|\) / 2\s*$", src, re.M), "a '/ 2' monthly halving is back"
+
+
+def test_paying_a_salary_is_not_income():
+    # a household paying a cook's salary: money out, even though the text says "salary"
+    for r in (row(9000, "debit", "Transport", label="salary credited"), row(9000, "debit", "food", description="COOK SALARY")):
+        assert _tx_kind(r) == "expense"
+    assert _tx_kind(row(9000, "debit", "Salary")) == "income"  # the category itself still decides
