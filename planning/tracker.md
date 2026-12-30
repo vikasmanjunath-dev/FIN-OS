@@ -5,14 +5,14 @@ Updated 2026-12-28. Owns state for the release. Backlog detail stays in `docs/op
 ## Progress (by task count)
 | M0 | M1 | M2 | M3 | M4 | M5 | Total |
 |---|---|---|---|---|---|---|
-| 8/12 | 26/56 | 17/49 | 3/13 | 5/8 | 3/8 | **62/146** |
+| 9/12 | 26/56 | 17/49 | 3/13 | 5/8 | 3/8 | **63/146** |
 
 ## Tasks
 | ID | M | Task | Type | Pri | Est h | Status | Deps | Acceptance | Traces→ |
 |---|---|---|---|---|---|---|---|---|---|
 | T-001 | M0 | `.vercelignore` as allowlist; `tests/test_deploy_surface.py` | A | P0 | 1 | ✅ (not deployed) | — | pytest passes: no `.pem .sql .md` or service source in publish set; `js/sml/**`, `api/chat.js` still included | KR1.1,R-001 |
-| T-002 | M0 | untrack voice key, cert, chroma DB; add to `.gitignore` | A | P0 | 1 | ✅ (uncommitted) | — | `git ls-files voiceagent \| grep -E 'pem\|chroma'` empty | TH-01,TH-09 |
-| T-003 | M0 | delete + regenerate voice key; redeploy | You | P0 | 1 | 🟥 waiting on owner | T-001,002 | Vercel preview: core pages load; then prod; new key fingerprint; T-004 exit 0 | TH-01,KR1.1 |
+| T-002 | M0 | untrack voice key, cert, chroma DB; add to `.gitignore` | A | P0 | 1 | ✅ committed; key still in public git history | — | `git ls-files voiceagent \| grep -E 'pem\|chroma'` empty | TH-01,TH-09 |
+| T-003 | M0 | delete + regenerate voice key (public in git history, localhost-only cert) | You | P0 | 1 | ✅ 12-29 (A, owner approved) | T-001,002 | key differs from `5aab3220`; matches cert; SAN 127.0.0.1, localhost | TH-01,KR1.1 |
 | T-004 | M0 | `scripts/probe_exposure.sh <url>` over TH-01/02 paths | A | P0 | 1 | ✅ | — | exit 0 only if all 404 | KR1.1 |
 | T-005 | M0 | run SQL: profiles_rls, core_tables, holdings, tracker_snapshot, delete_account | You | P0 | 3 | ⬜ | — | no SQL errors (U1,U9) | TH-03,R-002 |
 | T-006 | M0 | `scripts/probe_rls.py`: anon read per table | A | P0 | 2 | ✅ run: profiles LEAK, 13 rows | — | exit 0 = 6/6 return 0 rows or 401 | KR1.2 |
@@ -161,8 +161,8 @@ Updated 2026-12-28. Owns state for the release. Backlog detail stays in `docs/op
 | What | Blocks | Who |
 |---|---|---|
 | Beta: voice page and secrets share a folder (A3-003, R-015); page weight over budget (A3-018, R-013) | T-306 | A |
-| **LIVE [F]: key, cert, source, SQL, internal docs downloadable (16 paths, probed 2026-12-28)**; fix needs commit + redeploy | KR1.1,R-001 | You |
-| **[F] `profiles` returns 13 rows to the public anon key (probe, 2026-12-23; known since 10-11)** | KR1.2,R-002 | You |
+| Repo public by owner choice (12-29); old voice key in history, no longer used by `voiceagent/` | TH-01 | — |
+| `profiles` anon-read leak (13 rows, last seen 12-23): unverifiable, project host is NXDOMAIN 12-29 [F] | KR1.2,R-002 | You |
 | **iCloud still holds 3 files offloaded (incl. `js/tracker.js`) though 35 GiB was free on 12-28; test runs can hang** | `scripts/verify.sh`, git | You |
 | SQL not run | sign-in, measurement, beta | You |
 | Operator details | T-206, beta | You |
@@ -191,6 +191,8 @@ Updated 2026-12-28. Owns state for the release. Backlog detail stays in `docs/op
 | Not verified | RLS, devices, full test suites, post-change site on a preview (live exposure now verified) |
 
 ## Changelog
+- 2026-12-29: T-003 done: new voice key and cert. Old copies remain in other worktrees.
+- 2026-12-29: CORRECTION: "16 paths downloadable" was false (probe used a byte range; host answers 206 even for missing paths). Fixed probe: live site OK, all 404. Tree committed and pushed 00:13. Repo public: old=current voice key in history; `planning/` public. Supabase host NXDOMAIN.
 - 2026-12-29: JS suite per A4 (LOG-A4 task 38): 809/810 pass, the one offload timeout passed on rerun; replaces the 5 unverified of 12-28. Not rerun by A5.
 - 2026-12-28 (check): `agents/STOP` present (stops A6–A9 only; A1–A5 continue); disk 4.4 GiB free, `js/tracker.js` still offloaded, 5 JS tests unverified.
 - 2026-12-28: JS run 794 pass, 6 fail (not verified as code faults): iCloud offloads sources on a 99% full disk; `js/tracker.js` will not download, rerun unfinished. F-102..150 published. Owner declined freeing disk for now.
@@ -209,4 +211,4 @@ Updated 2026-12-28. Owns state for the release. Backlog detail stays in `docs/op
 - 2026-12-24: first full gate run failed on iCloud read timeouts (no code verdict); 2nd session reports T-105/107/111/201/202/203/210/211 built, uncommitted.
 
 ## Next 5
-1. T-003 new key, commit, redeploy (You, by 12-30) · 2. run `supabase/profiles_rls.sql` (You) · 3. finish payload sweep, fix hits (A, T-602) · 4. browser tests on installed Chromium (A, T-627/628) · 5. full gate once when other sessions are idle (A, T-629)
+1. restart the voice service (You) · 2. restore or replace the Supabase project, then run `profiles_rls.sql` (You) · 3. finish payload sweep, fix hits (A, T-602) · 4. browser tests on installed Chromium (A, T-627/628) · 5. full gate once when other sessions are idle (A, T-629)
