@@ -1043,9 +1043,10 @@ window.exportCSVFiltered = function(source) {
   const rows = filtered.map(t => [
     t.date||'', t.symbol||'', t.direction||'', t.qty||'', t.entry||'', t.exit||'',
     parseFloat(t.gross)||N(t), parseFloat(t.tax)||0, N(t),
-    t.strategy||'', t.emotion||'', t.discipline||'', (t.notes||t.note||'').replace(/"/g,"'")
+    t.strategy||'', t.emotion||'', t.discipline||'', (t.notes||t.note||'')
   ]);
-  const csv = [headers.join(','), ...rows.map(r => r.map(v => `"${v}"`).join(','))].join('\n');
+  const csvCell = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && !(s.trim() && isFinite(s))) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };   // quoted, and never read as a spreadsheet formula
+  const csv = [headers.join(','), ...rows.map(r => r.map(csvCell).join(','))].join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
