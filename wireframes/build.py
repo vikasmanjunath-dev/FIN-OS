@@ -174,7 +174,6 @@ for n, (a, primary, job, hub) in rows.items():
     s = {'id':sid,'platform':'web','archetype':a,'title':n,'job':job,'h1':clean(m.get('h1') or m.get('title') or n),'viewports':[390,1280],'states':WEB[a][1].split(),'zones':z,'terminal':True}
     if primary: s['primary'], s['primary_zone'] = primary, pz
     notes = []
-    if n == '404': notes.append(('Q','Z2','This page does not exist yet. Proposed so a broken link has a way back.'))
     if m.get('static'): notes.append(('E','Z2','Read from page source; the page did not finish loading in the browser.'))
     if notes: s['annotations'] = [{'id':f'N-{sid}-{i:02d}','type':t,'zone':zz,'text':x} for i,(t,zz,x) in enumerate(notes,1)]
     screens.append(s)
@@ -191,6 +190,20 @@ for n,(a,_,job,hub) in rows.items():
     if hub and a not in ('legal','system'):
         flows.append((job, [hub, n], n, err(n), 'page or data fails to load' if 'error' in err(n) else 'returns without acting'))
 F = [{'id':f'F-{i:02d}','name':nm,'steps':[ids[x] for x in st],'unhappy':[{'at':ids[at],'to':to,'why':why}]} for i,(nm,st,at,to,why) in enumerate(flows,1)]
+# Screens checked against the live page at 360px replace the generated summary (reviewed.json).
+R = json.loads((W/'reviewed.json').read_text()) if (W/'reviewed.json').exists() else {}
+for s in screens:
+    r = R.get(s['id'])
+    if not r: continue
+    names_ = [z[0] for z in r['zones']]
+    main = names_.index(r['main']) if r.get('main') else 0
+    order = [main] + [i for i in range(len(names_)) if i != main]
+    s['zones'] = [{'id':f'Z{i+1}','name':nm,'rank':order.index(i)+1,'content':c} for i,(nm,c) in enumerate(r['zones'])]
+    s['viewports'] = [360, 1280]
+    s['states'] = list(dict.fromkeys(s['states'] + r.get('states', [])))
+    if r.get('primary'): s['primary'], s['primary_zone'] = r['primary'], f'Z{main+1}'
+    else: s.pop('primary_zone', None)
+    s['annotations'] = [{'id':f"N-{s['id']}-{i:02d}",'type':'E','zone':f'Z{main+1}','text':t} for i,t in enumerate(r.get('notes', []),1)]
 doc = {'project':'FIN-OS','domain':['fintech'],'surfaces':['web'],'screens':screens,'flows':F,
  'waive':[{'archetype':'web:checkout','reason':'FIN-OS takes no payments and moves no money'}]}
 (W/'screens.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1))
