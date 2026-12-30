@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="FIN•OS">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
-  <title>Tax Protocol | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Tax Protocol | FIN-OS"><meta property="og:description" content="Tax planning guide — 80C deductions, old vs new regime, capital gains for India."><meta property="og:image" content="../assets/og-image.png">
+  <title>Tax guide | FIN-OS</title><meta property="og:type" content="website"><meta property="og:site_name" content="FIN-OS"><meta property="og:title" content="Tax guide | FIN-OS"><meta property="og:description" content="Tax planning guide — 80C deductions, old vs new regime, capital gains for India."><meta property="og:image" content="../assets/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -319,7 +319,7 @@
 
       <header class="header header-flex">
         <div>
-          <h1 class="glitch-text" data-text="TAX PROTOCOL">TAX PROTOCOL</h1>
+          <h1 class="glitch-text" data-text="TAX GUIDE">TAX GUIDE</h1>
           <p class="hero-sub">The Complete Operating Manual for the Indian Tax System — Every Slab, Every Rule, Every Market.</p>
         </div>
         <button id="themeToggle" class="theme-btn" title="Toggle Theme">🌙</button>
@@ -1563,7 +1563,7 @@
             <p>Plans in April. Uses every legal shield. Pays Advance Tax quarterly. Harvests tax losses. Files ITR on Day 1. Sleeps peacefully.</p>
           </div>
         </div>
-        <p class="copyright">© 2025 FIN•OS Tax Protocol — Updated for FY 2025-26 (AY 2026-27)</p>
+        <p class="copyright">© 2025 FIN•OS Tax guide — Updated for FY 2025-26 (AY 2026-27)</p>
       </footer>
 
     </div>
@@ -1813,14 +1813,14 @@ Be direct. Use exact ₹ from above. Desi Hinglish tone. End with: "Total yeh pl
         }
       });
       if (result && result.trim()) { stream.innerHTML = ''; stream.textContent = result; }
-      else if (firstToken) { stream.innerHTML = ''; stream.textContent = '⚠️ AI offline — Ollama start karo.'; }
+      else if (firstToken) { stream.innerHTML = ''; stream.textContent = '⚠️ AI offline hai — thodi der baad try karo.'; }
 
       // Show reminder row after successful result
       if (!firstToken && reminderRow) reminderRow.style.display = 'flex';
 
     } catch(e) {
       stream.innerHTML = '';
-      stream.textContent = '⚠️ AI offline — run: ollama serve';
+      stream.textContent = '⚠️ The AI service is not available right now.';
     } finally {
       cursor.style.display = 'none';
       if (optimizeBtn) { optimizeBtn.disabled = false; optimizeBtn.textContent = '🧠 Optimize My Tax — Get Full Savings Plan'; }
