@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { setLang, translate } from '@/lib/i18n';
 
-const BASELINE = 590;
+const BASELINE = 65;
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? files(`${dir}/${e.name}`) : e.name.endsWith('.tsx') && !e.name.startsWith('reels') ? [`${dir}/${e.name}`] : [])
   .filter(f => !f.includes('/reels/'));
