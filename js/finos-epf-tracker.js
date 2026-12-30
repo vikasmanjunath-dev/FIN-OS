@@ -244,7 +244,7 @@
         </div>
 
         <div class="epf-rates-box">
-          <div class="epf-rate-item"><label class="epf-rate-lbl" for="epf-rate">EPF interest rate (% a year)</label><input type="number" id="epf-rate" class="epf-inp" min="0" max="20" step="0.05" value="${EPF_INTEREST}" onchange="FinosEPFTracker._setRate(this.value)"><span class="epf-rate-note">Used for estimates. 8.25% was the FY 2025-26 rate.</span></div>
+          <div class="epf-rate-item"><label class="epf-rate-lbl" for="epf-rate">EPF interest rate (% a year)</label><input type="number" id="epf-rate" class="epf-inp" min="0" max="20" step="0.05" value="${EPF_INTEREST}" onchange="FinosEPFTracker._setRate(this.value)"><span class="epf-rate-note">Used for estimates. 8.25% was the FY 2025-26 rate. ${(() => { try { return window.FinosDepositTools.changedOn(localStorage.getItem('finos_epf_rate_at')); } catch { return ''; } })()}</span></div>
           <div class="epf-rate-item"><span class="epf-rate-lbl">Employee EPF</span><span class="epf-rate-val">12%</span><span class="epf-rate-note">of Basic+DA</span></div>
           <div class="epf-rate-item"><span class="epf-rate-lbl">Employer EPF</span><span class="epf-rate-val">3.67%</span><span class="epf-rate-note">of Basic+DA</span></div>
           <div class="epf-rate-item"><span class="epf-rate-lbl">EPS contribution</span><span class="epf-rate-val">8.33%</span><span class="epf-rate-note">cap ₹1,250/mo</span></div>
@@ -254,7 +254,7 @@
 
   let _saveTimer = null;
   function _setRate(value) {
-    try { localStorage.setItem('finos_epf_rate', String(value).trim()); } catch { /* storage full: pwa-init warns */ }
+    try { localStorage.setItem('finos_epf_rate', String(value).trim()); if (window.FinosDepositTools) localStorage.setItem('finos_epf_rate_at', window.FinosDepositTools.today()); } catch { /* storage full: pwa-init warns */ }
     EPF_INTEREST = storedRate();
     const field = document.getElementById('epf-rate'); if (field) field.value = EPF_INTEREST;
     _autoSave();
