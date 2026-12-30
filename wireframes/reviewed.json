@@ -1,0 +1,3174 @@
+{
+ "P-01": {
+  "primary": "Enter FIN-OS",
+  "main": "hero",
+  "zones": [
+   [
+    "header",
+    "FIN-OS mark, theme switch"
+   ],
+   [
+    "hero",
+    "h1 India doesn't have a money problem. It has a ..., 1 line, [[ Enter FIN-OS ]]"
+   ],
+   [
+    "leaks",
+    "## The money you never see yourself losing: cards Inflation, EMIs, Delay"
+   ],
+   [
+    "why",
+    "## Why most financial advice fails: Generic, Product-driven"
+   ],
+   [
+    "try",
+    "Calculator, 2 inputs, live result, [ Save my card ]"
+   ],
+   [
+    "footer",
+    "Privacy, Terms, Download app"
+   ]
+  ],
+  "states": [
+   "partial"
+  ],
+  "notes": [
+   "About 24 screens tall at 360px: repeat the primary after 'why' and at the end",
+   "Primary was 'Create account'; the live page's main action is 'Enter FIN-OS'"
+  ]
+ },
+ "P-02": {
+  "primary": "Sign In",
+  "main": "form",
+  "zones": [
+   [
+    "tabs",
+    "| *Sign In* | Create Account |"
+   ],
+   [
+    "form",
+    "h1 Stop scrolling. Start compounding.; hint 'Last signed in as a•••@… [Forget]'; [Email: ____] [Password: ____](show); [x] Remember which email; _Forgot password_; [[ Sign In ]]; [ Continue with Google ]"
+   ],
+   [
+    "brand",
+    "Money guide cards: Gully Cricket, Spare Petrol Rule"
+   ]
+  ],
+  "states": [
+   "success",
+   "unavailable"
+  ],
+  "notes": [
+   "At 360px the form must come before the brand story",
+   "Unavailable = sign-in service unreachable: say so and keep 'use without an account' possible"
+  ]
+ },
+ "P-03": {
+  "primary": "Continue",
+  "main": "question",
+  "zones": [
+   [
+    "progress",
+    "Step n of N, [ Back ]"
+   ],
+   [
+    "question",
+    "h1 one question per step (solo or with a partner ...), 1 control, [[ Continue ]]"
+   ],
+   [
+    "skip",
+    "_Skip for now_"
+   ]
+  ],
+  "states": [
+   "validation",
+   "success"
+  ],
+  "notes": [
+   "No Back or Skip was found on step 1; add both from step 2 and Skip on all"
+  ]
+ },
+ "P-04": {
+  "primary": "Get my score",
+  "main": "score",
+  "zones": [
+   [
+    "greeting",
+    "h1 Good morning, <name>, search, alerts, theme"
+   ],
+   [
+    "score",
+    "## One number for your money, 1 line, [[ Get my score ]]; with a score: the number, change, next move"
+   ],
+   [
+    "dna",
+    "[ Build My DNA ] (secondary)"
+   ],
+   [
+    "learn",
+    "Cards: Learn foundations, Improve decisions, Understand your money"
+   ],
+   [
+    "reading",
+    "The Time Arbitrage; Problems in Modern Society"
+   ]
+  ],
+  "states": [
+   "success"
+  ],
+  "notes": [
+   "Two filled buttons compete (Get my score, Build My DNA): keep one filled"
+  ]
+ },
+ "P-05": {
+  "primary": "Download APK",
+  "main": "get",
+  "zones": [
+   [
+    "intro",
+    "h1 FIN-OS for Android"
+   ],
+   [
+    "get",
+    "## FIN-OS 1.4.1, size, [[ Download APK ]]"
+   ],
+   [
+    "install",
+    "Install in 5 steps"
+   ],
+   [
+    "changes",
+    "What's new; Earlier 1.4.0 (collapsed)"
+   ],
+   [
+    "trust",
+    "What works today; Check the file is genuine; Updating"
+   ]
+  ],
+  "states": [
+   "unavailable"
+  ],
+  "notes": [
+   "Unavailable = file link missing: replace the button with a sentence, never a dead link"
+  ]
+ },
+ "P-06": {
+  "primary": "Switch all off",
+  "main": "choices",
+  "zones": [
+   [
+    "summary",
+    "h1 Privacy & your data; ## The short version"
+   ],
+   [
+    "choices",
+    "4 consent switches, each with what it sends; [[ Switch all off ]]"
+   ],
+   [
+    "where",
+    "## Where your data goes: one collapsible row per service (device, Supabase, local AI, classifier, fonts/CDN, markets)"
+   ],
+   [
+    "footer",
+    "Terms"
+   ]
+  ],
+  "states": [
+   "success"
+  ],
+  "notes": [
+   "About 14 screens tall at 360px: add jump links and collapse the service rows"
+  ]
+ },
+ "P-07": {
+  "zones": [
+   [
+    "title",
+    "h1 Terms of use, last updated date"
+   ],
+   [
+    "clauses",
+    "Using FIN-OS; What it is and is not; Accuracy; Your data; Availability; Liability and contact"
+   ]
+  ],
+  "notes": [
+   "Read-only page: no primary action"
+  ]
+ },
+ "P-08": {
+  "primary": "Save appearance choice",
+  "main": "appearance",
+  "zones": [
+   [
+    "index",
+    "h1 System Settings; jump list of 8 groups"
+   ],
+   [
+    "account",
+    "Sign-in state, password, [ Sign Out ] (all devices, asks first)"
+   ],
+   [
+    "appearance",
+    "Theme, accent swatches, complexity mode, [[ Save appearance choice ]]"
+   ],
+   [
+    "assist",
+    "AI system, display, language (Hindi beta), accessibility, notifications"
+   ],
+   [
+    "data",
+    "Export, encrypted backup, restore (shows counts first)"
+   ],
+   [
+    "danger",
+    "Clear local data, delete account: type DELETE"
+   ]
+  ],
+  "states": [
+   "empty"
+  ],
+  "notes": [
+   "19 controls and about 14 screens at 360px: the jump list is required",
+   "Changes apply at once; say 'Saved' next to the control"
+  ]
+ },
+ "P-09": {
+  "primary": "Build my financial DNA",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 My Profile"
+   ],
+   [
+    "form",
+    "## How do you feel about money? about 10 questions, grouped, [[ Build my financial DNA ]]"
+   ],
+   [
+    "result",
+    "DNA summary; empty: 'Answer to see your profile'"
+   ]
+  ],
+  "states": [
+   "empty"
+  ],
+  "notes": [
+   "Button reads 'BUILD MY FINANCIAL DNA' in capitals; use sentence case",
+   "About 5 screens at 360px: keep the button reachable (sticky at the end of the form)"
+  ]
+ },
+ "P-10": {
+  "primary": "Save feedback",
+  "main": "tell",
+  "zones": [
+   [
+    "tell",
+    "h1 Feedback; [ Yes ] [ Not really ], [What happened: ____], [[ Save feedback ]]"
+   ],
+   [
+    "sharing",
+    "Consent switch: share with the team (off by default)"
+   ],
+   [
+    "saved",
+    "Your saved feedback; empty 'Nothing saved yet.'; [ Download ] [ Delete all ]"
+   ],
+   [
+    "usage",
+    "Usage counts (optional); empty 'No counts yet.'; [ Clear counts ]"
+   ]
+  ],
+  "states": [
+   "empty"
+  ],
+  "notes": [
+   "Save, Download, Delete all and Clear are all filled: only Save should be; delete actions need a confirm"
+  ]
+ },
+ "P-11": {
+  "primary": "Command Hub",
+  "main": "groups",
+  "zones": [
+   [
+    "title",
+    "h1 Tools, search"
+   ],
+   [
+    "groups",
+    "[[ Command Hub ]] card first; then groups Planning, Tax, Investment analysis, Property & protection, Reports, Life: each a list of tool cards (name + 1 line)"
+   ],
+   [
+    "quick",
+    "Quick calculators chips"
+   ]
+  ],
+  "states": [
+   "no_results"
+  ],
+  "notes": [
+   "Emoji used as headings' only icon: replace with the icon set or drop",
+   "Every card looks equally important; lead with one"
+  ]
+ },
+ "P-12": {
+  "primary": "Search calculators",
+  "main": "search",
+  "zones": [
+   [
+    "title",
+    "h1 Decisions → Outcomes, 1 line"
+   ],
+   [
+    "search",
+    "[Search calculators: ____] [[ Search calculators ]], favourites first"
+   ],
+   [
+    "groups",
+    "7 category sections, rows: name + (☆ favourite)"
+   ]
+  ],
+  "states": [
+   "no_results",
+   "empty"
+  ],
+  "notes": [
+   "About 13 screens at 360px: category jump chips under search",
+   "Star buttons need a name per calculator and a 44px target"
+  ]
+ },
+ "P-13": {
+  "primary": "Personal Finance 101",
+  "main": "path",
+  "zones": [
+   [
+    "title",
+    "h1 Foundation Matrix"
+   ],
+   [
+    "path",
+    "Ordered list: [[ Personal Finance 101 ]], Principles, Shield guide, Global markets, Tax; show done marks"
+   ],
+   [
+    "more",
+    "[ Access markets ] (secondary)"
+   ]
+  ],
+  "states": [
+   "partial"
+  ],
+  "notes": [
+   "Say which to read first; today five cards look equal",
+   "'ACCESS MARKETS PROTOCOL ➔' is shouting and unclear: 'Explore markets'"
+  ]
+ },
+ "P-14": {
+  "primary": "Map Your Financial Mind",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 The Origin, 1 line"
+   ],
+   [
+    "chapters",
+    "Chapters: Where to start, Money, Flow, Saving, Inflation, Investing, Stock market (jump list)"
+   ],
+   [
+    "next",
+    "[[ Map Your Financial Mind ]] at end"
+   ]
+  ],
+  "notes": [
+   "About 8 screens: add chapter progress and jump list"
+  ]
+ },
+ "P-15": {
+  "primary": "Go to Dashboard",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Personal Finance 101"
+   ],
+   [
+    "body",
+    "Reality check, What is money, Lie vs truth, Spending, Debt"
+   ],
+   [
+    "next",
+    "[[ Go to Dashboard ]] ; _Next: Principles_"
+   ]
+  ],
+  "notes": [
+   "Add a next-lesson link; the dashboard is not the only way on"
+  ]
+ },
+ "P-16": {
+  "primary": "Next chapter",
+  "main": "next",
+  "zones": [
+   [
+    "tabs",
+    "| *Principles* | Rules | (search field)"
+   ],
+   [
+    "list",
+    "Numbered groups: Core foundation, Psychology, ... each principle a short card"
+   ],
+   [
+    "next",
+    "[[ Next chapter ]]"
+   ]
+  ],
+  "states": [
+   "no_results"
+  ],
+  "notes": [
+   "Live page has no filled next action; 5 inputs: check each has a visible label"
+  ]
+ },
+ "P-17": {
+  "primary": "Fundamental Analysis",
+  "main": "choose",
+  "zones": [
+   [
+    "title",
+    "h1 Don't Learn the Market. Learn How to Look"
+   ],
+   [
+    "choose",
+    "Two cards: [[ Fundamental Analysis ]], [ Technical Analysis ]"
+   ],
+   [
+    "note",
+    "No wrong choice, 1 line"
+   ]
+  ],
+  "notes": [
+   "The cards have no button styling on the live page: make each card a clear link"
+  ]
+ },
+ "P-18": {
+  "primary": "Open Metric Armory",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Fundamental decoding"
+   ],
+   [
+    "checks",
+    "Dhanda check, Moat radar"
+   ],
+   [
+    "try",
+    "Simulator: [ Load: Pidilite ] [ Load: generic paper co. ], result"
+   ],
+   [
+    "flags",
+    "Red flags, Green flags, Follow the cash"
+   ],
+   [
+    "next",
+    "[[ Open Metric Armory ]]"
+   ]
+  ],
+  "states": [
+   "loading"
+  ],
+  "notes": [
+   "About 10 screens: jump list",
+   "Named company as example: label it an example, not advice"
+  ]
+ },
+ "P-19": {
+  "primary": "Open Toolkit",
+  "main": "next",
+  "zones": [
+   [
+    "tabs",
+    "| *Technical* | Fundamental |"
+   ],
+   [
+    "story",
+    "Railway station analogy, Who, Traffic light logic, Momentum, Indecision, Fear, Chart as diary"
+   ],
+   [
+    "next",
+    "[[ Open Toolkit ]]"
+   ]
+  ],
+  "notes": [
+   "About 11 screens: jump list"
+  ]
+ },
+ "P-20": {
+  "primary": "Stadium",
+  "main": "sim",
+  "zones": [
+   [
+    "title",
+    "h1 Market sensors"
+   ],
+   [
+    "sim",
+    "Toggle: Empty Hall | [[ Stadium ]], chart"
+   ],
+   [
+    "groups",
+    "Trend, Momentum, Volume, Support & resistance, Patterns, Volatility, Price action"
+   ]
+  ],
+  "notes": [
+   "About 19 screens: group tabs or accordion instead of one scroll",
+   "'Stadium' / 'Empty Hall' need a line saying what they change"
+  ]
+ },
+ "P-22": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Equity guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Stock analogy, how the engine works, secondary market, valuation, market cap; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-24": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 MF guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Bus driver analogy, what you own, NAV & units, active vs passive, compare like with like; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-26": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 ETF guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Thali analogy, how it trades, authorised participant, metrics; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-28": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Debt guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Lending vs owning, Indian reality, what a bond is, checklist, yield teeter-totter, example; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-30": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Money Market guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Parking lot theory, savings vs money market, parking period, T-bills & CPs, liquid funds; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-32": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Commodity guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Real assets, what moves them, jewellery trap, SGB; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-34": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Forex guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Pairs, USD/INR example, pips & leverage, exposure example, macro; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-36": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Crypto guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Shared ledger, Bitcoin vs Ethereum, tokenomics; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-38": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 F&O guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Real estate analogy, contract before view, call vs put, payoff at expiry, theta; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-40": {
+  "primary": "Dive deeper",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Insurance guide, _Back to hub_"
+   ],
+   [
+    "lessons",
+    "## Risk transfer, read the contract, health traps, hospital bill, term cover; each heading with [ Arya se samjhao ]"
+   ],
+   [
+    "next",
+    "Checklist, then [[ Dive deeper ]] to the detail page"
+   ]
+  ],
+  "notes": [
+   "Guide template: same order on every topic",
+   "Page scrolls inside a container at 360px; keep one scroll area and a jump list"
+  ],
+  "states": []
+ },
+ "P-23": {
+  "primary": "Return to Base",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 Equity, _Back to guide_"
+   ],
+   [
+    "contents",
+    "Numbered contents list (jump links)"
+   ],
+   [
+    "body",
+    "What, how the Indian market works, why prices move, types"
+   ],
+   [
+    "end",
+    "[[ Return to Base ]] ; _Next topic_"
+   ]
+  ],
+  "notes": [
+   "'Return to Base' is unclear: 'Back to all topics'",
+   "Long numbered article: contents list needed at 360px"
+  ],
+  "states": []
+ },
+ "P-25": {
+  "primary": "Return to Base",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 Mutual funds, _Back to guide_"
+   ],
+   [
+    "contents",
+    "Numbered contents list (jump links)"
+   ],
+   [
+    "body",
+    "What, why, safety, NAV, types (equity, debt)"
+   ],
+   [
+    "end",
+    "[[ Return to Base ]] ; _Next topic_"
+   ]
+  ],
+  "notes": [
+   "'Return to Base' is unclear: 'Back to all topics'",
+   "Long numbered article: contents list needed at 360px"
+  ],
+  "states": []
+ },
+ "P-27": {
+  "primary": "Return to Base",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 ETF, _Back to guide_"
+   ],
+   [
+    "contents",
+    "Numbered contents list (jump links)"
+   ],
+   [
+    "body",
+    "What, vs stock/MF, pricing, types, costs, risks"
+   ],
+   [
+    "end",
+    "[[ Return to Base ]] ; _Next topic_"
+   ]
+  ],
+  "notes": [
+   "'Return to Base' is unclear: 'Back to all topics'",
+   "Long numbered article: contents list needed at 360px"
+  ],
+  "states": []
+ },
+ "P-29": {
+  "primary": "Return to Base",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 Debt market, _Back to guide_"
+   ],
+   [
+    "contents",
+    "Numbered contents list (jump links)"
+   ],
+   [
+    "body",
+    "What, vs equity, why, how, instruments, interest rates"
+   ],
+   [
+    "end",
+    "[[ Return to Base ]] ; _Next topic_"
+   ]
+  ],
+  "notes": [
+   "'Return to Base' is unclear: 'Back to all topics'",
+   "Long numbered article: contents list needed at 360px"
+  ],
+  "states": []
+ },
+ "P-31": {
+  "primary": "Return to Base",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 Money market, _Back to guide_"
+   ],
+   [
+    "contents",
+    "Numbered contents list (jump links)"
+   ],
+   [
+    "body",
+    "What, why, vs capital market, how, instruments, rates"
+   ],
+   [
+    "end",
+    "[[ Return to Base ]] ; _Next topic_"
+   ]
+  ],
+  "notes": [
+   "'Return to Base' is unclear: 'Back to all topics'",
+   "Long numbered article: contents list needed at 360px"
+  ],
+  "states": []
+ },
+ "P-33": {
+  "primary": "Return to Base",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 Commodities, _Back to guide_"
+   ],
+   [
+    "contents",
+    "Numbered contents list (jump links)"
+   ],
+   [
+    "body",
+    "What, why, vs equity, how, categories, price drivers"
+   ],
+   [
+    "end",
+    "[[ Return to Base ]] ; _Next topic_"
+   ]
+  ],
+  "notes": [
+   "'Return to Base' is unclear: 'Back to all topics'",
+   "Long numbered article: contents list needed at 360px"
+  ],
+  "states": []
+ },
+ "P-35": {
+  "primary": "Return to Base",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 Forex, _Back to guide_"
+   ],
+   [
+    "contents",
+    "Numbered contents list (jump links)"
+   ],
+   [
+    "body",
+    "What, why, scale, pairs, legality in India"
+   ],
+   [
+    "end",
+    "[[ Return to Base ]] ; _Next topic_"
+   ]
+  ],
+  "notes": [
+   "'Return to Base' is unclear: 'Back to all topics'",
+   "Long numbered article: contents list needed at 360px"
+  ],
+  "states": []
+ },
+ "P-37": {
+  "primary": "Return to Base",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 Crypto, _Back to guide_"
+   ],
+   [
+    "contents",
+    "Numbered contents list (jump links)"
+   ],
+   [
+    "body",
+    "What, why, how, types, tax, risks"
+   ],
+   [
+    "end",
+    "[[ Return to Base ]] ; _Next topic_"
+   ]
+  ],
+  "notes": [
+   "'Return to Base' is unclear: 'Back to all topics'",
+   "Long numbered article: contents list needed at 360px"
+  ],
+  "states": []
+ },
+ "P-39": {
+  "primary": "Return to Base",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 Derivatives, _Back to guide_"
+   ],
+   [
+    "contents",
+    "Numbered contents list (jump links)"
+   ],
+   [
+    "body",
+    "What, why, futures vs options, futures, options, buyer vs seller"
+   ],
+   [
+    "end",
+    "[[ Return to Base ]] ; _Next topic_"
+   ]
+  ],
+  "notes": [
+   "'Return to Base' is unclear: 'Back to all topics'",
+   "Long numbered article: contents list needed at 360px"
+  ],
+  "states": []
+ },
+ "P-21": {
+  "primary": "Back to learning",
+  "main": "end",
+  "zones": [
+   [
+    "title",
+    "h1 Toolkit (metric armory), [Search metrics]"
+   ],
+   [
+    "metrics",
+    "Cards: name, plain meaning, formula, good/bad: revenue, EBIT, PAT, EPS, ROE, ROCE, margins ..."
+   ],
+   [
+    "end",
+    "[[ Back to learning ]]"
+   ]
+  ],
+  "notes": [
+   "About 15 screens at 360px: search and group chips",
+   "No action on the live page"
+  ],
+  "states": [
+   "no_results"
+  ]
+ },
+ "P-41": {
+  "primary": "Compare health cover",
+  "main": "list",
+  "zones": [
+   [
+    "title",
+    "h1 Shield sanctum (insurance directory)"
+   ],
+   [
+    "list",
+    "Cards: Health, Term life, Critical illness, Accident, Home, Liability ...: what it pays for, who needs it"
+   ],
+   [
+    "next",
+    "[[ Compare health cover ]]"
+   ]
+  ],
+  "notes": [
+   "Card titles are metaphors (Base Hardware, Pure Code): lead with the product name"
+  ],
+  "states": []
+ },
+ "P-42": {
+  "primary": "Open EMI calculator",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 The Front-Loading Trap, 1 line"
+   ],
+   [
+    "point",
+    "How EMI changes over time: chart, slider"
+   ],
+   [
+    "next",
+    "[[ Open EMI calculator ]] ; _More insights_"
+   ]
+  ],
+  "notes": [
+   "Ends without a next step on the live page: add the matching calculator"
+  ],
+  "states": []
+ },
+ "P-43": {
+  "primary": "Open SIP calculator",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 The Cost of Waiting, 1 line"
+   ],
+   [
+    "point",
+    "Illustration: ₹5,000 monthly SIP, start now vs later"
+   ],
+   [
+    "next",
+    "[[ Open SIP calculator ]] ; _More insights_"
+   ]
+  ],
+  "notes": [
+   "Ends without a next step on the live page: add the matching calculator"
+  ],
+  "states": []
+ },
+ "P-44": {
+  "primary": "Open inflation calculator",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 The Silent Assassin, 1 line"
+   ],
+   [
+    "point",
+    "Saving in bank vs investing in assets"
+   ],
+   [
+    "next",
+    "[[ Open inflation calculator ]] ; _More insights_"
+   ]
+  ],
+  "notes": [
+   "Ends without a next step on the live page: add the matching calculator"
+  ],
+  "states": []
+ },
+ "P-45": {
+  "primary": "See what it means for your loan",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 The Puppet Master, 1 line"
+   ],
+   [
+    "point",
+    "RBI rate chain reaction diagram"
+   ],
+   [
+    "next",
+    "[[ See what it means for your loan ]] ; _More insights_"
+   ]
+  ],
+  "notes": [
+   "Ends without a next step on the live page: add the matching calculator"
+  ],
+  "states": []
+ },
+ "P-46": {
+  "primary": "Open Debt Optimizer",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Chains vs leverage"
+   ],
+   [
+    "point",
+    "Two columns: good debt, bad debt, with examples"
+   ],
+   [
+    "next",
+    "[[ Open Debt Optimizer ]]"
+   ]
+  ],
+  "notes": [
+   "No next step on the live page"
+  ],
+  "states": []
+ },
+ "P-47": {
+  "primary": "Show My Impact",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 Small changes, big impact"
+   ],
+   [
+    "form",
+    "4 inputs, [[ Show My Impact ]]"
+   ],
+   [
+    "result",
+    "Gain over years; empty: fill the 4 fields"
+   ]
+  ],
+  "notes": [],
+  "states": [
+   "empty",
+   "validation"
+  ]
+ },
+ "P-48": {
+  "primary": "Show My Impact",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Impact detail"
+   ],
+   [
+    "story",
+    "Indian beginning, Time vs money, Pressure cooker, Reality check, Insight"
+   ],
+   [
+    "next",
+    "[[ Show My Impact ]]"
+   ]
+  ],
+  "notes": [
+   "Ends with no action; return to the calculator"
+  ],
+  "states": []
+ },
+ "P-49": {
+  "primary": "Sync Future Loss",
+  "main": "act",
+  "zones": [
+   [
+    "title",
+    "h1 The system leak"
+   ],
+   [
+    "leaks",
+    "Inflation, Lifestyle, Log kya kahenge, Behaviour, Convenience: one case study each, collapsed"
+   ],
+   [
+    "act",
+    "[[ Sync Future Loss ]] result from your data; empty: add expenses first"
+   ]
+  ],
+  "notes": [
+   "Long page: collapse case studies"
+  ],
+  "states": [
+   "empty",
+   "partial"
+  ]
+ },
+ "P-50": {
+  "primary": "Run the Race",
+  "main": "race",
+  "zones": [
+   [
+    "title",
+    "h1 Money is a tool. Not a master"
+   ],
+   [
+    "story",
+    "VIP care, will to live, 5-dimension wealth, live-later trap"
+   ],
+   [
+    "race",
+    "[[ Run the Race ]], [ Reveal the imbalance ]"
+   ]
+  ],
+  "notes": [
+   "About 10 screens: chapter progress",
+   "Health/mortality content: keep tone calm"
+  ],
+  "states": []
+ },
+ "P-51": {
+  "primary": "Generate Repair Path",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 needed (none on page): Your repair path"
+   ],
+   [
+    "form",
+    "Inputs about the worry, [[ Generate repair path ]]"
+   ],
+   [
+    "result",
+    "Ordered steps; empty before first run"
+   ]
+  ],
+  "notes": [
+   "No h1 found"
+  ],
+  "states": [
+   "empty",
+   "validation"
+  ]
+ },
+ "P-52": {
+  "primary": "Construct Roadmap",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 needed: Your roadmap"
+   ],
+   [
+    "form",
+    "Goals inputs, [[ Construct roadmap ]]"
+   ],
+   [
+    "result",
+    "Ordered steps"
+   ]
+  ],
+  "notes": [
+   "No h1 found"
+  ],
+  "states": [
+   "empty",
+   "validation"
+  ]
+ },
+ "P-53": {
+  "primary": "Start the trader roadmap",
+  "main": "start",
+  "zones": [
+   [
+    "title",
+    "h1 needed: Trader roadmap"
+   ],
+   [
+    "risk",
+    "Plain warning about trading losses"
+   ],
+   [
+    "start",
+    "[[ Start the trader roadmap ]]"
+   ]
+  ],
+  "notes": [
+   "Button reads GET STARTED: say what starts",
+   "No h1 found; put the loss warning before the action"
+  ],
+  "states": []
+ },
+ "P-54": {
+  "primary": "Refresh",
+  "main": "views",
+  "zones": [
+   [
+    "title",
+    "h1 Your financial roadmap"
+   ],
+   [
+    "views",
+    "Tabs Roadmap | MindMap | Life journey | All paths"
+   ],
+   [
+    "body",
+    "Current view, [[ Refresh ]]; empty: link to Money Score or profile"
+   ]
+  ],
+  "notes": [],
+  "states": [
+   "empty"
+  ]
+ },
+ "P-55": {
+  "primary": "Next: Clear Your Vision",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Decision core"
+   ],
+   [
+    "teach",
+    "Fast vs slow thinking"
+   ],
+   [
+    "check",
+    "Bias checks (loss aversion, confirmation), 5 inputs"
+   ],
+   [
+    "next",
+    "[[ Next: Clear your vision ]]"
+   ]
+  ],
+  "notes": [],
+  "states": [
+   "validation"
+  ]
+ },
+ "P-56": {
+  "primary": "Financial X-Ray",
+  "main": "choose",
+  "zones": [
+   [
+    "greeting",
+    "h1 should name the page (says Good morning, Investor)"
+   ],
+   [
+    "choose",
+    "[[ Financial X-Ray ]], Financial Being, DNA Decoder, Benchmarking"
+   ]
+  ],
+  "notes": [
+   "Shares the home greeting as h1; use Diagnostics"
+  ],
+  "states": []
+ },
+ "P-57": {
+  "primary": "Choose an answer",
+  "main": "question",
+  "zones": [
+   [
+    "title",
+    "h1 Calibrate the mirror, progress"
+   ],
+   [
+    "question",
+    "One question, 4 option buttons A-D"
+   ],
+   [
+    "nav",
+    "[ Back ]"
+   ]
+  ],
+  "notes": [
+   "Options are equal choices: none filled",
+   "Back not found on the live page"
+  ],
+  "states": [
+   "success"
+  ]
+ },
+ "P-58": {
+  "primary": "Next Sector",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 Full X-Ray, step 01/06"
+   ],
+   [
+    "form",
+    "4 inputs for the section"
+   ],
+   [
+    "nav",
+    "[ Previous ] [[ Next sector ]]"
+   ]
+  ],
+  "notes": [
+   "Keep entries when going back; offer save and resume"
+  ],
+  "states": [
+   "validation",
+   "success"
+  ]
+ },
+ "P-59": {
+  "primary": "Next",
+  "main": "question",
+  "zones": [
+   [
+    "title",
+    "h1 Start DNA scan"
+   ],
+   [
+    "question",
+    "One question, control, [[ Next ]]"
+   ],
+   [
+    "result",
+    "DNA profile"
+   ]
+  ],
+  "notes": [
+   "No visible button on step 1: add one"
+  ],
+  "states": [
+   "validation"
+  ]
+ },
+ "P-60": {
+  "primary": "Get my Money Score",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 Your Money Score"
+   ],
+   [
+    "form",
+    "11 inputs grouped (income, debt, savings, cover, goals), [[ Get my Money Score ]]"
+   ],
+   [
+    "result",
+    "Score, 6 pillars, next moves with done/undo, share card"
+   ],
+   [
+    "empty",
+    "Why each number is asked; nothing leaves the device"
+   ]
+  ],
+  "notes": [],
+  "states": [
+   "empty",
+   "validation",
+   "partial"
+  ]
+ },
+ "P-61": {
+  "primary": "Choose a horizon",
+  "main": "quiz",
+  "zones": [
+   [
+    "title",
+    "h1 Think like the smartest money"
+   ],
+   [
+    "quiz",
+    "Horizon (short, mid, long), risk (low ...): option buttons"
+   ],
+   [
+    "gallery",
+    "Investor cards: Buffett, Simons, Soros, Burry"
+   ]
+  ],
+  "notes": [
+   "Options filled equally; selection state needed"
+  ],
+  "states": []
+ },
+ "P-62": {
+  "primary": "Answer the scenario",
+  "main": "scenario",
+  "zones": [
+   [
+    "title",
+    "h1 Investor name, _Back_"
+   ],
+   [
+    "lessons",
+    "Analogy, method, Indian example, mistakes"
+   ],
+   [
+    "scenario",
+    "Decision desk: situation + 2 to 3 options"
+   ]
+  ],
+  "notes": [
+   "Long page: jump list"
+  ],
+  "states": [
+   "partial"
+  ]
+ },
+ "P-63": {
+  "primary": "Command Hub",
+  "main": "choose",
+  "zones": [
+   [
+    "title",
+    "h1 Track every dimension of your money"
+   ],
+   [
+    "choose",
+    "[[ Command Hub ]], Calculator suite, Portfolio X-Ray, Trade journal"
+   ],
+   [
+    "parser",
+    "Smart document parser"
+   ]
+  ],
+  "notes": [],
+  "states": []
+ },
+ "P-64": {
+  "primary": "Choose file",
+  "main": "choose",
+  "zones": [
+   [
+    "title",
+    "h1 Import a bank statement"
+   ],
+   [
+    "steps",
+    "1. Get the file (how)"
+   ],
+   [
+    "choose",
+    "2. [[ Choose file ]] CSV, then preview with duplicates marked, [ Import ]"
+   ],
+   [
+    "history",
+    "Your imports, undo; empty: Nothing imported yet"
+   ]
+  ],
+  "notes": [
+   "The file stays on the device: say it next to the picker"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-65": {
+  "primary": "Analyze Document",
+  "main": "upload",
+  "zones": [
+   [
+    "title",
+    "h1 Document intelligence"
+   ],
+   [
+    "upload",
+    "File picker, what is sent and where, [[ Analyze document ]]"
+   ],
+   [
+    "recent",
+    "Recently processed; empty state"
+   ]
+  ],
+  "notes": [
+   "State if the document leaves the device before upload"
+  ],
+  "states": [
+   "empty",
+   "loading",
+   "unavailable"
+  ]
+ },
+ "P-66": {
+  "primary": "Launch Tracker",
+  "main": "launch",
+  "zones": [
+   [
+    "title",
+    "h1 Market pulse"
+   ],
+   [
+    "tiles",
+    "Nifty, Sensex, VIX, bull vs bear, each marked SAMPLE"
+   ],
+   [
+    "launch",
+    "[[ Launch tracker ]]"
+   ]
+  ],
+  "notes": [
+   "Page says SAMPLE DATA, not live: keep that label beside every index value"
+  ],
+  "states": [
+   "unavailable",
+   "partial"
+  ]
+ },
+ "P-67": {
+  "primary": "Run a Health Check",
+  "main": "actions",
+  "zones": [
+   [
+    "greeting",
+    "h1 Good morning"
+   ],
+   [
+    "snapshot",
+    "Financial snapshot; empty: add income and expenses"
+   ],
+   [
+    "today",
+    "Today, insights"
+   ],
+   [
+    "actions",
+    "[[ Run a Health Check ]], Find your DNA, Learn, Explore tools"
+   ]
+  ],
+  "notes": [
+   "Overlaps Home: decide one of the two is the start page"
+  ],
+  "states": [
+   "empty",
+   "partial"
+  ]
+ },
+ "P-68": {
+  "primary": "Next: Understand Markets",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Clarity HUD"
+   ],
+   [
+    "flow",
+    "Income vs outflow, 2 inputs"
+   ],
+   [
+    "networth",
+    "Own vs owe, EMI time machine"
+   ],
+   [
+    "order",
+    "Order of operations"
+   ],
+   [
+    "next",
+    "[[ Next: Understand markets ]]"
+   ]
+  ],
+  "notes": [],
+  "states": [
+   "empty",
+   "validation"
+  ]
+ },
+ "P-69": {
+  "primary": "Generate Forecast",
+  "main": "forecast",
+  "zones": [
+   [
+    "title",
+    "h1 Financial command hub"
+   ],
+   [
+    "modules",
+    "Module tabs: Budget, Goals, Benchmark, Split"
+   ],
+   [
+    "forecast",
+    "Inputs, [[ Generate Forecast ]]"
+   ],
+   [
+    "result",
+    "12-month view; empty: add income and expenses"
+   ]
+  ],
+  "notes": [
+   "27 inputs on one page: show one module at a time",
+   "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "loading"
+  ]
+ },
+ "P-70": {
+  "primary": "Print / PDF",
+  "main": "actions",
+  "zones": [
+   [
+    "title",
+    "h1 Financial health report"
+   ],
+   [
+    "body",
+    "Summary, scores, sections; empty: what to add first"
+   ],
+   [
+    "actions",
+    "[[ Print / PDF ]], [ Share ]"
+   ]
+  ],
+  "notes": [
+   "Share sends personal figures: preview what is shared"
+  ],
+  "states": [
+   "empty",
+   "partial"
+  ]
+ },
+ "P-71": {
+  "primary": "Run a Health Check",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Your financial journey"
+   ],
+   [
+    "chart",
+    "Health score, last 90 days; empty: no history yet"
+   ],
+   [
+    "next",
+    "[[ Run a Health Check ]]"
+   ]
+  ],
+  "notes": [
+   "No action on the live page"
+  ],
+  "states": [
+   "empty",
+   "partial"
+  ]
+ },
+ "P-72": {
+  "primary": "Refresh",
+  "main": "compare",
+  "zones": [
+   [
+    "title",
+    "h1 How do I compare?"
+   ],
+   [
+    "compare",
+    "Your figures vs peer group, source of peer data, [[ Refresh ]]"
+   ]
+  ],
+  "notes": [
+   "Name the peer data source; if sample, say so"
+  ],
+  "states": [
+   "empty",
+   "partial"
+  ]
+ },
+ "P-73": {
+  "primary": "Add Event",
+  "main": "view",
+  "zones": [
+   [
+    "title",
+    "h1 Financial calendar"
+   ],
+   [
+    "view",
+    "Tabs Month | Upcoming; month grid, < >"
+   ],
+   [
+    "add",
+    "[[ Add Event ]]; empty: nothing this month"
+   ]
+  ],
+  "notes": [
+   "No add action found: link to Next 30 days",
+   "At 360px show the upcoming list first"
+  ],
+  "states": [
+   "empty"
+  ]
+ },
+ "P-74": {
+  "primary": "Import holdings (CSV)",
+  "main": "import",
+  "zones": [
+   [
+    "title",
+    "h1 Net worth, total"
+   ],
+   [
+    "import",
+    "[[ Import holdings (CSV) ]], [ Add asset ]"
+   ],
+   [
+    "tabs",
+    "Overview, Breakdown, FIRE, Growth; empty: No assets tracked yet"
+   ]
+  ],
+  "notes": [
+   "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+  ],
+  "states": [
+   "empty",
+   "loading",
+   "validation",
+   "success"
+  ]
+ },
+ "P-75": {
+  "primary": "Generate Forecast",
+  "main": "forecast",
+  "zones": [
+   [
+    "title",
+    "h1 AI budget forecaster"
+   ],
+   [
+    "budgets",
+    "This month budgets, [ Suggest from spending ]"
+   ],
+   [
+    "forecast",
+    "[[ Generate Forecast ]], result; empty: log a few expenses first"
+   ]
+  ],
+  "notes": [],
+  "states": [
+   "empty",
+   "loading",
+   "unavailable"
+  ]
+ },
+ "P-76": {
+  "primary": "Build-Up Plan",
+  "main": "plan",
+  "zones": [
+   [
+    "title",
+    "h1 Emergency fund tracker"
+   ],
+   [
+    "status",
+    "Months covered, gap, 3 inputs"
+   ],
+   [
+    "plan",
+    "[[ Build-Up Plan ]]"
+   ],
+   [
+    "links",
+    "_Net worth_, _Budget_, _Health score_"
+   ]
+  ],
+  "notes": [
+   "Cross-page links are filled like actions: make them links"
+  ],
+  "states": [
+   "empty",
+   "validation"
+  ]
+ },
+ "P-77": {
+  "primary": "Optimize My Debt Payoff",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 Debt optimizer"
+   ],
+   [
+    "form",
+    "Debts list (add row), extra payment, [[ Optimize My Debt Payoff ]]"
+   ],
+   [
+    "result",
+    "Order, months, interest saved; empty: add one debt"
+   ]
+  ],
+  "notes": [
+   "17 inputs: add debts one row at a time",
+   "Navigation links outrank the action today"
+  ],
+  "states": [
+   "empty",
+   "validation"
+  ]
+ },
+ "P-78": {
+  "primary": "Calculate EMI",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 Home loan EMI planner"
+   ],
+   [
+    "form",
+    "5 inputs, [[ Calculate EMI ]]"
+   ],
+   [
+    "result",
+    "EMI, interest, schedule, prepayment tab"
+   ]
+  ],
+  "notes": [
+   "Result updates live: keep the figure above the fold"
+  ],
+  "states": [
+   "validation"
+  ]
+ },
+ "P-79": {
+  "primary": "Add Goal",
+  "main": "list",
+  "zones": [
+   [
+    "title",
+    "h1 Life goals planner"
+   ],
+   [
+    "list",
+    "Goals with progress; empty: add your first goal"
+   ],
+   [
+    "add",
+    "[[ Add Goal ]]"
+   ],
+   [
+    "roadmap",
+    "[ Generate my roadmap ]"
+   ]
+  ],
+  "notes": [],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-80": {
+  "primary": "Priority",
+  "main": "views",
+  "zones": [
+   [
+    "title",
+    "h1 Goal optimizer"
+   ],
+   [
+    "views",
+    "Tabs Priority | SIP plan | Timeline"
+   ],
+   [
+    "body",
+    "Current view; empty: add goals in Life goals"
+   ]
+  ],
+  "notes": [
+   "No way to add data here: link to Life goals",
+   "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+  ],
+  "states": [
+   "empty",
+   "partial"
+  ]
+ },
+ "P-81": {
+  "primary": "Save this plan",
+  "main": "save",
+  "zones": [
+   [
+    "title",
+    "h1 Retirement planner"
+   ],
+   [
+    "inputs",
+    "Age, spend, return, inflation"
+   ],
+   [
+    "tabs",
+    "Overview, Corpus, Income, Odds"
+   ],
+   [
+    "save",
+    "[[ Save this plan ]], history"
+   ]
+  ],
+  "notes": [
+   "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+  ],
+  "states": [
+   "validation",
+   "success"
+  ]
+ },
+ "P-82": {
+  "primary": "Calculate",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 SIP step-up planner"
+   ],
+   [
+    "form",
+    "4 inputs, [[ Calculate ]]"
+   ],
+   [
+    "result",
+    "With vs without step-up, year table tab"
+   ]
+  ],
+  "notes": [
+   "Section tabs are filled like actions: draw tabs as tabs, one filled action"
+  ],
+  "states": [
+   "validation"
+  ]
+ },
+ "P-83": {
+  "primary": "Run Scenario",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 What-if scenario simulator"
+   ],
+   [
+    "pick",
+    "Scenario list (chips)"
+   ],
+   [
+    "form",
+    "Inputs for the chosen one, [[ Run Scenario ]]"
+   ],
+   [
+    "result",
+    "Before vs after"
+   ]
+  ],
+  "notes": [
+   "27 inputs and a Run button per card: show one scenario at a time"
+  ],
+  "states": [
+   "validation",
+   "empty"
+  ]
+ },
+ "P-84": {
+  "primary": "Allocation Plan",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 Bonus and windfall allocator"
+   ],
+   [
+    "form",
+    "Amount, context, [[ Allocation Plan ]]"
+   ],
+   [
+    "result",
+    "Split by bucket, tax tab"
+   ]
+  ],
+  "notes": [],
+  "states": [
+   "validation"
+  ]
+ },
+ "P-85": {
+  "primary": "Optimize",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 Salary CTC optimizer"
+   ],
+   [
+    "form",
+    "CTC parts, 9 inputs"
+   ],
+   [
+    "actions",
+    "[[ Optimize ]], tabs CTC breakup | HRA"
+   ],
+   [
+    "result",
+    "In-hand before vs after; FY label"
+   ]
+  ],
+  "notes": [
+   "Show the financial year used"
+  ],
+  "states": [
+   "validation",
+   "empty"
+  ]
+ },
+ "P-86": {
+  "primary": "Calculate",
+  "main": "calc",
+  "zones": [
+   [
+    "title",
+    "h1 Tax guide, FY"
+   ],
+   [
+    "lessons",
+    "Direct and indirect, 5 heads, deep dives (collapsed)"
+   ],
+   [
+    "calc",
+    "[[ Calculate ]]"
+   ],
+   [
+    "next",
+    "[ Optimize my tax ]"
+   ]
+  ],
+  "notes": [
+   "Long guide: contents list and FY label"
+  ],
+  "states": []
+ },
+ "P-87": {
+  "primary": "Print / PDF",
+  "main": "actions",
+  "zones": [
+   [
+    "title",
+    "h1 ITR filing prep, AY"
+   ],
+   [
+    "views",
+    "Tabs Summary | Deductions | Regime comparison"
+   ],
+   [
+    "actions",
+    "[[ Print"
+   ],
+   [
+    "PDF ]]; empty",
+    "enter income first"
+   ]
+  ],
+  "notes": [
+   "Say it prepares figures and does not file"
+  ],
+  "states": [
+   "empty",
+   "partial"
+  ]
+ },
+ "P-88": {
+  "primary": "Add position",
+  "main": "positions",
+  "zones": [
+   [
+    "title",
+    "h1 Tax loss / gain harvesting"
+   ],
+   [
+    "views",
+    "Tabs Overview | My positions"
+   ],
+   [
+    "positions",
+    "[[ Add position ]], list; empty: add holdings or import"
+   ]
+  ],
+  "notes": [
+   "No add action found on the first tab"
+  ],
+  "states": [
+   "empty",
+   "validation"
+  ]
+ },
+ "P-89": {
+  "primary": "Invite Advisor",
+  "main": "share",
+  "zones": [
+   [
+    "title",
+    "h1 CA / advisor mode"
+   ],
+   [
+    "access",
+    "Who can see what, revoke"
+   ],
+   [
+    "share",
+    "[[ Invite Advisor ]], copy code, email, WhatsApp"
+   ],
+   [
+    "tabs",
+    "Access, Tax dossier, Notes"
+   ]
+  ],
+  "notes": [
+   "Sharing financial data: preview and confirm before sending",
+   "Say honestly if an invite gives access or only sends a message"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success",
+   "denied"
+  ]
+ },
+ "P-90": {
+  "primary": "Save score",
+  "main": "dash",
+  "zones": [
+   [
+    "title",
+    "h1 Credit score tracker"
+   ],
+   [
+    "dash",
+    "Score entry, history, [[ Save score ]]; empty: add your latest score"
+   ],
+   [
+    "tips",
+    "Improvement tips tab"
+   ]
+  ],
+  "notes": [
+   "Self-reported score: say it is not pulled from a bureau"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-91": {
+  "primary": "Add Policy",
+  "main": "policies",
+  "zones": [
+   [
+    "title",
+    "h1 Insurance hub"
+   ],
+   [
+    "cover",
+    "Coverage overview, gaps"
+   ],
+   [
+    "policies",
+    "Your policies, [[ Add Policy ]]; empty: add your first policy"
+   ],
+   [
+    "calendar",
+    "Premium calendar"
+   ]
+  ],
+  "notes": [
+   "10 inputs: open the form on demand"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-92": {
+  "primary": "Calculate cover",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 How much life cover"
+   ],
+   [
+    "form",
+    "8 inputs, [[ Calculate cover ]]"
+   ],
+   [
+    "result",
+    "Cover needed, existing, gap; coverage tab"
+   ]
+  ],
+  "notes": [
+   "No action button: result needs a clear trigger or say it updates live",
+   "Tabs and cross-page links are filled like actions: one filled action only"
+  ],
+  "states": [
+   "validation",
+   "empty"
+  ]
+ },
+ "P-93": {
+  "primary": "Project my EPF",
+  "main": "holdings",
+  "zones": [
+   [
+    "title",
+    "h1 EPF and PF, total"
+   ],
+   [
+    "holdings",
+    "List with [[ Project my EPF ]]; empty: nothing added yet, add the first"
+   ],
+   [
+    "views",
+    "Tabs for Overview, Retirement projection"
+   ],
+   [
+    "links",
+    "_Net worth_, _Tax_"
+   ]
+  ],
+  "notes": [
+   "Tabs and cross-page links are filled like actions: one filled action only"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-94": {
+  "primary": "Add Account",
+  "main": "holdings",
+  "zones": [
+   [
+    "title",
+    "h1 PPF and small savings, total"
+   ],
+   [
+    "holdings",
+    "List with [[ Add Account ]]; empty: nothing added yet, add the first"
+   ],
+   [
+    "views",
+    "Tabs for Accounts, Projections, 80C and tax"
+   ],
+   [
+    "links",
+    "_Net worth_, _Tax_"
+   ]
+  ],
+  "notes": [
+   "Tabs and cross-page links are filled like actions: one filled action only",
+   "Show the interest rate and its as-of quarter"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-95": {
+  "primary": "Project my NPS",
+  "main": "holdings",
+  "zones": [
+   [
+    "title",
+    "h1 NPS, total"
+   ],
+   [
+    "holdings",
+    "List with [[ Project my NPS ]]; empty: nothing added yet, add the first"
+   ],
+   [
+    "views",
+    "Tabs for Overview, Projection, Tax savings"
+   ],
+   [
+    "links",
+    "_Net worth_, _Tax_"
+   ]
+  ],
+  "notes": [
+   "Tabs and cross-page links are filled like actions: one filled action only",
+   "16 inputs: group and collapse"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-96": {
+  "primary": "Add Investment",
+  "main": "holdings",
+  "zones": [
+   [
+    "title",
+    "h1 Fixed income, total"
+   ],
+   [
+    "holdings",
+    "List with [[ Add Investment ]]; empty: nothing added yet, add the first"
+   ],
+   [
+    "views",
+    "Tabs for Portfolio, Maturity calendar, Current rates"
+   ],
+   [
+    "links",
+    "_Net worth_, _Tax_"
+   ]
+  ],
+  "notes": [
+   "Tabs and cross-page links are filled like actions: one filled action only",
+   "Current rates need an as-of date"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-97": {
+  "primary": "Add Holding",
+  "main": "holdings",
+  "zones": [
+   [
+    "title",
+    "h1 Gold, total"
+   ],
+   [
+    "holdings",
+    "List with [[ Add Holding ]]; empty: nothing added yet, add the first"
+   ],
+   [
+    "views",
+    "Tabs for Physical, SGB, ETF, Fund"
+   ],
+   [
+    "links",
+    "_Net worth_, _Tax_"
+   ]
+  ],
+  "notes": [
+   "Tabs and cross-page links are filled like actions: one filled action only",
+   "Gold price needs source and time"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-98": {
+  "primary": "Add Holding",
+  "main": "holdings",
+  "zones": [
+   [
+    "title",
+    "h1 Crypto, total"
+   ],
+   [
+    "holdings",
+    "List with [[ Add Holding ]]; empty: nothing added yet, add the first"
+   ],
+   [
+    "views",
+    "Tabs for Holdings, Tax impact"
+   ],
+   [
+    "links",
+    "_Net worth_, _Tax_"
+   ]
+  ],
+  "notes": [
+   "Tabs and cross-page links are filled like actions: one filled action only",
+   "Prices need source and time"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-99": {
+  "primary": "Add SIP",
+  "main": "sips",
+  "zones": [
+   [
+    "title",
+    "h1 Mutual fund intelligence"
+   ],
+   [
+    "views",
+    "Tabs My SIPs, Search, Overlap, Expense ratio, Calendar, Returns"
+   ],
+   [
+    "sips",
+    "List, [[ Add SIP ]]; empty: no SIPs yet"
+   ]
+  ],
+  "notes": [
+   "Six tabs: scroll them, or group",
+   "Fund data needs source and date"
+  ],
+  "states": [
+   "empty",
+   "loading",
+   "unavailable"
+  ]
+ },
+ "P-100": {
+  "primary": "Add dividend",
+  "main": "log",
+  "zones": [
+   [
+    "title",
+    "h1 Passive income, monthly total"
+   ],
+   [
+    "views",
+    "Tabs Overview, Streams, Freedom"
+   ],
+   [
+    "log",
+    "Dividend log, [[ Add dividend ]]; empty: none yet"
+   ]
+  ],
+  "notes": [
+   "Tabs and cross-page links are filled like actions: one filled action only"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-101": {
+  "primary": "Add subscription",
+  "main": "list",
+  "zones": [
+   [
+    "title",
+    "h1 Subscriptions, monthly total"
+   ],
+   [
+    "list",
+    "[[ Add subscription ]]; empty: quick-add chips (Netflix, Prime ...)"
+   ],
+   [
+    "upcoming",
+    "Next renewals"
+   ]
+  ],
+  "notes": [],
+  "states": [
+   "empty",
+   "validation",
+   "success"
+  ]
+ },
+ "P-102": {
+  "primary": "Calculate 20-Year Comparison",
+  "main": "form",
+  "zones": [
+   [
+    "title",
+    "h1 Real estate"
+   ],
+   [
+    "views",
+    "Tabs Buy vs rent, True cost, Yield, Insights"
+   ],
+   [
+    "form",
+    "Inputs for this tab only, [[ Calculate 20-Year Comparison ]]"
+   ],
+   [
+    "result",
+    "Chart and totals, assumptions"
+   ]
+  ],
+  "notes": [
+   "28 inputs: show the active tab only, with defaults"
+  ],
+  "states": [
+   "validation",
+   "empty"
+  ]
+ },
+ "P-103": {
+  "primary": "Generate Invite Code",
+  "main": "link",
+  "zones": [
+   [
+    "title",
+    "h1 Couple and family finance"
+   ],
+   [
+    "link",
+    "What will be shared, [[ Generate Invite Code ]]"
+   ],
+   [
+    "accept",
+    "[Code: ____] [ Accept and link ]"
+   ],
+   [
+    "after",
+    "Shared view, [ Unlink ]"
+   ]
+  ],
+  "notes": [
+   "State what the partner sees before linking; unlink must be visible"
+  ],
+  "states": [
+   "empty",
+   "validation",
+   "success",
+   "denied",
+   "unavailable"
+  ]
+ },
+ "P-104": {
+  "primary": "Select File",
+  "main": "load",
+  "zones": [
+   [
+    "title",
+    "h1 Portfolio X-ray"
+   ],
+   [
+    "load",
+    "Drop file, [[ Select File ]], [ Connect broker ]"
+   ],
+   [
+    "analyse",
+    "[ Quick risk check ], [ Analyse with AI ] after a file is loaded"
+   ],
+   [
+    "result",
+    "Snapshot; empty: load a file"
+   ]
+  ],
+  "notes": [
+   "Four filled buttons today: one, the rest follow loading",
+   "Say what is sent for AI analysis"
+  ],
+  "states": [
+   "empty",
+   "loading",
+   "unavailable",
+   "denied"
+  ]
+ },
+ "P-105": {
+  "primary": "Set up targets",
+  "main": "views",
+  "zones": [
+   [
+    "title",
+    "h1 Portfolio rebalancer"
+   ],
+   [
+    "views",
+    "Tabs Overview, Targets, Action plan"
+   ],
+   [
+    "body",
+    "[[ Set up targets ]] when empty; then drift and actions"
+   ],
+   [
+    "note",
+    "Not advice"
+   ]
+  ],
+  "notes": [
+   "Tabs and cross-page links are filled like actions: one filled action only"
+  ],
+  "states": [
+   "empty",
+   "validation"
+  ]
+ },
+ "P-106": {
+  "primary": "Enter Deep Dive",
+  "main": "list",
+  "zones": [
+   [
+    "title",
+    "h1 Global markets guide"
+   ],
+   [
+    "list",
+    "Topic cards, each one link [[ Enter Deep Dive ]]"
+   ],
+   [
+    "note",
+    "Why markets exist"
+   ]
+  ],
+  "notes": [
+   "Many identical filled buttons: make whole cards links"
+  ],
+  "states": []
+ },
+ "P-107": {
+  "primary": "Initiate Scan",
+  "main": "scan",
+  "zones": [
+   [
+    "title",
+    "h1 Market intelligence"
+   ],
+   [
+    "mode",
+    "Technical, fundamental, intraday, swing, long term (tabs)"
+   ],
+   [
+    "scan",
+    "[[ Initiate Scan ]]"
+   ],
+   [
+    "result",
+    "Findings with source, time or SAMPLE"
+   ]
+  ],
+  "notes": [
+   "Outputs look like signals: label source and that it is not advice"
+  ],
+  "states": [
+   "loading",
+   "empty",
+   "unavailable"
+  ]
+ },
+ "P-108": {
+  "primary": "Back to markets",
+  "main": "error",
+  "zones": [
+   [
+    "title",
+    "h1 Market visualizer, symbol and mode"
+   ],
+   [
+    "loading",
+    "Loading overlay while the analysis service answers"
+   ],
+   [
+    "result",
+    "Charts and layers for the mode, with source and time"
+   ],
+   [
+    "error",
+    "Service unreachable: 'Analysis is not available here', [[ Back to markets ]], [ Retry ]"
+   ]
+  ],
+  "states": [
+   "loading",
+   "unavailable",
+   "empty"
+  ],
+  "notes": [
+   "Needs a local service on port 5000; today the error tells users to run app.py: use plain words"
+  ]
+ },
+ "P-109": {
+  "primary": "Refresh",
+  "main": "feed",
+  "zones": [
+   [
+    "title",
+    "h1 Global news"
+   ],
+   [
+    "filter",
+    "Topic chips"
+   ],
+   [
+    "feed",
+    "Items with source and time, [[ Refresh ]]; empty: no items"
+   ]
+  ],
+  "notes": [
+   "Jargon labels (Intel matrix, All shards): use plain words"
+  ],
+  "states": [
+   "loading",
+   "empty",
+   "unavailable",
+   "partial"
+  ]
+ },
+ "P-110": {
+  "primary": "Choose a symbol",
+  "main": "pick",
+  "zones": [
+   [
+    "title",
+    "h1 Stock engine (SAMPLE where not live)"
+   ],
+   [
+    "pick",
+    "Symbol chips [[ Choose a symbol ]], watchlist"
+   ],
+   [
+    "panels",
+    "Trading floor, insights, depth, fundamentals, rules (collapsed)"
+   ]
+  ],
+  "notes": [
+   "Long demo page: collapse panels; label simulated data"
+  ],
+  "states": [
+   "loading",
+   "empty",
+   "unavailable"
+  ]
+ },
+ "P-111": {
+  "primary": "Alpha Intelligence",
+  "main": "views",
+  "zones": [
+   [
+    "title",
+    "h1 Quant edge"
+   ],
+   [
+    "views",
+    "[[ Alpha Intelligence ]], Risk vulnerability"
+   ],
+   [
+    "body",
+    "Metrics with plain meaning, data source"
+   ]
+  ],
+  "notes": [
+   "Explain every metric; label sample data"
+  ],
+  "states": [
+   "empty",
+   "unavailable"
+  ]
+ },
+ "P-112": {
+  "primary": "Next",
+  "main": "step",
+  "zones": [
+   [
+    "title",
+    "h1 Options intelligence"
+   ],
+   [
+    "risk",
+    "Loss warning first"
+   ],
+   [
+    "step",
+    "Call or put, inputs for this step, [[ Next ]]"
+   ],
+   [
+    "result",
+    "Payoff and worst case"
+   ]
+  ],
+  "notes": [
+   "21 inputs: keep the step flow, show worst case"
+  ],
+  "states": [
+   "validation",
+   "empty"
+  ]
+ },
+ "P-113": {
+  "primary": "Check trade permission",
+  "main": "check",
+  "zones": [
+   [
+    "title",
+    "h1 Decision engine"
+   ],
+   [
+    "check",
+    "Trade inputs, [[ Check trade permission ]]"
+   ],
+   [
+    "library",
+    "Metrics (expectancy, drawdown ...) collapsed"
+   ],
+   [
+    "sim",
+    "Consequence simulator, bias detector"
+   ]
+  ],
+  "notes": [
+   "Long page: the check comes first"
+  ],
+  "states": [
+   "validation",
+   "empty"
+  ]
+ },
+ "P-114": {
+  "primary": "Add signal",
+  "main": "signals",
+  "zones": [
+   [
+    "title",
+    "h1 needed: Signal centre"
+   ],
+   [
+    "context",
+    "Market context, with source and time"
+   ],
+   [
+    "signals",
+    "List, [[ Add signal ]]; empty: No signals yet"
+   ]
+  ],
+  "notes": [
+   "No h1; loading text can stay on screen: add timeout and retry",
+   "19 inputs: open on demand"
+  ],
+  "states": [
+   "loading",
+   "empty",
+   "unavailable",
+   "validation"
+  ]
+ },
+ "P-115": {
+  "primary": "Choose today's outcome",
+  "main": "checkin",
+  "zones": [
+   [
+    "title",
+    "h1 Trading coach"
+   ],
+   [
+    "checkin",
+    "How did today go? 4 choices"
+   ],
+   [
+    "coach",
+    "Feedback and one next step"
+   ],
+   [
+    "history",
+    "Past entries"
+   ]
+  ],
+  "notes": [
+   "Choices are equal: style as options, not actions"
+  ],
+  "states": [
+   "empty",
+   "success"
+  ]
+ },
+ "P-116": {
+  "primary": "Send",
+  "main": "chat",
+  "zones": [
+   [
+    "title",
+    "h1 Arya, your money AI"
+   ],
+   [
+    "history",
+    "Greeting, suggested questions; empty state"
+   ],
+   [
+    "chat",
+    "[Message: ____] (mic) [[ Send ]]"
+   ],
+   [
+    "note",
+    "Not advice; what is sent"
+   ]
+  ],
+  "notes": [
+   "Unavailable AI server: say so and keep text usable"
+  ],
+  "states": [
+   "loading",
+   "unavailable",
+   "empty"
+  ]
+ },
+ "P-117": {
+  "primary": "Next reel",
+  "main": "reel",
+  "zones": [
+   [
+    "title",
+    "h1 Money reels, language"
+   ],
+   [
+    "reel",
+    "Card with progress; [ Previous ] [ Pause ] [[ Next reel ]]"
+   ],
+   [
+    "actions",
+    "Save, my moves, why shown"
+   ],
+   [
+    "done",
+    "Today's 3 finished"
+   ]
+  ],
+  "notes": [
+   "Icon controls need names and 44px targets"
+  ],
+  "states": [
+   "empty",
+   "success"
+  ]
+ },
+ "P-118": {
+  "primary": "Start a scenario",
+  "main": "list",
+  "zones": [
+   [
+    "title",
+    "h1 Mindset simulator"
+   ],
+   [
+    "filter",
+    "Chips All, Crashes, FOMO, Crises, Manipulation, News"
+   ],
+   [
+    "list",
+    "Scenario cards, [[ Start a scenario ]]"
+   ],
+   [
+    "result",
+    "Choice, consequence, lesson"
+   ]
+  ],
+  "notes": [
+   "Filter chips filled like actions"
+  ],
+  "states": [
+   "no_results",
+   "success"
+  ]
+ },
+ "P-119": {
+  "primary": "Trading Simulator",
+  "main": "choose",
+  "zones": [
+   [
+    "title",
+    "h1 Simulator hub"
+   ],
+   [
+    "choose",
+    "[[ Trading Simulator ]] card, Simulator guide card"
+   ],
+   [
+    "note",
+    "Practice money only"
+   ]
+  ],
+  "notes": [],
+  "states": []
+ },
+ "P-120": {
+  "primary": "Start the simulator",
+  "main": "next",
+  "zones": [
+   [
+    "title",
+    "h1 Master the cockpit"
+   ],
+   [
+    "guide",
+    "Top bar, command centre, live story, narrative, learning path, first trade"
+   ],
+   [
+    "next",
+    "[[ Start the simulator ]]"
+   ]
+  ],
+  "notes": [
+   "No action on the live page: add one at the end"
+  ],
+  "states": []
+ },
+ "P-121": {
+  "primary": "Place order",
+  "main": "order",
+  "zones": [
+   [
+    "title",
+    "h1 needed: Trading simulator (PRACTICE)"
+   ],
+   [
+    "chart",
+    "Timeframes 1m to D, indicators"
+   ],
+   [
+    "order",
+    "Quantity, [ Sell ] [[ Place order ]]"
+   ],
+   [
+    "book",
+    "Orders; empty: No orders yet"
+   ]
+  ],
+  "notes": [
+   "Desktop layout at 360px needs chart, then order, as tabs",
+   "Practice label always visible"
+  ],
+  "states": [
+   "empty",
+   "loading",
+   "validation",
+   "success",
+   "error"
+  ]
+ },
+ "P-122": {
+  "primary": "Go to home",
+  "main": "message",
+  "zones": [
+   [
+    "message",
+    "h1 Page not found, 1 line, [[ Go to home ]]"
+   ],
+   [
+    "links",
+    "_Find a tool_, _Open calculators_"
+   ]
+  ],
+  "notes": [
+   "Matches the live 404.html"
+  ]
+ }
+}
