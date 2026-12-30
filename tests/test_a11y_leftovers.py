@@ -238,3 +238,20 @@ def test_arya_chat_input_row_stays_inside_the_viewport(env, vp):
     right = pg.evaluate("Math.max(...['chatInput','micBtn','sendBtn'].map(i => document.getElementById(i).getBoundingClientRect().right))")
     ctx.close()
     assert right <= vp[0] + 1, right
+
+
+def test_focus_enters_a_panel_that_is_slow_to_appear(env):
+    base, browser = env
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+    pg = ctx.new_page()
+    pg.goto(f"{base}/html/home.html")
+    pg.wait_for_timeout(1800)
+    # hold the panel's controls back for 900ms, as a cold first load on a slow phone does
+    pg.evaluate("""() => { const s = document.createElement('style'); s.textContent = '#arya-sp-panel * { visibility: hidden !important }';
+                   document.head.appendChild(s); setTimeout(() => s.remove(), 900); }""")
+    pg.focus("#sb-arya-btn")
+    pg.keyboard.press("Enter")
+    pg.wait_for_timeout(2500)
+    inside = pg.evaluate("document.querySelector('#arya-sp-panel').contains(document.activeElement)")
+    ctx.close()
+    assert inside
