@@ -168,3 +168,19 @@ def test_offline_navigation_serves_cache_or_friendly_fallback(env):
     page.goto(f"{host_base}/html/never-visited.html", wait_until="domcontentloaded")
     assert "Offline" in page.title(), page.title()                     # friendly fallback, not a browser error page
     ctx.close()
+
+
+def test_first_visit_is_not_reloaded_when_the_worker_takes_control(env):
+    """The first worker claims the page a moment after load; reloading then threw away whatever was being typed."""
+    base, first_ctx, _ = env
+    host_base = base.replace("127.0.0.1", "finos.localhost")
+    ctx = first_ctx.browser.new_context()
+    try:
+        page = ctx.new_page()
+        page.goto(f"{host_base}/html/home.html", wait_until="domcontentloaded")
+        page.evaluate("window.__sameDocument = true")
+        page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
+        page.wait_for_timeout(1500)
+        assert page.evaluate("window.__sameDocument === true")
+    finally:
+        ctx.close()
