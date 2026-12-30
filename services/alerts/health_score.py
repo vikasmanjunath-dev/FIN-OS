@@ -162,10 +162,6 @@ def _tx_kind(t: dict) -> str:
     category = t.get("category")
     cat = category if isinstance(category, str) else ""
     typ = str(t.get("type") or "")
-    cat_text = " ".join(
-        str(t[k]) for k in ("category", "type", "label", "description", "desc", "note")
-        if isinstance(t.get(k), str)
-    ).replace("_", " ").replace("-", " ")
     kind = "expense"
     # "salary" as a type is an extension of the website rule: no website writer produces it, but a row that
     # calls itself salary is income, and the old code accepted it.
@@ -173,8 +169,6 @@ def _tx_kind(t: dict) -> str:
         kind = "income"
     if re.match(r"(save_|invest)", cat, re.I) or _SAVING_RE.search(cat) or typ.startswith("save_"):
         kind = "saving"
-    if kind == "expense" and typ.lower() == "debit" and re.search("salary", cat_text, re.I):
-        kind = "income"
     if kind == "expense" and _INCOME_CAT_RE.search(cat) and typ.lower() != "debit":
         kind = "income"
     return kind
