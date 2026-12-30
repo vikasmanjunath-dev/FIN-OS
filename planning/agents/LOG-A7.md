@@ -19,3 +19,9 @@
 - 2026-12-29 Most-used pages: home, dashboard, SIP, EMI, tax, portfolio checked; 7 calculators ignored saved theme (fixed), home skill claim softened.
 - 2026-12-30 system-leak: light theme showed wedding cost, monthly leak and unpaid balance white on white (fixed, seen on screenshot); calculator chart labels and theme icons; contrast and tax tests rerunning.
 - 2026-12-30 contrast check 2/2 pass, tax consistency 48/48 pass (earlier 34 fails = Chart not loaded); next goals page.
+- 2026-12-30 goals pages checked (390 light/dark, 1280): two cut-off placeholders fixed on life-goals-planner.
+- 2026-12-30 pages 40-31: Arya fallback box shown once per learn page, 'God Mode'/'Master it !' toned down, invisible 'Oil' circle fixed on commoditydetail.
+- 2026-12-30 pages 30-21: NOOB tags -> BASICS, metrics hacker tags removed, filter hover white-on-white and ragged wrap fixed.
+- 2026-12-30 pages 20-11: hacker copy and heading shadows removed, empty circle removed on finance101, knowledge map no longer covers content on .main learn pages.
+- 2026-12-31 pages 10-1: skip link hidden until focus (download), profile email no longer stuck on Loading. Page pass P-40..P-01 done.
+- 2026-12-31 affected tests: web 718 pass / 5 known fails (6 skipped), 4 browser test files 42/42. All in wt-port, uncommitted.
