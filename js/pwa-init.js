@@ -138,17 +138,24 @@ if ('serviceWorker' in navigator && !window._pwaInitDone) {
       });
 
     // On controllerchange: reload the page ONLY when not mid-stream
+    // A reload here must never cost the user anything: not on the first install (nothing is stale
+    // yet), and not once they have typed (the next page load picks up the new version anyway).
+    var hadController = !!navigator.serviceWorker.controller;
+    var userTyped = false;
+    document.addEventListener('input', function () { userTyped = true; }, true);
+    function reloadIfSafe() { if (!userTyped) window.location.reload(); }
     navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController) { hadController = true; return; }
       if (window._aiStreamActive) {
         // Wait for stream to finish, then reload
         var poll = setInterval(function () {
           if (!window._aiStreamActive) {
             clearInterval(poll);
-            setTimeout(function () { window.location.reload(); }, 300);
+            setTimeout(function () { reloadIfSafe(); }, 300);
           }
         }, 500);
       } else {
-        window.location.reload();
+        reloadIfSafe();
       }
     });
   });
