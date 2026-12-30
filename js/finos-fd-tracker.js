@@ -378,21 +378,26 @@
   }
 
   /* A calendar file for one maturity, with alerts 30 and 7 days before. The fixed UID means importing again updates it. */
-  function icsFor(entry, day) {
+  function eventFor(entry, day) {
     const text = (v) => String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/[\r\n]+/g, ' ');
     const name = `${entry.label || entry.bank || String(entry.type || 'FD').toUpperCase()} matures`;
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FIN-OS//FD//EN', 'BEGIN:VEVENT', `UID:fd-${text(entry.id)}@finos`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
+    return ['BEGIN:VEVENT', `UID:fd-${text(entry.id)}@finos`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
       `DTSTART;VALUE=DATE:${day.replace(/-/g, '')}`, `SUMMARY:${text(name)}`,
-      ...[30, 7].flatMap((n) => ['BEGIN:VALARM', `TRIGGER:-P${n}D`, 'ACTION:DISPLAY', `DESCRIPTION:${text(name)} in ${n} days`, 'END:VALARM']), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+      ...[30, 7].flatMap((n) => ['BEGIN:VALARM', `TRIGGER:-P${n}D`, 'ACTION:DISPLAY', `DESCRIPTION:${text(name)} in ${n} days`, 'END:VALARM']), 'END:VEVENT'];
+  }
+  const calendarFile = (events) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FIN-OS//FD//EN', ...events, 'END:VCALENDAR', ''].join('\r\n');
+  const icsFor = (entry, day) => calendarFile(eventFor(entry, day));
+  function saveCalendar(text, name) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar' }));
+    Object.assign(document.createElement('a'), { href: url, download: name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function _ics(id) {
     const entry = load().find((e) => String(e.id).replace(/[^\w.:-]/g, '') === id);
     if (!entry) return;
     const d = new Date(calcEntry(entry).maturityDate), two = (n) => String(n).padStart(2, '0');
     if (!Number.isFinite(d.getTime())) return;
-    const url = URL.createObjectURL(new Blob([icsFor(entry, `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`)], { type: 'text/calendar' }));
-    Object.assign(document.createElement('a'), { href: url, download: 'maturity.ics' }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveCalendar(icsFor(entry, `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`), 'maturity.ics');
   }
 
   function _fdCard(entry, inst) {
@@ -483,7 +488,9 @@
       .sort((a, b) => new Date(a.maturityDate) - new Date(b.maturityDate));
 
     const bars = window.FinosDepositTools ? window.FinosDepositTools.monthBars(upcoming.map(x => ({ date: isoDay(x.maturityDate), value: x.maturityValue }))) : [];
+    const ahead = upcoming.filter(x => isoDay(x.maturityDate) > isoDay(new Date()));
     container.innerHTML = `
+      ${ahead.length > 1 ? `<button type="button" class="fd-ics-all" style="min-height:44px;padding:8px 14px;margin-bottom:14px;border-radius:10px;border:1px solid var(--border-soft,rgba(128,128,128,.4));background:transparent;color:inherit;cursor:pointer;">Add all ${ahead.length} to calendar</button>` : ''}
       ${bars.length ? `<div role="list" aria-label="Money maturing by month" style="margin-bottom:18px;">${bars.map(b => `
         <div role="listitem" style="display:grid;grid-template-columns:minmax(90px,130px) 1fr auto;gap:10px;align-items:center;margin-bottom:6px;font-size:12px;">
           <span>${b.label}</span><span aria-hidden="true" style="height:12px;border-radius:6px;background:#00D4FF;width:${Math.max(2, Math.round(b.share * 100))}%;"></span><b>${INR(b.total)}</b></div>`).join('')}</div>` : ''}
@@ -510,6 +517,8 @@
             </div>`;
         }).join('')
       }`;
+    const all = container.querySelector && container.querySelector('.fd-ics-all');
+    if (all) all.addEventListener('click', () => saveCalendar(calendarFile(ahead.flatMap(x => eventFor(x.entry, isoDay(x.maturityDate)))), 'maturities.ics'));
   }
 
   /* ══════════════════════════════════════════════════════════════════
