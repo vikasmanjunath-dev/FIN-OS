@@ -16,3 +16,7 @@ Restyle the mobile app: navy and lime "Scoreboard" look
 - Time limit on sync requests; retry on fund compare; more Hindi
 - Home button to hide amounts; undo after deleting an entry
 - Budget suggestions use logged income when none is set; profile shows the website's income range
+
+Also: split a bill across categories, undo for transaction, subscription
+and goal deletes, Hindi for most remaining screens, lesson names matched
+to the website, sync test for splits.
