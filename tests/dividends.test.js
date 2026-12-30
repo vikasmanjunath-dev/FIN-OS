@@ -10,3 +10,8 @@ test('dividends: April–March totals with TDS, yield on the latest cost over 12
   assert.deepStrictEqual(s.yields, [{ name: 'ITC', pct: 6 }]);
   assert.strictEqual(D.fyOf('2099-05-01'), '2099-00');
 });
+
+test('dividends CSV: oldest first, quotes doubled, a name that looks like a formula is defused', () => {
+  const rows = D.csv([{ name: '=HYPERLINK("x")', date: '2026-05-02', amount: 10, tds: 1, cost: 0 }, { name: 'ITC', date: '2026-04-01', amount: 5.5, tds: 0, cost: 100 }]).split('\r\n');
+  assert.deepStrictEqual(rows.slice(1), ['"2026-04-01","ITC",5.5,0,100', '"2026-05-02","\'=HYPERLINK(""x"")",10,1,""']);
+});
