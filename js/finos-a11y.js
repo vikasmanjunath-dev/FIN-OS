@@ -182,11 +182,15 @@
       if (now) {
         const a = d.activeElement;
         opener.set(el, a && a !== d.body && !el.contains(a) ? a : null);
-        setTimeout(() => {
+        // a panel built on first open can take longer than one tick: retry, but never pull focus from somewhere the person moved it
+        const into = (left) => {
           if (!isOpen(el) || el.contains(d.activeElement)) return;
+          if (d.activeElement !== d.body && d.activeElement !== opener.get(el)) return;
           const f = Array.from(el.querySelectorAll(FOCUSABLE)).find(shown);
           if (f) f.focus({ preventScroll: true });
-        }, 120);
+          if (!el.contains(d.activeElement) && left) setTimeout(() => into(left - 1), 150);
+        };
+        setTimeout(() => into(20), 120);
       } else {
         const o = opener.get(el); opener.delete(el);
         const a = d.activeElement;
