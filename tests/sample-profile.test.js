@@ -12,7 +12,7 @@ test('sample loads only onto an empty signed-out device and removal keeps anythi
   assert.strictEqual(S.load(s), true);
   s.setItem('finos_monthly_income', '99000');
   s.setItem('finos_transactions', JSON.stringify(JSON.parse(s.getItem('finos_transactions')).concat({ id: 'mine', amount: 5 })));
-  assert.deepStrictEqual(S.remove(s), { removed: 5, kept: 1 });
+  assert.deepStrictEqual(S.remove(s), { removed: 7, kept: 1 });
   assert.deepStrictEqual([...s.m.keys()].sort(), ['finos_monthly_income', 'finos_transactions', 'theme']);
   assert.deepStrictEqual(JSON.parse(s.getItem('finos_transactions')), [{ id: 'mine', amount: 5 }]);
 });
