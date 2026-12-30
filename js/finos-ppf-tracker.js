@@ -166,7 +166,7 @@ window.FinosPPFTracker = (function () {
       const n = window.FinosDepositTools.ppfNudge(new Date(), rate);
       if (n) nudge = `<div role="note" style="margin-bottom:16px;padding:12px 16px;border-radius:12px;border:1px solid rgba(34,211,166,.45);font-size:13px;line-height:1.8;">
         Depositing into PPF? Do it by <b>${n.by}</b> so the money earns that month's interest. On ${INR(n.amount)} one month is about <b>${INR(n.monthInterest)}</b> at
-        <input type="number" aria-label="PPF interest rate, percent a year" min="0" max="20" step="0.05" value="${rate}" onchange="FinosPPFTracker._setRate(this.value)" style="width:76px;min-height:44px;margin:0 4px;padding:4px 8px;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;">% a year.</div>`;
+        <input type="number" aria-label="PPF interest rate, percent a year" min="0" max="20" step="0.05" value="${rate}" onchange="FinosPPFTracker._setRate(this.value)" style="width:76px;min-height:44px;margin:0 4px;padding:4px 8px;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;">% a year.${(() => { try { const c = window.FinosDepositTools.changedOn(localStorage.getItem('finos_ppf_rate_at')); return c ? `<div style="opacity:.75;font-size:12px;">${c}</div>` : ''; } catch { return ''; } })()}</div>`;
     }
 
     const acctCards = accounts.map(a => {
@@ -451,7 +451,7 @@ ${rows}` : '<div style="color:rgba(255,255,255,0.58);font-size:13px;padding:16px
 
   /* Public */
   function _setRate(value) {
-    try { localStorage.setItem('finos_ppf_rate', String(value).trim()); } catch { /* storage full: pwa-init warns */ }
+    try { localStorage.setItem('finos_ppf_rate', String(value).trim()); if (window.FinosDepositTools) localStorage.setItem('finos_ppf_rate_at', window.FinosDepositTools.today()); } catch { /* storage full: pwa-init warns */ }
     renderOverview(document.getElementById('ppf-panel-overview'));
   }
 
