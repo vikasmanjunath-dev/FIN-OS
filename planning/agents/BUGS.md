@@ -36,3 +36,5 @@
 | A3-032 | 5 | TradeBook deleted tags, rules, snapshots and templates on one tap, no undo | ask first | FIXED |
 | A3-033 | 5 | TradeBook: an undated trade crashed dashboard/journal/monthly charts; any JSON was accepted as a backup | skip undated rows; require a trades list | FIXED |
 | A3-034 | 9 | App reloaded itself on first visit and mid-typing on update | reload only if untouched | VERIFIED |
+| A3-035 | 8 | TradeBook: one trade with no date or symbol blanked dashboard, journal, analytics and hub screens | rows repaired on read; weekly card skips undated | VERIFIED |
+| A3-036 | 6 | 37 date keys came from UTC: yesterday's date before 05:30 IST, week and month edges a day off | local `sv-SE` date; guard test | VERIFIED |
