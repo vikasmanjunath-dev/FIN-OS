@@ -92,6 +92,9 @@ def static_server():
     handler = functools.partial(Quiet, directory=str(ROOT))
     socketserver.ThreadingTCPServer.allow_reuse_address = True
     socketserver.ThreadingTCPServer.request_queue_size = 128  # the default of 5 drops requests on script-heavy pages
+    # A file kept only in iCloud can block its request for minutes. Closing must not wait for that thread.
+    socketserver.ThreadingTCPServer.daemon_threads = True
+    socketserver.ThreadingTCPServer.block_on_close = False
     with socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler) as srv:
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         yield f"http://127.0.0.1:{srv.server_address[1]}"
