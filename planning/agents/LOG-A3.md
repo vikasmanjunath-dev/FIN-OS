@@ -21,3 +21,6 @@
 - A3 task 33: A3-031 fixed; calendar, FD and SIP month steps already safe. commit: "fix: debt payoff month at month end"
 - A3 task 32: A3-032 fixed. commit: "fix: confirm before TradeBook deletes"
 - A3 tasks 29,30,34,38: 29/34 clean; A3-033, A3-034 fixed (6 SW tests pass). commit: "fix: no surprise reload; survive bad TradeBook rows and files"
+- A3 task 35: document-ai, gateway, stock-engine, chatbot take bad requests with no 500 (offline copy). alerts, arya-ai, rag-engine NOT verified: packages not installed here.
+- A3 task 36: 10 busiest pages have no inline-onclick control a keyboard cannot reach.
+- A3 tasks 39: A3-035, A3-036 fixed (682 JS pass, TradeBook 66 clicks clean). commit: "fix: TradeBook survives incomplete trades; dates use the local calendar day"
