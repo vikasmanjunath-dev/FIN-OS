@@ -14,3 +14,8 @@
 18 group tests | tests live in the same groups as their code (G4 with tests/, G1 with mobile/__tests__)
 24 UTC-date failure | now js/finos-money-score.js (not mine: left for its owner; money core area)
 correction | js/404.js is used by 404.html
+14 repeat 2026-12-29 | 25 pending files; related tests 97/1: tests/lending.test.js:39 ReferenceError L is not defined (lending is A2's: hold that group)
+lending test rerun 2026-12-29 | 6/0, fixed; lending hold lifted
+14 repeat (last-10%) | commit plan rewritten as 'Current plan' in COMMIT-PREP.md
+new sync-keys test | 1/0; plan counts web 134, wireframes 252, docs 21, tests 16, mobile 15, services 4
+14 repeat 2026-12-30 | 459 pending (17 newly changed: web money core, mobile budget/sync, health score); related node tests: ℹ fail 1 ℹ pass 75 ✖ failing tests: ✖ pages never tell the visitor to start a server (53522.3735ms) 
