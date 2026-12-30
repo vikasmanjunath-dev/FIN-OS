@@ -827,7 +827,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
           <article class="desi-card">
             <span class="icon" role="img" aria-label="Cricket bat">🏏</span>
             <div>
-              <h2>Gully Cricket Protocol</h2>
+              <h2>Gully Cricket guide</h2>
               <p>In investing, "Wicket Bachao" is priority #1. Don't hit a six on a yorker; stay on the pitch to win.</p>
             </div>
           </article>
@@ -968,6 +968,10 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
 
   const $ = (id) => document.getElementById(id);
 
+  // An unreachable service reports only "Failed to fetch", which tells a person nothing.
+  const UNREACHABLE = 'Can’t reach the sign-in service. Check your connection, or try again later.';
+  const authMessage = (error) => error.name === 'AuthRetryableFetchError' || /failed to fetch|load failed|networkerror/i.test(error.message) ? UNREACHABLE : error.message;
+
   function showFeedback(message, type = 'error') {
     const el = $('auth-feedback');
     if (!el) return;
@@ -1083,9 +1087,10 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
             'https://oeapcyucnduhwpgxfknb.supabase.co',
             'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9lYXBjeXVjbmR1aHdwZ3hma25iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgyNjE1NjgsImV4cCI6MjA4MzgzNzU2OH0.kyuz385hM4X3j8CMBFfI83ZerorvlXrUDOipAHKDC7Q'
           );
-          await sb.auth.resetPasswordForEmail(email, {
+          const { error } = await sb.auth.resetPasswordForEmail(email, {
             redirectTo: window.location.origin + '/html/profile.html'
           });
+          if (error) { showFeedback(authMessage(error) === UNREACHABLE ? UNREACHABLE : 'Could not send reset email. Please try again.'); return; }
           showFeedback('Password reset link sent — check your inbox (and spam folder).', 'success');
         } catch (err) {
           showFeedback('Could not send reset email. Please try again.');
@@ -1117,7 +1122,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
         if (error) {
           showFeedback(error.message === 'Invalid login credentials'
             ? 'Incorrect email or password. Please try again.'
-            : error.message);
+            : authMessage(error));
           setButtonState(btn, false, '', 'Sign In');
           $("loginPass").focus();
         } else {
@@ -1154,7 +1159,7 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
         });
 
         if (error) {
-          showFeedback(error.message);
+          showFeedback(authMessage(error));
           setButtonState(btn, false, '', 'Create Account');
         } else {
           // Show inline success instead of alert()
@@ -1177,6 +1182,8 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1) rotate(0); 
     // Google OAuth
     async function handleGoogle() {
       hideFeedback();
+      // OAuth leaves the page, so check the service answers before sending anyone to a browser error page.
+      try { await fetch(`${supabaseUrl}/auth/v1/health`, { mode: 'no-cors' }); } catch (_) { showFeedback(UNREACHABLE); return; }
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo: buildAppUrl('dashboard.html') }
