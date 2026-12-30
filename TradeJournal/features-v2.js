@@ -55,9 +55,9 @@ function getQuestState() {
 function saveQuestState(s) { localStorage.setItem('tb_quests', JSON.stringify(s)); }
 
 function generateQuests() {
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('sv-SE');
   const weekStart = new Date(); weekStart.setDate(weekStart.getDate() - weekStart.getDay() + 1);
-  const weekStr = weekStart.toISOString().split('T')[0];
+  const weekStr = weekStart.toLocaleDateString('sv-SE');
   const monthStr = today.slice(0, 7);
   const trades = T();
   const todayTrades = trades.filter(t => t.date === today);
@@ -101,7 +101,7 @@ function getDisciplineDays() {
 }
 
 function getDailyJournalDone() {
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('sv-SE');
   try {
     const entries = JSON.parse(localStorage.getItem('tb_journal_prompts') || '{}');
     return !!(entries[today] && entries[today].trim().length > 0);
@@ -129,8 +129,8 @@ function renderQuests() {
     const done = q.current >= q.target;
     const pct = Math.min(100, (q.current / q.target) * 100);
     const questState = getQuestState();
-    const period = q.type === 'daily' ? new Date().toISOString().split('T')[0] :
-                   q.type === 'weekly' ? getWeekKey() : new Date().toISOString().slice(0, 7);
+    const period = q.type === 'daily' ? new Date().toLocaleDateString('sv-SE') :
+                   q.type === 'weekly' ? getWeekKey() : new Date().toLocaleDateString('sv-SE').slice(0, 7);
     const claimKey = `${q.id}_${period}`;
     const claimed = questState[claimKey];
 
@@ -156,7 +156,7 @@ function renderQuests() {
 
 function getWeekKey() {
   const d = new Date(); d.setDate(d.getDate() - d.getDay() + 1);
-  return d.toISOString().split('T')[0];
+  return d.toLocaleDateString('sv-SE');
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -240,12 +240,12 @@ function getStreakData() {
   Object.keys(journalEntries).forEach(d => { if (journalEntries[d] && journalEntries[d].trim()) activeDays.add(d); });
 
   const sorted = [...activeDays].sort().reverse();
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('sv-SE');
   let current = 0, best = 0, tempStreak = 0;
   const d = new Date();
 
   for (let i = 0; i < 365; i++) {
-    const ds = d.toISOString().split('T')[0];
+    const ds = d.toLocaleDateString('sv-SE');
     if (activeDays.has(ds)) {
       tempStreak++;
       if (i === 0 || tempStreak === current + 1) current = tempStreak;
@@ -262,7 +262,7 @@ function getStreakData() {
   const d2 = new Date();
   d2.setDate(d2.getDate() - 6);
   for (let i = 0; i < 7; i++) {
-    const ds = d2.toISOString().split('T')[0];
+    const ds = d2.toLocaleDateString('sv-SE');
     last7.push({ date: ds, active: activeDays.has(ds), isToday: ds === today, label: ['S','M','T','W','T','F','S'][d2.getDay()] });
     d2.setDate(d2.getDate() + 1);
   }
@@ -321,7 +321,7 @@ window._useStreakFreeze = function() {
   if (freezes <= 0) { showToast('No streak freezes left!', 'error'); return; }
   freezes--;
   localStorage.setItem('tb_streak_freezes', freezes);
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('sv-SE');
   const entries = (() => { try { return JSON.parse(localStorage.getItem('tb_journal_prompts') || '{}'); } catch { return {}; } })();
   if (!entries[today]) entries[today] = '[streak freeze used]';
   localStorage.setItem('tb_journal_prompts', JSON.stringify(entries));
@@ -997,7 +997,7 @@ function getTodayPrompt() {
 function renderJournalPrompt() {
   const container = G('journal-prompt-container');
   if (!container) return;
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('sv-SE');
   const prompt = getTodayPrompt();
   const entries = (() => { try { return JSON.parse(localStorage.getItem('tb_journal_prompts') || '{}'); } catch { return {}; } })();
   const saved = entries[today] || '';
@@ -1029,7 +1029,7 @@ window._shufflePrompt = function() {
 window._saveJournalEntry = function() {
   const input = G('journal-prompt-input');
   if (!input || !input.value.trim()) { showToast('Write something first', 'warn'); return; }
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('sv-SE');
   const entries = (() => { try { return JSON.parse(localStorage.getItem('tb_journal_prompts') || '{}'); } catch { return {}; } })();
   entries[today] = input.value.trim();
   localStorage.setItem('tb_journal_prompts', JSON.stringify(entries));
