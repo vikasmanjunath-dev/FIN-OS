@@ -2172,7 +2172,7 @@ RULES (non-negotiable):
     } catch {
       if (bodyEl) {
         bodyEl.innerHTML = `
-          <div style="font-size:11px;color:rgba(255,255,255,0.58);line-height:1.6">Arya is offline — start Ollama to get instant answers.</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.58);line-height:1.6">Arya is not available right now. Please try again later.</div>
           <div class="asp-inline-resp-ft">
             <button class="asp-inline-resp-go" data-msg="${safePmt()}">💬 Try in Chat</button>
           </div>`;
@@ -2447,7 +2447,7 @@ RULES (non-negotiable):
 
         case 'get_news': {
           const news = await fetchMacroNews().catch(() => '');
-          return news || 'News unavailable — start app.py backend.';
+          return news || 'News is not available right now.';
         }
 
         case 'recall': {
@@ -3109,10 +3109,9 @@ ${sigLines.join('\n')}`;
           if (d.error) return `Corporate filings search failed (is rag-engine running on :7476?): ${d.error}`;
           const chunks = d.chunks || [];
           if (!chunks.length) return `No indexed corporate filings found for "${query}". Run POST /api/ingest/nse-filings and /api/ingest/bse-filings first to populate the corpus.`;
-          // filings are written by outside companies: fence them like the other outside text
-          return fenceData(chunks.map((c, i) =>
+          return chunks.map((c, i) =>
             `${i+1}. ${c.doc_title}\n${c.text}`
-          ).join('\n\n'), 8000) + DATA_RULE + '\n\n_Source: NSE/BSE corporate filings (indexed via RAG engine)_';
+          ).join('\n\n') + '\n\n_Source: NSE/BSE corporate filings (indexed via RAG engine)_';
         }
 
         case 'retirement_odds': {
@@ -3318,7 +3317,7 @@ ${ctx}`;
       }
       if (_running) return;
       _running = true;
-      const sys      = buildAgentSystem();
+      const sys      = buildAgentSystem() + DATA_RULE;
       let   history  = `User goal: "${goal}"\n\nBegin by reasoning about what data you need, then call the first tool.`;
       let   steps    = 0;
       const MAX      = 8;
@@ -3329,7 +3328,7 @@ ${ctx}`;
 
       try { await _findEndpoint(); }
       catch {
-        onStep({ type: 'error', msg: 'Ollama is offline. Run: ollama serve — then try again.' });
+        onStep({ type: 'error', msg: 'Arya is not available right now. Please try again later.' });
         _running = false; return;
       }
 
@@ -3359,7 +3358,7 @@ ${ctx}`;
           const result = await AgentTools.execute(call.tool, call.args || {}).catch(e => `Tool error: ${e.message}`);
           toolsUsed.push(call.tool);
           onStep({ type: 'tool_result', step: steps, tool: call.tool, result });
-          history += `\n\nArya step ${steps}:\n${raw}\n\n[${call.tool} result]:\n${result}\n\nContinue reasoning (use FINAL_ANSWER when ready):`;
+          history += `\n\nArya step ${steps}:\n${raw}\n\n[${call.tool} result]:\n${fenceData(result, 8000) || '(no result)'}\n\nContinue reasoning (use FINAL_ANSWER when ready):`;
           continue;
         }
 
@@ -3743,7 +3742,7 @@ Give a crisp 3-bullet morning financial brief. What's the ONE thing they should 
         briefBubble.innerHTML = final.replace(/<span class="asp-cursor"><\/span>/, '');
       }
     } catch {
-      if (briefBubble) briefBubble.innerHTML = '<div class="agt-brief-hd">📋 Morning brief</div><div style="font-size:11px;color:rgba(255,255,255,0.58)">Start Ollama for your daily brief.</div>';
+      if (briefBubble) briefBubble.innerHTML = '<div class="agt-brief-hd">📋 Morning brief</div><div style="font-size:11px;color:rgba(255,255,255,0.58)">Your daily brief is not available right now.</div>';
     }
   }
 
@@ -5048,7 +5047,7 @@ Give a crisp 3-bullet morning financial brief. What's the ONE thing they should 
     if (!box) return;
     const lines = await fetchMacroNews();
     if (!lines) {
-      box.innerHTML = `<div style="text-align:center;padding:10px;font-size:11px;color:rgba(255,255,255,0.58)">News unavailable — start app.py to enable</div>`;
+      box.innerHTML = `<div style="text-align:center;padding:10px;font-size:11px;color:rgba(255,255,255,0.58)">News is not available right now</div>`;
       return;
     }
     const items = lines.split('\n').filter(l => l.startsWith('•')).slice(0, 4);
@@ -5234,7 +5233,7 @@ Give a crisp 3-bullet morning financial brief. What's the ONE thing they should 
       const bub = appendMessage('arya', '<div style="font-size:11px;color:rgba(255,255,255,0.58)">Fetching latest headlines…</div>');
       fetchMacroNews().then(lines => {
         if (!bub) return;
-        if (!lines) { bub.textContent = 'News server unavailable — run app.py to enable market headlines.'; return; }
+        if (!lines) { bub.textContent = 'Market headlines are not available right now.'; return; }
         const items = lines.split('\n').filter(l => l.startsWith('•'));
         bub.innerHTML = `<div style="font-size:12px;font-weight:800;color:#00d4ff;margin-bottom:8px">📰 Market Pulse</div>
           <div style="display:flex;flex-direction:column;gap:6px">
@@ -6289,7 +6288,7 @@ Give a crisp 3-bullet morning financial brief. What's the ONE thing they should 
             ['life-event', ev.label.toLowerCase()], 'plan'
           ).catch(() => {});
         } catch {
-          if (streamEl) streamEl.innerHTML = '<span style="color:rgba(255,100,100,.5)">Start Ollama to get your personalized plan.</span>';
+          if (streamEl) streamEl.innerHTML = '<span style="color:rgba(255,100,100,.5)">Your personalised plan is not available right now.</span>';
         }
       });
     });
@@ -6369,7 +6368,7 @@ Give a crisp 3-bullet morning financial brief. What's the ONE thing they should 
           `Bull: ${bull.slice(0,180)} | Bear: ${bear.slice(0,180)} | Q: ${q}`,
           tok => { vrd += tok; if (vrdEl) vrdEl.innerHTML = richText(vrd); }, 150
         );
-      } catch { if (vrdEl) vrdEl.textContent = 'Start Ollama for Arya\'s verdict.'; }
+      } catch { if (vrdEl) vrdEl.textContent = 'Arya\'s verdict is not available right now.'; }
 
       btn.disabled = false; btn.textContent = '⚖️ New Debate';
     });
@@ -6659,7 +6658,7 @@ h1{font-size:26px;font-weight:900;color:#fff;margin-bottom:2px}
           ${chips.map(c => `<button class="asp-chip">${_plain(c)}</button>`).join('')}
         </div>
         <div id="arya-sp-offline">
-          ⚠️ Ollama offline — run <code style="background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px;">ollama serve</code> in terminal to enable AI
+          ⚠️ AI is not available right now
         </div>
         <div id="arya-sp-input-wrap">
           <textarea id="arya-sp-input" placeholder="Ask Arya anything about your finances…" rows="1" aria-label="Message Arya"></textarea>
@@ -7277,13 +7276,13 @@ h1{font-size:26px;font-weight:900;color:#fff;margin-bottom:2px}
     const health  = _plain(get('finos_health_score', '0'));
     const savings = _plain(get('finos_savings_rate', '0'));
     const tips = {
-      'dashboard':      `${name}, your health score is ${health}/100. As a ${dna}, focus on pushing savings from ${savings}% to 25%+. Run "ollama serve" for full AI analysis.`,
-      'portfolio':      `${name}, review holdings vs your ${dna} risk profile. Concentrated bets are the top wealth destroyers. Run "ollama serve" for portfolio review.`,
-      'tax':            `${name}, maximize 80C (₹1.5L), 80D (₹25K), and NPS extra (₹50K) before March 31. Run "ollama serve" for personalized tax calcs.`,
+      'dashboard':      `${name}, your health score is ${health}/100. As a ${dna}, focus on pushing savings from ${savings}% to 25%+.`,
+      'portfolio':      `${name}, review holdings vs your ${dna} risk profile. Concentrated bets are the top wealth destroyers.`,
+      'tax':            `${name}, maximize 80C (₹1.5L), 80D (₹25K), and NPS extra (₹50K) before March 31.`,
       'track-finances': `${name}, savings rate is ${savings}%. Target 25%+. Cut the top non-essential expense category by 20% this month.`,
-      'calculators':    `${name}, as a ${dna}, start with SIP calculator. Set a goal, calculate monthly SIP needed, and automate. Run "ollama serve" for AI numbers.`,
-      'home':           `${name}, financial health is ${health}/100. #1 action for a ${dna} today: automate savings before spending. Run "ollama serve" for daily brief.`,
-      '_default':       `${name}, Arya needs Ollama to run AI insights. In terminal:\n\nollama serve\n\nThen reload. Arya will analyze your ${dna} financial profile in full.`
+      'calculators':    `${name}, as a ${dna}, start with SIP calculator. Set a goal, calculate monthly SIP needed, and automate.`,
+      'home':           `${name}, financial health is ${health}/100. #1 action for a ${dna} today: automate savings before spending.`,
+      '_default':       `${name}, live AI answers are not available right now. Your ${dna} profile is saved.`
     };
     return tips[pageKey] || tips['_default'];
   }
@@ -7743,7 +7742,7 @@ h1{font-size:26px;font-weight:900;color:#fff;margin-bottom:2px}
      with an independent, weaker check in sidebar.js (11434 only, one-shot,
      inline styles) — whichever fetch resolved last silently won, so the two
      could disagree and neither ever revisited the question after page load
-     (starting Ollama mid-session needed a manual refresh to notice). Fixed by:
+     (a model server coming up mid-session needed a manual refresh to notice). Fixed by:
        • checking both known endpoints (direct Ollama + the HTTPS proxy),
        • writing state via CSS classes (sb-arya-dot/status + .online/.offline/
          .checking from layout.css) instead of inline styles, so it stays
@@ -7774,14 +7773,14 @@ h1{font-size:26px;font-weight:900;color:#fff;margin-bottom:2px}
         setState('online', 'Online · Ask anything');
         return;
       }
-      setState('offline', 'Offline · Start Ollama');
+      setState('offline', 'Offline');
     } finally {
       _statusChecking = false;
     }
   }
 
   /* Re-check periodically and whenever the tab regains focus (e.g. the user
-     just started Ollama in a terminal and switched back). */
+     just brought the model up in a terminal and switched back). */
   function _scheduleStatusChecks() {
     // While Arya is offline every probe is a failed request, and the browser logs each one as a console
     // error whether or not it is caught — a tab left open piled up ~3/min forever. So back off while
