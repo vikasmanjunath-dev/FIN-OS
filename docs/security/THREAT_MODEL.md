@@ -47,6 +47,22 @@ No Python dependency advisory scan was run. nginx and Docker builds were not run
 
 As of 2026-12-27, `tests/test_deploy_surface.py` (the allowlist guard) and `supabase/other_tables_rls.sql` exist only in the working tree; neither is committed.
 
+## Routes without a sign-in check (static scan, 2026-12-29)
+
+A name-based read of the route code, not a live test. It matters wherever a service is reachable by others.
+
+| Service | What is open | Note |
+| --- | --- | --- |
+| rag-engine | 8 `/api/ingest/*` routes and `/api/feedback` | The only guard rejects foreign browser origins; a request with no `Origin` header passes. `docker-compose.yml` and `0.0.0.0` binding would expose it on the network |
+| arya-ai | `/api/chat`, `/api/tool`, `/api/tts`, most reads | Dockerfile binds `0.0.0.0`; `/api/cache/clear` needs the admin token |
+| document-ai | `/parse/cas`, `/parse/document` | Accepts uploaded statements |
+| stock-engine | `/screen/natural` | |
+| Portfolio Analyser | `/arya`, `/arya/stream`, `/ai-analysis` | Binds `127.0.0.1` when run directly |
+
+With `docker-compose.yml` only the API gateway (port 8000) and the frontend (3000) are published, on all interfaces (Ollama is bound to 127.0.0.1). The gateway rate-limits the model routes but the config read shows no sign-in check, so `/api/rag/` (including ingest), `/api/arya/` and `/api/docs/` are open to anyone who can reach port 8000. It does block `/api/arya/api/cache/clear`.
+
+Before any of these is hosted, put a key or sign-in check on the ingest, upload and model routes and add rate limits.
+
 ## Document control
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
