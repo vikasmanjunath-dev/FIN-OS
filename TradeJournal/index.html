@@ -2270,6 +2270,8 @@ input::-webkit-calendar-picker-indicator { opacity:.4; cursor:pointer; }
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<!-- If the chart library cannot load, the pages still work and say why the charts are missing. -->
+<script>if(!window.Chart){window.Chart=class{constructor(c){var p=c&&(c.canvas||c).parentNode;if(p&&!p.querySelector('.no-chart'))p.insertAdjacentHTML('beforeend','<p class="no-chart" role="status">The chart could not load. Check your connection and reload.</p>');this.data={labels:[],datasets:[]};this.options={}}destroy(){}update(){}resize(){}static register(){}};window.Chart.defaults={font:{},plugins:{legend:{},tooltip:{}},scale:{},scales:{}};}</script>
 <script src="inert-store.js"></script>
 <script src="sync.js"></script>
 <script src="dynamic.js"></script>
