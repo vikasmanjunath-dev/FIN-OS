@@ -1,3 +1,4 @@
+import { translate } from '@/lib/i18n';
 import React, { useMemo, useState } from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { TouchableOpacity } from '@/components/ui/Tap';
@@ -42,7 +43,7 @@ export default function CalculatorsHub() {
       )}
       {groups.map(g => (
         <View key={g.id}>
-          <SectionLabel>{`${g.icon}  ${g.label.toUpperCase()}`}</SectionLabel>
+          <SectionLabel>{`${g.icon}  ${translate(g.label).toUpperCase()}`}</SectionLabel>
           <Card>
             {g.items.map(c => (
               <TouchableOpacity key={c.id} style={s.row} accessibilityRole="button" accessibilityLabel={`${c.title}: ${c.blurb}`} onPress={() => router.push(`/tools/calc/${c.id}` as any)}>
