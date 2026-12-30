@@ -291,3 +291,12 @@ test('conflicts keep the displaced value in a short log', async () => {
   assert.equal(log.at(-1).key, 'finos_monthly_income');
   assert.equal(log.at(-1).lost, '70000');
 });
+
+test('a split made on one side survives the merge, and a delete that was undone changes nothing', () => {
+  const bill = { id: 'a', date: '2026-09-01', amount: 900, type: 'expense', category: 'Food & Dining' };
+  const other = { id: 'b', date: '2026-09-02', amount: 100, type: 'expense', category: 'Other' };
+  const split = { ...bill, splits: [{ category: 'Food & Dining', amount: 600 }, { category: 'Groceries', amount: 300 }] };
+  const j = (v: unknown) => JSON.stringify(v);
+  assert.deepEqual(JSON.parse(mobile.mergeArrays(j([bill, other]), j([split, other]), j([bill, other]))!), [split, other]);
+  assert.deepEqual(JSON.parse(mobile.mergeArrays(j([bill, other]), j([other, bill]), j([bill, other]))!).map((x: any) => x.id).sort(), ['a', 'b']);
+});
