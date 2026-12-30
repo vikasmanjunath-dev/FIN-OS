@@ -4,3 +4,4 @@
 .arya_daily_brief.json
 *.pid
 *.log
+.web/
