@@ -118,6 +118,11 @@
   }
 
   /* ── lakh / crore in words under money boxes. Hidden from screen readers: they already read the number. ── */
+  const tr = (key, params) => {
+    const i = window.FinosI18n;
+    const raw = i && i.lang && i.lang() !== 'en' && i.t ? i.t(key, key) : key;
+    return raw.replace(/\{(\w+)\}/g, (_, k) => params[k]);
+  };
   const inWords = (n) => (n >= 1e7 ? `${+(n / 1e7).toFixed(2)} crore` : n >= 1e5 ? `${+(n / 1e5).toFixed(2)} lakh` : n >= 1e3 ? `${+(n / 1e3).toFixed(2)} thousand` : '');
   function words() {
     [...document.querySelectorAll('input[type="number"][id]')].forEach((el) => {
@@ -146,7 +151,7 @@
       const p = typed('monthlyNum'), rate = typed('rateNum') / 100, years = Math.min(60, Math.floor(typed('timeNum')));
       if (!(p > 0 && years >= 1 && rate >= 0) || !window.FinosMC) { line.textContent = ''; return; }
       const end = window.FinosMC.simulate({ startAge: 0, retireAge: years, endAge: years, assets: [{ name: 'fund', value: 1, mean: rate, vol: 0.15 }], monthlyContribution: p, inflation: 0, inflationVol: 0, runs: 2000, seed: 42 }).bands.pop();
-      line.textContent = `If returns swing from year to year (15% assumed), after ${years} years: 1 in 10 outcomes is below ${short(end.p10)}, the middle one is ${short(end.p50)}, 1 in 10 is above ${short(end.p90)}. A range for thinking with, not a promise.`;
+      line.textContent = tr('If returns swing from year to year (15% assumed), after {years} years: 1 in 10 outcomes is below {low}, the middle one is {mid}, 1 in 10 is above {high}. A range for thinking with, not a promise.', { years, low: short(end.p10), mid: short(end.p50), high: short(end.p90) });
     };
     const load = document.createElement('script');
     load.src = '../../js/finos-montecarlo.js';
@@ -164,7 +169,7 @@
     const [on, rate] = wrap.querySelectorAll('input'), out = wrap.querySelector('p');
     const paint = () => {
       const rows = on.checked && SCHEDULES['sip.html'](), i = Number(rate.value) / 100, years = typed('timeNum');
-      out.textContent = rows && i >= 0 ? `${short(rows[rows.length - 1][2])} then buys what ${short(rows[rows.length - 1][2] / Math.pow(1 + i, years))} buys today.` : '';
+      out.textContent = rows && i >= 0 ? tr('{amount} then buys what {today} buys today.', { amount: short(rows[rows.length - 1][2]), today: short(rows[rows.length - 1][2] / Math.pow(1 + i, years)) }) : '';
     };
     let wait;
     document.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(paint, 100); });
