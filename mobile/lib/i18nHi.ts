@@ -3530,4 +3530,5 @@ export const HI: Table = {
   'Years to retirement': 'रिटायरमेंट तक साल',
   'Lost wealth (future value)': 'गँवाई संपत्ति (भविष्य मूल्य)',
   'Cost Multiplies {n}': 'लागत {n} गुना',
+  '{n} quick calculators, the same formulas as the FIN·OS website. Change a number and the answer updates.': '{n} झटपट कैलकुलेटर, FIN·OS वेबसाइट वाले ही सूत्र। कोई संख्या बदलें, जवाब बदल जाता है।',
 };
