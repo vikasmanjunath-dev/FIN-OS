@@ -4,20 +4,20 @@
  */
 (function () {
   const CURRICULUM = [
-    { file: 'learn-equity.html',       title: 'Equity Protocol',       icon: '📈' },
+    { file: 'learn-equity.html',       title: 'Equity guide',       icon: '📈' },
     { file: 'learn-mf.html',           title: 'Mutual Funds',          icon: '🏦' },
     { file: 'learn-debt.html',         title: 'Debt Instruments',      icon: '📋' },
-    { file: 'learn-etf.html',          title: 'ETF Protocol',          icon: '📦' },
+    { file: 'learn-etf.html',          title: 'ETF guide',          icon: '📦' },
     { file: 'learn-technical.html',    title: 'Technical Analysis',    icon: '📊' },
     { file: 'learn-fundamental.html',  title: 'Fundamental Analysis',  icon: '🔬' },
     { file: 'learn-analysis.html',     title: 'Market Analysis',       icon: '🧠' },
     { file: 'learn-metrics.html',      title: 'Market Metrics',        icon: '📐' },
     { file: 'learn-indicators.html',   title: 'Market Indicators',     icon: '📡' },
     { file: 'learn-money-market.html', title: 'Money Market',          icon: '💵' },
-    { file: 'learn-commodity.html',    title: 'Commodity Protocol',    icon: '🛢️' },
-    { file: 'learn-fno.html',          title: 'F&O Protocol',          icon: '⚡' },
-    { file: 'learn-forex.html',        title: 'Forex Protocol',        icon: '💱' },
-    { file: 'learn-crypto.html',       title: 'Crypto Protocol',       icon: '🔗' },
+    { file: 'learn-commodity.html',    title: 'Commodity guide',    icon: '🛢️' },
+    { file: 'learn-fno.html',          title: 'F&O guide',          icon: '⚡' },
+    { file: 'learn-forex.html',        title: 'Forex guide',        icon: '💱' },
+    { file: 'learn-crypto.html',       title: 'Crypto guide',       icon: '🔗' },
   ];
 
   const page = location.pathname.split('/').pop();
