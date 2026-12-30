@@ -239,6 +239,7 @@ function initChart() {
 let displayedCandles = [];
 
 function startReplay() {
+    if (!candleSeries) return;   // the chart library did not load; the chart area already says so
     STATE.playing = true;
     document.getElementById('playIcon').className = 'fa-solid fa-pause';
     document.getElementById('playLabel').textContent = 'PAUSE';
