@@ -37,6 +37,8 @@
   li span { flex: 1 1 100%; overflow-wrap: anywhere; }
   .done span { text-decoration: line-through; color: var(--text-secondary); }
   li.low { border: 2px solid var(--accent-secondary, #4F7CFF); }
+  #n-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+  #n-list li > span { flex: 1 0 100%; }
   li b { white-space: nowrap; }
 </style>
 </head>
@@ -85,6 +87,7 @@
     .map(function (p) { return { label: p[1], amount: Number(get(p[0])) }; }).filter(function (e) { return e.amount > 0; });
   $('n-emi').hidden = $('n-emi-label').hidden = !emis.length;
   var shown = [];
+  var PAGES = { subscription: 'subscription-tracker.html', policy: 'insurance-hub.html', lending: 'lent.html', deposit: 'fd-tracker.html' };
   $('n-ics').addEventListener('click', function () {
     var a = document.createElement('a'), url = URL.createObjectURL(new Blob([C.toICS(shown)], { type: 'text/calendar' }));
     a.href = url; a.download = 'finos-next-30-days.ics'; document.body.appendChild(a); a.click(); a.remove();
@@ -106,7 +109,9 @@
     if (pay && !(input.income > 0)) line(sum, 'p', 'Add your monthly income in your profile to count salary.');
     t.rows.forEach(function (r, i) {
       var li = document.createElement('li'); li.className = 'card' + (i === t.lowAt ? ' low' : '');
-      line(li, 'span', r.date + ' · ' + r.label);
+      var name = line(li, 'span', r.date + ' · '), page = PAGES[r.source];
+      if (page) { var link = line(name, 'a', r.label); link.href = page; link.style.cssText = 'display:inline-block;padding:12px 0;color:inherit;'; }
+      else name.appendChild(document.createTextNode(r.label));
       line(li, 'b', (r.amount > 0 ? '+' : '') + money(r.amount));
       line(li, 'b', tr(bal === null ? 'change {amount}' : 'balance {amount}', { amount: money(r.balance) }));
       list.appendChild(li);
