@@ -10,3 +10,14 @@
 - A3 task 7-9: 90/91 calculators clean for zero/empty/negative/huge/decimal/comma; home loan freeze fixed (A3-026). commit: "fix: home loan page no longer freezes on huge tenure"
 - A3 task 7-9 done: all 91 calculators clean for zero/empty/negative/huge/decimal/comma.
 - A3 task 17: slow 4G, 375px, 2x CPU. First paint / load / transfer: index 1.6/1.9s 152KB, login 2.0/2.5s 241KB, home 2.9/6.2s 857KB, dashboard 3.1/8.2s 1200KB, sip 3.2/4.0s 517KB. No errors. Dashboard weight ties to A3-018.
+- A3 task 19 done (A3-003). commit: "security: voice launcher serves only its page"
+- A3 tasks 21-23: clean (URL->HTML, postMessage origin, open redirect).
+- A3 tasks 24-26: no secrets in 1006 shipped files (3 offloaded, unread); no dead local href/src; no duplicate static ids.
+- A3 task 27: 26 reads of saved JSON have no guard on click paths (TradeBook mostly). Only corrupt storage triggers them; left as is, a silent fallback would let the next save overwrite the damaged record.
+- A3 task 28: BLOCKED. Overage is in committed main. Question: lazy-load arya-ai.js on calculator pages? Default: yes, after A2 agrees.
+- A3 task 18: full suite run file by file: Node 662/662; Python 84 files, all pass except docs_check (A3-017, A1) after reruns (load timeouts; offline SW test confirmed as A3-027). Stale test shim: browser build 1228 is now installed.
+- A3 task 37: A3-028 fixed (other 4 exports already guarded). commit: "security: stop spreadsheet formulas in TradeBook CSV exports"
+- A3 task 31: A3-029/030 fixed, tests added. commit: "fix: back up and erase TradeBook data along with the rest"
+- A3 task 33: A3-031 fixed; calendar, FD and SIP month steps already safe. commit: "fix: debt payoff month at month end"
+- A3 task 32: A3-032 fixed. commit: "fix: confirm before TradeBook deletes"
+- A3 tasks 29,30,34,38: 29/34 clean; A3-033, A3-034 fixed (6 SW tests pass). commit: "fix: no surprise reload; survive bad TradeBook rows and files"
