@@ -19,3 +19,4 @@ lending test rerun 2026-12-29 | 6/0, fixed; lending hold lifted
 14 repeat (last-10%) | commit plan rewritten as 'Current plan' in COMMIT-PREP.md
 new sync-keys test | 1/0; plan counts web 134, wireframes 252, docs 21, tests 16, mobile 15, services 4
 14 repeat 2026-12-30 | 459 pending (17 newly changed: web money core, mobile budget/sync, health score); related node tests: ℹ fail 1 ℹ pass 75 ✖ failing tests: ✖ pages never tell the visitor to start a server (53522.3735ms) 
+bug: 4 'start Ollama' strings (tax.html, dna-logic.js, 2 arya comments) reworded | user-messages check: ℹ pass 1 ℹ fail 0  | commit msg: fix: never tell visitors to start a model server
