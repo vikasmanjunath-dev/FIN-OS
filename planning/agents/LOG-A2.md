@@ -212,3 +212,5 @@ READY P-120
 READY P-121
 READY P-122
 LAST10 | users no longer told to run uvicorn/app.py/Ollama: market-intel, market-visualizer, stock-platform, financial-hub, finances.js, arya panel; guard tests/user-messages.test.js | fix: plain service-unavailable messages
+LAST10 | same fix across ~15 files (guard now scans all html+js); inline scripts parse, i18n 18 pass, guard passes | stock-platform 'Ship it' section still shows internal commands: owner call
+LAST10 | 11 edited pages opened at 360px: no script errors | verification only
