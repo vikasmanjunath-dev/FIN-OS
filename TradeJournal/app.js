@@ -2311,7 +2311,7 @@ function renderDisciplineCalendar() {
   trades.forEach(t => { byDate[t.date] = byDate[t.date] || { followed:0, broken:0 }; if (t.discipline==='followed') byDate[t.date].followed++; else if (t.discipline==='broken') byDate[t.date].broken++; });
   const now = new Date();
   const days = [];
-  for (let i=29;i>=0;i--) { const d=new Date(now); d.setDate(d.getDate()-i); days.push(d.toISOString().split('T')[0]); }
+  for (let i=29;i>=0;i--) { const d=new Date(now); d.setDate(d.getDate()-i); days.push(d.toLocaleDateString('sv-SE')); }
   container.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:4px">${days.map(d=>{
     const rec=byDate[d]||{};
     const color=rec.broken?'var(--red)':rec.followed?'var(--green)':'var(--bg5)';
@@ -2352,7 +2352,7 @@ function renderHeatmap() {
   const startDay = start.getDay();
   for (let i=0;i<startDay;i++) week.push(null);
   for (let d=new Date(start);d<=end;d.setDate(d.getDate()+1)) {
-    const ds = d.toISOString().split('T')[0];
+    const ds = d.toLocaleDateString('sv-SE');
     const pnl = byDate[ds];
     week.push({ date:ds, pnl });
     if (d.getDay()===6) { weeks.push(week); week=[]; }
@@ -3034,7 +3034,7 @@ window.setAccent = setAccent;
 function exportData() {
   const data = { trades:getTrades(), settings:getSettings(), tags:getTags(), rules:getRules(), challenges:getChallenges(), exported:new Date().toISOString() };
   const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`tradebook_backup_${new Date().toISOString().split('T')[0]}.json`;a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`tradebook_backup_${new Date().toLocaleDateString('sv-SE')}.json`;a.click();
   toast('Backup downloaded!');
 }
 window.exportData = exportData;
@@ -3111,7 +3111,7 @@ function exportCSV() {
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `tradebook_export_${new Date().toISOString().split('T')[0]}.csv`;
+  a.download = `tradebook_export_${new Date().toLocaleDateString('sv-SE')}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
   toast('CSV downloaded!');
@@ -3171,7 +3171,7 @@ function renderGamification() {
 function checkDailyLossLimit() {
   const limit = parseFloat(getSettings().dailyLossLimit)||0;
   if (!limit) return;
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('sv-SE');
   const todayPnl = getTrades().filter(t=>t.date===today).reduce((s,t)=>s+net(t),0);
   if (todayPnl <= -limit) {
     let banner = document.getElementById('dll-banner');
