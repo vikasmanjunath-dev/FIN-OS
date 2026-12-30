@@ -133,7 +133,9 @@ start() {
   echo "$AGENT_PID" > "$SCRIPT_DIR/.agent.pid"
 
   info "Serving frontend on http://localhost:8080..."
-  python3 -m http.server 8080 --bind 127.0.0.1 --directory "$SCRIPT_DIR" &>/dev/null &
+  # serve a folder holding only the page: this one has .env, the TLS key and the voice data beside it
+  mkdir -p "$SCRIPT_DIR/.web" && ln -sf ../index.html "$SCRIPT_DIR/.web/index.html"
+  python3 -m http.server 8080 --bind 127.0.0.1 --directory "$SCRIPT_DIR/.web" &>/dev/null &
   echo $! > "$SCRIPT_DIR/.server.pid"
 
   # Wait for agent to be ready (up to 30s)
