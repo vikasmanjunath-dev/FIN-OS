@@ -6,7 +6,7 @@ const Sync = require('../js/finos-tracker-sync.js');
 
 test('device-private and derived keys are never synced', () => {
   ['finos_vault', 'finos_vault_meta', 'finos_unlocked', 'finos_consents', 'finos_feedback_log', 'finos_usage', 'finos_lang',
-    'finos_streak', 'finos_tracker_sync_meta', 'finos_host_ip', 'finos_net_worth', 'finos_health_score', 'finos_nps_value',
+    'finos_streak', 'finos_tracker_sync_meta', 'finos_last_backup', 'finos_hide_amounts', 'finos_host_ip', 'finos_net_worth', 'finos_health_score', 'finos_nps_value',
     'finos-theme', 'sb-token', ''].forEach((k) => assert.equal(Sync.isSyncKey(k), false, k));
   ['finos_goals', 'finos_transactions', 'finos_subscriptions', 'finos_monthly_income', 'finos_emergency_fund']
     .forEach((k) => assert.equal(Sync.isSyncKey(k), true, k));
