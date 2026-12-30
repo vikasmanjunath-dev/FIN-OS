@@ -1266,7 +1266,7 @@ const BF={
     const prompt=`You are Arya, a warm Indian financial advisor. Analyze this 12-month budget forecast in exactly 3 bullet points (•). Max 55 words per point. Use real numbers from context. No preamble.
 Income: ${inr(income)}/mo | Savings rate: ${savePct}% | Projected corpus: ${inr(rows[11].corpus)} | Risk: ${risk} | Life events: ${events.join(', ')||'none'}
 Points: (1) Savings health assessment (2) Corpus growth milestone (3) One specific action for this risk profile.`;
-    ollama(prompt).then(r=>{v('bf-ai-txt').textContent=r||'Start Ollama for AI insights — run: ollama run qwen3:14b';});
+    ollama(prompt).then(r=>{v('bf-ai-txt').textContent=r||'AI insights are not available right now.';});
   }
 };
 document.querySelectorAll('#bf-chips .chip').forEach(c=>{c.onclick=()=>c.classList.toggle('on');});
@@ -1363,7 +1363,7 @@ const GL={
 Goals: ${goals.map(g=>`${g.name} (SIP ₹${g.sip}/mo, ${g.yrs}yr)`).join(', ')}
 Monthly surplus: ${inr(surplus)}. ${extra>=0?'Surplus after all SIPs: '+inr(extra):'Shortfall: '+inr(Math.abs(extra))}.
 Advice: priority order, best instruments per horizon (ELSS/index fund/PPF), one specific savings hack.`;
-    ollama(prompt).then(r=>{v('gl-ai-txt').textContent=r||'Start Ollama for AI roadmap.';});
+    ollama(prompt).then(r=>{v('gl-ai-txt').textContent=r||'The AI roadmap is not available right now.';});
   }
 };
 
@@ -1573,7 +1573,7 @@ const AI={
       if(msgText) msgText.innerHTML=txt.replace(/\n/g,'<br>');
       const msgs=v('chat-msgs'); msgs.scrollTop=msgs.scrollHeight;
     });
-    if(!res && msgText) msgText.innerHTML='Ollama is offline. Start it with: <code>ollama run qwen3:14b</code>';
+    if(!res && msgText) msgText.innerHTML='The AI service is not available right now.';
   },
   onKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();this.send();}},
   append(role,text){
@@ -1715,7 +1715,7 @@ const DOC={
       this.render(data);
     }catch(err){
       const isOffline=err.message.includes('fetch')||err.message.includes('Failed');
-      this.status(isOffline?'⚠️ Document AI server offline. Start it: <code style="background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px;">uvicorn server:app --port 8004</code> in the <code>services/document-ai/</code> folder.':'❌ '+String(err.message).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),'error',0);
+      this.status(isOffline?'⚠️ Document reading is not available right now. Please try again later.':'❌ '+String(err.message).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),'error',0);
     }
   },
   status(html,type,prog=-1){
@@ -1735,7 +1735,7 @@ const DOC={
     else{
       typing(v('doc-ai-txt'));
       const prompt=`You are Arya. In 2 sentences, summarize what this ${this.label(data.doc_type)} shows and give one actionable financial tip based on it. Data: ${JSON.stringify(fields).slice(0,500)}. No preamble.`;
-      ollama(prompt).then(r=>{v('doc-ai-txt').textContent=r||'Start Ollama for AI document summary.';});
+      ollama(prompt).then(r=>{v('doc-ai-txt').textContent=r||'The AI document summary is not available right now.';});
     }
   },
   fill(){
