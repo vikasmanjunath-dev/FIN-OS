@@ -41,6 +41,7 @@
 
   function addMonths(months) {
     const d = new Date();
+    d.setDate(1);   // only the month is shown: from the 29th-31st, adding months could spill into the next one
     d.setMonth(d.getMonth() + months);
     return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
   }
