@@ -58,7 +58,7 @@
     if (typeof value !== 'string') return NaN;
     const ms = Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value + 'T00:00:00Z' : value);
     if (!Number.isFinite(ms)) return NaN;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(ms).toISOString().slice(0, 10) !== value) return NaN;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(ms).toLocaleDateString('sv-SE') !== value) return NaN;
     return ms;
   }
 
