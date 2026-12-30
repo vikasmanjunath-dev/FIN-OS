@@ -69,6 +69,10 @@ try {
 let supaClient = null;
 let currentUser = null;
 
+// An unreachable server reports only the library's own words, which do not say what happened to the request.
+window.finosNetMessage = (e, fallback) => /failed to fetch|load failed|networkerror|failed to send a request/i.test((e && e.message) || '')
+  ? 'Can’t reach the server. ' + fallback : (e && e.message) || fallback;
+
 /* ─── GLOBAL FORMAT UTILITY ─────────────────────────────────────
    Available on every page as:
      FINOS.fmt(12345678)           → "₹1,23,45,678"  (indian)
@@ -357,7 +361,7 @@ window.doUpdateEmail = async function () {
     if (error) throw error;
     toast('Confirmation link sent to ' + val + '. Check your inbox.', 'info', 4000);
     window.closeModal('emailModal');
-  } catch (e) { toast(e.message || 'Could not request the email change. Try again.', 'error'); }
+  } catch (e) { toast(window.finosNetMessage(e, 'Could not request the email change. Try again.'), 'error'); }
   finally { if (btn) { btn.textContent = origText; btn.disabled = false; } }
 };
 
@@ -371,7 +375,7 @@ window.doResetPassword = async function () {
     const { error } = await supaClient.auth.resetPasswordForEmail(currentUser.email, { redirectTo });
     if (error) throw error;
     toast('Password reset link sent to ' + currentUser.email, 'success');
-  } catch (e) { toast(e.message || 'Could not send the reset link. Try again.', 'error'); }
+  } catch (e) { toast(window.finosNetMessage(e, 'Could not send the reset link. Try again.'), 'error'); }
   finally { if (btn) { btn.textContent = origText; btn.disabled = false; } }
 };
 
@@ -389,7 +393,7 @@ window.doSignOut = async function () {
     toast('Signed out. Your FIN•OS data remains on this device.', 'info', 2500);
     setTimeout(() => { window.location.href = 'home.html'; }, 1000);
   } catch (e) {
-    toast(e.message || 'Could not sign out. Your data was not changed.', 'error');
+    toast(window.finosNetMessage(e, 'Could not sign out. Your data was not changed.'), 'error');
     if (btn) { btn.textContent = 'Sign Out'; btn.disabled = false; }
   }
 };
@@ -415,7 +419,7 @@ window.doDeleteAccount = async function () {
   } catch (e) {
     toast(serverConfirmed
       ? 'The account was deleted, but this browser could not clear all local data. Use Clear Local Data after resolving the storage error.'
-      : (e.message || 'Account deletion failed; no local data was erased.'), 'error', 7000);
+      : window.finosNetMessage(e, 'Account deletion failed; no local data was erased.'), 'error', 7000);
     if (btn) { btn.textContent = serverConfirmed ? 'Account Deleted' : 'Delete Forever'; btn.disabled = serverConfirmed; }
   }
 };
