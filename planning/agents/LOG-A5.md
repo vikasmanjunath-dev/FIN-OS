@@ -20,3 +20,10 @@
 - 2026-12-28 A5 (TASKS 30) NOT done: disk now 35 GiB free but js/tracker.js, html/indian_market_final.json, calculator-base.css still will not download; 5 JS tests unverified.
 - 2026-12-28 A5 (TASKS 33-35) A1 ideas are separate from FEATURES; no A4 work after F-101; for commit: add tests/injection_sweep.py and planning/COMMIT_MSG_injection.txt (not listed in COMMIT-PREP/FILES).
 - 2026-12-29 A5 (TASKS 30) closed on A4's run (809/810 + rerun 14/14); not rerun by A5.
+- 2026-12-29 A5 reviewed new A2/A4 work: Arya expense card safe (textContent); fixed fully-repaid loan showing/exporting last instalment and reopenable as debt (lending 6/6, lent browser 2/2); claim on lending files released. Commit msg: "fix: fully repaid loans show the full sum and cannot be reopened"
+- 2026-12-29 A5 probe_exposure.sh false positives fixed (ranged GET → HEAD); live OK; earlier "16 paths exposed" (and A1 T43 "ignore file not applied") were wrong; key in public history; Supabase host NXDOMAIN; plan files corrected. Commit msg: "fix: exposure probe no longer reports missing files as exposed"
+- 2026-12-29 A5 owner decided: repo stays public.
+- 2026-12-29 A5 (T-003, owner approved) new voice key + cert; key matches cert; old key still in worktree copies.
+- 2026-12-29 A5 probe tests 3/3 after HEAD fix; claim on scripts/probe_exposure.sh released.
+- 2026-12-29 A5 (LAST 10%) login.html: dead Supabase showed only 'Failed to fetch' and reset claimed success; clear message on sign-in/up/reset/Google (browser check + node 18/18, pytest 22/22). commit: "fix: say when the sign-in service cannot be reached"
+- 2026-12-30 A5 (LAST 10%) 10 most-used pages at 375px with Supabase blocked: no overflow or raw errors; portfolio v10 'Chart is not defined' once (slow CDN), not repeated on reload. No change.
