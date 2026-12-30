@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Exit 0 only if the site is up and no private file is downloadable. Usage: probe_exposure.sh [base-url]
 base="${1:-https://finos1.vercel.app}"; base="${base%/}"; fail=0
-code() { curl -s -o /dev/null -r 0-0 --max-time 20 -w '%{http_code}' "$base$1"; }
+# HEAD, not a byte range: the host answers 206 to a ranged request even for a missing path.
+code() { curl -s -o /dev/null -I --max-time 20 -w '%{http_code}' "$base$1"; }
 for p in / /html/dashboard.html /js/finos-context.js; do
   c=$(code "$p"); case $c in 200|206) ;; *) echo "DOWN $c $p"; fail=1 ;; esac
 done
