@@ -357,7 +357,7 @@ Use a real Indian example. Max 3 sentences. Hinglish. No preamble.
           (tok, full) => { popup.textContent = full; first = false; }
         );
 
-        if (first) popup.textContent = 'AI offline — start Ollama to enable explanations.';
+        if (first) popup.textContent = 'Explanations are not available right now.';
         btn.innerHTML = '💬 Arya se samjhao'; btn.disabled = false;
 
         // Auto-remove after 30s
