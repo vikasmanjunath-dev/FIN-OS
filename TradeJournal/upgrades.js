@@ -798,6 +798,7 @@
     };
 
     window.deleteTemplate = function (id) {
+      if (!confirm('Delete this template? This cannot be undone.')) return;
       const templates = getTemplates().filter(t => t.id !== id);
       saveTemplates(templates);
       renderTemplateSelector();
@@ -1337,8 +1338,9 @@
 
     if (format === 'csv') {
       const headers = ['Date','Symbol','Direction','Qty','Entry','Exit','Net P&L','Gross P&L','Charges','Strategy','Emotion','Setup Score','Notes'];
-      const rows = trades.map(t => [t.date,t.symbol||'',t.direction||'',t.qty||'',t.entry||'',t.exit||'',t.net||0,t.gross||t.net||0,t.charges||0,t.strategy||'',t.emotion||'',t.qualityScore||'',`"${(t.notes||'').replace(/"/g,"'")}"`]);
-      const csv = [headers.join(','), ...rows.map(r=>r.join(','))].join('\n');
+      const rows = trades.map(t => [t.date,t.symbol||'',t.direction||'',t.qty||'',t.entry||'',t.exit||'',t.net||0,t.gross||t.net||0,t.charges||0,t.strategy||'',t.emotion||'',t.qualityScore||'',t.notes||'']);
+      const csvCell = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && !(s.trim() && isFinite(s))) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };   // quoted, and never read as a spreadsheet formula
+      const csv = [headers.join(','), ...rows.map(r=>r.map(csvCell).join(','))].join('\n');
       downloadFile(`tradebook_${from}_${to}.csv`, csv, 'text/csv');
     } else if (format === 'json') {
       downloadFile(`tradebook_backup_${today}.json`, JSON.stringify({trades, settings, exported: new Date().toISOString()}, null, 2), 'application/json');
@@ -1471,6 +1473,7 @@
     };
 
     window.deleteSnapshot = function (id) {
+      if (!confirm('Delete this snapshot? This cannot be undone.')) return;
       const snaps = getSnapshots().filter(s => s.id !== id);
       localStorage.setItem('tb_snapshots', JSON.stringify(snaps));
       renderSnapshotManager();
