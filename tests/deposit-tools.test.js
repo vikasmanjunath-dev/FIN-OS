@@ -15,3 +15,11 @@ test('PPF nudge speaks from the 25th to the 5th only; rate is editable and blank
   assert.strictEqual(D.ppfNudge(new Date(2027, 3, 3), 7.1).by, '5 April');
   assert.deepStrictEqual(['', null, 'abc', -1, 99, 0, '7.5'].map((v) => D.rateOr(v, 8.25)), [8.25, 8.25, 8.25, 8.25, 8.25, 0, 7.5]);
 });
+
+test('rate change date: a sentence for a real date, nothing otherwise', () => {
+  const D2 = require('../js/finos-deposit-tools.js');
+  assert.match(D2.changedOn('2026-12-29'), /^You changed this rate on 29 December 2026\.$/);
+  assert.strictEqual(D2.changedOn(null), '');
+  assert.strictEqual(D2.changedOn('<img>'), '');
+  assert.strictEqual(D2.today(new Date(2026, 0, 5, 0, 30)), '2026-01-05');
+});
