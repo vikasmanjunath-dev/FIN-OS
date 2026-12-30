@@ -48,3 +48,11 @@ test('a SIP month marked missed is not counted as money invested', () => {
   assert.strictEqual(less.invested, 25000);
   assert.strictEqual(Math.round(less.currentValue), 27500);
 });
+
+test('all maturities go into one calendar file with one event each', () => {
+  const FD = load('finos-fd-tracker.js', 'FinosFD', 'const FinosFD = {', '_all: (list) => calendarFile(list.flatMap(([e, d]) => eventFor(e, d)))');
+  const lines = FD._all([[{ id: 'a', label: 'One' }, '2027-01-01'], [{ id: 'b', label: 'Two' }, '2027-02-01']]).split('\r\n');
+  assert.strictEqual(lines.filter((l) => l === 'BEGIN:VCALENDAR').length, 1);
+  assert.strictEqual(lines.filter((l) => l === 'BEGIN:VEVENT').length, 2);
+  assert.ok(lines.includes('UID:fd-b@finos'));
+});
