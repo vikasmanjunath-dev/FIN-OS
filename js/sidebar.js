@@ -245,12 +245,12 @@
     set('checking', 'Connecting…');
     if (typeof window._aryaOnline !== 'undefined') {
       set(window._aryaOnline ? 'online' : 'offline',
-          window._aryaOnline ? 'Online · Ask anything' : 'Offline · Start Ollama');
+          window._aryaOnline ? 'Online · Ask anything' : 'Offline');
     }
 
     window.addEventListener('arya-status-change', e => {
       set(e.detail?.online ? 'online' : 'offline',
-          e.detail?.online ? 'Online · Ask anything' : 'Offline · Start Ollama');
+          e.detail?.online ? 'Online · Ask anything' : 'Offline');
     });
   }
 
