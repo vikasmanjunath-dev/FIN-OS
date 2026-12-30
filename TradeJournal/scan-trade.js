@@ -649,7 +649,7 @@
   }
 
   function round2(n)  { return Math.round(n * 100) / 100; }
-  function today()    { return new Date().toISOString().split('T')[0]; }
+  function today()    { return new Date().toLocaleDateString('sv-SE'); }
   function fmtMoney(n, sign) {
     const abs = Math.abs(n).toFixed(2);
     if (sign) return (n >= 0 ? '+₹' : '-₹') + abs;
