@@ -70,3 +70,12 @@ def test_save_a_set_to_compare(site):
     page.wait_for_function("JSON.stringify(localStorage).includes('finos_scenarios')")
     assert page.evaluate("Object.keys(localStorage).includes('finos_scenarios')")
     assert errors == []
+
+
+def test_delete_a_saved_set(site):
+    page, errors = open_page(site)
+    page.locator(".cs-save").first.evaluate("b => b.click()")
+    page.get_by_role("button", name="Delete Set 1").evaluate("b => b.click()")
+    assert "Set 1" not in page.evaluate("localStorage.getItem('finos_scenarios') || ''")
+    assert page.get_by_role("button", name="Delete Set 1").count() == 0
+    assert errors == []
