@@ -161,7 +161,7 @@ function compute(trades) {
 
   // Day-of-week
   const byDay = Array(7).fill(null).map(() => ({ pnl: 0, count: 0, wins: 0 }));
-  trades.forEach(t => { const d = new Date(t.date + 'T00:00:00').getDay(); byDay[d].pnl += N(t); byDay[d].count++; if (N(t) > 0) byDay[d].wins++; });
+  trades.forEach(t => { const d = new Date(t.date + 'T00:00:00').getDay(); if (!byDay[d]) return; byDay[d].pnl += N(t); byDay[d].count++; if (N(t) > 0) byDay[d].wins++; });
 
   // Strategy stats
   const byStrat = {};
