@@ -30,12 +30,12 @@
   function collect({ from, subs, occurrences, policies, lending, deposits, payDay, income, emiDay, emis, words }) {
     const word = (key, name) => ((words && words(key)) || key).replace('{name}', () => String(name));
     const to = addDays(from, 30), items = [];
-    const add = (date, label, amount) => { if (ISO.test(date) && date >= from && date <= to && Number.isFinite(amount) && amount !== 0) items.push({ date, label: String(label), amount }); };
+    const add = (date, label, amount, from_) => { if (ISO.test(date) && date >= from && date <= to && Number.isFinite(amount) && amount !== 0) items.push({ date, label: String(label), amount, source: from_ || '' }); };
     const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
-    list(subs).forEach((s) => (occurrences ? occurrences(s, from, to, 6) : []).forEach((d) => add(d, s.status === 'trial' ? word('{name} (trial ends)', s.name) : s.name, -(Number(s.amount) / (Number(s.split) > 1 ? Number(s.split) : 1)))));
-    list(policies).forEach((p) => add(yearly(p.renewal_date, from, to), word('{name} premium', p.provider || 'Policy'), -Number(p.annual_premium)));
-    list(lending).filter((e) => !e.settled).forEach((e) => add(e.date, word(e.kind === 'lent' ? '{name} (owes you)' : '{name} (you owe)', e.person), e.kind === 'lent' ? Number(e.amount) : -Number(e.amount)));
-    list(deposits).forEach((d) => add(d.maturityDate, word('{name} matures', d.label), Number(d.maturityValue)));
+    list(subs).forEach((s) => (occurrences ? occurrences(s, from, to, 6) : []).forEach((d) => add(d, s.status === 'trial' ? word('{name} (trial ends)', s.name) : s.name, -(Number(s.amount) / (Number(s.split) > 1 ? Number(s.split) : 1)), 'subscription')));
+    list(policies).forEach((p) => add(yearly(p.renewal_date, from, to), word('{name} premium', p.provider || 'Policy'), -Number(p.annual_premium), 'policy'));
+    list(lending).filter((e) => !e.settled).forEach((e) => add(e.date, word(e.kind === 'lent' ? '{name} (owes you)' : '{name} (you owe)', e.person), e.kind === 'lent' ? Number(e.amount) : -Number(e.amount), 'lending'));
+    list(deposits).forEach((d) => add(d.maturityDate, word('{name} matures', d.label), Number(d.maturityValue), 'deposit'));
     if (Number(income) > 0) payDays(payDay, from, to).forEach((d) => add(d, word('Salary', ''), Number(income)));
     list(emis).filter((e) => Number(e.amount) > 0).forEach((e) => payDays(emiDay, from, to).forEach((d) => add(d, word(e.label, ''), -Number(e.amount))));
     return items.sort((a, b) => a.date.localeCompare(b.date) || b.amount - a.amount);
