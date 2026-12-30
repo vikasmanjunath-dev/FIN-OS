@@ -56,6 +56,8 @@
     // mobile-only device settings / separate sync channels
     'finos_host_ip', 'finos_holdings_v1', 'finos_holdings_tombstones_v1', 'finos_holdings_owner',
     'finos_holdings_last_sync', 'finos_recurring_v1', 'finos_prepay_inputs_v1', 'finos_offers_inputs_v1',
+    // per-device: a backup is a file downloaded on one device, and hiding amounts is about who can see this screen
+    'finos_last_backup', 'finos_hide_amounts',
   ]);
   const NEVER_PREFIX = /^finos_(sessions?_|session$|sessions$|sync_|reminders_seen|reminders_system)/;
 
