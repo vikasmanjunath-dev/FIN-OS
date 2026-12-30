@@ -8,7 +8,14 @@
     const raw = read.call(this, key);
     if (!raw || !KEYS.test(key)) return raw;
     try {
-      return JSON.stringify(JSON.parse(raw, (_, v) => (typeof v === 'string' ? v.replace(/[<>"']/g, (c) => SAFE[c]) : v)));
+      let value = JSON.parse(raw, (_, v) => (typeof v === 'string' ? v.replace(/[<>"']/g, (c) => SAFE[c]) : v));
+      // Every screen sorts and groups trades by date and symbol: one undated row used to blank them all.
+      if (key === 'tradebook_trades' && Array.isArray(value)) {
+        const text = (v) => (typeof v === 'string' ? v : '');
+        value = value.filter((t) => t && typeof t === 'object' && !Array.isArray(t))
+          .map((t) => ({ ...t, date: text(t.date), symbol: text(t.symbol) }));
+      }
+      return JSON.stringify(value);
     } catch { return raw; }
   };
   // Some views render the object just typed, before it is read back, so markup characters are swapped as they are entered.
