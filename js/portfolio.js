@@ -260,7 +260,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
   }
 
-  // Init Data Load
+  // Init Data Load. The AI buttons exist before the data arrives, so a press on a slow connection gets an answer.
+  const notReady = () => alert('Still loading market data. Try again in a moment.');
+  window.AryaAI_checkPortfolio = notReady;
+  window.runDeepAIAnalysis = notReady;
   await loadMarketData();
 
 
