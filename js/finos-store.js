@@ -36,9 +36,9 @@
   const SCHEMA_VERSION = 1;
   const VERSION_KEY = 'finos_schema_version';
   // Keys owned by FIN-OS (what backup/restore touches). Everything else is left alone.
-  const OWNED = /^(finos[_-]|FINOS_|trady_|tradebook_|theme$|qs_watchlist$)/;
+  const OWNED = /^(finos[_-]|FINOS_|trady_|tradebook_|tb_|tc_history_|arya_run_history|theme$|qs_watchlist$)/;
   // Never exported/imported — secrets & transient session material.
-  const EXCLUDE = /^(finos_aa_key_|finos_kite_|finos_session|finos_token|finos_sb_|finos_user_id$|finos_user_email$|finos_email$|finos_email_hint$|finos_phone$|supabase_user_id$|sb-)/i;
+  const EXCLUDE = /^(finos_aa_key_|finos_kite_|finos_session|finos_token|finos_sb_|finos_user_id$|finos_user_email$|finos_email$|finos_email_hint$|finos_phone$|supabase_user_id$|sb-|tb_(pin_hash|supabase_|vault_|phone_|buddy_code|skip_sync|sync_|last_sync))/i;   // never put credentials in a backup file
 
   /**
    * canonical key → legacy keys that old code still reads. set() writes all of them.
