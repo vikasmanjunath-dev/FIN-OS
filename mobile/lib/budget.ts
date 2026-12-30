@@ -106,7 +106,6 @@ export function normalize(raw: any): Txn | null {
   if (/^save_|^invest/i.test(String(raw.category || '')) || SAVING.test(String(raw.category || '')) || /^save_/.test(typeText)) kind = 'saving';
   // voice journal tags "SIP / invested / saved" as type:'income' — that is money going OUT to savings, not income
   if (kind === 'income' && SAVING.test(String(raw.category || ''))) kind = 'saving';
-  if (kind === 'expense' && /^debit$/i.test(typeText) && /salary/i.test(catText)) kind = 'income';
   if (kind === 'expense' && INCOME.test(String(raw.category || '')) && !/^debit$/i.test(typeText)) kind = 'income';
 
   const label = String(raw.label || raw.description || raw.desc || '').trim().slice(0, 60);
