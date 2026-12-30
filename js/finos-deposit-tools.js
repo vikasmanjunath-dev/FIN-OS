@@ -10,6 +10,13 @@
   /* A rate typed by the person: blank or unusable gives the fallback; 0 is allowed. */
   const rateOr = (raw, fallback) => { const n = Number(raw); return raw === null || raw === undefined || String(raw).trim() === '' || !Number.isFinite(n) || n < 0 || n > 20 ? fallback : n; };
 
+  /* When the person last changed a rate, as a sentence. Empty for the built-in rate or an unreadable date. */
+  const changedOn = (raw) => {
+    const t = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? Date.parse(`${raw}T00:00:00`) : NaN;
+    return Number.isNaN(t) ? '' : `You changed this rate on ${new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
+  };
+  const today = (now = new Date()) => new Date(now.getTime() - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+
   /* Month-wise totals of what matures: [{ key:'2027-03', label:'March 2027', total, share }] with share against the biggest month. */
   function monthBars(items) {
     const by = new Map();
@@ -29,5 +36,5 @@
     return { by: `5 ${MONTHS[due.getMonth()]}`, monthInterest: Math.round((amount * rate) / 100 / 12), amount };
   }
 
-  return { rateOr, monthBars, ppfNudge };
+  return { rateOr, monthBars, ppfNudge, changedOn, today };
 });
