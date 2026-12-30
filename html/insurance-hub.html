@@ -624,7 +624,8 @@ Be direct and honest like a good friend. Use Indian context.`;
 
   el.innerHTML = `<span style="color:rgba(255,255,255,0.58);">Analyzing…</span>`;
   el.textContent = '';
-  await window.AryaAI.ask(prompt, tok => { el.textContent = (el.textContent||'') + tok; });
+  try { await window.AryaAI.ask(prompt, tok => { el.textContent = (el.textContent||'') + tok; }); }
+  catch (_) { el.textContent = 'Arya is not available right now. Everything else on this page works without it.'; }
 }
 
 /* ── Master render ─── */
