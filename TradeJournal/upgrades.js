@@ -1180,7 +1180,7 @@
       const settings = getSettings();
       const limit = parseFloat(settings.dailyLossLimit);
       if (!limit) return;
-      const today = new Date().toISOString().split('T')[0];
+      const today = new Date().toLocaleDateString('sv-SE');
       const todayPnl = getTrades().filter(t => t.date === today).reduce((s,t) => s+(parseFloat(t.net)||0), 0);
       if (todayPnl <= -Math.abs(limit)) {
         showDailyLossAlert(todayPnl, limit);
@@ -1302,7 +1302,7 @@
     m.className = 'modal-overlay';
     m.style.display = 'flex';
     m.onclick = e => { if(e.target===m) m.style.display='none'; };
-    const today = new Date().toISOString().split('T')[0];
+    const today = new Date().toLocaleDateString('sv-SE');
     const trades = getTrades();
     const minDate = trades.length ? trades.reduce((a,b)=>a.date<b.date?a:b).date : today;
     m.innerHTML = `<div class="modal-box" style="max-width:440px">
@@ -1616,7 +1616,7 @@
       if (tokens <= 0) { showToast('No freeze tokens! Earn more by logging 10 disciplined days.', 'warn'); return; }
       if (!confirm(`Use 1 streak freeze token? (${tokens} remaining)\n\nThis protects your streak for today.`)) return;
       setTokens(tokens - 1);
-      const today = new Date().toISOString().split('T')[0];
+      const today = new Date().toLocaleDateString('sv-SE');
       const frozen = JSON.parse(localStorage.getItem('tb_frozen_days')||'[]');
       frozen.push(today);
       localStorage.setItem('tb_frozen_days', JSON.stringify(frozen));
@@ -1824,7 +1824,7 @@
   window.renderSessionTimeline = function () {
     const container = document.getElementById('session-timeline-container');
     if (!container) return;
-    const today = new Date().toISOString().split('T')[0];
+    const today = new Date().toLocaleDateString('sv-SE');
     const todayTrades = getTrades().filter(t => t.date === today);
     const now = new Date();
     const nowMin = now.getHours()*60 + now.getMinutes();
@@ -1890,7 +1890,7 @@
     }
 
     const trades = getTrades();
-    const today = new Date().toISOString().split('T')[0];
+    const today = new Date().toLocaleDateString('sv-SE');
     const capital = parseFloat(settings.capital) || 100000;
     const dailyLossLimit = parseFloat(settings.pfDailyLoss) || 5;
     const maxDrawdown = parseFloat(settings.pfMaxDD) || 10;
