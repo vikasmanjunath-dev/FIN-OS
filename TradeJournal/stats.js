@@ -526,9 +526,9 @@
     const body = document.getElementById('stats-table-body');
     if (!body) return;
     let trades = T();
-    const today = now.toISOString().split('T')[0];
+    const today = now.toLocaleDateString('sv-SE');
     const weekStart = new Date(now); weekStart.setDate(now.getDate() - now.getDay() + 1);
-    const weekStr = weekStart.toISOString().split('T')[0];
+    const weekStr = weekStart.toLocaleDateString('sv-SE');
     const monthStr = today.slice(0, 7);
     const yearStr = today.slice(0, 4);
     if (filter === 'today') trades = trades.filter(t => t.date === today);
