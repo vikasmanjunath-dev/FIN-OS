@@ -1485,7 +1485,7 @@ SimAI.init();
     <button class="arya-close" type="button" onclick="closeAryaPanel()" aria-label="Close">×</button>
   </div>
 
-  <div id="arya-offline-msg" class="arya-offline-msg">Ollama is offline. Start it with <b>ollama serve</b> and Arya will begin answering again.</div>
+  <div id="arya-offline-msg" class="arya-offline-msg">Arya is offline. Answers will return when the AI service is available.</div>
   <div id="arya-metrics" class="arya-metrics"></div>
   <div id="arya-body" class="arya-body"></div>
 
@@ -1921,7 +1921,7 @@ async function sendVoiceMessage(text) {
   if(!text) return;
   _rememberAryaUser(text,_getAryaState());
   _aryaBusy=true; setVoxStatus('THINKING…','vox-think'); showAryaThinking();
-  if(!_aryaOnline){removeAryaThinking();const e="Ollama isn't running. Open a terminal and type ollama serve.";appendAryaMsg('ai',e);speakArya(e);_aryaBusy=false;return;}
+  if(!_aryaOnline){removeAryaThinking();const e="Arya is not available right now.";appendAryaMsg('ai',e);speakArya(e);_aryaBusy=false;return;}
   _aryaHistory.push({role:'user',content:text});
   if(_aryaHistory.length>18)_aryaHistory=_aryaHistory.slice(-18);
   const messages=[{role:'system',content:buildAryaSystem(text)},..._aryaHistory];
@@ -2135,7 +2135,7 @@ document.addEventListener('keydown',e=>{if((e.altKey||e.metaKey)&&e.key==='m'){e
       })
       .catch(()=>{
         _aryaOnline=false;
-        const m2=document.getElementById('arya-offline-msg');if(m2)m2.innerHTML='Backend offline. Start voice with <b>voiceagent/run.sh</b>, or text with <b>ollama serve</b>.';
+        const m2=document.getElementById('arya-offline-msg');if(m2)m2.innerHTML='Voice and text answers are not available right now.';
       });
   }
 
