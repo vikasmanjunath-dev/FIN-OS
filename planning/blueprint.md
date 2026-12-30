@@ -195,7 +195,7 @@ Owner chose continue over the higher score. Merge timing [A]: after 2027-02-17. 
 
 **D-108 shareable inputs live after `#`** (F-011): never sent to a server; numbers only, bounded by field max.
 
-**D-109 M0 exit moves to 01-06** (owner, 2026-12-28; T-003/T-005 not yet done). Cost: the exposed files and public `profiles` rows stay readable up to a week longer. Revisit: 01-06, or at once if `/voiceagent/.finos_key.pem` or `profiles` shows misuse.
+**D-109 M0 exit moves to 01-06** (owner, 2026-12-28; T-003/T-005 not yet done). Cost (revised 12-29): the site exposes no files; the voice key stays in public git history until rotated. Revisit: 01-06, or at once if `/voiceagent/.finos_key.pem` or `profiles` shows misuse.
 
 ## Risks (P×I, 1–5)
 | ID | Risk | P×I | Mitigation | Owner | Trigger |
