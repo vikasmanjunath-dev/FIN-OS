@@ -646,7 +646,8 @@
       _ctxTimer = setInterval(() => { if (!document.hidden) sendContextToIframe(); }, 90_000);
     });
   }
-  setTimeout(_loadIframe, 2000);
+  // Preloading connects the voice page straight away, so elsewhere than the person's own computer it loads when opened.
+  if (/^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)?$/.test(window.location.hostname)) setTimeout(_loadIframe, 2000);
 
   function openWidget() {
     if (isOpen) return;
@@ -765,6 +766,12 @@
     return './js/';  // fallback
   }
 
+  // Optional extras wait until the page is up, so they never delay it (A3-018).
+  function afterFirstRender(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); }, { once: true });
+    else setTimeout(fn, 0);
+  }
+
   if (!window.FinosActions && !window.__finosActionsLoading) {
     window.__finosActionsLoading = true;
     const actScript = document.createElement('script');
@@ -790,7 +797,7 @@
     const alertScript = document.createElement('script');
     alertScript.src   = _widgetBasePath() + 'finos-alerts.js?v=3';
     alertScript.async = true;
-    document.head.appendChild(alertScript);
+    afterFirstRender(function () { document.head.appendChild(alertScript); });
   }
 
   /* ── Auto-inject finos-health-score.js if not already loaded ────────────
@@ -800,7 +807,7 @@
     const hsScript = document.createElement('script');
     hsScript.src   = _widgetBasePath() + 'finos-health-score.js?v=3';
     hsScript.async = true;
-    document.head.appendChild(hsScript);
+    afterFirstRender(function () { document.head.appendChild(hsScript); });
   }
 
 })();
