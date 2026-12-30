@@ -747,6 +747,8 @@ Give 3 specific, actionable Hinglish points. Each point: what ${model.name} woul
       resultEl.textContent = '';
       window.AryaAI.ask(prompt, tok => {
         resultEl.textContent += tok;
+      }).catch(() => {
+        resultEl.textContent = 'Arya is not available right now. Everything else on this page works without it.';
       }).finally(() => {
         btn.textContent = 'Get Personalized Analysis →';
         btn.style.opacity = '1';
