@@ -988,8 +988,9 @@ function renderWeeklyPsychScorecard(trades) {
   const weeks = {};
   trades.forEach(t => {
     const d = new Date(t.date + 'T00:00:00');
+    if (isNaN(d)) return;   // an undated trade belongs to no week
     const mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    const k = mon.toISOString().split('T')[0];
+    const k = mon.toLocaleDateString('sv-SE');
     if (!weeks[k]) weeks[k] = [];
     weeks[k].push(t);
   });
