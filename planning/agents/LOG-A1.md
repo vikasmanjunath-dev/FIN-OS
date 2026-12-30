@@ -27,3 +27,13 @@
 - T23, T26 (A5 had verified; guide section added), T27, T28, T35 done; T25: remaining warnings are real open items, left. commit: "docs: remove claims for removed voice navigation; mark Django doc historical"
 - T29 done: config block matches agent.py. T30 done: 13 undocumented frame types listed in WEBSOCKET_PROTOCOL.md (names only). commit: "docs: list undocumented voice frame types"
 - T31 skipped (dictionary regenerated; classifying keys by hand not worth it). T33, T36 done. gen_keys.py now retries offloaded reads. commit: "docs: retry offloaded files in key dictionary; refresh changelog and state"
+- T34 done: guide links Lent/Next 30 Days. T32, T37 skipped under the TOKENS rule (low value). commit: "docs: link records pages from the feature guide"
+- T32 done as a security scan (THREAT_MODEL.md). FOR A3/A4 and owner: rag-engine ingest, arya-ai chat/tool/tts, document-ai parse have no sign-in check. commit: "security docs: list routes without a sign-in check"
+- T38-T40 done: compose publishes gateway 8000 and frontend 3000 only; gateway rate-limits model routes, no sign-in check; document-ai caps uploads at 10 MB. commit: "security docs: add gateway exposure and upload limits"
+- T43 done: .vercelignore (tracked allowlist) does exclude every file the live probe found, so the deployment is not applying it (cause not confirmed).
+- T41 done: no wildcard default origins. T47 done: every service Dockerfile found sets USER.
+- T42, T44, T46 done: no secret values logged in the pattern scan; docs/ops/KEY_ROTATION.md written; only rag-engine (all) and voiceagent (4 of 15) pin versions. commit: "ops docs: key rotation steps; record dependency pinning"
+- T45 done: added .env.example for rag-engine and document-ai (names only); alerts, arya-ai, voiceagent were complete. commit: "add env examples for rag-engine and document-ai"
+- Regenerated indexes after A4 reported ENV_SWITCHES drift.
+- LAST10 bug: web sync uploaded finos_last_backup and finos_hide_amounts (per device; phone already kept hide_amounts). Excluded on web, last_backup also on phone. Sync tests queued on lock. commit: "fix: keep backup date and hide-amounts per device"
+- LAST10: static audit on current tree: all gates pass (links, js, ids, routes, secrets, tokens, search). The earlier scoreboard.css failure was only on a clean export of HEAD (file uncommitted): commit css/scoreboard.css with html/financial-hub.html.
