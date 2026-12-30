@@ -75,6 +75,16 @@
     return b;
   }
   function change(id, fn) { var rows = load(), i = rows.findIndex(function (r) { return r.id === id; }); if (i < 0) return; fn(rows, i); if (save(rows)) paint(); }
+  // No "are you sure": the entry goes at once and can be brought back until the next change.
+  function remove(row) {
+    change(row.id, function (all, i) { all.splice(i, 1); });
+    msg.textContent = tr('Deleted the entry for {person}.', { person: row.person }) + ' ';
+    var undo = button('Undo', 'Undo delete of ' + row.person, function () {
+      if (load().some(function (r) { return r.id === row.id; })) return;
+      if (save([row].concat(load()))) { msg.textContent = ''; paint(); }
+    });
+    msg.appendChild(undo);
+  }
   // Lines with names or amounts: translate the fixed words, keep the values. Repaints when the language loads.
   function tr(key, v) { var s = window.FinosI18n ? window.FinosI18n.t(key) : key; return s.replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; }); }
   window.addEventListener('finos:lang', function () { paint(); });
@@ -88,9 +98,10 @@
     L.order(rows).forEach(function (r) {
       var li = document.createElement('li'), text = document.createElement('span');
       li.className = 'card' + (r.settled ? ' done' : '');
-      text.textContent = tr(r.kind === 'lent' ? '{person} · owes you {amount}' : '{person} · you owe {amount}', { person: r.person, amount: money(r.amount) }) + (r.date ? ' · ' + r.date : '') + (!r.settled && r.date && r.date < today() ? ' · ' + tr('overdue') : '') + (r.repaid ? ' · ' + tr('{amount} paid back', { amount: money(r.repaid) }) : '');
+      text.textContent = tr(r.kind === 'lent' ? '{person} · owes you {amount}' : '{person} · you owe {amount}', { person: r.person, amount: money(r.paidOff ? r.repaid : r.amount) }) + (r.date ? ' · ' + r.date : '') + (!r.settled && r.date && r.date < today() ? ' · ' + tr('overdue') : '') + (r.repaid ? ' · ' + tr('{amount} paid back', { amount: money(r.repaid) }) : '');
       li.appendChild(text);
-      li.appendChild(button(r.settled ? 'Reopen' : 'Settled', (r.settled ? 'Reopen ' : 'Mark settled: ') + r.person, function () { change(r.id, function (all, i) { all[i].settled = !all[i].settled; }); }));
+      // Paid back in full: reopening would bring back money already returned.
+      if (!r.paidOff) li.appendChild(button(r.settled ? 'Reopen' : 'Settled', (r.settled ? 'Reopen ' : 'Mark settled: ') + r.person, function () { change(r.id, function (all, i) { all[i].settled = !all[i].settled; }); }));
       // Only copies the words; the person sends them, or not, from their own app.
       if (r.kind === 'lent' && !r.settled) li.appendChild(button('Copy reminder', 'Copy a reminder message for ' + r.person, function () {
         var words = tr('Hi {person}, a gentle reminder about the {amount} I lent you. Thank you.', { person: r.person, amount: money(r.amount) });
@@ -107,7 +118,7 @@
         msg.textContent = '';
         change(r.id, function (all, i) { all[i] = next; });
       }));
-      li.appendChild(button('Delete', 'Delete entry for ' + r.person, function () { if (confirm('Delete this entry?')) change(r.id, function (all, i) { all.splice(i, 1); }); }));
+      li.appendChild(button('Delete', 'Delete entry for ' + r.person, function () { remove(r); }));
       list.appendChild(li);
     });
   }
