@@ -79,3 +79,17 @@ test('import accepts the flat Settings-page export format', () => {
   assert.deepStrictEqual(r, { imported: 2, skipped: 1 });
   assert.strictEqual(ls._m.finos_age, '30');
 });
+
+test('a backup carries TradeBook, coach and agent history, never their credentials', () => {
+  const keep = { tb_weekly_reviews: '[1]', tb_quests: '{}', tradebook_trades: '[]', 'tc_history_2026-12-29': '[]', arya_run_history_v2: '[]' };
+  const secret = { tb_pin_hash: 'h', tb_supabase_key: 'k', tb_supabase_url: 'u', tb_vault_id: 'v', tb_vault_code: 'c', tb_sync_queue: '[]', tb_phone_display: 'p', tb_buddy_code: 'b' };
+  Store._useBackend(fakeStorage({ ...keep, ...secret }));
+  assert.deepStrictEqual(Object.keys(Store.exportAll().data).sort(), Object.keys(keep).sort());
+});
+
+test('"delete all my data" reaches TradeBook, coach and agent keys too', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../js/settings.js'), 'utf8');
+  const pattern = new Function('return ' + src.match(/const LOCAL_FINOS_DATA_KEY = (.*);/)[1])();
+  for (const key of ['tb_pin_hash', 'tb_supabase_key', 'tb_quests', 'tc_history_2026-12-29', 'arya_run_history_v2']) assert.ok(pattern.test(key), key);
+  assert.ok(!pattern.test('some_other_site_key'));
+});
